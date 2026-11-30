@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.141.245
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.144
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796031859;
-	b=cZ90fpSH0jlcTZDlRn7cUpUJs2k7lyKqubof45a5gMBp0CCxr6O4ludm/hP3Rr6k+mv3
-	 PaZeVRrMb5ID8JVD2/OXg1dWO7yDjeV8+yhp+4+A4Ppu7IpFWNAbgOnoj0HGG6ymRtwuw
-	 guuzR8ikhgvGytEfG4rxU4MQrn2oLT66YohVbZvLpgyt1AVYdXFvn6Jmhh6MyHPS2cPFm
-	 T51mQXaqTx/Kr5fBoME7y0ozOGVC7YFuqtBoNcwOGv/JdYVJLME4o7LeovJC6qwA+JkCF
-	 4iL1LmwfmMWZCOe6CqNb8oxkUH1GPJk19KJIQ4GmcYButJUSlv1RTixz8azJt2Dg1uA==
+	t=1796031993;
+	b=C6LAQN9nKxv0w+sEiN4oTylV8ah4JMXmtpkU7Q1kxIVFfNA8h8gzht2sXascfwezwY9l
+	 oGYHFp79M/gA1HeWvzOOFnSx5oc4d9KdwGhmL8Wtr6f4OsRzZdniMV4hnUeEHf8YShhD7
+	 nJ2pnKdMV+hB1APuSjg9u84K+4UN2MpLsJ1jwMZp00QdkySf7iPXYhXLhGVeXqz787nQ3
+	 FBUXJCFmz6n16NSCrY5+VarGAcy3Hx5WE+UvwrpXkWDYbGgzPcaXnSSUvg2NLinHgUNEF
+	 8XqWCldyBxAq5NNfhiz3GUxu3TO/UfGKOrR3G5M6/UVH5iRBWbrGn1cN9420wP1PM3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031993;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Message-ID:
 	 Date:User-Agent:Subject:To:Cc:References:Content-Language:From:
@@ -28,93 +28,93 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=aFf6qv0AkbsE9A63XUx6jQ3NPWV5NuS1hYcWf87FciM=;
-	b=OhF9MQyrnI0PN8bw9JQen+ISBrPon5BkaciqtbIEdbWdBBOCYqO/tVxgquWQ+51kVPKW
-	 vzdMFQbw36G2/QsQfrqUcSrymAQz0Ydie+GpEECxhZ+xqGwhJMgdyPJ7tRHxIyJehhac4
-	 KYA5Nl41hiYDpKR8TUdiCnyVmAkkB9san65RWPv7s79BpNc23/15GSmyGw2RreiWWF1Qj
-	 7OZNl5IKbfRnRmc5v7YVLbpmUbpnbH5TEaaRjpIKHQGX3lFsDol9UvP3xdyZGPG5JjRrG
-	 yBRFZ7y4Jas2lQV+73pPxeaS6VqqloOmXAjImRoTR2hLvxGzmbFMuQvkQlcQkLdhAEg==
+	bh=4XNJym5HcwC6KvoY5rhvGZC9YxZ/wkoWmf6JHDEvDAc=;
+	b=NNPbXH5rn3W/PnHLQbHDUrGaFmH7N6eCVp94KyWmj+eYCHFe7tjPa8K0oLZRULJEMQnV
+	 yZMMp5ehNE5DdDkRwGvA9IHaeuSp81XjFM57ZZXYv3XU5BMylnOJNOKqcs3B/89j42gMV
+	 6BmodQnYFJqucuP/rVKsF+/qcMZsCPloowQyQAlUOKLGu7bGOFD82QUJ8fcu9pM7abIcv
+	 8TxY+zB6mtcxOur9GzgzyS6wn8krg39B//P2KcuQp8tv+zxj2RGvps7TYpk+lAiDTR5H6
+	 PtXFVtoxtWSq+2WSkfeol4LExuFEy65s4mYTwQKgLDcTeak3lKq9wDUGdnAEb1a6VnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wdc.com;
 	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=iczpXeil;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=fIKlwu2W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.141.245
-Received: from esa1.hgst.iphmx.com (esa1.hgst.iphmx.com [68.232.141.245])
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=QPlhv+dc;
+	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=kEhAdQ2o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.144
+Received: from esa5.hgst.iphmx.com (esa5.hgst.iphmx.com [216.71.153.144])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B906606A31C;
-	Mon, 30 Nov 2026 09:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B906606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1CF8606A31C;
+	Mon, 30 Nov 2026 09:46:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1CF8606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=iczpXeil;
-	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=fIKlwu2W
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=QPlhv+dc;
+	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=kEhAdQ2o
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1796031858; x=1827567858;
+  t=1796031992; x=1827567992;
   h=message-id:date:subject:to:cc:references:from:
    in-reply-to:content-transfer-encoding:mime-version;
-  bh=HjPf+b1YJ4uFvHo2XLKeF1exdvlndxAmBIZBSDoDG28=;
-  b=iczpXeil4J9YGlEKGf9Pcg+SqTIHk+VvxO4RWFeMx70EiThP0PPpt+Lv
-   ANnL75sZxAECr9m3MisCgIt0gSUAF6q1JPT8b31djQIRsNVPjtsXYeNd6
-   RrYYp5Venr2ZzxeDbdIuc6v/YyMJUVrjzDLrbpq/LuWKkWL4fGIKAZG7i
-   ctojiBTRC8CYBII8wblyN8FOqDSFH0Klu/Lo5KxwvjNhbKLGO6QTB8q50
-   Yo1cI0MepqyArTCkIs2OiiuqsZ/UMsb8PYtPALGOdFaifLeI4oTUOqh+g
-   SWt7cd8rpDAZ6DUmVfpSxJgz9To6hfAuy6KNxd6xFlxO03vhVRtMeRON6
-   A==;
-X-CSE-ConnectionGUID: lHpAi1vBQu+BIBEmwpTjHQ==
-X-CSE-MsgGUID: jV66nCZkRE6w0ZfCguu3Dw==
+  bh=qS6WVKBOukpoNI8QPIliGxxqy4QC69MbVzJXRqP1LvI=;
+  b=QPlhv+dctFKT5lBaCsQjVqbOZ5RpzXAXhLH8xJWTOsScAVTQyQmHJrX7
+   NyFdcVZQU3UFNeacWvh4pPeR+Nysx18N78prEb8Ypt2ku7bfksIHNw8ER
+   lxstwRQl20M/Cxor0t8ZFeUF92ZgolQ15ALeq+Br2hy62mfHSQ9PZlT5J
+   p47BB1ksy1tpgMA/mNRi0RZl0vJMRiuFHL4nMMoxTE9lRdZbnuUMK6Six
+   twFNfmRdkRRXNhib59ZfrS3ER0jj7vfNgFrsrern1gueqUo6SSCnq+GTk
+   zf7HtP19Y+NYdQQeRmz//8LxoNXpImsbQt5iELMQoKoC/DUptKG+nvktJ
+   w==;
+X-CSE-ConnectionGUID: TFP3DLrKSAqs2plJKZng8g==
+X-CSE-MsgGUID: wkMJRXNSRVOFEi3tjjVkbQ==
 X-IronPort-AV: E=Sophos;i="6.27,242,1786982400"; 
-   d="scan'208";a="162018439"
-Received: from mail-westus3azon11012060.outbound.protection.outlook.com (HELO PH8PR06CU001.outbound.protection.outlook.com) ([40.107.209.60])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 17:44:11 +0800
+   d="scan'208";a="161111808"
+Received: from mail-northcentralusazon11013058.outbound.protection.outlook.com (HELO CH4PR04CU002.outbound.protection.outlook.com) ([40.107.201.58])
+  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 17:46:31 +0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P3qdmI9BT9iUmRt5Gqx0pi3s5CsuRlGHPDpvY/XjTvvQg3IOgkuLQGNdNaNX2jVUzxA5yEKmlKoI82Ly366q89jPwfpd16E5RjEmUzXzpXiGga7+6Sg3AVHGiCtx22yDdlP6muYgFavi2GJTL1SgwFqRLz05JD9OVTN/GAeAixH3Uub2j4xP6I82oMD2g2UI8rguykJfR4KQVYoDSW/BQLAvz1YLDjRyXJRFdMAEqZwi2L4dwlf+VvmIbEObfGF0daXeb7wue7gCpaDhYFR2hPxkw3W6uPY2lowBy9sbg0a9df39/irgeQFlvM+mYsvvroSx/6k9WfcX3HCLWjF6Xg==
+ b=EHKni9u8gpC4bIu8UdahxZgDG+0yZ9hatS346cs17kFp/42lOAp/rUppJUktIUwPMauMdPFDMySSMYshyMEl2XHCrNQ7cY16LrpMC5cNrgGmdEnxPZodVwIxEGnmzGJJMrPMU7mR1/XekOKeRiv5hSjXgCPbxOE3nqvxRh9VdHL3P6mcJ8P3yurvbzcmmbpz/UR4wAPeL7DXQZKYrSGplt26fGoCQVeZDD9U5R05TynesvffbTxZUTV6yBJ7fT+NFr0DneW7y4lyb7dQdHnopZt5mm3Q+tG8JAHZDB5effPK0OtcjcMoSH+coCGUGu44/0ODbVvshY1HvWbPYmulKg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aFf6qv0AkbsE9A63XUx6jQ3NPWV5NuS1hYcWf87FciM=;
- b=aJkK6516cRI6gd2GpjKTDPZfA/VmBFhaNb9dovmgFcEYVCqCWUw0NCQ7ocrd+UbKyge3KEvFR2Iod6xF2GEp4x6YDzY00tHo6UIg0xvRvFSvIGey+My1hzYT4mNhgDgdmuCXev15UXo73u+e+MwPQcM7/xrxlxYm2R6xeqajtAl4gF75AoV/VXmvZNuDPsYH3WBXn8nRZiGshPmAYdwZNfJ2ZiNOo1tFmzCUjZneiiqpgMpZpsG2pvb6c8gtwAxi4CS1puEnyfkAq4aFqR2GqBS3h/ayuYSC9KQ6Yjmdb/J2oJAn9ILWbNcRn8LXsJbJVd81zAIsyVYSQd4I3/gWvg==
+ bh=4XNJym5HcwC6KvoY5rhvGZC9YxZ/wkoWmf6JHDEvDAc=;
+ b=dXKngOkjL1iuaD8IyqbLrJy3IBAqctTYcrw++Pqsym/R9/4Ig6yxpe0juTrkjB+hBbDHETF+2mLU3h5Kha2dJNvOTa4nynPV26QT3H42QyylW9QFbWkOmsYTJmJ8N0xfWzSzFnXv2VL3dp4xw7+jHV1EYMMqVBjl1q6ccvsmH/UAQzqbCRw/6nQpH0i+iCtDdg7cAtM8Gde7NLwDQtemWB1XU1J1f8yFvx1ZlRrb9IaQgKZSzx7BELruixYR8pBoP+RKJ3SQ5uiTGEaBzdbcbnzVKqNuPrxPbHua63KYUu9rNkYkmQbY44QXCrLq92SadOFwmfBofPV+YjXMdc89IQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
  header.d=wdc.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aFf6qv0AkbsE9A63XUx6jQ3NPWV5NuS1hYcWf87FciM=;
- b=fIKlwu2W/SMeKQLqxniHkeQnZWm9Nq3ROHEk1j1YSBZDiKjYFoXzcMmhykLiE/5u7fzeVhGgDQ36LKVyrHO0T6Hnfc3az1ib5t0d6VHYbBJg9+i5TgZkSGi+cIlPtd5EOLJvIFzBgP7soTAjr32xWalAQTC6Hu/lEYMetWU0a00=
+ bh=4XNJym5HcwC6KvoY5rhvGZC9YxZ/wkoWmf6JHDEvDAc=;
+ b=kEhAdQ2oBFsjQAmMgPzR6VZhf4moCMmP8RXX0b9BQLjCiNqF9Y4JT2y6cWtYskNG8DbNcgZPIqZr14jrsAHY7oyDC+EASn5DEdKeKJb6SxoeRaHoRST0fvufGO2dFVdAVSrvyt97/DSUE20lN/QQfL3wooOQ2nG3O++yYhJkNB8=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=wdc.com;
 Received: from SA6PR04MB9269.namprd04.prod.outlook.com (2603:10b6:806:417::19)
  by CH2PR04MB6630.namprd04.prod.outlook.com (2603:10b6:610:94::8) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.12; Mon, 30 Nov
- 2026 09:44:10 +0000
+ 2026 09:46:29 +0000
 Received: from SA6PR04MB9269.namprd04.prod.outlook.com
  ([fe80::f392:fdab:14ae:7a94]) by SA6PR04MB9269.namprd04.prod.outlook.com
  ([fe80::f392:fdab:14ae:7a94%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 09:44:10 +0000
-Message-ID: <cdfb6558-6b4f-4add-927d-814ce24696cb@wdc.com>
-Date: Mon, 30 Nov 2026 10:44:05 +0100
+ 09:46:29 +0000
+Message-ID: <ed24ec41-f73b-4903-a8ed-f6c7605c1d41@wdc.com>
+Date: Mon, 30 Nov 2026 10:46:25 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 3/9] fs: add i_write_stream, exclusive with the write
- life time hint
+Subject: Re: [PATCH v8 5/9] xfs: implement software write-stream management
 To: Kanchan Joshi <joshi.k@samsung.com>, brauner@kernel.org, hch@lst.de,
  djwong@kernel.org, dgc@kernel.org, cem@kernel.org, jack@suse.cz
 Cc: linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
  anuj20.g@samsung.com, gost.dev@samsung.com
 References: <20261125083313.106334-1-joshi.k@samsung.com>
- <CGME20261125083538epcas5p391a580450c739f3e7b2f0fcd3d537de5@epcas5p3.samsung.com>
- <20261125083313.106334-4-joshi.k@samsung.com>
+ <CGME20261125083541epcas5p36a4382ecbdb376bd2bc505967de8bf0c@epcas5p3.samsung.com>
+ <20261125083313.106334-6-joshi.k@samsung.com>
 Content-Language: en-US
 From: Hans Holmberg <hans.holmberg@wdc.com>
-In-Reply-To: <20261125083313.106334-4-joshi.k@samsung.com>
+In-Reply-To: <20261125083313.106334-6-joshi.k@samsung.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CPAP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::9)
- To SA6PR04MB9269.namprd04.prod.outlook.com (2603:10b6:806:417::19)
+X-ClientProxiedBy: CPAP307CA0006.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:3::14) To SA6PR04MB9269.namprd04.prod.outlook.com
+ (2603:10b6:806:417::19)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -126,203 +126,252 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SA6PR04MB9269:EE_|CH2PR04MB6630:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5c77b870-9c7b-4fc3-c5f6-08df4ec67bf0
+X-MS-Office365-Filtering-Correlation-Id: 6520181a-53a8-4a80-010b-08df4ec6cf20
 WDCIPOUTBOUND: EOP-TRUE
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|19092799006|11063799006|10067099003|4143699003|56012099006|261026121527099003|261102123227099003|261021121427099003|261022075727099003|261021123027099003|261009223027099003|22082099003|18002099003;
+	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|19092799006|11063799006|10067099003|4143699003|261022105027099003|56012099006|261026121527099003|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261009223027099003|22082099003|18002099003;
 X-Microsoft-Antispam-Message-Info:
-	k38Y+gV6vUXSWjrLL91TxSz+Mt3uUTQu78GYjbszDD53NrDM/YjqdA5DKBxpLqIEVk2Lv+ensfCSXbJjUJvsr1xsgpHgAKKfHIVcnG+of4Mk3cQu6t+dM4GEsogksLhhWJIB+BVCF1kBHXdOgEjWZEw70Qu8PYK0XvJNDjL/Hiaq8y6uW/OoEagmW5O+CTH2UFvV7Vs3w8waliJvIUMkIp1zQaIfPN607I/pCGyPA9gcRk8qXcIu4hWTDyK91bUuus9W/8OSydXb3dk5xuazYyOl/KytiJJbWuFI5XPcuXC+k0b/gQi8cKf7JKVv2SLWsxYEsnLt8HMBqTxvzPPowIjU7kHE/4ei1eYxXivw2UQBzYdrE5RJK4WQ8sp5q57JwQmh7SHtwTUF4dIMZwlRAAC64KvxmNn6Ei/8F0Xhw2dq3PcWszz+NKP6v9XedMaOQ3xDJuxyalgophrmZb3PC5RyWx28BTXbavMyAZyy87sp2u1WxJ2vYeSGuhHS1V9Nmc7eA5BjafgMw9lV9TAeuxhI4wj5NH+oJRjFUdZvWJKhscrQ9ENQSFoBct4fYgbWLoKL1PjJ8D9BR/E/gCJyKBDoGOjshU47DIfGUbuefTesmQDQB6ARGwhDpgXodUgyfy5Fk/1UgpspGxgcIsZwHTxp769CU8VRKiSjaJ3lP0M=
+	cDuboIcI5QCEAIk1c5L/MDUtH2ivhZOxXpdfFlcP5BYW6cb/r/ZrmH2BDUY8Brq283+TSjlEmuTH/E02pAyea+BQRc4u/+XrYwZTFRLwTFRxwqq3r0R0YzTAIj9c40u5Vn1twIt/8pJsokG/+43oeXg5C736dCgsfp9xRIlbC+0Q40PKRkI55/zd4JupwpeFiCsKuYtmJUnH0hfB8+8E6285bQ4ULrciHbnwIOWMHhc8fdbPnWUlroQlzeh98oPe0+zUMJU8C1LhsMpRisYxKpQXnIpL0BECtG3gU+1+xuSsB6o7fvaeNNijBnlQN6cB0VcnB1zhDHMZovC1vMS+WCLTztgyjWJTiZlCXm+du0LG5/mFP0KXO5NLOPSUGCN+CYtYRhe0sbIXGw4mGytZv+AQ3Y5D9Xl2yEHLC5iSVsAqUkaovht+xBVxvQW9Uf3BwSDI5f8SKDwQCDzBEQvEB2onYnq9CyyohMFnq1/uK6DiL3DHBhGQgMpEl5SwLUnXUFdPtS/Nhi5qvFo2TG7XO/O7fR5XhQR8+do9sUYa0o+vBk7ALSLeI7DlpbKz46t7ZDG95N2nRQVA5UBV1suh+dpRrbWDRZiOI7QesrHjRI8DHvS38P5m2IuYT2/AyUKt5L27Xs13iP5r0SM2rZU3zFC3bP2v2+gvkToy2cIOqJE=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9269.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(19092799006)(11063799006)(10067099003)(4143699003)(56012099006)(261026121527099003)(261102123227099003)(261021121427099003)(261022075727099003)(261021123027099003)(261009223027099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9269.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(19092799006)(11063799006)(10067099003)(4143699003)(261022105027099003)(56012099006)(261026121527099003)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261009223027099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?d1o2RDg2M1lsN216b25vNng1VGx0N1M0L3VXcnE1UHNiR1libHI3ajk5SXBO?=
- =?utf-8?B?QkFFRVYzU3YvekZjWlZEcTljRXhWUUExQ1FyTlFRYjFpSmVBLytEOWNUd3V3?=
- =?utf-8?B?OVoxY21BaDVEN2Fra2RwamNnbGg2aGZJKzRsWkJTb0FIL1pWTE9id2RiYXVQ?=
- =?utf-8?B?WVIwaDRFMHYwOVZrQUR0cUg1c0lGcmtPYUNRRllZTmY5bUY1WFl3d1ZoamE3?=
- =?utf-8?B?dTdUdVlHcnJLbkpYemF0MzdkWDVnYnUyMWFhcGdIS2RneW9STlZTWitTcVNq?=
- =?utf-8?B?UVFydGRZSjZHL2VlY0pqa0xqMFJHNHBiQ3RRM1JsU01SeDdkWUt2b0RxOVBp?=
- =?utf-8?B?VkE4NmJUZDdZQjhTamNlZ3p3M2JUUUVJeWZPanBqZFdiYnBPaEFNYXR3bWJn?=
- =?utf-8?B?UUhuc2tPRzdDbStDeTJXVzFuTmg1Y0FlWEtpVjg4ZHMwSmwvWlJrV0hTc0xI?=
- =?utf-8?B?MVFOL1BVOTIrNGYwZUlBdXZQQTQ3bng5dXMzeHRMZVMyODhkWHBxMlBqUTdB?=
- =?utf-8?B?eGNpTmlZZVV4OHhhSXZYdjlRdWZXWExzSnJxTFBCVWt2Zml5MXdqaGFTZTBq?=
- =?utf-8?B?K1VjdGdvMVN5NWNLTVViTnVLRXNiWDRUTHBMSDV5dzFOT2RybVpIUjMvdDJC?=
- =?utf-8?B?OEsrZEpKdnE4UkE5Q3R4ejdiOFRQbkg5NmZVaDBJMTR5NzdBRi9FWDJwY1NP?=
- =?utf-8?B?OEM1NnFxUTk1QzVhZ015NmNVZHpBUjNDVVp2TTdQS3pXcXJicFk2RHRrcUcx?=
- =?utf-8?B?SVkwd2xKYTgyT1E1ZVJLU3BiVFFESWwrYnRDdnVFejJ5allTNFNBR2d6SVZu?=
- =?utf-8?B?QVVhR3lVZUlLQ05OUndMQnpqZXoyTlhLQklGN3NWakJRNzdrV0J0SWl5ZWg0?=
- =?utf-8?B?VEZxM0JYVWJlUWIxY2NkRWNRUVFJamVqV2NObmh0RERndWRBVjRMTy92RVdV?=
- =?utf-8?B?ekh6R2N4a25aOTYvRzNzRWxOMW4yVGZ4cVBmZzFyTFJVUlJIWEUvblplaDZF?=
- =?utf-8?B?RWtQZWtESXc5VWdHS2MrczdmbVdZLzF2QzliSTNJZzVQUStwMXdpSFZCaEFo?=
- =?utf-8?B?OGNmNkk0TUF0QldLR3JYY1A1aWFOVGVjZmhHR2RGNGV2bmZOdmVYV0o1ZU12?=
- =?utf-8?B?dkNrZzBJN0UwZm1rcW1FemNkVEVpZkdYeENlci9ZNkwzb1BzbE1RNlRCcEF2?=
- =?utf-8?B?ZUNnbFExSFNkT1pmK2JpYXBJa3VJUE8ya3R5YXVFVlNJVy83YTNVMXRiTlc5?=
- =?utf-8?B?UUNHTmdIeExnYkZ2dmRza3E4N3hzb3pxcGtNQkRsamxmOVp2MVV4KzB0ZTJI?=
- =?utf-8?B?ZjlqU05WWmVPTUM0TVpmN2xjaVUvUHRCajdXMHZwb0R3dFNWNlVHTUxoVXh3?=
- =?utf-8?B?ZzMva3RLeDVvWXcxY0RaRDUwZmJqcWxZNGluRkhqTUh2T2FCN3B5VzRORWZr?=
- =?utf-8?B?R0RVbExQQWwxVHpjdnRMZVhmVU1kc3FqeXVDdEp1clNMY1c2emQrbk1kbDZu?=
- =?utf-8?B?MHFFQTVscWNIUnVabVliWG5qYmFTNXY0M3phbmh2RG1UNXJ6b1VtVUlnbzFo?=
- =?utf-8?B?aXZoWG9yd1VYdWN6TFZHeXN2TlRZMUNtaUd4N2VXSzM4NEV1aTkzMHZ2d0VC?=
- =?utf-8?B?b2dnSkdXQnBCZE1EVUgya0pqVW9QME5UWXM2NkQwOG1CTWVWcjBrRUkwS0JI?=
- =?utf-8?B?d1FCYlZZSkVWN2UyanNhUGVaeUFJdHBVMnlTODVkMWVWSFJpRFM0dzVKbFM3?=
- =?utf-8?B?YVA0NlVlVU5rRmR3U2RpWUNXOHZQUi9wS1FKQWJwL1NIUGxEOWtSa1B6cGtV?=
- =?utf-8?B?SC9ucEw2dDBPRlRnczRzbU0wK1luRGR4bW94TjdOWDJoaEJzNU1Qemg4Slox?=
- =?utf-8?B?d2JNcWZ4QS9wT3hRQWxBZWlUYzJCcjhGUUlHbmRqK0pEOGNIdWxkeCt6eEFN?=
- =?utf-8?B?Z0ZRSlJFZ2RqZVlpRmptd2ZnanhVY294QjhFL25WME9VYnhack5BaFkxNUpI?=
- =?utf-8?B?UzYvOUdKS2VhRTBwMVpiZ3NwaXpLeXZUaTlXN2h4US9tSjA3b3RjTyt1S1Nr?=
- =?utf-8?B?bUw5OWtTSjc5MVErK0J5eGJhSlRaekxaUVlMZTVMazE0UTcwb1kvT2RkcGow?=
- =?utf-8?B?R1BSVnp5Rk90MDdNbzZJWUd6Q2djby82MVh2eFZTVndLUlRtQm9xYXlGYzAz?=
- =?utf-8?B?SktubnFKTmhpb3lYRExBYVdSUTZUUzM3TmllbDM2bzJCMWEyNVhxRXMyeGds?=
- =?utf-8?B?dEVKVG92R1U5RVR6cUl4MFVEaHNJQVpLbFlNSGtHYVBzSGtOT1JFbTd6L3lC?=
- =?utf-8?B?UG9oMVZNRHhGb29iZHlDWUV3N0dMN3RyeDJvMndpK2xVSW9mRDc2UT09?=
+	=?utf-8?B?T1VBb2R2Q3NoWEliUHlMNGk5cis1YlFDVEpIRmRsdVFTRGlpL0hHNTduTm5l?=
+ =?utf-8?B?Ly80bitlY3NVOTZQeE9HM21jL3JaRXFtRUllUnNLQmo4WVN2eG93bldsUUZp?=
+ =?utf-8?B?QzI5NTBUL2JlMFhueE1yc0luUkYvOWFxUXRieTJSK1J0ampPNHpUQWQrQ09q?=
+ =?utf-8?B?L0dsRjdiU053ZDMwbnF1NzVGc0wwWWd1aWNjRmxNRVRmVWNmS05pQzRzN3Jt?=
+ =?utf-8?B?L1lHUmg5endONHc0a0RPTUlzUndVTVdMVjczMXAxbG9NeE9YRTZaQnBpclRU?=
+ =?utf-8?B?UUYxbGVPRllHSXVaWU8rUC9mc1k1UVBSK01EMk94NjY4dTZmSFFqaXNnTmxh?=
+ =?utf-8?B?anZYQmUrMndqaU5BYnk0K1lWQUx4VjdKYy9WckdYcG1OK1FUaEhwOHJGL3lw?=
+ =?utf-8?B?VkF5RkpEWTFZYjgrVW0xd1M2THhqencwSkJ6YXIvbHNBQkYvdklUZE5jNkNq?=
+ =?utf-8?B?QnBUZEc0eHN3bE5ueDVGYjJlcjZJUnNzVm5oeExWUzREekhjNUxtU1pIZTdP?=
+ =?utf-8?B?Z0FCMjBHTjVkekk4bnp1Z0tBMWVlYmtiVnV4aTlWNWdnRDJkbVphOGh1N2w0?=
+ =?utf-8?B?R3BiY0NXcUVkdE1oUUIzZ3hZUmE4NGNtSXhOZ1ZwUVdDdjhEdmIwdnI2SlA1?=
+ =?utf-8?B?b1RGRGp2SmhOaldpNm5wYXE0cDJTNHZyS1JBNHUwR1NxcWZqSG5SSkM2ZC9X?=
+ =?utf-8?B?QnVpYUVPaHFZYVBVNGZ2U205aHhUU3hYb096T2VaM05sTzdjcWp2RkcxRFNE?=
+ =?utf-8?B?eThTd29rcm5Xa2svVHExVGhYNkdIZzdqZG9VM1ZmM0NzZ1Blb2M2OWNzOSt5?=
+ =?utf-8?B?alNSUmVsZ05IOUlZcWJVWUtFSzNiK3JLZ2YxOWVKUmRxeG5aRVdqdjZwRC9F?=
+ =?utf-8?B?TUdrUnQ1ajR1UXhwdE1GeFE4NWVMd3F0cEY0WUgvQlFOZURaY1hGU2RqYnBv?=
+ =?utf-8?B?ZDJWeDVCeFNnQnlyTGQwaWsxR2tCL2Jsdnd0eEdMYXNKeVd1ZnY0eVB3bnRY?=
+ =?utf-8?B?YzQxZTBrU2thYVcwbnd6Z25nTW5SaUtrVXBodkIzMnAwbHo3a3dERHFHYzB5?=
+ =?utf-8?B?VW0zZ0NVdHZwWEdaYmZJY05LdXB6L1Jady9xOXZ4M2IzRk9PSWhDQTZPSTFS?=
+ =?utf-8?B?YUROVGxVRzIzTklZSWJRc0FQNHVUUW9QeG5oTEtZTWFscXVDQVpBS3h1RkRF?=
+ =?utf-8?B?dmxvWWlGVDJWaU85Z1FqQW1Kcis1RmhhK0FYYmdSVEFFMnRTY2VBVitlMUIw?=
+ =?utf-8?B?c01QcUhIaTJaTzdrZkxJS3pQdzN0Q2d1eFltanlRNFZZS2NwWmtEQVBnd09S?=
+ =?utf-8?B?V1M0cGtxaFNHUUNUTVVIZHYrMHpMNXdycm9oNDRNWEE3L0M1YVJFQ1hKVDdT?=
+ =?utf-8?B?WHVoazNFZWFUeURmNXNQenl5YlZpSEFsME1lSHo0RGZUbk82VUxMeHo1NzFS?=
+ =?utf-8?B?UW9pREdTdVZzVzR0dEZSZDNob3RlYVRPTUdsZ2xHaW93TXJRSUFBbEYvQlRh?=
+ =?utf-8?B?ZmhMZnM0TWF3dWZ3b3BFK3FrY1lLY2ZXdWVRcjcyZnB2ang5MnNGOFJ2MERv?=
+ =?utf-8?B?Q21hOGJ4MHBLbXNrUjE4K3o4eHU0WVFmL09ieUpFQWs0YUtTM2pGY0pILyty?=
+ =?utf-8?B?UDF5Ulo3ZVl5Z1pONE5hTzBqZzNmU1FOVkh0V2pnRmRXbkV3Y0t5aHlma0VH?=
+ =?utf-8?B?aFNGK3BmTXNuT2J5U2hHaUhjdk9ReVFMY1ZnZHRrbjAxMWRpOUtWcmM0WXFX?=
+ =?utf-8?B?YXl1c1FGeEhpNVorOUIxOEQ5S1Y1NVI2T1VqcHhLbmNrN1RrWUVveFJhbTk4?=
+ =?utf-8?B?RjZMMkVvR2trNGN0cjZhVng2UmJOd3FWbTdSUHZ1YWJ4b3BWSWhjZ2RxalEz?=
+ =?utf-8?B?bmNDQXlKeHpXeG9XdkZCODdXZ0NCTldLVS8wRVpJNU1jZ2dxbjZrc1lGWmd5?=
+ =?utf-8?B?T2hDanJJOTY4QXc1RXFqZ0FDbU1kSXNLSkJRQWpHVTF4c2dHL3ZKQy8zVGN5?=
+ =?utf-8?B?clpPeG1TdWpzdFhwL1BZeVYwRVZUa0ZxSHlic1hkdStxTXlrdEw3akpOa0NE?=
+ =?utf-8?B?ZGh6VkkrbVdYTDlvcGlLWmd5Rm9Cdnd0RjY4MCszNkZnMUt2SWEyb21yaDEx?=
+ =?utf-8?B?SU9tU2xQZGhrN2w5VGJoV29KWFk2YnRQcWpVVXlYYXhCeWRTcWR1eFZEOUZL?=
+ =?utf-8?B?SktRRExJdFdULy95WnBMTHBnT0h0RERxbllxSldMcFRCazVVR0hmU3ZzNGFi?=
+ =?utf-8?B?WnFuQ2VHTFlYaUlidTNremVFaE5iZGFRbU1qWDdONGpDTnZmaUp6dzhaM0x3?=
+ =?utf-8?B?ZlZ2ZTRqM0s0SmhrdGFDZmFtcXlORjZONWhDUkpmZFh3cUlhSjl3Zz09?=
 X-Exchange-RoutingPolicyChecked:
-	diuF4cCNn5Y2oZm05i863mHAlNKrjG9Ftxm+kWPN3bIxk3r07tkIb6b8oWmd1MS37lxFSDwq+KFFZXzJXfF1um1MpOIFr4kRgbRm61TSbeSQd7A1IOrs+VOYXz9Fcno0tNADeQP5udKtCVCqVrhrwVkyTYsflXNoWk/jIbEW0+0HB46/tM5QCIxjmH9zbhuxmSBcAPvp9hyry0PrTjQmlrqN0qfFO/LwPhOLHhdEnlg9f8G3hdgu/Sgm9xg77ADZZGQ9fW49uA1c1CYaDJqgcccH5Nrye5KtBD7tkx6HokaRPJKHSO1mPhONZN6mLiFcC3aRvTYiVPJ7wXsz9PJpYQ==
+	oR7ONE58YMAuiVZ1cNXaJtXdeWtIQ2OjB8oMIyBwT2U2EKHLkFIL22OXkfhI06J8VrDjZpe4PExXkyt8zl4FUcfVGxMqep837sfq+NXHGSt6uD+HPNRTAM7hkJ1GvwUfJMLYUisCC65/RsQ8pg2AHmr14Q6l4Vn78jh6RW0/sSXzpr6ywhwr0qj3BB6NXtJ58raqutRW0lWSQG5NsBWnd+dkbtXY1zs2OYpPQ2mJb9r2DysJzKEwX0fKHAoqdmTSZjoqD486RN1m8N1UQAywb9Riwk/Gn9wVeI3fHwYEoRFnK1yenG/BEXQunpcn6zgGxg1qAftrjfogXmYIG+Or3A==
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	2eYgcYCPKjfJl/2Q7bYlZPO5RCX2SS/fMSxkHWmtrqpCasKLiLanG340vpJZEDkgCn+5bOTr256eZEwvMHziGJ4x5TG5azxv4QFNIO0Az20NZaiarSadX3D9ocU4BiSgdOsrbf6sISwmCxyJtSUDQuxukBVst3z7oAMM84dBEgbgZUfu2IGXpQa7YGuRw3ORceAXHfXldhWiFm7moKXvzgH8fw5VDKVZut+qda42+AaCXrWjbvXUfg/lTqbQE7yUA4Y6Hiw99JMh0orhIRA7DasmE4eyfZQ0g+56SKHEPHdJkf3CMt3+JSoKhcCW05RNYRYAti7GdBfiuf+DSPwEo+TYIxyatD7pPjAxDglfbXLPOQyHSNczDzgi96bfThZvxsYu+oFbklvkKGg3GQh7uSzDz5zQ4I+tt6s38ZoG2a67iyk/FWfZMATNzJeMHFWpRVmWsD1cCdUR36LoLXUOcJtHwsNfvAFtZjzUTA314XEIl/oGZvcLeF/p0GLLYq/fK0/Om0YmdMe51XCr73X+ZBCp5VPvfmYIKYcP1FsfmWn6jR//gZBQ0EzlZ5JtzxxXSYeCmOy+xUIxjq1l+3wJfjij387ONo7mEix/EN6ptsKGVwzszgs9Z9lZ17eG0iXO
+	WuybrchQ6x4P2xL4etIGnyh9e8ufXB35C+IAki2i4Thx1JKImxf42IsOYPAZWQGONmAxDJm0cOkj5Hh2nUz4Q9AwCZN3xpB2mG528Pcjl2hLpov937ByTigv0wLii7H50Y4OEKPoR2/NkBKm14ymNHLjS8RsJwo5Er6xgi4qrODcmrcANsSl1ef2ngcidMmKw0+hTk5cLmatLqfk7wfJPGKl1YKCNHMzpsg8hgXEsQMxCamdN4WVnQJc68jWCLP3sMyzdoUsRjRx1CDU2ffl13pM3QngSd3eAWuSmGJTTeYLGmGr+veJetH0sTM+A+5nBZy4VF45+AunzlNVH9eiQA/FyTfYx6sG1MRONEShmBKhmldMa+duJKr/jZIJIzFX5SGNp/s0yjUEl2k5TrfItmLnFmXcJng0Rj+DYGXYCivKb7zJVC9nMq5YMhAp/wf86JDur0QiaqELncCEX3L22Cc3kAd3jcZwsO0TyroCQ0g/nJ7UEN4118hxCkHZ91S7cBk31Z0Y//xh9khClHfEeB4kbOoQpHFLL+YJZySJfvQq0FCh/9WPrXGCk+Yjehej/UQFLgzL4ksSp1HE/7ghLnrB8RaAYOvoV56Nzl80GaDgvrLHh/jJUnOk3GQBlTXa
 X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5c77b870-9c7b-4fc3-c5f6-08df4ec67bf0
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6520181a-53a8-4a80-010b-08df4ec6cf20
 X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9269.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:44:10.1472
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:46:29.7119
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NvMzpiWZRzp/M/ry+eLkZlKsS8LZwPRpjffAu43RwOQD4GxdibeIuW23HfHzrUJ77KLWErKa3mZhZ5ZIjEBVnA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: +NaqY9VPSSky0Lnh4uCizonwtHRH9ftjIfrEfhiNRxv9fQ2S5IZ6trTvMC7eEfXFlZgqpSGahoM4mDBUSRpXMA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR04MB6630
 
 On 25/11/2026 09:33, Kanchan Joshi wrote:
-> Keep the attached stream id in the VFS inode rather than the
-> filesystem's own, so that fcntl_set_rw_hint() can see it. It is a u16 in
-> the 32-bit hole after i_state, so struct inode does not grow on 64-bit.
+> From: Anuj Gupta <anuj20.g@samsung.com>
 > 
-> Add inode_set_write_stream() to set or clear it. It refuses a stream
-> while a write life time hint is set, under i_lock as fcntl_set_rw_hint()
-> does, so both sides of the exclusion are enforced in the VFS.
+> Give xfs write streams on any block device: keep a stream pool in the
+> data device buftarg, sized from the AG count, and pass the
+> FS_IOC_WRITE_STREAM_* ioctls to write_stream_ioctl() with a callback
+> that returns this pool.
+> 
+> Write streams and filestreams are mutually exclusive: filestream inodes
+> get no pool, and setattr refuses to turn on filestream placement, or to
+> change the realtime flag, while a stream is attached. Realtime inodes
+> get no pool for now.
 > 
 > Suggested-by: Christoph Hellwig <hch@lst.de>
 > Suggested-by: Darrick J. Wong <djwong@kernel.org>
-> Signed-off-by: Kanchan Joshi <joshi.k@samsung.com>
 > Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
+> Signed-off-by: Kanchan Joshi <joshi.k@samsung.com>
 > ---
->  fs/fcntl.c                    |  7 +++++++
->  fs/inode.c                    |  2 ++
->  fs/internal.h                 |  1 +
->  fs/write_streams.c            | 22 ++++++++++++++++++++++
->  include/linux/fs.h            |  2 +-
->  include/linux/write_streams.h |  3 +++
->  6 files changed, 36 insertions(+), 1 deletion(-)
+>  fs/xfs/xfs_buf.c   | 31 +++++++++++++++++++++++++++++++
+>  fs/xfs/xfs_buf.h   |  6 ++++++
+>  fs/xfs/xfs_ioctl.c | 26 ++++++++++++++++++++++++++
+>  fs/xfs/xfs_super.c |  5 +++++
+>  4 files changed, 68 insertions(+)
 > 
-> diff --git a/fs/fcntl.c b/fs/fcntl.c
-> index 9b71bc9d71d1..271ff8f61354 100644
-> --- a/fs/fcntl.c
-> +++ b/fs/fcntl.c
-> @@ -383,7 +383,14 @@ static long fcntl_set_rw_hint(struct file *file, unsigned long arg)
->  	if (!rw_hint_valid(hint))
->  		return -EINVAL;
->  
-> +	/* keep write stream and write life time hint mutually exclusive */
-> +	spin_lock(&inode->i_lock);
-> +	if (hint != WRITE_LIFE_NOT_SET && READ_ONCE(inode->i_write_stream)) {
-> +		spin_unlock(&inode->i_lock);
-> +		return -EBUSY;
-> +	}
->  	WRITE_ONCE(inode->i_write_hint, hint);
-> +	spin_unlock(&inode->i_lock);
->  
->  	/*
->  	 * file->f_mapping->host may differ from inode. As an example,
-> diff --git a/fs/inode.c b/fs/inode.c
-> index a3bd0cfff1dc..cffea14344fe 100644
-> --- a/fs/inode.c
-> +++ b/fs/inode.c
-> @@ -21,6 +21,7 @@
->  #include <linux/list_lru.h>
->  #include <linux/iversion.h>
->  #include <linux/rw_hint.h>
-> +#include <linux/write_streams.h>
->  #include <linux/seq_file.h>
->  #include <linux/debugfs.h>
->  #include <trace/events/writeback.h>
-> @@ -246,6 +247,7 @@ int inode_init_always_gfp(struct super_block *sb, struct inode *inode, gfp_t gfp
->  	atomic_set(&inode->i_writecount, 0);
->  	inode->i_size = 0;
->  	inode->i_write_hint = WRITE_LIFE_NOT_SET;
-> +	inode->i_write_stream = WRITE_STREAM_NOT_SET;
->  	inode->i_blocks = 0;
->  	inode->i_bytes = 0;
->  	inode->i_generation = 0;
-> diff --git a/fs/internal.h b/fs/internal.h
-> index 81c5a65a08e0..2a5b961bd9d1 100644
-> --- a/fs/internal.h
-> +++ b/fs/internal.h
-> @@ -376,3 +376,4 @@ struct write_stream_pool;
->  int write_stream_alloc_fd(struct write_stream_pool *pool, struct file *file);
->  int write_stream_get_id(struct file *file,
->  			const struct write_stream_pool *pool);
-> +int inode_set_write_stream(struct inode *inode, u16 id);
-> diff --git a/fs/write_streams.c b/fs/write_streams.c
-> index d277e12dc890..50b0b0769c38 100644
-> --- a/fs/write_streams.c
-> +++ b/fs/write_streams.c
-> @@ -140,3 +140,25 @@ int write_stream_get_id(struct file *file, const struct write_stream_pool *pool)
->  		return -EINVAL;
->  	return ws->id;
+> diff --git a/fs/xfs/xfs_buf.c b/fs/xfs/xfs_buf.c
+> index 6c93b4f5629c..d8ce03a9f49c 100644
+> --- a/fs/xfs/xfs_buf.c
+> +++ b/fs/xfs/xfs_buf.c
+> @@ -1648,6 +1648,7 @@ void
+>  xfs_free_buftarg(
+>  	struct xfs_buftarg	*btp)
+>  {
+> +	write_stream_pool_destroy(&btp->bt_stream_pool);
+>  	xfs_destroy_buftarg(btp);
+>  	fs_put_dax(btp->bt_daxdev, btp->bt_mount);
+>  	/* the main block device is closed by kill_block_super */
+> @@ -1685,6 +1686,36 @@ xfs_configure_buftarg_atomic_writes(
+>  	btp->bt_awu_max = max_bytes;
 >  }
+>  
+> +/* the block layer can tag I/O with at most U8_MAX write streams */
+> +#define XFS_MAX_WRITE_STREAMS		U8_MAX
 > +
-> +/**
-> + * inode_set_write_stream - attach or clear the write stream of an inode
-> + * @inode: inode to update
-> + * @id: stream id, or WRITE_STREAM_NOT_SET to clear
-> + *
-> + * A write stream and a write life time hint are mutually exclusive.
-> + *
-> + * Return: 0, or -EBUSY if @inode has a write life time hint.
-> + */
-> +int inode_set_write_stream(struct inode *inode, u16 id)
+> +/* Heuristic to derive software write stream count from a group topology */
 
-This will only be used internally in this file later on, so make static
-and introduce along with the user?
-
+Could you explain the rationale behind this heuristic? 
+> +static unsigned int
+> +xfs_sw_write_stream_count(
+> +	unsigned int		nr_groups)
 > +{
-> +	spin_lock(&inode->i_lock);
-> +	if (id != WRITE_STREAM_NOT_SET &&
-> +	    inode->i_write_hint != WRITE_LIFE_NOT_SET) {
-> +		spin_unlock(&inode->i_lock);
-> +		return -EBUSY;
-> +	}
-> +	WRITE_ONCE(inode->i_write_stream, id);
-> +	spin_unlock(&inode->i_lock);
-> +	return 0;
+> +	unsigned int		group_set_size;
+> +
+> +	if (nr_groups >= 16)
+> +		group_set_size = 4;
+> +	else if (nr_groups >= 8)
+> +		group_set_size = 2;
+> +	else
+> +		group_set_size = 1;
+> +	return min(nr_groups / group_set_size, XFS_MAX_WRITE_STREAMS);
 > +}
-> diff --git a/include/linux/fs.h b/include/linux/fs.h
-> index 99caef43ff3c..3ed20abf4a46 100644
-> --- a/include/linux/fs.h
-> +++ b/include/linux/fs.h
-> @@ -812,7 +812,7 @@ struct inode {
+> +
+> +int
+> +xfs_buftarg_init_streams(
+> +	struct xfs_buftarg	*btp,
+> +	unsigned int		nr_groups)
+> +{
+> +	unsigned int		nr_streams;
+> +
+> +	nr_streams = xfs_sw_write_stream_count(nr_groups);
+> +	return write_stream_pool_init(&btp->bt_stream_pool, nr_streams);
+> +}
+> +
+>  /* Configure a buffer target that abstracts a block device. */
+>  int
+>  xfs_configure_buftarg(
+> diff --git a/fs/xfs/xfs_buf.h b/fs/xfs/xfs_buf.h
+> index a4729253b56f..b5292e5731e3 100644
+> --- a/fs/xfs/xfs_buf.h
+> +++ b/fs/xfs/xfs_buf.h
+> @@ -15,6 +15,7 @@
+>  #include <linux/uio.h>
+>  #include <linux/list_lru.h>
+>  #include <linux/lockref.h>
+> +#include <linux/write_streams.h>
 >  
->  	/* Misc */
->  	struct inode_state_flags i_state;
-> -	/* 32-bit hole */
-> +	u16			i_write_stream;
->  	struct rw_semaphore	i_rwsem;
+>  extern struct kmem_cache *xfs_buf_cache;
 >  
->  	/* Timestamp for writeback list ordering and age checks (jiffies). */
-> diff --git a/include/linux/write_streams.h b/include/linux/write_streams.h
-> index b7f097164f2f..de561540548a 100644
-> --- a/include/linux/write_streams.h
-> +++ b/include/linux/write_streams.h
-> @@ -7,6 +7,9 @@
+> @@ -102,6 +103,9 @@ struct xfs_buftarg {
+>  	unsigned int		bt_awu_min;
+>  	unsigned int		bt_awu_max;
 >  
->  struct file;
+> +	/* slot pool for stream fds on this device */
+> +	struct write_stream_pool bt_stream_pool;
+> +
+>  	struct rhashtable	bt_hash;
+>  };
 >  
-> +/* i_write_stream value of an inode that has no write stream */
-> +#define WRITE_STREAM_NOT_SET	0
+> @@ -360,6 +364,8 @@ extern void xfs_buftarg_wait(struct xfs_buftarg *);
+>  extern void xfs_buftarg_drain(struct xfs_buftarg *);
+>  int xfs_configure_buftarg(struct xfs_buftarg *btp, unsigned int sectorsize,
+>  		xfs_fsblock_t nr_blocks);
+> +int xfs_buftarg_init_streams(struct xfs_buftarg *btp,
+> +		unsigned int nr_groups);
+>  
+>  #define xfs_readonly_buftarg(buftarg)	bdev_read_only((buftarg)->bt_bdev)
+>  
+> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+> index f81b6e52ac40..48195143b812 100644
+> --- a/fs/xfs/xfs_ioctl.c
+> +++ b/fs/xfs/xfs_ioctl.c
+> @@ -46,6 +46,7 @@
+>  #include "xfs_verify_media.h"
+>  #include "xfs_zone_priv.h"
+>  #include "xfs_zone_alloc.h"
+> +#include "xfs_filestream.h"
+>  
+>  #include <linux/mount.h>
+>  #include <linux/fileattr.h>
+> @@ -557,6 +558,11 @@ xfs_ioctl_setattr_xflags(
+>  	bool			rtflag = (fa->fsx_xflags & FS_XFLAG_REALTIME);
+>  	uint64_t		i_flags2;
+>  
+> +	/* refuse a filestream/realtime flag change while a stream is attached */
+> +	if (READ_ONCE(VFS_I(ip)->i_write_stream) &&
+> +	    ((fa->fsx_xflags & FS_XFLAG_FILESTREAM) || rtflag))
+> +		return -EINVAL;
+> +
+>  	if (rtflag != XFS_IS_REALTIME_INODE(ip)) {
+>  		/* Can't change realtime flag if any extents are allocated. */
+>  		if (xfs_inode_has_filedata(ip))
+> @@ -1436,6 +1442,21 @@ xfs_ioc_free_eofblocks(
+>  	return xfs_blockgc_free_space(mp, &icw);
+>  }
+>  
+> +/* Pool for the data of @inode, or NULL if it cannot use write streams. */
+> +static struct write_stream_pool *
+> +xfs_write_stream_pool(
+> +	struct inode		*inode)
+> +{
+> +	struct xfs_inode	*ip = XFS_I(inode);
+> +	struct write_stream_pool *pool = NULL;
+> +
+> +	xfs_ilock(ip, XFS_ILOCK_SHARED);
+> +	if (!xfs_inode_is_filestream(ip) && !XFS_IS_REALTIME_INODE(ip))
+> +		pool = &ip->i_mount->m_ddev_targp->bt_stream_pool;
+> +	xfs_iunlock(ip, XFS_ILOCK_SHARED);
+> +	return pool;
+> +}
 > +
 >  /*
->   * Write stream slot pool, embedded in whatever filesystem object scopes
->   * an id space.
+>   * These long-unused ioctls were removed from the official ioctl API in 5.17,
+>   * but retain these definitions so that we can log warnings about them.
+> @@ -1575,6 +1596,11 @@ xfs_file_ioctl(
+>  	case XFS_IOC_VERIFY_MEDIA:
+>  		return xfs_ioc_verify_media(filp, arg);
+>  
+> +	case FS_IOC_WRITE_STREAM_GET_MAX:
+> +	case FS_IOC_WRITE_STREAM_ALLOC:
+> +	case FS_IOC_WRITE_STREAM_SET:
+> +		return write_stream_ioctl(filp, cmd, arg, xfs_write_stream_pool);
+> +
+>  	default:
+>  		return -ENOTTY;
+>  	}
+> diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
+> index 5a06132aa384..a541e97b580f 100644
+> --- a/fs/xfs/xfs_super.c
+> +++ b/fs/xfs/xfs_super.c
+> @@ -608,6 +608,11 @@ xfs_setup_devices(
+>  	if (error)
+>  		return error;
+>  
+> +	error = xfs_buftarg_init_streams(mp->m_ddev_targp,
+> +			mp->m_sb.sb_agcount);
+> +	if (error)
+> +		return error;
+> +
+>  	if (mp->m_logdev_targp && mp->m_logdev_targp != mp->m_ddev_targp) {
+>  		unsigned int	log_sector_size = BBSIZE;
+>  
 
