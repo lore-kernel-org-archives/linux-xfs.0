@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036652;
-	b=iADnd8NBfF+UGIVO7ysHi4dObX5BzOmthw7eIXry9mwnZySiWWS8bzlU66340SfX9alV
-	 WMSOV9YTUaIcK6KlBhgZ8SfFO6F6NNUhzlqw/uSmJa2wD/jyNhINRfyVrG7i62YuU887v
-	 vBjcR8z9XfrNF5F4zrIpwn0/67DWHy5MJcyI9v0XA9SvbL3zEcK9lOI8O1esgiHqowhcS
-	 ca1Ta8Gmyw8sfCmAUNZ3pvVWlRRWO6R/z27/2twoVfH8MJb+y30lYOJ9kKZuTMFGyqOgS
-	 YcQp9gIGMCoSMzyihCihqZsrVPBNPD0qG63eL0KW16Y7vM3k7CpSryl7KdehZBDeHrA==
+	t=1796036655;
+	b=B9nG9oqW6s4aLT7VzsY/5bAUY2IplC71uUa5z4e1gPQoTjaIA/4ffIPjOQw5Jbl2B4yi
+	 RfVqhU/sF/0fWgQbIFLL+Qy67j4SVwtPdvfUDJYakVAIHt8NwIO4l2xbcqyrJOWa+7Ei7
+	 8yaleNUoCZaWSZD0va2ptMgviI8IaXg47wdNpcCbGpu5ZOI+U9Toq5EdD3Y0WSRa7hftX
+	 9lptbjpFNUmHTSxJ4+EvfD/reMDKYkeTIln48AHb4jNGHKZF5/ePuGBQReZxKofZW4EDK
+	 QGQnY4u5uOakFIYuAbqVAuvH2su0tLJiqdKvY9SS0ySRPzRSyVnKP1S9kerNkvPGnAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036655;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=W+FbVUTX6Sy70yIlbfzmYLSNaxFp3tUrie2vRfJerEw=;
-	b=t0guhdU1KzCgsJFqOgpes+ZPK1j5YzCJDmWvMctFZmhWM9WZZhuK8HfmcwKXQtt36IgW
-	 TUZ6xx8na49hqm5qL4RtmlFrrfSXDjc4aR4iE5niGVma+gsbYcIoYb1HBIduBCBOPRa1O
-	 PYqrblMak4VwDTXcNdhMrAzf+THBWmKHzIW3s+BJBbC/ufV0YAeSQH+jaruuTF0UpiRJN
-	 SfWE4ZmsTHvFOnJm1ivdEjSr5T2qH7YrgBy4F9G1+02vF58TekzBwrsw9dVpE0tljg0TW
-	 QMdAAbcuhaaaOJZDD4YSi+Sie3tAacrG/6siTYua1tUSTqgpUl+trYNGONOK15FEBQA==
+	bh=ydSt2kN0AOaXJyxifTYBTbxn0B0TrORl2tDzwlEU1mo=;
+	b=xVJrWwCqV509OYlBVB81HOpj/fMyKcOtuyRRWO0bXPPRune1VxQsSiJKO0AEYVabGIuC
+	 NuwFNL71ZlcszoM1uG6AZVMg96Pn6wwQH+BBpngEiVTTG2hoKi97j9nucPPTm6HOwN3Ci
+	 LazXfxGs1ulIfRs8+6t1cIsoLjSGesPIdGhDP1Jhz4YTFnJTsH25/RQfKgygNpBzHppoI
+	 87G94KseCDrfRTeON1OwBD3phQit+CJ5L0dIAA0vdsRoRPOEta+kHq1fcR6Y6eM07ntBZ
+	 hy4iDJVu20rBW4SkDYo4dRMJhBvgbpgaK7BNlXiYAEcthNfuZbevr/ivQALfwZjZgOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfPcJ3rQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STon4LDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657E0606A33E;
-	Mon, 30 Nov 2026 11:04:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4429D606A32A;
+	Mon, 30 Nov 2026 11:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfPcJ3rQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682541F0089A;
-	Mon, 30 Nov 2026 11:04:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STon4LDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 068B31F0092B;
+	Mon, 30 Nov 2026 11:04:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036652;
-	bh=W+FbVUTX6Sy70yIlbfzmYLSNaxFp3tUrie2vRfJerEw=;
+	s=k20260515; t=1796036654;
+	bh=ydSt2kN0AOaXJyxifTYBTbxn0B0TrORl2tDzwlEU1mo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lfPcJ3rQcf39Mpnr2H3cCcF7YNjwJgB/IqVR25kTFhs0dFusmfKXSGYlbPGujTYTl
-	 1TDFRGaT3rNv52riYMV1LV870zjdtzY+p9QGmU09Os5dzr1k4QFO6Mlg7ovEhT5Wy/
-	 QMbLCzcQPlkr7GUqSpLMDAK+i9vOMBzISact35+O/9TaKEkAJnKsiQLplBTmCkfjhU
-	 QS8zRXLXXF9wi2nlqY0raUbr3ag1+5eBof00jxlm6eLnvo7NOG/UoR1YFBLrZhba7X
-	 55EIS7SsnAmRtbE6U8oD+YCQmlOh99Kevj9UJKi590wRRT9bLc4IIdz07s8B9gHFTn
-	 KNK0LZE5AAeDw==
+	b=STon4LDAC2zwXYXia+6hARQ5Eyp5np4Iri1R91kMAaTUEDncuyh9YLnHmYhLC6R90
+	 zUWIIJK+GxkcljkS6PLKPJjRFHnyRJvL5cO1a952zR1t9+nWaBSph1jBuqoQV4vf00
+	 Q9ri+eFjwTF+bS9Tz2pivNp7GaIiows8W4re/tRUMlKT3faiZtBIbwNHJMaem643/p
+	 Vh9iLZyT7pT2Zgkb3kvzlXTo/inorUDe810c4vyrmnQVnezyS+5gybjv7obUn17ySk
+	 8H54wR8FIU8nHzQz5Os3hO2aBagDTj+NiC1jsH3PvRLFGc5ZA4NmD8IanRNbkYKZfo
+	 fgr0my1dK3pog==
 From: Anand Jain <asj@kernel.org>
 To: fstests@vger.kernel.org
 Cc: zlang@kernel.org,
@@ -47,9 +47,9 @@ Cc: zlang@kernel.org,
 	linux-ext4@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
 	linux-f2fs-devel@lists.sourceforge.net
-Subject: [PATCH v2 14/20] fstests: introduce _require_metadata_uuid() helper
-Date: Mon, 30 Nov 2026 19:03:16 +0800
-Message-ID: <20261130-f_fsid-v2-14-c11fd1a5eaeb@kernel.org>
+Subject: [PATCH v2 15/20] fstests: add _change_metadata_uuid helper
+Date: Mon, 30 Nov 2026 19:03:17 +0800
+Message-ID: <20261130-f_fsid-v2-15-c11fd1a5eaeb@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
@@ -65,46 +65,43 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Add _require_metadata_uuid() to common/rc to check for the required
-userspace tools (xfs_admin and btrfstune) on XFS and Btrfs, and verify
-kernel metadata_uuid feature support on Btrfs before testing filesystem
-UUID changes.
+_change_metadata_uuid changes the UUID of the golden filesystem before it
+is cloned.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ common/rc | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/common/rc b/common/rc
-index 5d28f6b3b780..1f58a15283cf 100644
+index 1f58a15283cf..22a5e2cfeadb 100644
 --- a/common/rc
 +++ b/common/rc
-@@ -6582,6 +6582,24 @@ _require_unique_f_fsid()
+@@ -1577,6 +1577,23 @@ _scratch_resvblks()
  	esac
  }
  
-+_require_metadata_uuid()
++# Change the metadata UUID of the given device to a newly generated one.
++# Args:
++#   $1: Block device path to modify.
++_change_metadata_uuid()
 +{
++	local dev=$1
++
 +	case $FSTYP in
 +	xfs)
-+		# The xfs_admin utility is required to modify the filesystem UUID.
-+		# Kernel support for metadata_uuid has been present since 4.16, so
-+		# it is assumed to be available.
-+		_require_command "$XFS_ADMIN_PROG" "xfs_admin"
++		$XFS_ADMIN_PROG -U generate $dev >> $seqres.full
 +		;;
 +	btrfs)
-+		_require_fs_sysfs_feature_attr metadata_uuid
-+		_require_command "$BTRFS_TUNE_PROG" "btrfstune"
-+		;;
-+	*)
-+		_notrun "Require filesystem with metadata_uuid feature"
++		$BTRFS_TUNE_PROG -m $dev
 +		;;
 +	esac
 +}
- 
- # Computes a percentage of the available space in a filesystem and
- # returns that quantity in MB. The percentage must not contain a percent
++
+ # Create a small loop image, run an optional tuning function ($2) on it,
+ # clone it, and attach both to loop devices, returned in ($1).
+ # Args:
 
 -- 
 2.43.0
