@@ -1,107 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022987;
-	b=KArT3azchXdDoSGQdFghvQ0NtVRQbl5vikRod+G7aPtwQeI77CqU7V4scWOx/B0idVeD
-	 VTK9CqxBpRy9A+kf1zvLwLJkhdDSArmcCcd3sypV9pXL5QJ9Haq8O+Ixf3KNk7e3ecJ3S
-	 bunmAS9nonNdU7FBunecR7EUzi3VyCKLtiJs/gDbpj8Lu0UkMZXoATNzdXK1K6dNj2p7C
-	 PGKVJSqqCViYiBBt9zQpi9mKtsON88CeZWidVK5stPLowZeGw+s2+YWPL+xqdixwzeXy8
-	 9nlsuhcNHAol8zjkL3ThSv7Y1X4FHSkOlwdNkGf6UY/hgJpo3pTQkulizRwVOxPD+8g==
+	t=1796024942;
+	b=X4MZ8tmMunPLYQNLDYNQVadoNCa+ZHzPCLGHtiQJilOfHdWFV9oBCHLWo7WLfzzieObE
+	 F8DnKYMBQ4Rv1mH0+Rqv2T/4EahuHMAHJ4HHsBe46plDGxEOR734Q9y3rRPPQSBA1Q2/B
+	 piuHmg4oY4qZTSrCwz29TouAjT/ZEak+GKSkizz5Ck+JYSyJRwvf/GZhvkTu2eGMT3CTV
+	 Lc9qOHdRMaQHBPW8TYD6ofcJ8b8tJELWb+kn1BHFDEd3JPgtUvUd6OIajJcayE+9JtZpN
+	 ztJRuSD0HWwBbQ2KhBDDlyatzQEv7fJQ66ubzHZXJPI6OrBox5mbBJqeGILow5JPo/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022987;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kRRNekpicA7pg/CkmASCp7lgwOeJ1lMhBguAnD5m9zk=;
-	b=wL6HJhf3E19eWrG1i/Edx18hRPyxo+G+ykJa31KRrHThu8zv+wkGq7kp9E5i2eVszlbj
-	 v0WruGOn6LWjlZi1mdbrVYSJWb1Kka6lZ0OLKMaPZU2nroEkOD08Rgn0AcwKJY+hH8NtM
-	 rzaMqlUXyWiaCkOLBy74e9HbJWY/3jueth7OUzLWnDnigbfbn7qBXv8dj9yRofVMLyr8Z
-	 DuJEx8yprq8vThEM0pldYOW5xEqZOhRi8kgJABwktn0Kf1XM3K5Qe2ocT7t8eIloCcKh0
-	 YILV0XH+WmAtz6LMlFAybhDzDNL3nIONCWr3bw4T4srX3v/USRmFzJPoa/72xqYcmaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024942;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=xV17Ufs/m+kr+OUQjB0FhMS6QdbnXQoxcCpsFsk5BCI=;
+	b=3JC6f5oR7YMPEpCGPpmBiAAzqYDyYYviUXE7x3XmL03SDeTD7j8rHKdP7MIqvng72gbK
+	 4FoCvu1CFOcolXVoNvCl1UZBR49SP3h9zN1b0lnlTRnDFLtiuA4ti4pUf0PrFaoQzRvdu
+	 ysFEA4pz8r3rw3N0mOkbluBtViOuC+YUtG6JjZ1e+WgPuOcal0G+YGi1elyby4TlpdKaa
+	 eB8tJYRsqe3jvBYwAnIV9j2Nxr57pKHpsotxXEp4Jh6DRe/u04E+9v7OHAs+h3bdNlKPW
+	 38FPPyActRza9QmqvUfZkXgxwrm+dhnmTMjzH8Sc9fR9mlkWNX9QwS0nuAV+gLWBHYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MRgogK7h;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=AgzW6pDN;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NLzjA6Sg;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E96A606A32E
-	for <linux-xfs@vger.kernel.org>; Mon, 30 Nov 2026 07:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E96A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE6F606A339
+	for <linux-xfs@vger.kernel.org>; Mon, 30 Nov 2026 07:49:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FE6F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MRgogK7h;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=AgzW6pDN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796022985;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kRRNekpicA7pg/CkmASCp7lgwOeJ1lMhBguAnD5m9zk=;
-	b=MRgogK7hP6rJQbCFonBo6oJwO6WlOLTzDG0sbypZd+eSmqhtiQonx1NbLxjRWhEUN0IEKV
-	kjW+pGW3HMq+tBqc6vzVwekPSC41jCeEEFnfrxt5EzBXGWIuLvwCM1zsoWXK+FGgxeNFW5
-	5mJW/RVCkhzDKptEkreuI9+ZrczTbbo=
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
- [209.85.216.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-369-5xm6KwUYOP-ezy8S0usXjg-1; Mon, 30 Nov 2026 07:16:22 +0000
-X-MC-Unique: 5xm6KwUYOP-ezy8S0usXjg-1
-X-Mimecast-MFC-AGG-ID: 5xm6KwUYOP-ezy8S0usXjg_1796022982
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b49dd1e77cso6432089a91.0
-        for <linux-xfs@vger.kernel.org>; Sun, 29 Nov 2026 23:16:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NLzjA6Sg
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so42704745e9.2
+        for <linux-xfs@vger.kernel.org>; Sun, 29 Nov 2026 23:49:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796022982; x=1796627782; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kRRNekpicA7pg/CkmASCp7lgwOeJ1lMhBguAnD5m9zk=;
-        b=AgzW6pDNIS+6aPllw0P68wKJLIDTbZujA/M780oSH4pY9ImCs4Lh+OW7uGFlEkJ555
-         IMUDD4KbNUPEKA/vNu/F0uah6L6DBJH6p/dr5H7VPYn9EL/+JJGKOWaG2c3HYXTd4aHc
-         eOVTSQ5kmRI5NgmhPp2ApmG05e1jtHqvoX71KYuIZaPGAIKnmKkJLhwTG1aM4x6OnDEY
-         B1V8aP93LhWpL5CtOcSaCHhwniyfQ3Z7PgLuPFSZxGaLNysQ/yxhB0wQP+UQa7Y1xfE9
-         B2/f9t6qOGZna+3coN+ZiXJ1SxJPyMnxAcE7wO1zPuwPvqg+y+AYcigdQ5YRg3AGxvCM
-         J3eQ==
+        d=suse.com; s=google; t=1796024939; x=1796629739; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xV17Ufs/m+kr+OUQjB0FhMS6QdbnXQoxcCpsFsk5BCI=;
+        b=NLzjA6SgNBx0MX05SAqdpxX7mQbPLb+ykq4kjM170tt8NQKPApuH+qxizxWdFNPzTZ
+         vvVP1VmkDalsU3i+tXbYNociu3AhrHrL4XJSjh9iPllS1pHe32pBHz0EywQxAtFpibfZ
+         YEzW+r14eV4UfMYFkwCp/cJbUyf7RP25pLUSrnl3lwkTDvmPcwySAjUDNHGGrlZ3gytl
+         OHAll2pi8v4YpQsgAnpBBUL15i7thalfWGEBeYpTM87+uoxNd3HeFZwe0ISQlaTafUCD
+         abXr44U63L5NMY1k9/xTpabpkQ1KiFK7vSS5UYoVex2twaWmns3BPXflnDPI3JDxseTB
+         lC5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796022982; x=1796627782;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kRRNekpicA7pg/CkmASCp7lgwOeJ1lMhBguAnD5m9zk=;
-        b=syQB2msjkUMZjK7gtiK0EKkdegu4tEFjVW1AmTQHdzPxGerTtUjbD7qMi5kM/dCvZd
-         7rnFTs8e9Kj5anVbumDuKk2Ha072RwPu3EzNgdvFpsd8KJvXLmNXPIXC96hDeX/nNLQB
-         p6kN16ReWE479EGyNZ2SPxx4RRYkOJIjP0Pf4EZJe966xfkwx8U/759aLAH0Wbeh3+jI
-         7HgZAT0RF1q7zf1ZOhN7STlEGUFEMjsT2CsD/MyE2G2h+YUoATOoZtxBqW33nSjk9KmA
-         Dbd089XtTCGxGeenYEWe+F7RfP1/ahc/l4JhlRFHWGE79+ktnmdW3Kg6bdx+RWsF9GKl
-         7qlQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLNySK04ECei2BTbOgwhYB0G3bxgN/BrYijQ4fHiiyzKwzNjTJ8AxNThdc3j2zuktZsl+M99AoKGM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+aqjh3ejM3ryKTFa0RawUMbHXBI3C3p8/NxlUZdrTe8bQ7TDXG
-	F+xKJqQtfXLevsba2ihy2xkOT7sd1+pyO0Q+iQVC7qNTyUwCANWke6ftILJjEhYzhJZ6+3Mgk+j
-	sVy9W2zTrGJqJMPrUHdRKr2n3Wr26GW04d456xn1ezS0jM/snNVuRH8E2EkdcnuSDyb3Au2CU
-X-Gm-Gg: AZFdTZfXXg+HkBCMHXjUqZjts78WCVQO0F1z+SeAv6xSHpwoQmYmcy0b5xCeI4mqoyW
-	iW1nEiI8RKBnergM0NxP2X0S6GNxPM5rIyehSohSZO9dTvrQa9ciQcBYLC4N2mGIMCw0LANGX22
-	gqgpS2lIEP52MhggBSVVTg0EWQPVyhnEtJ1U72Wuo4G4xWBIuYxET7xaQHvKEy+6q3v0COOdfKu
-	+96rGcZ7qwaFedvkXbotbQ/VGHPYqKj7XgseJ3yx9Xs3kvtnVm6KS5GaFUEN8eIc2oDmfJZGCFd
-	6j00jqqkfo6WjCm6vVcdX8E98RnfgdZdQccn88wZNll64wrEW1OXw0UcYjdh9PkDNTBmu7oposk
-	V8uKDmBIPD3jq1hSzBU3EjMRoBSzk6VoII9El3VHDkXv+UCEWMhEIpWRiQhndsTdnD/XiLK9HZ8
-	cpAB0j6twNbEzyuVL2wTgRMQip
-X-Received: by 2002:a17:90b:2c84:b0:3aa:f4af:1e16 with SMTP id 98e67ed59e1d1-3b41c7c24a4mr30200577a91.7.1796022981576;
-        Sun, 29 Nov 2026 23:16:21 -0800 (PST)
-X-Received: by 2002:a17:90b:2c84:b0:3aa:f4af:1e16 with SMTP id 98e67ed59e1d1-3b41c7c24a4mr30200545a91.7.1796022981008;
-        Sun, 29 Nov 2026 23:16:21 -0800 (PST)
-Received: from ?IPV6:2001:8003:4b1b:d902:615d:e179:f98a:6a71? ([2001:8003:4b1b:d902:615d:e179:f98a:6a71])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm52969682a91.3.2026.11.29.23.16.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 23:16:20 -0800 (PST)
-Message-ID: <f9479d86-5ff6-465c-bba4-993ae165502f@redhat.com>
-Date: Mon, 30 Nov 2026 18:16:16 +1100
+        d=1e100.net; s=20260707; t=1796024939; x=1796629739;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xV17Ufs/m+kr+OUQjB0FhMS6QdbnXQoxcCpsFsk5BCI=;
+        b=IVH4EQNBAHAzXdh5Y0ovC8Wel6eFi+957m946gmk2PQQ8PCt0CD8JPUP7/i5uWX5vy
+         5TrSNda1Io2buhks7vBEuIOsxEiMxmaFZbqpBf3aUjNTjtLfeg2Tw/WPUjrdJgTU/fan
+         u5tPtA5nEvr0jEvVB+8+HgtI2LXdZvU49EFYe6MXeKbdmzb8r/Momuah6r7ohFSxOHrv
+         FAXs8qB9McvfU+9+wnW5UxfqRqnhlk4V5ckabakKgY9JWCBHhE0A97EySQYZfas9Fkng
+         mh1NVWlOE6QlFhXZQbPoLtAaxwKy+Ey28bQ+AhYOkHDo24S7LcXwidJssLbEWNxzSDWw
+         dNdg==
+X-Forwarded-Encrypted: i=1; AL+hErHHDpFU6yX0YEBFnrUtpu2cH6V759TRF4U9nGB0zcsO9RhlHX7RNbFAKLqIXD0qRgFuTMeVMxxmMZw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/mdDMv6wJmSKl7rwLxJ7umwUoYcpIgkvGnr3INFNw/2oQYoFhm
+	s3M8XZIfY9BTElL+/i3luNFgd/qN2sBaFPBMIDlP0b1CkUQGJM0wbfJBxfvLvWzRKLhIn0WB9Bm
+	D4lkqbw==
+X-Gm-Gg: AZFdTZe+g75/fq8XbG/Qakt7d6OFJi0jAJ1oLg/Un7Vr4YNKd82CGoNtUPwhgAv9rbV
+	7uRj6EPyTB9vlZCR++2O4bzGnp1+rpGer4HuKleAFRJ2NWEXw0icN/haxNawrEoeusQNj38K+p6
+	n35acT+Ept7GOL0lmOS4zNo6SsFMGX1SyHZLRnAgUIxtyawkw0bwBhWl5kaiAVFsIwXs29qKUQ1
+	XT5V+L4mpDg01zPnNINfQYNOpaQh+qjKQhQUitehIJnOeqgJWTdKgCxmidxQCc1IjnvgyGyg3d8
+	nPI+S/I7vaoCfn9bFOAkLnKGZQx6DkphYaooi5h/kPbqG9XvO55VmavazhzhhVfnSodUaigs+lD
+	9CcFTWsj7PhrOVqcv45W7aq5DPKYI1T44F/xJe7+OLC0Mt5qdYmvWIAxnQd426iImctiWQvQB5Y
+	Bjr2W3r1rYuzBc2SFM09iIIsdsSAeOKLhLcAjEz7jeZzZI+B7/lwRG6RWs1CzR+SJDrrQYL18/E
+	AmA6OGkY6TRyxKc7eRpTGZvvteGZfCqUTeFTPqqrp/79MmPr30kZhM0d4w28r0QAt7afVJbyXtc
+	9h1KxNey+U8LqNriCN/a6bIdNiG3NpCBzmkaeWURJsbKIt8EwFLiLJOaOVwlin9UqBG7+HF22+N
+	507u1U4kt1QNPSc25S/nQTAKf/TK5m2QUIkf419UoDd0IYqYKxt/D/gQrgaJavB9z
+X-Received: by 2002:a05:600c:1d09:b0:4bb:6b59:aac3 with SMTP id 5b1f17b1804b1-4bb88816050mr682569945e9.29.1796024938823;
+        Sun, 29 Nov 2026 23:48:58 -0800 (PST)
+Received: from autotest-wegao.qe.prg2.suse.org ([2a07:de40:b240:0:2ad6:ed42:2ad6:ed42])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865b1sm927393095e9.5.2026.11.29.23.48.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 23:48:58 -0800 (PST)
+Date: Mon, 30 Nov 2026 07:48:56 +0000
+From: Wei Gao <wegao@suse.com>
+To: Dave Chinner <dgc@kernel.org>
+Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Chandan Babu R <chandanbabu@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xfs: clear XFS_EOFBLOCKS_RELEASED on truncate down
+Message-ID: <aw0qaCkgR5mcUmoF@autotest-wegao.qe.prg2.suse.org>
+References: <20261127100929.32124-1-wegao@suse.com>
+ <awtR1hscpbpeydnU@dread>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -111,87 +101,127 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: what should we do about xfs/136?
-To: cem@cronus.toxiclabs.cc, Christoph Hellwig <hch@infradead.org>,
- Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
- fstests@vger.kernel.org
-References: <awaK2LnBPb8f36Ig@infradead.org>
- <awae4V7kaESFV-NW@cronus.toxiclabs.cc> <awhALVy4OUef4ZNC@zlang-mailbox>
- <awhnJFLXSlENIm7y@cronus.toxiclabs.cc>
-Content-Language: en-US
-From: Donald Douwsma <ddouwsma@redhat.com>
-In-Reply-To: <awhnJFLXSlENIm7y@cronus.toxiclabs.cc>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awtR1hscpbpeydnU@dread>
 
-On 27/11/2026 04:07, cem@cronus.toxiclabs.cc wrote:
-> On Thu, Nov 26, 2026 at 10:27:34PM +0800, Zorro Lang wrote:
->> On Wed, Nov 25, 2026 at 09:40:33AM +0100, Carlos Maiolino wrote:
->>> On Tue, Nov 24, 2026 at 11:14:32PM -0800, Christoph Hellwig wrote:
->>>> Hi all,
->>>>
->>>> I stumbled upong xfs/136 because it is the only test in the attr2 group.
->>>> It also isn't in any other group, and takes more than 25 minutes and to
->>>> run in my usual test setup, and then the output doesn't match the
->>>> expected one at all and it fails.
->>>>
->>>> It goes back to:
->>>>
->>>> commit 7dcf3ce6f95603965b51c53d0a48864b0c6e8268
->>>> Author: Tim Shimmin <tes@sgi.com>
->>>> Date:   Tue Oct 17 06:10:19 2006 +0000
->>>>
->>>> and apparently wasn't run much at all for a long time.
->>>>
->>>> Should we just kill it?
->>
->> Hi Christoph,
->>
->> I'm fine with that. This's a xfs specific test case. If both you and Carlos
->> agree and there are no objections on the XFS list, I can go ahead and remove
->> it directly for you, or feel free to send a patch for review if you prefer.
+On Sun, Nov 29, 2026 at 09:12:38AM +1100, Dave Chinner wrote:
+> On Fri, Nov 27, 2026 at 10:09:29AM +0000, Wei Gao wrote:
+> > Commit f1204d96450f ("xfs: only free posteof blocks on first close")
+> > introduced XFS_EOFBLOCKS_RELEASED to avoid freeing speculative
+> > post-EOF preallocations across repeated open/write/close cycles.
+> > To reset this flag when a file is truncated down, xfs_file_release()
+> > relies on the XFS_ITRUNCATED flag:
+> > 
+> >     if (xfs_iflags_test_and_clear(ip, XFS_ITRUNCATED)) {
+> >             xfs_iflags_clear(ip, XFS_EOFBLOCKS_RELEASED);
+> >             ...
+> >     }
+> > 
+> > However, XFS_ITRUNCATED is an ephemeral flush-on-close flag that is
+> > cleared as soon as dirty pages are written back to disk by background
+> > writeback (xfs_vm_writepages()) or explicit fsync (xfs_file_fsync()).
 > 
-> This sounds find to me :)
+> Yes, ITRUNCATED is a flush-on-close mitigation for an unsafe
+> application overwrite anti-pattern, and fsync() before close negates
+> the need for mitigation (i.e. application is attempting to write
+> safely) and so removes ITRUNCATED as flush-on-close is no longer
+> needed to mitigate broken application file overwrite behaviour.
 > 
+> If we trigger flush on close, the implication is that the
+> application is not going to come back to this file and write it
+> again. Hence in that case, it is better to also trigger post-eof
+> block removal whilst this inode is hot in the CPU cache, rather than
+> having to do it at inode reclaim time or via background GC on a cold
+> CPU cache.
+> 
+> > If writeback occurs while the file is being written, or if fsync()
+> > is called before close(), XFS_ITRUNCATED is cleared. Consequently,
+> > when close() is subsequently called, xfs_iflags_test_and_clear()
+> > evaluates to false, XFS_EOFBLOCKS_RELEASED is never cleared, and
+> > xfs_free_eofblocks() is skipped.
+> 
+> Which is perfectly fine, and behaviour as intended. There has been
+> an open/write/close behaviour observed, fsync has negated the need
+> for flush-on-close but it implies nothing about the already observed
+> open-write-close IO pattern that has triggered the
+> XFS_EOFBLOCKS_RELEASED file fragmentation mitigation.
+> 
+> > If an open reference (such as a loop device) pins the inode in
+> > memory, the post-EOF blocks remain allocated permanently, causing
+> > tools and tests (such as LTP swapon04) to observe leaked blocks
+> > beyond EOF.
+> 
+> This behaviour does not 'leak blocks beyond EOF'. XFS will reclaim
+> then periodically if the inode goes idle (background block GC runs
+> every 5 minutes), low free space triggers block GC, or when the
+> inode is evicted from the cache.
+> 
+> There is no specification that requires 'st_blocks must exactly
+> match the amount of data the application wrote'. XFS has had this
+> "post eof block allocation observable by stat" behaviour for a long
+> time (i.e.  25+ years).
+> 
+> Further, think about what reflink copies and deduplication imply for
+> st_blocks. Do you account shared blocks as allocated to that file or
+> not? That's not defined in any specification, either...
+> 
+> Hence any test that assumes all filesystems will have the exact same
+> block count reported for a specific amount of data written by an
+> application is simply a broken test.
+> 
+> > The issue can be easily and deterministically reproduced on XFS using
+> > fsync():
+> >  1. Create a file, write data, and close it (sets in-core
+> >     XFS_EOFBLOCKS_RELEASED = 1).
+> 
+> Yup, it removed post-eof blocks on close().
+> 
+> >  2. Re-open with O_TRUNC (sets XFS_ITRUNCATED = 1) and write 16 MiB
+> >     sequentially (allocates 32 MiB / 65408 blocks due to speculative
+> >     preallocation).
+> 
+> Yup, we now have an repeated open/write/close pattern, and we have a
+> need for flush-on-close because this is an unsafe overwrite pattern
+> (i.e. ITRUNCATED is set)
+> 
+> >  3. Call fsync(fd) before close(): xfs_file_fsync() clears
+> >     XFS_ITRUNCATED.
+> 
+> Yup, no need for flush-on-close any more because we don't have to
+> mitigate an unsafe application write pattern.
+> 
+> >  4. Call close(fd): xfs_file_release() sees XFS_ITRUNCATED is 0,
+> >     leaves XFS_EOFBLOCKS_RELEASED set, and skips xfs_free_eofblocks().
+> 
+> Yup, as intended - there has been an repeated open/write/close
+> pattern observed.
+> 
+> >  5. stat() reports st_blocks = 65408 (32 MiB) instead of 32768 (16 MiB).
+> >     Any subsequent swapon discard punches only the 16 MiB swap area,
+> >     leaving 32648 blocks and failing discard assertions.
+> 
+> Yup, st_blocks is is correct, we've got 32MB of blocks allocated at
+> this point for the file, and when the inode is reclaimed or blockgc
+> runs, it will be cleaned up back to match EOF.
+> 
+> Everything seems to be working as intended...
+Hi Dave,
 
-I've been meaning to ask about the workflow when old tests are removed.
+Thanks a lot for the thorough explanation!
 
-At the moment test numbers are not quarantined, meaning tools/nextid 
-will recycle them when ./new is run.
+I have submitted a fix to LTP swapon04 instead to verify the delta of discarded 
+blocks rather than asserting an exact remaining block count:
+https://patchwork.kernel.org/project/ltp/patch/20261130073943.1827-1-wegao@suse.com/
 
-I've had some interesting surprises when running newer versions of 
-fstests with a static lists of tests used for regression testing, and 
-finding completely new tests have replaced removed tests.
+Thanks again for your time.
 
-i.e.
-
-xfstests-dev$ git log --diff-filter=DA --oneline --name-status -- 
-tests/generic/211
-5408cc79 generic: test overwriting file with mmap on a full filesystem
-A       tests/generic/211
-1d47ece8 generic/211: completely remove obsolete test and related code
-D       tests/generic/211
-797e625f xfstests: move generic tests out of top level dir
-A       tests/generic/211
-
-Does this catch anyone else out?
-
-If so do we want to change nextid to prevent recycling or do i just 
-accept that test names are unstable?
-
--- Don
-
-
-
-
->>
->> Thanks,
->> Zorro
->>
->>>>
->>>
->>> Sounds good to me
->>>
->>
-
+Best regards,
+Wei
+> 
+> Cheers,
+> 
+> Dave.
+> -- 
+> Dave Chinner
+> dgc@kernel.org
