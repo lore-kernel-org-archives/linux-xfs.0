@@ -1,50 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796092055;
-	b=gJjzz2p5y5V1Gj4J8jhMduD2S2bjcOsAiYCUOo+ZPCm4Y2CHcl8T4DLX/YCRQQScqMha
-	 +wC92nhJEq3/LMdUOTNaiuL10vZa3aEvxRKqtNmr9GSkWny1w3O6KVAxjAIwKPxxeNQUB
-	 0odLWBnTdJLW0YpuxeLOjvGUtQSnNni/3v5857GsdO4vnX/RnOnrp41xBkxOtuUcw3xpe
-	 GR7hFWTwYOdHDKAGrjd/b5Qjm2NoS0KUPY2Hj2rYbzhKgUHgsiV4rfbi9NpXC/R7s64kf
-	 l74aIxrUe8mNfxhVXWOD+/1LqdbMvYZAvJ0oTZy+K7JaHUw/NcBYQtYN8aGD1f2zxNQ==
+	t=1796096989;
+	b=uZx4fOoMQgYTSe1XTLweViQXngzNjvbp1G21mBRFfeArMivX/JqRwlAuiYJRrvd4SfbX
+	 RtfvMAdlkD5CVsDbFuVJfNy6/QT11JzvYzcA2wFAJG6tOe8EnLi1kf4ypuZYFGMYtxxYs
+	 NEPoicjUESKQjUAG75dT5iMPMb+6S8Sajmd1m8Fr5tWzgSNxl+mHdW41k2QJTnwL+AT+N
+	 +1mmZ4IZNrKn0yCD+MJGipvZLSk8PDIq6cC0T0RBa+UwwgAZZXL0MUY4kVEElL57J36TT
+	 gEjyjGEQChToUaQSlxolP3F3UgwzUdF52JItNwNvXUAlYBXqAIaxmCewH+TWRtFH1wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092055;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=CPU5Iz+eOW0yrvX1v1Sx9RS0Ai5smVXwTmMGqHmZm2k=;
-	b=ixypjk6mT9DiOLvAKuAxfxAQahXI7X2Mv+B4IXdafBSw7hMghihIiteVPpt5mI8wzkr7
-	 iTBlSpH4Qpm8Aw5HHUGfuP/Ecs+RyVMQWCNGkIdY6r1rx4aL0I20hZc1Sh1ZOSvrOFfgy
-	 bOtGqloC5xW8xd3XgKBo48abS4cFeFngItvhx1PuGJnyyv87M5fDDQPL9eVSUYmEhJHGd
-	 w8DlaksbrM4wzCwAi6hYlm0vmYiG1AhOXckMDeMDkSMWE4b1OqlEXEs+zAcZ8B6UUD1pA
-	 kuiIjZJyye3mMvWuUOiPZMnNb6MFRePmHF9O1p95qMZBClz33q9qLqWSHdQ+2nteLgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096989;
+	h=DMARC-Filter:DKIM-Signature:Subject:X-Original-From:Content-Type:To:
+	 Date:Message-Id:Cc:Content-Transfer-Encoding:X-Lms-Return-Path:From:
+	 Mime-Version:X-Mailer;
+	bh=H4PuDjTfRj3m5rqcjYhHk9SdHiTAengFnKMKVyludas=;
+	b=tkwAef9LH94CIC5+OFFGaS20MebLfG5N8ZoccAToUZd05BdoeMyW9Z1xxYlmlmTPiEzG
+	 5gP7NhTz8wFkpbPkOLigSErryORFLNHROihq44aBqG1svv4MSRJ+4gvcR1gD50JHC5bHv
+	 ZxKxtSauNeCy7m0IhtmPoPY+jILNhCy3EEjIBTo8WZFkxyoMgEQGqqAcY/EwlfkSevRlV
+	 SsNaPKmrFy93ZncA0MIq6RqwLCpmxXkH2wA4EEuZrV5qS/Fx4JL2fx1dBsBKjurC7FyHC
+	 qVZUF/fxtSvJnpmKiNSICZWkSYF9JB7mYkt0h5fJy1Fbk0C0C0xKPsupjfATEQg8Syw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="EZ/48vgP";
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OWR1+7zk;
+	arc=none smtp.remote-ip=209.127.231.114
+Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED658606A327;
-	Tue,  1 Dec 2026 02:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED658606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBBA606A32C
+	for <linux-xfs@vger.kernel.org>; Tue,  1 Dec 2026 03:49:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EBBA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EZ/48vgP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=CPU5Iz+eOW0yrvX1v1Sx9RS0Ai5smVXwTmMGqHmZm2k=;
-	b=EZ/48vgPZ7xUkb6Et/R4Ie4s01GdpdzmE5cbfQNEZJZBQ7boqIeR1RhhdbVRQw
-	3OWRdMTPhsOJuzan36wISU6cGmxyti34hzMmgWxN3NcCHxIFSGC9TLdgFsVsvCs4
-	TbmthOqLWjSFdXROu1ccOmP1ETEtY24SYmQP+A8SY98vs=
-Received: from [IPV6:2409:8900:1ec4:9e84:6cd2:9e29:d7b8:f50e] (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDXIotqMA5rRL3SJA--.55737S2;
-	Tue, 01 Dec 2026 10:26:52 +0800 (CST)
-Message-ID: <7bba2d49-ef11-4fe8-b949-1f396c3207b0@163.com>
-Date: Tue, 1 Dec 2026 10:26:49 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OWR1+7zk
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796096982; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=H4PuDjTfRj3m5rqcjYhHk9SdHiTAengFnKMKVyludas=;
+ b=OWR1+7zkHUNtwfxGE7hGowP/LTnsqlbdfYZHyT1yyCDyz4BK+hzZIPjpcOCbDYHPUhXOkY
+ 44rFjw+behSk7Lp0FtvK2dOpZI5ePjeJfo35paHPkektdfDTGVqc/LHKfXaHBRS3cToeHo
+ ukaqSHAJgk0hTCwk63BnjcRlw9vo210bu3APdMHRGPkxH0Inwm9SnKdWGzx6eMkjcUeCLP
+ ERHg2940q5Pry0wsPKlMcuOYbTUBnuL+52EtTBdjyYEQHJ+o/CcvRwyKL5BeIwwshggIH8
+ T5D0I3U2RjAGpjKjFc07KQY27McJq6xZlNY+O3LFlzlpnWV1TWV57fX6Ccy9Aw==
+Subject: [PATCH] iomap: disable I/O polling when direct I/O must wait
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+To: "Christian Brauner" <brauner@kernel.org>
+Date: Tue,  1 Dec 2026 03:49:22 +0000
+Message-Id: <20261201034922.203226-1-changfengnan@bytedance.com>
+Cc: "Ming Lei" <ming.lei@redhat.com>, "Christoph Hellwig" <hch@lst.de>, 
+	"Darrick J . Wong" <djwong@kernel.org>, <linux-xfs@vger.kernel.org>, 
+	<linux-fsdevel@vger.kernel.org>, <linux-ext4@vger.kernel.org>, 
+	"Fengnan Chang" <changfengnan@bytedance.com>
+Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b0e43d5+d20a5e+vger.kernel.org+changfengnan@bytedance.com>
+From: "Fengnan Chang" <changfengnan@bytedance.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -53,266 +64,53 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 10/11] ntfs: zero the rest of a new cluster after a
- short buffered write
-To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>,
- stable@vger.kernel.org
-References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me>
- <20261130-b4-ntfs-delalloc-fixes-v3-10-874d34a6f1fe@proton.me>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261130-b4-ntfs-delalloc-fixes-v3-10-874d34a6f1fe@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDXIotqMA5rRL3SJA--.55737S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxKF48KF1fJr47uF18Aw1rCrg_yoWfAr17pr
-	W5KF98KrZrXFZrWrn3tF12qryF93WSqrWUu343JwnxZ3Z0qr4xKFyqg3ZY9F18JrZ7Ja1x
-	XF4Yk347urWDA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5nYwUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QyFUGsOMGxLVwAA3V
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.39.5
 
+With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
+asynchronous kiocb in the submission path. That wait does not poll, and
+the caller, such as io_uring, cannot poll before __iomap_dio_rw()
+returns.
 
+Such writes usually do not poll, because a mapping that needs
+completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
+that mapping is reached, and a bio for an earlier mapping may already
+have been submitted as polled.
 
-在 2026/11/30 20:58, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
-> 
-> ntfs_write_simple_iomap_begin_non_resident() turns the holes a buffered
-> write covers into LCN_DELALLOC runs, and zeroes in the page cache only
-> the parts of the first and last cluster that the write will not cover.
-> When the copy from user space stops inside a cluster (the source buffer
-> runs into an unmapped page, or a fatal signal), only the bytes copied
-> are dirty.  Writeback allocates the whole cluster and writes the dirty
-> blocks, and the rest of the cluster keeps what the reused clusters held
-> before.  Below initialized_size, for example a write into a hole of a
-> sparse file, reads return that old data.
-> 
-> Reproducer: fill a file, fsync, truncate it to 0 and back up, write the
-> last byte, then pwrite() 2.5 clusters at a cluster boundary from a
-> buffer whose readable part ends 5096 bytes in: the write returns 5096,
-> and after fsync and drop_caches the rest of the second cluster (4 KiB
-> clusters) or of the first (64 KiB clusters) reads back the old file
-> contents.
-> 
-> Mark the mappings that ->iomap_begin() made out of a hole, and on a
-> short copy make writeback write the rest of the cluster the copy stopped
-> in, before the unused delalloc clusters after it are punched out: under
-> the invalidate lock, the blocks of that range in folios already in the
-> page cache are marked dirty as they are, with iomap_dirty_folio_range()
-> (they hold the zeroes __iomap_write_begin() put there, or data an mmap
-> write added meanwhile, which must not be lost), and the rest of the
-> range is zeroed while it is still delalloc (once a write fault or
-> writeback has allocated it, an mmap write's data may have left the page
-> cache; a follow-up series makes both zero a partly written cluster on
-> the disk before mapping it).  The other blocks of those folios stay
-> clean, so the punch still releases the clusters the write did not reach.
-> When the writer has a fatal signal pending, iomap_zero_range() refuses
-> to run in its context (-EINTR), so the zeroing is done from a worker
-> then.
-> 
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> ---
->   fs/ntfs/iomap.c | 141 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
->   1 file changed, 141 insertions(+)
-> 
-> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-> index fd94d4b34f..928ccb685a 100644
-> --- a/fs/ntfs/iomap.c
-> +++ b/fs/ntfs/iomap.c
-> @@ -5,6 +5,7 @@
->    * Copyright (c) 2025 LG Electronics Co., Ltd.
->    */
->   
-> +#include <linux/workqueue.h>
->   #include <linux/writeback.h>
->   
->   #include "attrib.h"
-> @@ -12,6 +13,9 @@
->   #include "ntfs.h"
->   #include "iomap.h"
->   
-> +/* iomap->flags: ->iomap_begin() turned a hole into this delalloc mapping */
-> +#define NTFS_IOMAP_F_WAS_HOLE		IOMAP_F_PRIVATE
-> +
->   static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
->   					      unsigned int len, struct folio *folio)
->   {
-> @@ -481,6 +485,9 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
->   		if (lcn <= LCN_HOLE) {
->   			loff_t end = offset + length;
->   
-> +			/* The whole mapping was a hole before this write. */
-> +			iomap->flags |= NTFS_IOMAP_F_WAS_HOLE;
-> +
->   			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
->   					end < ni->initialized_size)) {
->   				loff_t z_start, z_end;
-> @@ -800,11 +807,145 @@ static void __ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
->   				     ntfs_write_delalloc_punch);
->   }
->   
-> +struct ntfs_zero_work {
-> +	struct work_struct work;
-> +	struct inode *inode;
-> +	loff_t pos;
-> +	loff_t len;
-> +	int err;
-> +};
-> +
-> +static void ntfs_zero_range_workfn(struct work_struct *work)
-> +{
-> +	struct ntfs_zero_work *zw = container_of(work, struct ntfs_zero_work,
-> +						 work);
-> +
-> +	zw->err = iomap_zero_range(zw->inode, zw->pos, zw->len, NULL,
-> +				   ntfs_seek_iomap_next, &ntfs_iomap_folio_ops,
-> +				   NULL);
-> +}
-> +
-> +/*
-> + * Like ntfs_zero_range(), but also for a writer that has a fatal signal
-> + * pending: iomap_zero_range() then gives up with -EINTR, and a write cut
-> + * short by SIGKILL is one whose cluster tail must still be zeroed.  Zero
-> + * from a worker in that case, which has no signal to see; the caller's
-> + * invalidate lock still keeps page faults out of the range.
-> + */
-> +static int ntfs_zero_range_unkillable(struct inode *inode, loff_t pos,
-> +				      loff_t len)
-> +{
-> +	struct ntfs_zero_work zw = { .inode = inode, .pos = pos, .len = len };
-> +
-> +	int err;
-> +
-> +	if (!fatal_signal_pending(current)) {
-> +		err = ntfs_zero_range(inode, pos, len);
-> +		/* the signal may also come while it zeroes */
-> +		if (err != -EINTR || !fatal_signal_pending(current))
-> +			return err;
-> +	}
-> +
-> +	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
-> +	INIT_WORK_ONSTACK(&zw.work, ntfs_zero_range_workfn);
-> +	queue_work(system_unbound_wq, &zw.work);
-> +	flush_work(&zw.work);
-> +	destroy_work_on_stack(&zw.work);
-> +	return zw.err;
-> +}
-> +
-> +/* True if the cluster at byte @pos is still a delalloc run. */
-> +static bool ntfs_pos_is_delalloc(struct inode *inode, loff_t pos)
-> +{
-> +	struct ntfs_inode *ni = NTFS_I(inode);
-> +	s64 vcn = ntfs_bytes_to_cluster(ni->vol, pos);
-> +	struct runlist_element *rl;
-> +	s64 lcn;
-> +
-> +	down_read(&ni->runlist.lock);
-> +	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
-> +	lcn = IS_ERR(rl) ? LCN_EINVAL : ntfs_rl_vcn_to_lcn(rl, vcn);
-> +	up_read(&ni->runlist.lock);
-> +	return lcn == LCN_DELALLOC;
-> +}
-> +
-> +/*
-> + * Make writeback write all of [start, end), the rest of a cluster that was a
-> + * hole and that a short buffered write filled only in part.  Folios in the
-> + * page cache keep their contents (the zeroes __iomap_write_begin() put
-> + * there, or data an mmap write added meanwhile), and only their blocks in
-> + * the range are dirtied: other clean blocks of the folio may be holes, or
-> + * delalloc clusters the write did not reach, which the caller punches out.
-> + * The rest of the range is zeroed only while the cluster is still delalloc:
-> + * once a write fault or writeback has allocated it, what an mmap write put
-> + * there since may be on the disk only, and zeroing the page cache would
-> + * overwrite it.  The caller holds the invalidate lock.
-> + */
-> +static int ntfs_dirty_cluster_tail(struct inode *inode, loff_t start,
-> +				   loff_t end)
-> +{
-> +	struct folio *folio;
-> +	loff_t next;
-> +	int err = 0;
-> +
-> +	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
-> +	while (!err && start < end) {
-> +		folio = filemap_lock_folio(inode->i_mapping,
-> +					   start >> PAGE_SHIFT);
-> +		if (IS_ERR(folio)) {
-> +			next = min_t(loff_t, round_up(start + 1, PAGE_SIZE),
-> +				     end);
-> +			if (ntfs_pos_is_delalloc(inode, start))
-> +				err = ntfs_zero_range_unkillable(inode, start,
-> +								 next - start);
-> +		} else {
-> +			bool uptodate = folio_test_uptodate(folio);
-> +			size_t off = offset_in_folio(folio, start);
-> +
-> +			next = min_t(loff_t, folio_pos(folio) +
-> +				     folio_size(folio), end);
-> +			if (uptodate)
-> +				iomap_dirty_folio_range(folio, off,
-> +							next - start);
-> +			folio_unlock(folio);
-> +			folio_put(folio);
-> +			if (!uptodate && ntfs_pos_is_delalloc(inode, start))
-> +				err = ntfs_zero_range_unkillable(inode, start,
-> +								 next - start);
-> +		}
-> +		start = next;
-> +	}
-> +	return err;
-> +}
-> +
->   static void ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
->   					loff_t length, ssize_t written,
->   					unsigned int flags, struct iomap *iomap)
->   {
-> +	struct ntfs_volume *vol = NTFS_I(inode)->vol;
-> +
->   	filemap_invalidate_lock(inode->i_mapping);
-> +	/*
-> +	 * A copy that stopped inside a cluster which was a hole leaves the
-> +	 * rest of that cluster neither written nor zeroed, but writeback
-> +	 * allocates the whole cluster and writes only the dirty blocks, so
-> +	 * the old contents of the cluster would show through.
-> +	 */
-> +	if (written && iomap->flags & NTFS_IOMAP_F_WAS_HOLE) {
-> +		loff_t start = pos + written;
-> +		loff_t end = min_t(loff_t, round_up(start, vol->cluster_size),
-> +				   i_size_read(inode));
-> +		int err = 0;
-> +
-> +		if (end > start)
-> +			err = ntfs_dirty_cluster_tail(inode, start, end);
-> +		if (err) {
-> +			ntfs_error(vol->sb,
-> +				   "Failed to zero [%lld, %lld) of inode 0x%llx after a short write: %d",
-> +				   start, end, NTFS_I(inode)->mft_no, err);
-> +			NVolSetErrors(vol);
-> +		}
+For example, an ext4 unaligned write that covers a written block
+followed by an unwritten block needs sub-block zeroing, so ext4 passes
+IOMAP_DIO_FORCE_WAIT. The bio for the written block is submitted as
+polled, and the task then waits for it without polling. On a poll
+queue the write stalls until the request times out; NVMe then reaps
+the completion from its timeout handler, after 30 seconds by default.
 
-Hi Ernest,
-    Could we also call mapping_set_error(inode->i_mapping, err) here?
-    The write can still return a positive short count when the tail
-zeroing fails, and ntfs_file_fsync() doesn't check NVolErrors, so a
-  subsequent fsync() could succeed without reporting this error.
-    Returning the number of bytes already copied is fine, but we should
-preserve the zeroing error so that fsync() can report it.
+Like synchronous kiocbs, do not poll the bios if the caller will wait
+for them: clear IOCB_HIPRI before submitting any bio.
 
-Thanks,
-Baolin.
+Reproduced with an io_uring IOPOLL write of 4 KiB at offset 2 KiB to
+such an ext4 file on a null_blk device with poll queues: the write
+failed with -ETIMEDOUT after the request timeout. With this change it
+completes and reads back correctly.
 
+Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
+Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
+---
+ fs/iomap/direct-io.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-> +	}
->   	__ntfs_write_delalloc_release(inode, pos, length, written, flags,
->   				      iomap);
->   	filemap_invalidate_unlock(inode->i_mapping);
-> 
-
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index f00b0841fdd08..1326cb0af0d32 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -733,6 +733,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 	dio->submit.iter = iter;
+ 	dio->submit.waiter = current;
+ 
++	if (wait_for_completion)
++		iocb->ki_flags &= ~IOCB_HIPRI;
++
+ 	if (iocb->ki_flags & IOCB_NOWAIT)
+ 		iomi.flags |= IOMAP_NOWAIT;
+ 
+-- 
+2.39.5
