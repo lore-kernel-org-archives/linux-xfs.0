@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.71.154.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099717;
-	b=zcN4Yz4kuujeKBN8VDuVTBUgB0y6adt7xFv8BfHQ1M0Kb5v3JRoDMspxmeTzT2dIUK97
-	 SKZQeRbVUGO3EVCq85CbZFFlHCyCtRRjJsxuq3UaEXCu81o0T9L5YzVElwqbL0b8FfJsd
-	 vtMfdU5p/b5DamzuQ4BgRIxfzVUMqB1coRYoKiQ4T+Lki+WGXobNCydgd/gn7JHznD/Sz
-	 n9yX9ToO2k9ppg+yUHiDlXPVbhkXgoCkR17B2L+/oa7I5IDuMgTsv8iovkK+xrY/hyhuj
-	 7vpCmPumcxn49QfvLuSCaTTN/UMmnEete53YVYPqaqxnsyKzvaSaXNrC7/9i3MY1H+w==
+	t=1796099726;
+	b=FPT9yBfMWSbZ3nHzdj9zOKjtHc+DP031c6F+kt+v+fTO0RKhuaFP1hOw3ZfZE5ydo9wo
+	 BSYDtzAFWQ+jlyyQFsSvpomcqHf1cf+HRdOO5aauaGUM3SpLAHB1xTPVHBlW5FJYafKuh
+	 loRph7aD+/7LtDr2CSM5e5D+vJJE+3HqkzXTUHS0GFceD6Wfd6+ILy7c+5+te/D+eYsMN
+	 hYEQlzsbyt5JHTXMyBXzET1iJTpIqASCbfVzb2TG9mc90PN/Np+c0RBeT2IbeKVjX+SwV
+	 A5L20NsszriPs+nXyxlWBDI6Zx6410yrg1of5IJPjBWsiHVaW0Dc1E9qF4f5zEcRtcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099717;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099726;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 IronPort-SDR:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 WDCIronportException:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9P+wtL8Sjl/R8dEXgdBL7NVXAGUf8sALBo7C0b1zNnE=;
-	b=w/itLGtwovgl1Lxo9OOKWzFt6vG6uCRPA51XUpzUhhMfszomcK7zQjPK8+plUROi7Jx8
-	 vRpi3DNzIl0Z/wszdk65i3XmkzuHpx//yVUltw5WdIMrsn4QU8s6fBrFomR2OjYTSEbwI
-	 goHUfO29VnQ+FR6eeBrHlfvVtsh0URohhJtpVclGAfeHVdG0Mvm4EOBHz9uN6qxehLbGt
-	 xiXQ6QGa7HL/lXN55k0gWizCVYdq2Uug28C/GuNFtd4O+b9m38giEFXj6AjAGBDoE4NQl
-	 oW40DY0CYm0W1s5ckO+cwAGAfSQ+VCNQ4NjNOb0lSB0+rwGK18aWoBb4kJN9we7kWbQ==
+	bh=5N8XZlsddkvjfezUVBdCVdXzbiappGlssDSrRuAQVOk=;
+	b=WEFAFwk9DeVWD3PMkDfrK+9XZv+ex4B0fHn4mz84QZuA75jumQTgBHHQiJxnDxtq8ieU
+	 wtSrI6iVzGyO2FIe4gH3vA+8qhEGJFuqq+297dziXqT7uXR1iniC9cSV/Dqw+v0eFXweS
+	 ym3mhgSCIzdR7URhLS0ZDYxQB9DzYcAIfXzy1RVKW2vNy/+bgeoJNAapgUNLArEXQxQHA
+	 SrzSb/D8eU5oGrQG7PpHLWb8twB1N7D6CsS31rIGCozr0Hz33/qRASBPXSemGpxTMKorT
+	 fsXHRHIGF0LTOyreR+sYEVdBxh6zHOMm2i7QRGn8pREcjknR2WsDdKTGcPEQq2jaX7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wdc.com;
 	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=esn9gxjL;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=iRXXFYIc;
 	arc=none smtp.remote-ip=216.71.154.42
 Received: from esa4.hgst.iphmx.com (esa4.hgst.iphmx.com [216.71.154.42])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A4A606A33B;
-	Tue,  1 Dec 2026 04:35:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A4A606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797FA606A684;
+	Tue,  1 Dec 2026 04:35:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 797FA606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=esn9gxjL
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=iRXXFYIc
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1796099716; x=1827635716;
+  t=1796099725; x=1827635725;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=QcaSWXdWwm8x0FYR2ecfHnGrhFo98MNm/X21SaBLxgs=;
-  b=esn9gxjL1wFKJKkcJHmGxM2unspCrsX6Jse0khfi5p5RMithJCaORD9X
-   MsFL7oRxXSYiw4HO9La7zumDAGDMdDIGEAAgKjP+bnh/EAo/c1N16xEAF
-   d5LIESjodLDO/8ZYqdZaTaGisYARLhnyuWHZNfjQxsKLOIb412TvyvnTt
-   9/22whhyuzLclcBc99YyX9ujppPZZe4bI1B+vlg0LM+Gp/R15dbONASUo
-   fWEq42dTIEAHkHZuNZ3UpLMebXzTRS7nlpV/6GeqgmVVkuT7d5BwlZG9A
-   Y0PrinNmu+BjQG0HT+IIqKkXBLpRQkeClI2inHVpI8pCKvn/qu/yeFG4u
-   A==;
-X-CSE-ConnectionGUID: 4GPJuvdiQ6SsSeQ1jzYyew==
-X-CSE-MsgGUID: eo1NHDtsRfejtZfSFz+9bw==
+  bh=aqWz13iNBXLaUJA3+1OAktUQwrN9gtMQz8of3vD/pbQ=;
+  b=iRXXFYIc6Kn5RIoup+sdeQvqnCbfyleOyCnXwzO5CFFOB6PotjtnITkX
+   n698S0PhnuFECoFvdzmpQr8vhAqG3ibH+ADgirw8sUUBEL/Itq6r+CyLf
+   swuv37WMWo2X8l4l2IgWnyorJkfoJaQFYhhG1gbBTbQqJ/11SyH5OaQ4T
+   Tslu3+CRXVzegTXZla8W/juDkjwSTppAGUuGIqSvUl+2svs032B9HqhjR
+   A6vFPOPS2gejOPUwx0JU0wcw1/Pw42kCuc1Je9E8xcRcYmQlRC1VLf0tl
+   86B17wyr/l5YVGZD1+yViFADsvdxQVh707Zk/pOvhvbNZVzSw6AFzwfh0
+   Q==;
+X-CSE-ConnectionGUID: vXjjMIqfQdS8TfdkRJ3CeA==
+X-CSE-MsgGUID: hYVsOmqTT060ZtIuSIeQUg==
 X-IronPort-AV: E=Sophos;i="6.27,244,1786982400"; 
-   d="scan'208";a="157926324"
+   d="scan'208";a="157926340"
 Received: from h199-255-45-15.hgst.com (HELO uls-op-esad3-o.wdc.com) ([199.255.45.15])
-  by ob1.hgst.iphmx.com with ESMTP; 01 Dec 2026 12:35:16 +0800
-X-CSE-ConnectionGUID: 2Xx8KlyoSwyMj4roJzjZEw==
-X-CSE-MsgGUID: gw0ei/mgTWephOICSRzaKA==
-IronPort-SDR: 6b0e4e84_xVMr5yEIrIVNcv/78ff5XOGBglpS1foEo6rRE4HhBas+T9q
- tm6rRsUQhTDHfk3xLpvmotX0dCXbYAR+R84zx/w==
+  by ob1.hgst.iphmx.com with ESMTP; 01 Dec 2026 12:35:25 +0800
+X-CSE-ConnectionGUID: zThJbR3URU67bKR1YdO/4Q==
+X-CSE-MsgGUID: 7BxD1zPiS6Khz5Cbu10NaA==
+IronPort-SDR: 6b0e4e8d_yuWiNqKpuPWUkABcAlCouz4QwcIFSJ0gwJ8wAvyZhzDsXdt
+ BdSE6qBeLkRdzRTaK/wbeJO7hliW68qQBs7VViQ==
 Received: from uls-op-esai2-o.wdc.com ([10.248.3.38])
-  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 20:35:16 -0800
-X-CSE-ConnectionGUID: W4VmHtr/Q9WQW8ldVktFcA==
-X-CSE-MsgGUID: yLWlQfDITo2JefOMEplqSA==
+  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 20:35:25 -0800
+X-CSE-ConnectionGUID: nXf/G8HhTiO6Dokhtw617Q==
+X-CSE-MsgGUID: q20kx/IiT7CHipalgsIcXw==
 WDCIronportException: Internal
 Received: from wdap-zlpaht3eun.ad.shared (HELO naota-xeon) ([10.224.105.143])
-  by uls-op-esai2-o.wdc.com with ESMTP; 30 Nov 2026 20:35:14 -0800
+  by uls-op-esai2-o.wdc.com with ESMTP; 30 Nov 2026 20:35:23 -0800
 From: Naohiro Aota <naohiro.aota@wdc.com>
 To: viro@zeniv.linux.org.uk,
 	brauner@kernel.org,
@@ -83,9 +83,9 @@ Cc: ast@kernel.org,
 	Anuj Gupta <anuj20.g@samsung.com>,
 	Kanchan Joshi <joshi.k@samsung.com>,
 	Naohiro Aota <naohiro.aota@wdc.com>
-Subject: [PATCH 1/6] fs: add fs_dp BPF struct_ops for file data placement
-Date: Tue,  1 Dec 2026 13:34:47 +0900
-Message-ID: <20261201043452.3866039-2-naohiro.aota@wdc.com>
+Subject: [PATCH 4/6] xfs: add ioctls to select a BPF data placement policy
+Date: Tue,  1 Dec 2026 13:34:50 +0900
+Message-ID: <20261201043452.3866039-5-naohiro.aota@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201043452.3866039-1-naohiro.aota@wdc.com>
 References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
@@ -100,329 +100,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a BPF struct_ops, fs_dp_ops, that lets a BPF program pick the write
-lifetime hint of a file when it is opened. The struct_ops has a single
-file_open() callback that is called when a file is opened for writing. It
-receives the file being opened, the inode number of its parent directory
-and the file's attributes (struct file_kattr), and returns the hint in
-struct fs_dp_file_open_res. The caller side is responsible for reflecting
-the hint to proper in-kernel structures. Filesystems call file_open() under
-rcu_read_lock(), so reject sleepable programs.
+Introduce XFS_IOC_SET_DP_OPS and XFS_IOC_GET_DP_OPS to select a BPF data
+placement policy for a file system. XFS_IOC_SET_DP_OPS makes the file
+system use the policy of that name, or stop using one if the name is empty.
+XFS_IOC_GET_DP_OPS returns the name of the policy in use. Setting a policy
+requires CAP_SYS_ADMIN.
 
-Registered policies are kept in a named registry. fs_dp_ops_get() looks one
-up by name and takes a reference on it; fs_dp_ops_put() drops it. A
-filesystem uses these to attach a policy and keep it alive while in use.
+struct xfs_dp_ops_name carries a flags field for future extension.
+XFS_IOC_GET_DP_OPS is _IOWR so that it can read the flags in. The ioctls
+must be issued on the root directory of the file system for now. This
+leaves room for per-directory or per-project-ID policies later.
+
+The file system holds a reference on the policy via fs_dp_ops_get(), so it
+keeps working until the file system stops using it or is unmounted, even if
+the struct_ops is unregistered in the meantime.
 
 Signed-off-by: Naohiro Aota <naohiro.aota@wdc.com>
 ---
- fs/Kconfig            |  10 +++
- fs/Makefile           |   1 +
- fs/fs_dp.c            | 203 ++++++++++++++++++++++++++++++++++++++++++
- include/linux/fs_dp.h |  52 +++++++++++
- 4 files changed, 266 insertions(+)
- create mode 100644 fs/fs_dp.c
- create mode 100644 include/linux/fs_dp.h
+ fs/xfs/libxfs/xfs_fs.h | 14 ++++++++++
+ fs/xfs/xfs_bpf.c       | 63 ++++++++++++++++++++++++++++++++++++++++++
+ fs/xfs/xfs_bpf.h       | 10 +++++++
+ fs/xfs/xfs_ioctl.c     |  6 ++++
+ 4 files changed, 93 insertions(+)
 
-diff --git a/fs/Kconfig b/fs/Kconfig
-index 70a1d0760d28..99a9624698cf 100644
---- a/fs/Kconfig
-+++ b/fs/Kconfig
-@@ -30,6 +30,16 @@ config LEGACY_DIRECT_IO
- 	depends on BUFFER_HEAD
- 	bool
+diff --git a/fs/xfs/libxfs/xfs_fs.h b/fs/xfs/libxfs/xfs_fs.h
+index 185f09f327c0..a6c05ce9bc6d 100644
+--- a/fs/xfs/libxfs/xfs_fs.h
++++ b/fs/xfs/libxfs/xfs_fs.h
+@@ -1191,6 +1191,18 @@ struct xfs_verify_media {
  
-+config FS_DP_BPF
-+	bool "BPF data placement policies"
-+	depends on BPF_SYSCALL && BPF_JIT && DEBUG_INFO_BTF
-+	help
-+	  Allow a BPF struct_ops program to pick the data placement hint of a
-+	  file, so that a filesystem can place file data according to a policy.
-+	  Filesystems that support this attach a registered policy.
+ #define XFS_VERIFY_MEDIA_FLAGS	(XFS_VERIFY_MEDIA_REPORT)
+ 
++#define XFS_DP_OPS_NAME_MAX	16
 +
-+	  If you don't know what to answer at this point, say N.
-+
- if BLOCK
- 
- source "fs/ext2/Kconfig"
-diff --git a/fs/Makefile b/fs/Makefile
-index 16f1108b64e1..1bb8ca967ca8 100644
---- a/fs/Makefile
-+++ b/fs/Makefile
-@@ -18,6 +18,7 @@ obj-y :=	open.o read_write.o file_table.o super.o \
- 		kernel_read_file.o mnt_idmapping.o remap_range.o pidfs.o \
- 		file_attr.o fserror.o nullfs.o failfs.o
- 
-+obj-$(CONFIG_FS_DP_BPF)		+= fs_dp.o
- obj-$(CONFIG_BUFFER_HEAD)	+= buffer.o mpage.o
- obj-$(CONFIG_PROC_FS)		+= proc_namespace.o
- obj-$(CONFIG_LEGACY_DIRECT_IO)	+= direct-io.o
-diff --git a/fs/fs_dp.c b/fs/fs_dp.c
-new file mode 100644
-index 000000000000..1c370f6ffa42
---- /dev/null
-+++ b/fs/fs_dp.c
-@@ -0,0 +1,203 @@
-+// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * BPF struct_ops for file data placement policies.
-+ *
-+ * A fs_dp_ops struct_ops program picks the data placement hint of a file.
-+ * A filesystem looks up a registered policy by name with
-+ * fs_dp_ops_get() and attaches it to a mount/directory/file.
-+ *
-+ * Copyright (C) 2025 Western Digital Corporation or its affiliates.
++ * Name of a BPF data placement policy, i.e. a registered struct fs_dp_ops
++ * struct_ops, for XFS_IOC_{SET,GET}_DP_OPS.
 + */
++struct xfs_dp_ops_name {
++	char	name[XFS_DP_OPS_NAME_MAX];	/* NUL-terminated */
++	__u32	flags;				/* XFS_DP_OPS_F_* */
++	__u32	pad[3];				/* zero */
++};
 +
-+#include <linux/bpf_verifier.h>
-+#include <linux/bpf.h>
-+#include <linux/btf.h>
-+#include <linux/cleanup.h>
-+#include <linux/fs.h>
-+#include <linux/fs_dp.h>
-+#include <linux/list.h>
-+#include <linux/slab.h>
-+#include <linux/spinlock.h>
+ /*
+  * ioctl commands that are used by Linux filesystems
+  */
+@@ -1234,6 +1246,8 @@ struct xfs_verify_media {
+ #define XFS_IOC_HEALTH_FD_ON_MONITORED_FS \
+ 				_IOW ('X', 69, struct xfs_health_file_on_monitored_fs)
+ #define XFS_IOC_VERIFY_MEDIA	_IOWR('X', 70, struct xfs_verify_media)
++#define XFS_IOC_SET_DP_OPS	_IOW ('X', 71, struct xfs_dp_ops_name)
++#define XFS_IOC_GET_DP_OPS	_IOWR('X', 72, struct xfs_dp_ops_name)
+ 
+ /*
+  * ioctl commands that replace IRIX syssgi()'s
+diff --git a/fs/xfs/xfs_bpf.c b/fs/xfs/xfs_bpf.c
+index 0e7ef40d98d9..71f7e3a463e3 100644
+--- a/fs/xfs/xfs_bpf.c
++++ b/fs/xfs/xfs_bpf.c
+@@ -3,9 +3,12 @@
+  * Copyright (C) 2025 Western Digital Corporation or its affiliates.
+  */
+ 
++#include <linux/capability.h>
+ #include <linux/fs.h>
+ #include <linux/fileattr.h>
+ #include <linux/fs_dp.h>
++#include <linux/string.h>
++#include <linux/uaccess.h>
+ 
+ #include "xfs_platform.h"
+ #include "xfs_shared.h"
+@@ -72,6 +75,66 @@ xfs_bpf_file_open(
+ 	WRITE_ONCE(inode->i_write_hint, res.i_write_hint);
+ }
+ 
++int
++xfs_ioc_set_dp_ops(
++	struct file		*filp,
++	void __user		*arg)
++{
++	struct xfs_mount	*mp = XFS_M(file_inode(filp)->i_sb);
++	struct xfs_dp_ops_name	dn;
++	struct fs_dp_ops	*ops = NULL;
 +
-+/* A registered fs_dp_ops. */
-+struct fs_dp_ops_reg {
-+	struct list_head	list;
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
++	if (copy_from_user(&dn, arg, sizeof(dn)))
++		return -EFAULT;
++	/* No flags defined yet; reject non-zero for forward compatibility. */
++	if (dn.flags ||
++	    memchr_inv(dn.pad, 0, sizeof(dn.pad)) ||
++	    !memchr(dn.name, 0, sizeof(dn.name)))
++		return -EINVAL;
++	/* Only for the whole file system, via its root directory. */
++	if (filp->f_path.dentry != mp->m_super->s_root)
++		return -EINVAL;
++
++	if (dn.name[0]) {
++		ops = fs_dp_ops_get(dn.name);
++		if (!ops)
++			return -ENOENT;
++	}
++	xfs_dp_ops_set(mp, ops);
++	return 0;
++}
++
++int
++xfs_ioc_get_dp_ops(
++	struct file		*filp,
++	void __user		*arg)
++{
++	struct xfs_mount	*mp = XFS_M(file_inode(filp)->i_sb);
++	struct xfs_dp_ops_name	dn;
 +	struct fs_dp_ops	*ops;
-+	struct bpf_link		*link;
-+};
 +
-+static DEFINE_SPINLOCK(fs_dp_ops_lock);
-+static LIST_HEAD(fs_dp_ops_list);
-+
-+static int bpf_fs_dp_btf_struct_access(struct bpf_verifier_log *log,
-+				       const struct bpf_reg_state *reg, int off, int size)
-+{
-+	const struct btf_type *t;
-+	s32 res_type_id;
-+	const struct btf_type *res_type;
-+
-+	res_type_id = btf_find_by_name_kind(reg->btf, "fs_dp_file_open_res",
-+					    BTF_KIND_STRUCT);
-+	if (res_type_id < 0)
++	if (copy_from_user(&dn, arg, sizeof(dn)))
++		return -EFAULT;
++	/* No flags defined yet; reject non-zero for forward compatibility. */
++	if (dn.flags || memchr_inv(dn.pad, 0, sizeof(dn.pad)))
 +		return -EINVAL;
-+	res_type = btf_type_by_id(reg->btf, res_type_id);
-+
-+	t = btf_type_by_id(reg->btf, reg->btf_id);
-+	if (t != res_type)
-+		return -EACCES;
-+
-+	if (off != offsetof(struct fs_dp_file_open_res, i_write_hint) ||
-+	    size != sizeof_field(struct fs_dp_file_open_res, i_write_hint))
-+		return -EACCES;
-+
-+	return SCALAR_VALUE;
-+}
-+
-+static const struct bpf_verifier_ops bpf_fs_dp_verifier_ops = {
-+	.get_func_proto = bpf_base_func_proto,
-+	.is_valid_access = bpf_tracing_btf_ctx_access,
-+	.btf_struct_access = bpf_fs_dp_btf_struct_access,
-+};
-+
-+static int bpf_fs_dp_init(struct btf *btf)
-+{
-+	return 0;
-+}
-+
-+static int bpf_fs_dp_check_member(const struct btf_type *t,
-+				  const struct btf_member *member,
-+				  const struct bpf_prog *prog)
-+{
-+	if (prog->sleepable)
++	if (filp->f_path.dentry != mp->m_super->s_root)
 +		return -EINVAL;
++
++	memset(dn.name, 0, sizeof(dn.name));
++	rcu_read_lock();
++	ops = rcu_dereference(mp->m_dp_ops);
++	if (ops)
++		strscpy(dn.name, ops->name);
++	rcu_read_unlock();
++
++	if (copy_to_user(arg, &dn, sizeof(dn)))
++		return -EFAULT;
 +	return 0;
 +}
 +
-+static int bpf_fs_dp_init_member(const struct btf_type *t,
-+				 const struct btf_member *member, void *kdata,
-+				 const void *udata)
+ /* Stop using the data placement ops when unmounting. */
+ void
+ xfs_bpf_unmount(
+diff --git a/fs/xfs/xfs_bpf.h b/fs/xfs/xfs_bpf.h
+index 1dd7f179f75d..52a6ae8f4952 100644
+--- a/fs/xfs/xfs_bpf.h
++++ b/fs/xfs/xfs_bpf.h
+@@ -13,9 +13,19 @@ struct xfs_mount;
+ void xfs_bpf_file_open(
+ 	struct inode *inode,
+ 	struct file *file);
++int xfs_ioc_set_dp_ops(struct file *filp, void __user *arg);
++int xfs_ioc_get_dp_ops(struct file *filp, void __user *arg);
+ void xfs_bpf_unmount(struct xfs_mount *mp);
+ #else
+ static inline void xfs_bpf_file_open(struct inode *inode, struct file *file) { }
++static inline int xfs_ioc_set_dp_ops(struct file *filp, void __user *arg)
 +{
-+	const struct fs_dp_ops *uops = udata;
-+	struct fs_dp_ops *ops = kdata;
-+	u32 moff = __btf_member_bit_offset(t, member) / 8;
-+
-+	switch (moff) {
-+	case offsetof(struct fs_dp_ops, name):
-+		if (bpf_obj_name_cpy(ops->name, uops->name, sizeof(ops->name)) <= 0)
-+			return -EINVAL;
-+		return 1;
-+	}
-+	return 0;
++	return -EOPNOTSUPP;
 +}
-+
-+static int bpf_fs_dp_validate(void *kdata)
++static inline int xfs_ioc_get_dp_ops(struct file *filp, void __user *arg)
 +{
-+	struct fs_dp_ops *ops = kdata;
-+
-+	if (!ops->file_open)
-+		return -EINVAL;
-+	return 0;
++	return -EOPNOTSUPP;
 +}
+ static inline void xfs_bpf_unmount(struct xfs_mount *mp) { }
+ #endif
+ 
+diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+index c76e36dadf95..40c6380e5129 100644
+--- a/fs/xfs/xfs_ioctl.c
++++ b/fs/xfs/xfs_ioctl.c
+@@ -46,6 +46,7 @@
+ #include "xfs_verify_media.h"
+ #include "xfs_zone_priv.h"
+ #include "xfs_zone_alloc.h"
++#include "xfs_bpf.h"
+ 
+ #include <linux/mount.h>
+ #include <linux/fileattr.h>
+@@ -1590,6 +1591,11 @@ xfs_file_ioctl(
+ 	case XFS_IOC_VERIFY_MEDIA:
+ 		return xfs_ioc_verify_media(filp, arg);
+ 
++	case XFS_IOC_SET_DP_OPS:
++		return xfs_ioc_set_dp_ops(filp, arg);
++	case XFS_IOC_GET_DP_OPS:
++		return xfs_ioc_get_dp_ops(filp, arg);
 +
-+static struct fs_dp_ops_reg *fs_dp_ops_find(const char *name)
-+{
-+	struct fs_dp_ops_reg *reg;
-+
-+	lockdep_assert_held(&fs_dp_ops_lock);
-+
-+	list_for_each_entry(reg, &fs_dp_ops_list, list) {
-+		if (!strcmp(reg->ops->name, name))
-+			return reg;
-+	}
-+	return NULL;
-+}
-+
-+static int bpf_fs_dp_reg(void *kdata, struct bpf_link *link)
-+{
-+	struct fs_dp_ops *ops = kdata;
-+	struct fs_dp_ops_reg *reg;
-+
-+	reg = kzalloc_obj(*reg, GFP_KERNEL_ACCOUNT);
-+	if (!reg)
-+		return -ENOMEM;
-+	reg->ops = ops;
-+	reg->link = link;
-+
-+	guard(spinlock)(&fs_dp_ops_lock);
-+	if (fs_dp_ops_find(ops->name)) {
-+		kfree(reg);
-+		return -EEXIST;
-+	}
-+	list_add(&reg->list, &fs_dp_ops_list);
-+	return 0;
-+}
-+
-+static void bpf_fs_dp_unreg(void *kdata, struct bpf_link *link)
-+{
-+	struct fs_dp_ops_reg *reg;
-+
-+	guard(spinlock)(&fs_dp_ops_lock);
-+	list_for_each_entry(reg, &fs_dp_ops_list, list) {
-+		if (reg->ops == kdata && reg->link == link) {
-+			list_del(&reg->list);
-+			kfree(reg);
-+			return;
-+		}
-+	}
-+}
-+
-+/* Look up a registered ops by name and take a reference on it. */
-+struct fs_dp_ops *fs_dp_ops_get(const char *name)
-+{
-+	struct fs_dp_ops_reg *reg;
-+
-+	guard(spinlock)(&fs_dp_ops_lock);
-+	reg = fs_dp_ops_find(name);
-+	if (!reg)
-+		return NULL;
-+	if (!bpf_struct_ops_get(reg->ops))
-+		return NULL;
-+	return reg->ops;
-+}
-+EXPORT_SYMBOL_GPL(fs_dp_ops_get);
-+
-+void fs_dp_ops_put(struct fs_dp_ops *ops)
-+{
-+	bpf_struct_ops_put(ops);
-+}
-+EXPORT_SYMBOL_GPL(fs_dp_ops_put);
-+
-+static int __fs_dp_file_open(const struct file *file, unsigned long parent_ino,
-+			     const struct file_kattr *fa,
-+			     struct fs_dp_file_open_res *res)
-+{
-+	return 0;
-+}
-+
-+static struct fs_dp_ops __bpf_ops_fs_dp_ops = {
-+	.file_open = __fs_dp_file_open,
-+};
-+
-+static struct bpf_struct_ops bpf_fs_dp_ops = {
-+	.verifier_ops = &bpf_fs_dp_verifier_ops,
-+	.init = bpf_fs_dp_init,
-+	.check_member = bpf_fs_dp_check_member,
-+	.init_member = bpf_fs_dp_init_member,
-+	.validate = bpf_fs_dp_validate,
-+	.reg = bpf_fs_dp_reg,
-+	.unreg = bpf_fs_dp_unreg,
-+	.name = "fs_dp_ops",
-+	.cfi_stubs = &__bpf_ops_fs_dp_ops,
-+	.owner = THIS_MODULE,
-+};
-+
-+static int __init fs_dp_init(void)
-+{
-+	int ret;
-+
-+	ret = register_bpf_struct_ops(&bpf_fs_dp_ops, fs_dp_ops);
-+	if (ret)
-+		pr_err("fs_dp: failed to register struct_ops (%d)\n", ret);
-+	return ret;
-+}
-+late_initcall(fs_dp_init);
-diff --git a/include/linux/fs_dp.h b/include/linux/fs_dp.h
-new file mode 100644
-index 000000000000..ec918c316751
---- /dev/null
-+++ b/include/linux/fs_dp.h
-@@ -0,0 +1,52 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * BPF struct_ops for file data placement policies.
-+ *
-+ * Copyright (C) 2025 Western Digital Corporation or its affiliates.
-+ */
-+#ifndef _LINUX_FS_DP_H
-+#define _LINUX_FS_DP_H
-+
-+#include <linux/fs.h>
-+
-+#define FS_DP_OPS_NAME_MAX	16
-+
-+struct file;
-+struct file_kattr;
-+
-+/* Result a data placement policy returns from its file_open() callback. */
-+struct fs_dp_file_open_res {
-+	enum rw_hint i_write_hint;
-+};
-+
-+/*
-+ * A data placement policy, implemented as a BPF struct_ops. @name identifies
-+ * a registered policy for fs_dp_ops_get().
-+ *
-+ * file_open() is called when a regular file is opened for writing
-+ * (FMODE_WRITE), from the filesystem's ->open().
-+ *
-+ * @file is the file being opened.
-+ * @parent_ino is the inode number of the parent directory.
-+ * @fa carries the file's attributes (project ID, xflags, ...) and may be NULL
-+ * if the filesystem does not provide them.
-+ */
-+struct fs_dp_ops {
-+	char name[FS_DP_OPS_NAME_MAX];
-+	int (*file_open)(const struct file *file, unsigned long parent_ino,
-+			 const struct file_kattr *fa,
-+			 struct fs_dp_file_open_res *res);
-+};
-+
-+#ifdef CONFIG_FS_DP_BPF
-+struct fs_dp_ops *fs_dp_ops_get(const char *name);
-+void fs_dp_ops_put(struct fs_dp_ops *ops);
-+#else
-+static inline struct fs_dp_ops *fs_dp_ops_get(const char *name)
-+{
-+	return NULL;
-+}
-+static inline void fs_dp_ops_put(struct fs_dp_ops *ops) { }
-+#endif
-+
-+#endif /* _LINUX_FS_DP_H */
+ 	default:
+ 		return -ENOTTY;
+ 	}
 -- 
 2.56.1
 
