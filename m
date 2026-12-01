@@ -1,93 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125670;
-	b=XGiimO3OXqdbCCZmfW660xyWgSPX67KMpeWdTxhcI44bsQmrDqPs+D/DeqKGkjTsLLK6
-	 zjlTTrWYJKkVb91yHXoCt6FL51wxc6boNQYzidKzjM2l6scUknX2a0bFin+hK590mXKXD
-	 arm/B/fbldYoeu44qMhmZ5WZAWmBAKuCb1J7qbeFmrVhneV+IK22KIUMgNaJ8XjFlktjI
-	 FnOXNUa37i5NOfKQFVRWZ9e6zDRiZiIzpBiVw9yDVXm8p7dE7kIdYg64XQH72mwLoiwYj
-	 nbUP44MZr8tJ6stQyd08MfeBu96yTvAJJ9dIKsI/wF6yK+C160yHiTp5+bDmif7P4KA==
+	t=1796130281;
+	b=wKfmL0ZcqShgxAZG70nLjNd/HluO2P6K/I5UsqCvBIWqCyZ4Paw89VAL4AJH8uV91hWK
+	 x3pn6dM+5u+OJnIBLZUL47C2Rd7OGMT5owg36TqCzSazTepxSLSz1pQ2/ImBYwes9b231
+	 EY603T/FJCTpUwwIM0LpZoQ5FRz5SK2MVFPxwVgSuFV5AqG9H4F3hNeyBJRBxMTMRMYI/
+	 hM9xOnRg5lk+/EPE8AnhcCObl7g3GvAJuDu3vw0O64y7j9EaaGSnrdwvpawyfruV2qW7i
+	 NU5G6ui3u0AHXP+I9gyuuJt3nfD/NTTycobJNh7VD5s6Gt+WVLea12g9c4CjeI25TuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125670;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=6Z6a9UjWqfUGYuWSu05fr4OR8+atuwEoubRdptWQtKI=;
-	b=2TezU0bvqFwr3+98AL+8oUcpTrPFWOo0Hz9LgrrTHtYT3lfvLdVMzCCWsIXgyIy6QUuJ
-	 1JXSsnPrheiuuuJVht/h1qgzpvY+LK5g3dmWij6yhLqF9g79kipl3syIn3gW/u52XiZfR
-	 KgfLPf8YeyqAXIa/sZUgHUARAhGRR3dMtte48Q+2mWYyoXwgh/Q17ohbkYuoh+lgrqNFe
-	 1PMQLK4HSD/VcAsE5ADPuj29iCU0F6tnG3+sBzBF1/HufYZ60jT8kbHBzK8XHex1jvhNv
-	 oujfVC1ljfFtWwKaF29q9dww+TDt08gu/Y4++sDnEjqWau2avELCh3VuXyrX8jLzSmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130281;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=a8brNt6J592fQxJL66jhX/99kb7xszgRG7OdDtO6vvk=;
+	b=r8SKC9i6Ss+y1Or3r7ina03U9r4E7r4N//7aa9Sn5CYPOJw/x0gFCtQJ0SKPbNxcxuE1
+	 nELukI2KI2r+G9vJRzHvuQGPpTpwCkrForXcUAov94fXv7DZzrmriQ0jTTGc6SnwMHhx6
+	 f2f8VmC7sJVdbbYh6Ij4HXVFVKtMAgD1vsEPpLgrZvkilqJw/ZFuIv0aOPaXmCStduGvW
+	 P8gjO5tX9IuE/LYgWzs6T4ba2lKnR3jbC7hHxpMOn8VRR4wM3GWICJg0ZMGlGp5iJPtqx
+	 HkItyMdi3l0PxouYXM+l6lGNGe7hVhoGRB0avzVwN0nmzzFN0+Ws8YJAP4R7XzUMt0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4m7ODKr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F33606A325
-	for <linux-xfs@vger.kernel.org>; Tue,  1 Dec 2026 11:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F33606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cdb75699c7cso4484528a12.2
-        for <linux-xfs@vger.kernel.org>; Tue, 01 Dec 2026 03:47:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796125664; x=1796730464; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6Z6a9UjWqfUGYuWSu05fr4OR8+atuwEoubRdptWQtKI=;
-        b=SRRvvVzbMTTQMgiEYKpul8pV4WBAnm2WgTISo9SDbQ3N51IRacH3dvHmq8atMpXpha
-         F6UdppYESCJpOKVvR+HjbiwuwIGciDL+O0Ew2rb7ZeOPqkM4xpDzyPoTozhiERsaEQFq
-         HrShbU3VrZ0NSQvZVxU/pL26TD/3IA9oM0zeG1FQPAeAKbVnaFx4w3S4w4IQ1volnihv
-         Cvh1NMMTn4IwM0099aPuesc1TUKcBOO2AsrZ+ce+H1bda1tlY6jhqrXHcjVwlkGPsEU9
-         1sAm/wdeZ276niULKlpvNsG8HNce4FN/uWodYnalZx8SiIlS6+EsQ7iqyRzpG4P51VTh
-         PA7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796125664; x=1796730464;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6Z6a9UjWqfUGYuWSu05fr4OR8+atuwEoubRdptWQtKI=;
-        b=z4ictfppRodT2A5h3JIy19qQGW/ifsgsKM5Nu4NFFJ+XcibprxR1ZLb+JBk/IAsTtT
-         MMCzVUKRysV1nt1llL5PtpHVzkDqX4c6x6hCgMGD8l63+wybEnDYF/3jhBNTyxsF/063
-         IQPKTR4jMkwWJv1jNtzrlEO4r4WLst8Lw3m3O7cjC9wnX1QR6DaEXglV+SJ5OVjfPPnk
-         ieGjYlwtfZine/HZasNgNhFEy2tKVxkTUFoCQycRBUHzKxCYTvPxkDTmA8CALaK0vgrQ
-         F0CiH5b+RPMZKwGDz2s8D1TaUIFcZ+HEi+3tv6KidqzQWrjpLY+MWiCzaUy3eMZECXJE
-         NcuQ==
-X-Gm-Message-State: APuU4Z9Kd/ETc3GUHY5gwzg3tqYqs9Z0LyjNwr9R88+tR0izA3MVPShZ
-	LgvAlSUZD7BU9D20sefrEt5KDCYli7fFsILs+LRpt6+Oe3D/ZgzpsxOB
-X-Gm-Gg: AZFdTZeeoWa1SK3nH2iOL6UTVJz1mxnS9So+4mAxmUg+ceshMvetprtaj+Va9gX3JrY
-	ZOvXQN7mJMRX7aMi+4imUdHyozwUp/vHHXQAk7+qpriDwJBLMt5NbL9CDhlkuGup7V9EzGMB/Av
-	GHX/tI3/Q5dPcRP5l91DHi3sz9cPGbuxDxaFLebOEFFDmK3CiY6UFLZbVstJsUQ96VGVLIn9nU4
-	wNaFjYLzJDIPYDp679nG5tqlF6xuhdZ6CgM82B/Y03Yhji8yDz9267vZoc1PnWM0Y5yf3gP4xgF
-	M6y0xqfcfOf4R7nSbgWfS6ZU/3IKGkihO5jG6fM/vGAj4l39J/cBEBfX8pf+hrVQRQ6AzuRPg8I
-	1PuvjungOQtFe9Cub1HOog2Q1O6fqc9cjdqqbZuBDrZFT+XQLrIFsswPn0BS0raf/2y7Vng8RGI
-	VUi0Io3KCbxv4mUcD0agNZf+YzYTe2nuh17TnoEtPNVtJ6NkIC1Iz2SC8B8Tfy7rZJvHyScsFcg
-	ob2scfk8gqGYayxcM0RSh0DKO7asoI7/xRj0loxG75afRE6unBpvbw/Xafh9xI0EUnhS4T8jFWb
-	XMvJtmbkrpj9fPljjqRSkccq38pJ2WADKr3ssRlaqCKOdMY=
-X-Received: by 2002:a17:903:607:b0:2f0:2c63:69b2 with SMTP id d9443c01a7336-2f03f17d1femr244634545ad.16.1796125664274;
-        Tue, 01 Dec 2026 03:47:44 -0800 (PST)
-Received: from [169.254.42.106] ([113.200.174.74])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f120282sm179690105ad.59.2026.12.01.03.47.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:47:43 -0800 (PST)
-From: Zheng Shuhao <viennaoffh@gmail.com>
-To: hch@infradead.org
-Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, cem@kernel.org,
- djwong@kernel.org, kees@kernel.org,
- syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH v2] xfs: fix slab-use-after-free in xrep_newbt_free()
-Date: Tue, 01 Dec 2026 19:47:39 +0800
-Message-ID: <179612565993.8180.4618957562824780414@gmail.com>
-In-Reply-To: <aw6MR-oAfzOE5HTg@infradead.org>
-References: <179594961807.35052.14164978078383342786@gmail.com>
- <aw6MR-oAfzOE5HTg@infradead.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C761606A320;
+	Tue,  1 Dec 2026 13:04:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4m7ODKr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9CCD1F00919;
+	Tue,  1 Dec 2026 13:04:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796130281;
+	bh=a8brNt6J592fQxJL66jhX/99kb7xszgRG7OdDtO6vvk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Y4m7ODKrmY1pY9l4qlpMy6jomi84jLtKrJGl5Vbjj2NJg5QY0amVWMDcU4lHSrcPs
+	 SV5QUdm/HL7p85Y0pjwilDe5thI7TNQL9GpnmOPGbpnYEZtTJaVjj73HXL4Ew4YGf6
+	 9WLdQKvoUKqEX4rirRsuhuvvo9hxZ3Biqgc7WxOFRuZa4//sgVeP1bKrWWntXLmGml
+	 5Nzod2sHGf6sLtQN7vPc3TTTcKGC+Zm8how8p8ifQX3ytp0mA1wqU1SYNkql07qJ8i
+	 NbWtoP7az7/ByXiuurD7gQ84Ah5W+qLcjUO/gcifPWm/z6Zj/5OJSGSj/iP54F4+Fi
+	 00O0C7pI5QruQ==
+From: Christian Brauner <brauner@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>, Hannes Reinecke <hare@suse.de>, 
+ Pankaj Raghav <p.raghav@samsung.com>, 
+ Johannes Thumshirn <johannes.thumshirn@wdc.com>, 
+ Breno Leitao <leitao@debian.org>
+Cc: Luis Chamberlain <mcgrof@kernel.org>, 
+ Christoph Hellwig <hch@infradead.org>, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ kernel-team@meta.com
+In-Reply-To: <20261120-iomap-bdev-isize-v2-1-f25cc668fbc1@debian.org>
+References: <20261120-iomap-bdev-isize-v2-1-f25cc668fbc1@debian.org>
+Subject: Re: [PATCH v2] iomap: don't update i_size of block devices on
+ buffered write
+Message-Id: <20261201-zugefallen-dreikampf-aphorismen-256d675170b7@brauner>
+Date: Tue, 01 Dec 2026 14:04:36 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -97,14 +64,40 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-> So the condition here is not "is the file system shut down" but:
-> did a defer_finish fail for this chain, and the logic needs to represent th=
-at.
+On Fri, 20 Nov 2026 12:24:39 -0800, Breno Leitao wrote:
+> We are seeing this warning on an arm64 linux-next host while the ublk
+> selftests run (stress_01 deletes the ublk disks under fio buffered
+> writes):
+> 
+>   WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x37c/0x490, CPU#40: iou-wrk-3496756/3497370
+>   Call trace:
+>    pagecache_isize_extended+0x37c/0x490 (P)
+>    iomap_file_buffered_write+0x38c/0x5d0
+>    blkdev_buffered_write+0xcc/0x138
+>    blkdev_write_iter+0x32c/0x4e0
+>    io_write+0x77c/0xff8
+> 
+> [...]
 
-I see... Would `if (!list_empty(&sc->tp->t_dfops))` be the right check
-here? Or should I add an explicit flag? That would make the change more
-involved. I'll take another look.
+Applied to the vfs.fixes branch of the vfs/vfs.git tree.
+Patches in the vfs.fixes branch should appear in linux-next soon.
 
-Thanks,
-Zheng
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs.fixes
+
+[1/1] iomap: don't update i_size of block devices on buffered write
+      https://git.kernel.org/vfs/vfs/c/dfd4ce60416c
+
