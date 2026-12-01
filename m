@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796101012;
-	b=hbWxgAXdwYaviB044odCVUb50l7vZv2MqcqFaKkVvVfqYxyjfilXnmN/6K9Fh4qotwBT
-	 SDZphKGp+rM8n5TaRnuExsxHUNLi6UzXNq7MOykRA/yYqpcGLVbLOuWfCiHP1slvLkh0u
-	 bzShMZXHMDGgskElwINK7EIUZjrlMc1Y+l4mqGPYXCl00yXkMHJP9HmuX0+F1bC32SFfe
-	 xQ1IDmoAEcMcya9wkQFN8R/vHo92BDZM2/aDnVyxRglB40NfNMGBvfxMYEfh0yUROoJvj
-	 l8VSgwWwYarr0A3UF0FtVu3Gko99zZjBPjiWf+DfyMngwDQ1QzsjssokaW7dU7GD4Dg==
+	t=1796111425;
+	b=a74k1xiEZ9ZIeDxYxtSFiN0OPSnF5x8BMWtj94LeQ6AbkbxsaWghtdyft8y1bfwnNEls
+	 X+lmhOGun9fK68ck8AzrxE315GCdMSXK75fPDSWY/V/p9FkpKjm2sM1h9ChuUw2omYUrT
+	 +pXETh9+62gsGDXGJrjBqFs5nVLKAyVnUekjwT4NVuSzBzy8zD0E4IFCytpmKR3Q80lGa
+	 WSkTJs3669JJ4BjYBlt9Q21vVvljViNeZY3JaZ3xh6hgEDbzo0g6JGUN25w8wEbnVmd53
+	 1wtRQzUUtQf8Ft6Ohf4rAwr0jrRj1LvfrdhDZmFWSwoiaEhhJCAYSLjNPn8vFhOCVrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796101012;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
-	b=IoyK81qZxnL2OxTrwUXTZluBBadF8oOmrchFBIz2MueK6jZSh9AxhVOiIB1G3mSOS/2B
-	 N106NiVqhzdxhFxgb/Rq4q3bQLaLxUtT9zAg0f08jYCGcFWPtsejwrzRMU39pvuk+lfY5
-	 ZwZ5eXGUCWzz/yP0YhTzr9xlhugQTWBYls8cS6F/owslCWgu7Fxp9hvWyAntOa+ejLUZL
-	 +soHuMLFc/n5VvzNZBfr6OOvfMSaA7i/nDU2E/4GUPhkJoIduEmkwGsal+tjoC5Qx8bec
-	 T678vvn8+9Bo6ubn5eVrc3RqHQRTB48YkGyzugEMJv0vL8O4S1Xobfa95FPqmjGBaYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111425;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=O3t5WGSApRYDsLNLfW0YDyHCW5ZU8nxAMkMtMtgnatM=;
+	b=b6XpyuQY5OlXtB7IZrOIaatTmHjUD8EagM+H8z4E0gPvRI0sRU8UFzADQnNGOO+8Reqt
+	 cywtt+JRy3NQQs9VUR0CCfmkTQBrTKnUisjuUx+cDBfB5OWVavOAsItbQeWvmYLh1DSof
+	 YzbW4QvMZWTsG0PzXwKA4yW6bGfKSQyC1+m+okmQC1F9SVlrnRM1VY0hcHNYBee5xJ505
+	 fts9IxH/bv3geOzSWP5TLh7FkzxVwQ063T/p5YD/+kwBJb3HWP9hc6ECw0KDD3fysTuig
+	 022sN4YlGAm/UEpTMXu2034ScNeP894fvUoeQEX32jYleqB9exiabcA/PnHrqWJ++NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZF+M/dy3";
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=npElJs6P;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADB1606A327
-	for <linux-xfs@vger.kernel.org>; Tue,  1 Dec 2026 04:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADB1606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE3A606A31A;
+	Tue,  1 Dec 2026 07:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE3A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZF+M/dy3
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8d2d4cdb478so1900702b3a.1
-        for <linux-xfs@vger.kernel.org>; Mon, 30 Nov 2026 20:56:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796101012; x=1796705812; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
-        b=ZF+M/dy3tQiw2azZ2HSWNEHhs/bWiWjH7h9l1DK16FndfOJeITq91p8TDNxZCYe1dH
-         Vb60s1S2aq0hXwZtxifJMwOB9C4mnftu6JKtvvDHRLo3Wy3BxsrgYbe9goXqFFPUO/GN
-         0jVMDiqK+IESkbrYw3+d9fINQAWdC8OiUF8C3viKIeq9qBFpeuTXfFLGp6HBRA+bFtI3
-         T8iylJx3D/Rh7RuxzP0srrrz4P0N9C85s9U2XIg0WRHjXBO2cUK9rGcz1Depbc8ACoX7
-         rvqHUsqgqlFwRzmYVIz6zff/YphRuaT7eE6N/ZLOp1pDHtQsf9+8ZthrFp9qH1wkk/bQ
-         7/lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796101012; x=1796705812;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FGKT9ChZb7WhrEMVqsSmd5I4ABpOcbDEQWGXPM/PImc=;
-        b=zDwbLdOGX14Xq0ojPy70Ca7rXDL+NCjiOChbMG/yVKQdTLJWkHXR1jEiHDr+ypuKrn
-         cu5CO+AwoG2djbhLiKlHqHweDfUZngqNyfqDkHolvSQwss6Zn2jhXusIIMAOOfvb2MvL
-         BFKIiHUDgEs6cc70gKP7BnNzkoz1dbKL1LtHJ4FpUSGgymXloEKOBt3aq7BmJ4Vtvkau
-         HGyh82GXpnYANdvTq/k2I2C3jS+UD9vEicYqepsKe6GkVqhYV7KffdjPD6nQsAXlQzv8
-         LCqBrHAsfVi1a8JQ/N8VE9lKAdXHFUP71UJfHSZLV4WAeX9quOtz8ne3LGnScOuR7vTB
-         Ul5A==
-X-Forwarded-Encrypted: i=1; AL+hErHZ4xzJ/+sjhyUnQ7uRrGp+9Gs5lX/1bYd24P3IAZT9lmX3vsJjkjVCO1A+w8niV9PfXAX+SwNaXDg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vNC2jP/jJyHyoY3um9eyKEgm1xSlrh4aznndp3KeW+e+Uz26H
-	WpviM+9Ji81FFPCDyBvmP4n4p+TXL94w4wGzUFpevpnVhD0LNfVK0gqZ
-X-Gm-Gg: AZFdTZfLeMKknN4mQ5rJWGnpK9oHSnEF3NLnRwrTK6koSkhdau6iZTSLFVzASNbplzW
-	6jbNZ0/zOnKBWaY18BIQwUHaYoT12c5f1Ef3bBuBfHnSC6otGOBuptY5UH74dC0Z0acp7LPNTiY
-	TnP+wJQAcrgLnWq6AQQJWBsWzZHewsrr61DtKTc0yzAImUSwU/SxF3Uqq7auotzXoS8DyiJ2vN4
-	/u/wu/dSltoZtBi8qYsKPDdcSoebtFmBc34dAmHNB5cWWX7Av0PIrBir2wM+K7EAq8eheHQCvWR
-	Y1qLU/UyBuZD2vtaWB86C+2iIqDZ9iOZJviJgqMGj3vY++o6mXVVUP3ToP4Tc2o76L/o6xKOhGv
-	7Lzkjv321WyixKyYCP1jQl2Y9HmQBxJ1IMGMeRg1Ns2wiB9lP7Hr4kZgrSvoZu3KnGoxj/PwOwV
-	5Rm6NbZxdeLtRhM/f36Fwiqz+7C3ZZz2IipYNT2lHDSx+UXluM+8Wl3c0FFkIoDYa8DOS150BOa
-	04HrPU8A624uwLo++6ojw71HvlarxeJVnucgNI1UaW4yBDNPSzWQLe7edKINJ8aeWh44haqdj1D
-	4UkXuPVM3UbTbjJNPhTslvsHhWmkgNcR6nQsd3mRkppzSwrDB0/D0hDIicJg6DP7FoUV8z2NJxN
-	ztz7KMj4fur3+UkCSrOLwwopoZOFbAI7BSIg=
-X-Received: by 2002:a05:6a00:2e12:b0:886:d769:615 with SMTP id d2e1a72fcca58-8c8794b8e3emr32168247b3a.1.1796101011365;
-        Mon, 30 Nov 2026 20:56:51 -0800 (PST)
-Received: from localhost ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87353b333sm18822170b3a.40.2026.11.30.20.56.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 20:56:50 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 04:56:50 +0000
-Message-Id: <DN94O5A0VHG4.20DQ0YGD1VAAA@gmail.com>
-Cc: <djwong@kernel.org>, <dgc@kernel.org>, <jack@suse.cz>,
- <linux-xfs@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <dlemoal@kernel.org>, "Hans Holmberg" <hans.holmberg@wdc.com>, "Anuj Gupta"
- <anuj20.g@samsung.com>, "Kanchan Joshi" <joshi.k@samsung.com>
-Subject: Re: [PATCH 0/6] xfs: BPF data placement policy for zoned file
- systems
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Naohiro Aota" <naohiro.aota@wdc.com>, <viro@zeniv.linux.org.uk>,
- <brauner@kernel.org>, <cem@kernel.org>, <hch@lst.de>
-In-Reply-To: <20261201043452.3866039-1-naohiro.aota@wdc.com>
-References: <20261201043452.3866039-1-naohiro.aota@wdc.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=npElJs6P
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=O3
+	t5WGSApRYDsLNLfW0YDyHCW5ZU8nxAMkMtMtgnatM=; b=npElJs6PP4nuI7MVgR
+	MsQpPvobvxvz90gykN15/o7TPy7PrkfDr6bqkg/OXpqfFlDK4AeGDKELeYnMTEEL
+	cV/JBjNgv+WlY9DC6PGRYAykJzvpeOLePMKvKeDSxFvzB8rdBFAbTk2F6CFn7zSd
+	z5VBrS1I2m5dSt4Mrke9GBPdA=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3_7cbfA5rZzUfLQ--.2952S4;
+	Tue, 01 Dec 2026 15:49:48 +0800 (CST)
+From: zhangshida2026@163.com
+To: Carlos Maiolino <cem@kernel.org>
+Cc: "Darrick J . Wong" <djwong@kernel.org>,
+	Christoph Hellwig <hch@infradead.org>,
+	linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	zhangshida2026@163.com,
+	Shida Zhang <zhangshida@kylinos.cn>
+Subject: [PATCH v3 2/2] xfs: optimize getfsmap by reusing and advancing the refcount cursor
+Date: Tue,  1 Dec 2026 15:49:47 +0800
+Message-Id: <20261201074947.3338021-3-zhangshida2026@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261201074947.3338021-1-zhangshida2026@163.com>
+References: <20261201074947.3338021-1-zhangshida2026@163.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -105,98 +66,273 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3_7cbfA5rZzUfLQ--.2952S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Ww15WF1xKrWxAw43try7Wrg_yoW3urWxpF
+	ZrtasxKw4ktF97Krn7J34jvF4fXw1Fyw48Jr9xGasav347tr13Xwn5KFyF9FZrCrWfArZF
+	qFy5Cw1rK34F9aDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRIdgtUUUUU=
+X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC5xyEkGsOfBx9PAAA3r
 
-On Mon, Nov 30, 2026 at 08:34 PM Naohiro Aota <naohiro.aota@wdc.com> wrote:
-> We can help GC by setting the file's lifetime hint, as zoned XFS
-> separates file data into zones by the hint. But most applications do
-> not set the hint, and changing the application code itself is often not
-> realistic.
->
-> This series adds a struct_ops, fs_dp_ops, whose file_open callback picks
-> the hint when a file is opened, e.g. based on its name, path, or project
-> ID.
+From: Shida Zhang <zhangshida@kylinos.cn>
 
-You waited since ALPSS to send this?
-Sorry, but the whole thing is an overkill if 'hint' is the only goal. 
-Here is a much simpler alternative:
+GETFSMAP walks the rmap btree in increasing startblock order and asks
+the refcount btree whether each record's blocks are shared.  For every
+record, xfs_getfsmap_is_shared() allocates a refcount cursor and calls
+xfs_refcount_find_shared(), which searches the btree from the root.
+Both costs are paid per record even though the next query is almost
+always the next refcount record.
 
-  struct key {
-          u64 dev;
-          u64 dir;
-  };
+Keep the refcount cursor in xfs_getfsmap_info for the whole group walk.
+Position it once with xfs_refcount_lookup_le(), cache the record it
+points at, and advance with xfs_btree_increment() as the rmap walk
+moves forward.  Advance past records that end before the current block;
+the first record ending after it decides: shared iff it is a SHARED
+record that overlaps the query range, not shared if it is a COW record.
+This gives the same answer as xfs_refcount_find_shared().  The cursor
+is dropped when the walk leaves the group, before the AGF buffer is
+released.
 
-  struct {
-          __uint(type, BPF_MAP_TYPE_HASH);
-          __uint(max_entries, 1024);
-          __type(key, struct key);
-          __type(value, u64);
-  } hints SEC(".maps");
+For example, with foo at blocks 10-19, bar a reflink copy of foo, and
+baz alone at 20-29, one GETFSMAP call walks three rmap records:
 
-  SEC("lsm/file_open")
-  int BPF_PROG(set_hint, struct file *file)
-  {
-          struct dentry *dentry = file->f_path.dentry;
-          struct key key = {
-                  .dev = dentry->d_sb->s_dev,
-                  .dir = dentry->d_parent->d_inode->i_ino,
-          };
-          u64 *hint;
+  rmap record     shared?  old code        new code
+  10-19 -> foo    yes      alloc + lookup  lookup once, cache
+  10-19 -> bar    yes      alloc + lookup  cache hit
+  20-29 -> baz    no       alloc + lookup  one step, EOF
 
-          if (!(file->f_mode & FMODE_WRITE))
-                  return 0;
-          hint = bpf_map_lookup_elem(&hints, &key);
-          if (hint)
-                  bpf_file_set_write_hint(file, *hint);
-          return 0;
-  }
+A walk over 3000 reflinked files asks the question ~6000 times; the old
+code does ~6000 cursor allocs and ~6000 root-to-leaf descents, the new
+code one cursor and one descent per group.
 
+Measured with a kernel-isolated FS_IOC_GETFSMAP loop over the whole data
+device (3000 reflinked 256KB files, mkfs -m rmapbt=1,reflink=1 -d
+agcount=4, Kunpeng 920 + NVMe), mean of three interleaved A/B runs:
 
-and the kernel bit:
+                      original    this patch
+  walk time           3016 us     330 us   (9.1x)
+  xfs_btree_lookup    10.9%       ~0%      (% of cycles)
 
-diff --git a/fs/bpf_fs_kfuncs.c b/fs/bpf_fs_kfuncs.c
-index 35ccd98..937c278 100644
---- a/fs/bpf_fs_kfuncs.c
-+++ b/fs/bpf_fs_kfuncs.c
-@@ -498,6 +498,24 @@ __bpf_kfunc struct inode *bpf_real_data_inode(struct file *file)
- 	return d_real_inode(file_dentry(file));
- }
+The cursor alloc/free and root-block get/put are gone too:
+_raw_spin_unlock_irqrestore 13.2% -> 0.8%, kmem_cache_alloc 5.8% -> 0.4%.
+The full fsmap output is byte-identical before and after (6421 records).
 
-+/**
-+ * bpf_file_set_write_hint - set the write lifetime hint of a file's inode
-+ * @file: file to set the hint on
-+ * @hint: one of RWH_WRITE_LIFE_*
-+ *
-+ * The in-kernel equivalent of fcntl(F_SET_RW_HINT).
-+ *
-+ * Return: 0 on success, -EINVAL if @hint is not a valid hint.
-+ */
-+__bpf_kfunc int bpf_file_set_write_hint(struct file *file, u64 hint)
-+{
-+	if (hint >= WRITE_LIFE_HINT_NR)
-+		return -EINVAL;
+Signed-off-by: Shida Zhang <zhangshida@kylinos.cn>
+---
+ fs/xfs/xfs_fsmap.c | 138 ++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 112 insertions(+), 26 deletions(-)
+
+diff --git a/fs/xfs/xfs_fsmap.c b/fs/xfs/xfs_fsmap.c
+index fe9093c0987..bcd1b95aa66 100644
+--- a/fs/xfs/xfs_fsmap.c
++++ b/fs/xfs/xfs_fsmap.c
+@@ -13,6 +13,8 @@
+ #include "xfs_inode.h"
+ #include "xfs_trans.h"
+ #include "xfs_btree.h"
++#include "xfs_error.h"
++#include "xfs_health.h"
+ #include "xfs_rmap_btree.h"
+ #include "xfs_trace.h"
+ #include "xfs_rmap.h"
+@@ -161,6 +163,9 @@ struct xfs_getfsmap_info {
+ 	struct xfs_fsmap_head	*head;
+ 	struct fsmap		*fsmap_recs;	/* mapping records */
+ 	struct xfs_buf		*agf_bp;	/* AGF, for refcount queries */
++	struct xfs_btree_cur	*refcount_cur;	/* cached refcountbt cursor */
++	struct xfs_refcount_irec rc_cur;	/* current refcount record */
++	bool			rc_done;	/* no more shared records to find */
+ 	struct xfs_group	*group;		/* group info, if applicable */
+ 	xfs_daddr_t		next_daddr;	/* next daddr we expect */
+ 	/* daddr of low fsmap key when we're using the rtbitmap */
+@@ -205,15 +210,75 @@ xfs_getfsmap_dev_compare(
+ /* Delete the btree cursors used by a getfsmap group walk. */
+ static void
+ xfs_getfsmap_del_cursors(
+-	struct xfs_btree_cur	*bt_cur,
+-	int			error)
++	struct xfs_getfsmap_info	*info,
++	struct xfs_btree_cur		*bt_cur,
++	int				error)
+ {
++	int				derror;
 +
-+	WRITE_ONCE(file_inode(file)->i_write_hint, hint);
++	derror = error < 0 ? XFS_BTREE_ERROR : XFS_BTREE_NOERROR;
++	if (info->refcount_cur) {
++		xfs_btree_del_cursor(info->refcount_cur, derror);
++		info->refcount_cur = NULL;
++		info->rc_done = false;
++	}
+ 	if (bt_cur)
+-		xfs_btree_del_cursor(bt_cur, error < 0 ?
+-				XFS_BTREE_ERROR : XFS_BTREE_NOERROR);
++		xfs_btree_del_cursor(bt_cur, derror);
+ }
+ 
+-/* Decide if this mapping is shared. */
++static int
++xfs_getfsmap_refcount_init(
++	struct xfs_trans		*tp,
++	struct xfs_getfsmap_info	*info,
++	xfs_agblock_t			agbno)
++{
++	struct xfs_mount		*mp = tp->t_mountp;
++	struct xfs_btree_cur		*cur;
++	int				have, i, error;
++
++	if (info->group->xg_type == XG_TYPE_RTG)
++		cur = xfs_rtrefcountbt_init_cursor(tp, to_rtg(info->group));
++	else
++		cur = xfs_refcountbt_init_cursor(mp, tp, info->agf_bp,
++				to_perag(info->group));
++	info->refcount_cur = cur;
++
++	error = xfs_refcount_lookup_le(cur, XFS_REFC_DOMAIN_SHARED, agbno,
++			&have);
++	if (error)
++		goto out_error;
++	if (!have) {
++		error = xfs_btree_increment(cur, 0, &have);
++		if (error)
++			goto out_error;
++		if (!have) {
++			info->rc_done = true;
++			return 0;
++		}
++	}
++	error = xfs_refcount_get_rec(cur, &info->rc_cur, &i);
++	if (error)
++		goto out_error;
++	if (XFS_IS_CORRUPT(mp, i != 1)) {
++		xfs_btree_mark_sick(cur);
++		error = -EFSCORRUPTED;
++		goto out_error;
++	}
 +	return 0;
++
++out_error:
++	xfs_getfsmap_del_cursors(info, NULL, error);
++	return error;
 +}
 +
- __bpf_kfunc_end_defs();
++/*
++ * Decide if this mapping is shared.
++ *
++ * The rmapbt walk visits records in increasing startblock order, so the
++ * refcount cursor cached in @info only ever advances forward: position it
++ * once per group, then step with xfs_btree_increment() instead of
++ * re-searching from the root for every record.
++ */
+ STATIC int
+ xfs_getfsmap_is_shared(
+ 	struct xfs_trans		*tp,
+@@ -222,32 +287,53 @@ xfs_getfsmap_is_shared(
+ 	bool				*stat)
+ {
+ 	struct xfs_mount		*mp = tp->t_mountp;
+-	struct xfs_btree_cur		*cur;
+-	xfs_agblock_t			fbno;
+-	xfs_extlen_t			flen = 0;
+-	int				error;
++	struct xfs_refcount_irec	*rc = &info->rc_cur;
++	xfs_agblock_t			agbno = frec->rec_key;
++	int				have, i, error;
+ 
+ 	*stat = false;
+ 	if (!xfs_has_reflink(mp) || !info->group)
+ 		return 0;
+ 
+-	if (info->group->xg_type == XG_TYPE_RTG)
+-		cur = xfs_rtrefcountbt_init_cursor(tp, to_rtg(info->group));
+-	else
+-		cur = xfs_refcountbt_init_cursor(mp, tp, info->agf_bp,
+-				to_perag(info->group));
++	if (info->rc_done)
++		return 0;
+ 
+-	/* Are there any shared blocks here? */
+-	error = xfs_refcount_find_shared(cur, frec->rec_key,
+-			XFS_BB_TO_FSBT(mp, frec->len_daddr), &fbno, &flen,
+-			false);
++	if (!info->refcount_cur) {
++		error = xfs_getfsmap_refcount_init(tp, info, agbno);
++		if (error)
++			return error;
++		if (info->rc_done)
++			return 0;
++	}
+ 
+-	xfs_btree_del_cursor(cur, error);
+-	if (error)
+-		return error;
++	/* Advance to the first record that ends after agbno. */
++	while (rc->rc_startblock + rc->rc_blockcount <= agbno) {
++		error = xfs_btree_increment(info->refcount_cur, 0, &have);
++		if (error)
++			goto out_error;
++		if (!have) {
++			info->rc_done = true;
++			return 0;
++		}
++		error = xfs_refcount_get_rec(info->refcount_cur, &info->rc_cur, &i);
++		if (error)
++			goto out_error;
++		if (XFS_IS_CORRUPT(mp, i != 1)) {
++			xfs_btree_mark_sick(info->refcount_cur);
++			error = -EFSCORRUPTED;
++			goto out_error;
++		}
++	}
+ 
+-	*stat = flen > 0;
++	/* Shared iff this SHARED record overlaps the query range. */
++	if (rc->rc_domain == XFS_REFC_DOMAIN_SHARED &&
++	    rc->rc_startblock < agbno + XFS_BB_TO_FSBT(mp, frec->len_daddr))
++		*stat = true;
+ 	return 0;
++
++out_error:
++	xfs_getfsmap_del_cursors(info, NULL, error);
++	return error;
+ }
+ 
+ static inline void
+@@ -556,7 +642,7 @@ __xfs_getfsmap_datadev(
+ 		}
+ 
+ 		if (bt_cur) {
+-			xfs_getfsmap_del_cursors(bt_cur, 0);
++			xfs_getfsmap_del_cursors(info, bt_cur, 0);
+ 			bt_cur = NULL;
+ 			xfs_trans_brelse(tp, info->agf_bp);
+ 			info->agf_bp = NULL;
+@@ -596,7 +682,7 @@ __xfs_getfsmap_datadev(
+ 		info->group = NULL;
+ 	}
+ 
+-	xfs_getfsmap_del_cursors(bt_cur, error);
++	xfs_getfsmap_del_cursors(info, bt_cur, error);
+ 	if (info->agf_bp) {
+ 		xfs_trans_brelse(tp, info->agf_bp);
+ 		info->agf_bp = NULL;
+@@ -998,7 +1084,7 @@ xfs_getfsmap_rtdev_rmapbt(
+ 			xfs_rtgroup_unlock(to_rtg(bt_cur->bc_group),
+ 					XFS_RTGLOCK_RMAP |
+ 					XFS_RTGLOCK_REFCOUNT);
+-			xfs_getfsmap_del_cursors(bt_cur, 0);
++			xfs_getfsmap_del_cursors(info, bt_cur, 0);
+ 			bt_cur = NULL;
+ 		}
+ 
+@@ -1036,7 +1122,7 @@ xfs_getfsmap_rtdev_rmapbt(
+ 	if (bt_cur) {
+ 		xfs_rtgroup_unlock(to_rtg(bt_cur->bc_group),
+ 				XFS_RTGLOCK_RMAP | XFS_RTGLOCK_REFCOUNT);
+-		xfs_getfsmap_del_cursors(bt_cur, error);
++		xfs_getfsmap_del_cursors(info, bt_cur, error);
+ 	}
+ 
+ 	/* loop termination case */
+-- 
+2.34.1
 
- BTF_KFUNCS_START(bpf_fs_kfunc_set_ids)
-@@ -509,6 +527,7 @@ BTF_ID_FLAGS(func, bpf_get_file_xattr, KF_SLEEPABLE)
- BTF_ID_FLAGS(func, bpf_set_dentry_xattr, KF_SLEEPABLE)
- BTF_ID_FLAGS(func, bpf_remove_dentry_xattr, KF_SLEEPABLE)
- BTF_ID_FLAGS(func, bpf_real_data_inode, KF_SLEEPABLE | KF_RET_NULL)
-+BTF_ID_FLAGS(func, bpf_file_set_write_hint)
- BTF_ID_FLAGS(func, bpf_inode_init_xattr)
- #ifdef CONFIG_NET
- BTF_ID_FLAGS(func, bpf_sock_read_xattr, KF_RCU)
-@@ -519,6 +538,7 @@ BTF_KFUNCS_END(bpf_fs_kfunc_set_ids)
- BTF_SET_START(bpf_fs_kfunc_lsm_only_ids)
- BTF_ID(func, bpf_set_dentry_xattr)
- BTF_ID(func, bpf_remove_dentry_xattr)
-+BTF_ID(func, bpf_file_set_write_hint)
- BTF_SET_END(bpf_fs_kfunc_lsm_only_ids)
-
- BTF_ID_LIST_SINGLE(bpf_inode_init_xattr_ids, func, bpf_inode_init_xattr)
-
-pw-bot: cr
