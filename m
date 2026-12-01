@@ -1,115 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145458;
-	b=z48QEYigCi9gJtZ0hAxlVl4cclF9FXnPamaew7T/kHHiFosiNtk1YYsiTN7IJvzPahQb
-	 KToJ7s1KtuQPRBWkKLtHrji05qgB0WLxf/tB/Apa0pumC1rUHRLgjQKQZaMik48YrpMvF
-	 /ZDqJFHbbX0Lq3fKOOfRxe0dMZ/iXhvQ1karMzkj/qKM9N1K+HDHuaDV+8VFv/oOJWjf7
-	 gn7gI9g5zvX4/XVX3Ru5xa4ljIczz/wM45N/GGYZma0gWcyyiiSSOGjL9zVYINlilSxcx
-	 kRYXXaZ8AVHtQUymXvLMXa77/PVFGdGp6+JnchgUgxVskR9r8QNlMtnPuoPzvVIEpmA==
+	t=1796146956;
+	b=aCcG/mHBTQlPUg9iLFQaU3qDa8WN5It3fcmqqxy6VP/AzPlynuCuBUWImN4ywO4RZ0cV
+	 mz55N37BjKqwiecNjTrrcQK/wUGNbzgoqyVim/K11P/zvAMMu1jEnEipnXAM5Bh/1BRt6
+	 T0REs2D749Ty4+/wMKJHQuI5r4jG+wnbx39DGKZ47yEKeKT7ojpJxl94RDnpqwmtX7crl
+	 nyI0N5BhMpsFmgdXnF/HRVaDaWGpiwmtCLtjnY9gxCJZj6KhQ7VZTyo5Rs58YPRkSFoAN
+	 M0Ntifz1eWJYgxnGrQdcdvaYwpqHeboUn4c+mNSvVgh8rpvqJP7FOdB0eMHA8ZR1aMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145458;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2SYnub6KsyT+YQQhymHeLnTOcn/DcNbzzB6zQFgeRYo=;
-	b=QJ/583hQvKdMcy9LiffkXGIpsMfnFniiK9T78MLpylzvqHc7Yvo7UuRJFUvwwPTPVKsi
-	 OXfqHOd/CIhmL6OQOPJgTAcFwzpfmKXuGDIEOe6VRhhrDtNDdSf41IzOz+MOXmPGp8QJM
-	 gT6TH2Cf2DypqfehPEcxRuO1UUc1UCmumHI/nwdh+I64YSeubfxdGCq23jEKNfDn0wueW
-	 WaJ14LJGEyX5Uqh0IaYyLy0TeqlggFErq0OnBFYkxKzv9FaghwzEOhhMncd96CbhZmc2J
-	 4mYQo/DgHGtDowNn3T7Mu1M8GR3QEeppl5rI7H6EmfMh8EdfgnwMuv+zAOeSgG/ytVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146956;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=gzMIASrQUD2BEHf9h09YTEqJQMkSJBchHZBymRIyQg8=;
+	b=spAfeZwLKacAWgk635jLCgquGSFu6P+LstTjNh/fkJ2Gd7wskNc+loJmOs6A6qGvC1nn
+	 UHKPLtoMSUO9zYPviUgj9rZd5mdtydfyQ9zqwHWjkXVBW1M8viYDGMULS3nZHypj7yZaL
+	 yRrGWf0tNcJtWMdvidRm8Y/a2l/Zl8YxEt+iN9Y64XvnOK5qT4KP31JFchTU0cJSNl+t1
+	 BKL3nsIfjE8/xDO8VvSxEP8tRygfv0u0iSgIHPyzuKjkoZgJtdYQOg0mEFG3HfLSMkCgU
+	 YP1KWSwfrfvXeVTDv4EM4GPZtjoKo7HI7v/V8NSW/brKqmOqVHZbeQ35R2Uu65TJ1HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sandeen.net;
-	spf=pass smtp.mailfrom=sandeen.net;
-	dkim=pass header.d=sandeen.net header.i=@sandeen.net header.a=rsa-sha256 header.s=fm3 header.b=Zub6T4V0;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="4/Nt04CT";
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GqYkDGlo;
+	arc=none smtp.remote-ip=109.224.244.24
+Received: from mail-24424.protonmail.ch (mail-24424.protonmail.ch [109.224.244.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 156F2606A33F
-	for <linux-xfs@vger.kernel.org>; Tue,  1 Dec 2026 17:17:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 156F2606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sandeen.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sandeen.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E6E606A33C;
+	Tue,  1 Dec 2026 17:42:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E6E606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sandeen.net header.i=@sandeen.net header.a=rsa-sha256 header.s=fm3 header.b=Zub6T4V0;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=4/Nt04CT
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 453B2140033A
-	for <linux-xfs@vger.kernel.org>; Tue,  1 Dec 2026 12:17:37 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-11.internal (MEProxy); Tue, 01 Dec 2026 12:17:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sandeen.net; h=
-	cc:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796145457;
-	 x=1796231857; bh=2SYnub6KsyT+YQQhymHeLnTOcn/DcNbzzB6zQFgeRYo=; b=
-	Zub6T4V0dSE7wPT9vaO1Bx0O8UhseMVus+t/bTThAWNqRn0fx6PUngx5vs0u+PqK
-	6zK6XrzR90atwpjryMkijlVOuHBg+5zp/05ZBJdDKapJQ6wSHwodwpu1Rc3w2V0q
-	0T+cZJN1QqjkXSymlSo44azk5Lj1O0R64MUXLaTt9v3QJL4JoYHvSiCZQ+jr0eS2
-	DEAl7SfoyY8cuyjqtv1lE46W59ICWw9CAeQ2JeAFYdGpfzVSaZatQPqx92nq8c+z
-	T7Uv+91Rvi5DakAtUywBLTXe8uSUwl4qj91GOXGXRWa9NRdCXPF2Fund2lfyKy5J
-	ppFbumP9WzTplOI7eB6jJw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796145457; x=1796231857; bh=2
-	SYnub6KsyT+YQQhymHeLnTOcn/DcNbzzB6zQFgeRYo=; b=4/Nt04CT+vu96pWRJ
-	nM7OcRXvAfVgTZ26jouXXw2rSBYjAse/KSUZ6LuLgAHlNt8TwKMj1B3n1zvBg4GR
-	IK9ohb8g+Fy5Agco7cY1hqGzl5kbHFbf8lO9SAz1bT4F7glq2bItbLH7lAN2n9uM
-	+q0kImWWDE0MM+M23cRUwwzXscXQUPUb0ZL5CWWB07GVzgSE70bLGJfhDyfFLBfs
-	4gD/MX3ze/bzg57U0u8psTLhFDwZ1O6HdxaT+cEdzK/qkhZp/xih3qM6OpWPuOsV
-	Mji1E64xoxVsVmO0BTjPHZYIWZbjeBCskuJOXfzoR102VXJKCEyb7RF5nzVYQIRE
-	FmyZw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sandeen.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796145457; d=sandeen.net;
-	mf=PHNhbmRlZW5Ac2FuZGVlbi5uZXQ+;
-	rt=PGxpbnV4LXhmc0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Dz9M6M/YMz1+nwaC2wGmoR4Qs+EJSykUaqwSiM0pPL7df9W
-	Qe7IkrXt1sHOzpz5D5OI1QWtRXIg2F1n3jJ484SjLpF4klsUuyLFw8TThfl3lSyr
-	0V/zwAecYKOTr/7u3118+8H6r7bwAIkrM+UsaBQJ9mzCLlIwQZRzUuAW9Ix4etAx
-	bL9OW7Ems6X5TTag5QTuk3wOXwvztKsYPh9Z3ySIX5PpIZNp/uqOrfswHCemsysh
-	PB5ynuiYSBAaTdgFdZEVtfFDEmXpZzKNzEBVjkq23Ea62cn1ZIZOKDbz3BZhIj2k
-	dkB2rwokS3fk8+dndWYE/t+Yd7i3N84obhS1g5w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=content-language,content-transfer-encoding,content-type,date,
-	feedback-id,from,in-reply-to,message-id,mime-version,references,
-	subject,to,user-agent;
-Message-Instance: m=1; h=sha256:Kyz+kjfKAtqqiU9gKO0UBI2fgCnyF9j6/OWxLgTCMZ0=:MGRgINJpgmAAxJLgd6PhMy89Ex14v0qNIzZcBfmrNL0=;
-X-ME-Sender: <xms:MQEPay5r3mOpjAfQBqPpW8chhVmPnt7r-GPff83lmaS-m9v4FgQNMA>
-    <xme:MQEPay0LB7ObRr76UVRivLFt2lEitF_6TDqJ6UxLoj3Ry-mz-SwTr3HlGTAaSU-HT
-    SI8cg4gCf_nh7ALiDDdyDvX5yJy8tqfqW7S_KES5Z7ufoQRAz0wCavL>
-X-ME-Received: <xmr:MQEPa3GbqF2P5QAy9-cVnqYB6-th7DtmzdxV83mzSb3XCs8OQwqBHZ_B6XVSfLYjmBBUfeZRIJStO1fyBnVwkays_XzJ3w>
-X-ME-Proxy-Cause: dmFkZTEzPaTogkc7vYU7iwdN9Or6IsK8yRKBqty/7CJeHSsv7e3vBSygb9VmTLJLqGhwT5
-    0+HJahwKqps+YXnRJZfxoXOXIN3OAtimkC8l1fWXHsuWkDWUFWR1IrRdoF/3MMEqccRJJN
-    OoEKhzFrRTGCvlRrmdli/zXBJc7qPm5VTOkbgMuHpE4FdQ8ib1aYm9Dr+qnbPqGnmO9mAV
-    YUE2wGvSs2hUotJjMLP5/Sj8UXmOYKyRN80C/DbEofOXlNZFiWyGfzNXU5IRwuGbYDoQCe
-    Ml8WTPpNdUvvyZy9J7JaZgUtf1+hmjCsUOb0HcNdlRUfXl36S2lw9eekfbNZaPJld9gQjw
-    jG92j4ZAznq4wZL+z0zTW7SRffeXIWq9Us7DGWhTOY+PahFJKLPF2//fTSm/9P+7KBOoHG
-    nn/Ep/a+ZWU9DbmMqGZd3fBHb7vG7voh+7iufRuUf02/22yNNMy2hXgU2kduOr/z/4EEGy
-    4ESvoeJ3MWW8itJELP4Gv0p2eCyadTkW+KiSq8gMBe/Pzo0v/CAHBXIaWXxnXe+ELSYwUx
-    3S0Oe1TbkAfc8V+0hmikJ7LzXHz5KoSYVGBiOmvLtIabEZai17pM/NShjURpfLdCfv6aj4
-    Gc5gdrSrnIS2jDLc8/Ztlg3unQesJ5vMdVlbkEeGY+gAGo6PeI7WkHTdNVfA
-X-ME-Proxy: <xmx:MQEPa0Q2Ew9OWM4aqNv3Fvtw9rCdPOaxXs-QWBiDxtMsQDzz1NrrAA>
-    <xmx:MQEPa2AoxE22DsUeaEeIYXlV_kJeBC_bS-tFztk1F_MZ0fDmS4SL2g>
-    <xmx:MQEPa81d9pKyKSIQp9AqwnEP3ojbjHox3GtmpVxNWoEz5VyfrNRomA>
-    <xmx:MQEPa8UnJzmSmpXfxM3flKWKT1azONLE3xkForHTCRygy-8KqD_4BQ>
-    <xmx:MQEPa7aeEXOKypoN1sJnec3o8j8RKU2yp9d1bZ03SWYbUxU75Og_5fVW>
-Feedback-ID: i2b59495a:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA for
- <linux-xfs@vger.kernel.org>; Tue, 1 Dec 2026 12:17:36 -0500 (EST)
-Message-ID: <ad082784-91d4-4a56-9cdc-0c9a1381558b@sandeen.net>
-Date: Tue, 1 Dec 2026 11:17:36 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GqYkDGlo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796146952; x=1796406152;
+	bh=gzMIASrQUD2BEHf9h09YTEqJQMkSJBchHZBymRIyQg8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=GqYkDGloClT6ct5HDp8cg1QDAcLhGEX3twfv5hrQuOmZI5HIb2mgWEETLAZb14cHN
+	 L8gTR07g/EzTu/YHYwKhfjAdaeuTe8YQhGC854NV6wUj8r45L5+EnCzHZF1n7GXgfk
+	 AUdThEysJkIhgHBlx5aV0o8NyVgc4zLVlgGukIJobgIgyxyGQra6eXuabrI8iT1+Uv
+	 jKbb95OcaBGRhksuNipYZ61XE/6T4eecheagxZ3WIn+sr+1Zg6rXgWW7r24+rdhirP
+	 DWSWmzjpQKG9kd8LQJfcTH8d6mar9JBRNL/eE+yhpBOe1FEYuyFl1JvJxHMQcMZvnm
+	 mZMeZY70g0L+A==
+Date: Tue, 01 Dec 2026 17:42:26 +0000
+To: liubaolin <liubaolin12138@163.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v3 10/11] ntfs: zero the rest of a new cluster after a short buffered write
+Message-ID: <179614694023.3867606.441277987058381329.b4-reply@b4>
+In-Reply-To: <7bba2d49-ef11-4fe8-b949-1f396c3207b0@163.com>
+References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me> <20261130-b4-ntfs-delalloc-fixes-v3-10-874d34a6f1fe@proton.me> <7bba2d49-ef11-4fe8-b949-1f396c3207b0@163.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: 7105a56c9e4449ce671b827b86a0e7be62a3365c
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -119,51 +64,43 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: what should we do about xfs/136?
-To: linux-xfs@vger.kernel.org
-References: <awaK2LnBPb8f36Ig@infradead.org>
-Content-Language: en-US
-From: Eric Sandeen <sandeen@sandeen.net>
-In-Reply-To: <awaK2LnBPb8f36Ig@infradead.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 11/25/26 1:14 AM, Christoph Hellwig wrote:
-> Hi all,
-> 
-> I stumbled upong xfs/136 because it is the only test in the attr2 group.
-> It also isn't in any other group, and takes more than 25 minutes and to
-> run in my usual test setup, and then the output doesn't match the
-> expected one at all and it fails.
+On Tue, Dec 01, 2026 at 10:26:49AM +0800, Baolin Liu wrote:
+>     Could we also call mapping_set_error(inode->i_mapping, err) here?
+>     The write can still return a positive short count when the tail
+> zeroing fails, and ntfs_file_fsync() doesn't check NVolErrors, so a
+>   subsequent fsync() could succeed without reporting this error.
 
-Looking at this a bit, the insanely long runtime is due to a very old
-regression in the loop counters, $k grows ~forever due to a j-vs-k typo.
-:/ fixing that drops it to about 90s for me, but it still fails.
+Yes, thank you.  ntfs_file_fsync() ignores NVolErrors() and sees only
+the errors that file_write_and_wait_range() returns, so fsync() returned
+0 after a failed zeroing.  v4 records the error in the mapping:
 
-It's also going to fail due to hard dependencies on old geometry and
-allocation behavior; simply forcing "-m crc=0" is not enough.
+=09=09if (err) {
+=09=09=09ntfs_error(vol->sb,
+=09=09=09=09   "Failed to zero [%lld, %lld) of inode 0x%llx after a short w=
+rite: %d",
+=09=09=09=09   start, end, NTFS_I(inode)->mft_no, err);
+=09=09=09NVolSetErrors(vol);
+=09=09=09/* the write returns the bytes copied; let fsync() see it */
+=09=09=09mapping_set_error(inode->i_mapping, err);
+=09=09}
 
-I'm seeing if claude can write a replacement test which validates the same
-things, without over-reliance on low-level metadata/allocation specifics,
-if we think that's worth it.
+fsync() then returns that error instead of 0.
 
-In any case I agree w/ Donald that I'd like to see a a mechanism which allows
-us to remove a test without risk of recycling the number; numbers are free,
-this doesn't happen very often, and recycling an old test number into a new
-test can occasionally cause problems with old exclude lists, long-running
-regression tracking dashboards, etc.
+A new test checks this [1].  It does a short buffered write into a
+hole, uses fail-nth to inject a failure at each fault site of that
+write, and checks fsync() whenever the zeroing fails.  The zeroing
+failed 33 times, with 16 KiB and 64 KiB clusters on Ubuntu and Arch.
+After each of them fsync() returned 0 on v3, and it fails with ENOMEM
+on v4.
 
--Eric
+v4 also drops this patch's own copy of ntfs_zero_range_unkillable().
+Now that Zhan's short write fix is in ntfs-next, the patch uses the
+copy in file.c instead.  It also adds the lockdep check of the
+invalidate lock that its own copy had, as both callers hold the lock.
 
-> It goes back to:
-> 
-> commit 7dcf3ce6f95603965b51c53d0a48864b0c6e8268
-> Author: Tim Shimmin <tes@sgi.com>
-> Date:   Tue Oct 17 06:10:19 2006 +0000
-> 
-> and apparently wasn't run much at all for a long time.
-> 
-> Should we just kill it?
-> 
+[1] https://github.com/xerrni/linux-ntfs/blob/master/tests/delalloc_tail_ze=
+ro_failure.sh
 
