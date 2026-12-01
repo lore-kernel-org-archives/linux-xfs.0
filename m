@@ -1,45 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112493;
-	b=yrwAhcspInzYeLYi1riFuzUch0fJHGW4yFr9K/E9X8S89vyP+3/T/2lexP922DQqcHiS
-	 a3YN74a+emC18cNKbOxtqBXX0/f3NERMjkAe9+xW7LCTqSKtg+IVV9L8L0RHk9cNnC71+
-	 6OC6K88mMjnXyEuPgCOiC8fEv8az1yZ+jh82cm/iSxbcpboIu3ZWAxsxVg4Qq39sTVMLZ
-	 irjLqIMejrGjMfAAoaFkZsesGAzlagtd90hSkj42hlLOay6Shmoy6MvuCvSHgaDj7WI0j
-	 UGWdawVRZjmd5nFHPWIGHRma2+kLS3B7ePTTi3WHfBn6xwgryg7MLp4NZOrLX/bwmWQ==
+	t=1796112530;
+	b=yxVh30UG1SiT6SKW27gYdeoC5fomIdyfzRxlYgbqkpjqFz3nxOErzhULXMYsSmWWwX83
+	 VicOODUnzhtxVhTT/hTl79Pm9kPmqfrFcxuPkbKsDIiAlrQV+OCeYXNxTvak1T6avTPdq
+	 LK4xMh1ei79Tyk/MBjkVgWEPKiPXGqBm0q2TDCwWFeKF9091XCTGRho7IdK4jWtAqIigI
+	 01sDCbib/EIy7V3f1n8dG/fwXOpzr1TQXwW6gJl4fiz6JASEmSdTTEtADNIKQhqu+ldzC
+	 B4G4wZgOthMAcj6SxdIOwYMrsIZNPJWPHFwmwOusSPZP1fyYRWFU7/rCbDHVsxEUIxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112493;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=f3UW3roz/UN1BoaFzIadrst/nWNAJQHHKqSHRxbKmG4=;
-	b=oc6y6zE3Tk3chsfu83dkA5rdEhREnH+W0e9UmbKtIX3cjE8nLqFk0aqVWUf12dWIiKdi
-	 U2hqpZwJWp46alGY8DwxI47GVb1dLbEMm6etaGJlLkEEpG6ZjIfMeu4W8Mz6A0E9QK1J+
-	 xZbN0mUDbSqtIMUZKEmlp9HqduplujtPAIRNz3pXFn2FkAVo4fKV2muHHmSbp7S5YxtYR
-	 4fyRdi9bo8Wd+0Adjts5Ouib8XJIc/PDF15XUNMaO73tzb916uWP4KEBINX3Y4pDZVWWn
-	 N8Mu3onDcd9FWHQ7N0Q4bIplnROZDZXhelGJvS8DCKute6zWVR7NLLguXLVXkjFIYqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112530;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=osqPvG9nivWGhkTdgXGUxsRKklhTFBLpec6xIp3yVsUmNSrNWHD2e2LvZZ+zEK0ftGt0
+	 7hM84BI0Q2rxiXeJgHPOAjS5xKCqqXt5JnFS44e7Z6NILTJvAQXjFSltobofGaVJ5B8XR
+	 s7oMIkdIeYS8VY+LX4h6pxWV6OaGrNlc+m0tSKQYAFokmeQxEj7PcXqgCwMlD/danHahB
+	 LqGhLPoiNSg36aCOUKLuzKLiQjwLOyDbwcBmafFg7bIWQKP7pYggxSzrkabx+vgAlBWuT
+	 tClUkyJbSeBZIenUvloMLjwAzZwllq8ezEIRGpeQBEQdunWVksgDwvo0duhAmZXDm4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3OUTfI4v;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FF4606A320;
-	Tue,  1 Dec 2026 08:08:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49FF4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 45ECB68BFE; Tue,  1 Dec 2026 09:08:01 +0100 (CET)
-Date: Tue, 1 Dec 2026 09:08:00 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Fengnan Chang <changfengnan@bytedance.com>
-Cc: Christian Brauner <brauner@kernel.org>, Ming Lei <ming.lei@redhat.com>,
-	Christoph Hellwig <hch@lst.de>,
-	"Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org
-Subject: Re: [PATCH] iomap: disable I/O polling when direct I/O must wait
-Message-ID: <20261201080800.GA26780@lst.de>
-References: <20261201034922.203226-1-changfengnan@bytedance.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B3C606A6AA;
+	Tue,  1 Dec 2026 08:08:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B3C606A6AA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3OUTfI4v
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=3OUTfI4v2SD9Polkqo8aTWtYig
+	adxkB2nsnzk1JJnSbX62kTzMbcpsg+XhTOWb8Q6WAAZaccF15B+aegbjE9c0d7gIjl6afJtOXerOd
+	mHRLCxTXowkF+3YZd6iXHaFGgncSvz9kJOITG5MpxyqAwDivaHKKJGWkZ5Lcbko3+e6nprrV17bll
+	N2U1cVS4T4bOQ3F5E3HureVkrpbQfbkuZSnKxIHzDfqfE8y4Te/RVousa0LOkyzaWp1z3ROq+rWoT
+	d++h3XWYyLwH8HsO2Clr8tBahfvQmFaoCXLdZpeX3PlQUe/jzre+hYFrao1yWSOywuTjMep34oH6S
+	O43yqXWA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYIuo-00000006y8p-0tDE;
+	Tue, 01 Dec 2026 08:08:42 +0000
+Date: Tue, 1 Dec 2026 00:08:42 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: jianyungao89@gmail.com
+Cc: hch@infradead.org, linux-xfs@vger.kernel.org, cem@kernel.org,
+	djwong@kernel.org, sandeen@redhat.com, bfoster@redhat.com,
+	ast@kernel.org, ishiyama@hpc.is.uec.ac.jp,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] xfs: remove redundant ASSERT in __xfs_bunmapi
+Message-ID: <aw6AivLt2h2bmnjz@infradead.org>
+References: <20261201015907.9782-1-jianyungao89@gmail.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -51,40 +67,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201034922.203226-1-changfengnan@bytedance.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
-
-On Tue, Dec 01, 2026 at 03:49:22AM +0000, Fengnan Chang wrote:
-> With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
-> asynchronous kiocb in the submission path. That wait does not poll, and
-> the caller, such as io_uring, cannot poll before __iomap_dio_rw()
-> returns.
-> 
-> Such writes usually do not poll, because a mapping that needs
-> completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
-> that mapping is reached, and a bio for an earlier mapping may already
-> have been submitted as polled.
-> 
-> For example, an ext4 unaligned write that covers a written block
-> followed by an unwritten block needs sub-block zeroing, so ext4 passes
-> IOMAP_DIO_FORCE_WAIT. The bio for the written block is submitted as
-> polled, and the task then waits for it without polling. On a poll
-> queue the write stalls until the request times out; NVMe then reaps
-> the completion from its timeout handler, after 30 seconds by default.
-> 
-> Like synchronous kiocbs, do not poll the bios if the caller will wait
-> for them: clear IOCB_HIPRI before submitting any bio.
-> 
-> Reproduced with an io_uring IOPOLL write of 4 KiB at offset 2 KiB to
-> such an ext4 file on a null_blk device with poll queues: the write
-> failed with -ETIMEDOUT after the request timeout. With this change it
-> completes and reads back correctly.
+In-Reply-To: <20261201015907.9782-1-jianyungao89@gmail.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
 Looks good:
 
 Reviewed-by: Christoph Hellwig <hch@lst.de>
-
-I've seen you've also posted various other polling fixes.  Any chance
-you could try to wire up your tests in blktests or xfstests so that we
-get test coverage for these cases?
 
