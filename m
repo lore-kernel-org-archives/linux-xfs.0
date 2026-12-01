@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130281;
-	b=wKfmL0ZcqShgxAZG70nLjNd/HluO2P6K/I5UsqCvBIWqCyZ4Paw89VAL4AJH8uV91hWK
-	 x3pn6dM+5u+OJnIBLZUL47C2Rd7OGMT5owg36TqCzSazTepxSLSz1pQ2/ImBYwes9b231
-	 EY603T/FJCTpUwwIM0LpZoQ5FRz5SK2MVFPxwVgSuFV5AqG9H4F3hNeyBJRBxMTMRMYI/
-	 hM9xOnRg5lk+/EPE8AnhcCObl7g3GvAJuDu3vw0O64y7j9EaaGSnrdwvpawyfruV2qW7i
-	 NU5G6ui3u0AHXP+I9gyuuJt3nfD/NTTycobJNh7VD5s6Gt+WVLea12g9c4CjeI25TuQ==
+	t=1796131526;
+	b=OimbXPhVrIb7Frd0zPmX2cu/2uJ3ODOJPmrbjxY8Wv1/hW2usvkV3F9OSieugW8wdc4H
+	 oq/fPfSulUk8AxXyLgxBrg7aHf0K4Yx9c/stXDwqUZ1T3M2yeY7qskn/dGFcNyEPOqyBw
+	 w3btCn8J0/A7ZXEeQSqsCFsrob4pu/X79B2/ooTZaKxVlp9qcNe5eKwqYlcGOv3lyKlMj
+	 a+ENxs5zVDC77GLxRsxFrLAa23yJseK+HA29qOv09MnJDruGcOYcSbDkBmEW1AaZXLYGv
+	 lYnTZ21Ux5zW+/LJw3Qym93cTg63nARPeE6lzUsKfK9nm6H15fJMDy8STdofZ8lZTWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131526;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=a8brNt6J592fQxJL66jhX/99kb7xszgRG7OdDtO6vvk=;
-	b=r8SKC9i6Ss+y1Or3r7ina03U9r4E7r4N//7aa9Sn5CYPOJw/x0gFCtQJ0SKPbNxcxuE1
-	 nELukI2KI2r+G9vJRzHvuQGPpTpwCkrForXcUAov94fXv7DZzrmriQ0jTTGc6SnwMHhx6
-	 f2f8VmC7sJVdbbYh6Ij4HXVFVKtMAgD1vsEPpLgrZvkilqJw/ZFuIv0aOPaXmCStduGvW
-	 P8gjO5tX9IuE/LYgWzs6T4ba2lKnR3jbC7hHxpMOn8VRR4wM3GWICJg0ZMGlGp5iJPtqx
-	 HkItyMdi3l0PxouYXM+l6lGNGe7hVhoGRB0avzVwN0nmzzFN0+Ws8YJAP4R7XzUMt0A==
+	bh=+bK4L7E/Ottirqz0h/1PWinpgx3D6vRR+arTzfJp1Gc=;
+	b=ZfQ4mD792VqH167bAxkQBehWz0JlAe7N29YtuGzC7+EbVMoQoWLBF//rA64O0cgEFuDz
+	 drgkZ6uPXuDGD4mzxAm7Fy4kaoxSTE1wbuHOyd36DZqqhnbbQlUm5Ej6vgy/rxp+FQFJL
+	 H7+EBBuqxmjaU4sPzagONbxAsUbPM3s2hAcXdI1eoyJsk4aqJZfHnInLfhTijLkpwJaqg
+	 9Mtl3WHJ9FWItdE9L4c3J1bFA3sv5KSjxbg6akAcK5ChqDBR852aPASbgQE7Zbtzag794
+	 PzFkH/oAIGC38o984QJZSQhsC2RyhaEzCWKsNZ00PiQT5JMjEbArABF28rRoZRAyHfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4m7ODKr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEJqUnV8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C761606A320;
-	Tue,  1 Dec 2026 13:04:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1221606A31A;
+	Tue,  1 Dec 2026 13:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y4m7ODKr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9CCD1F00919;
-	Tue,  1 Dec 2026 13:04:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEJqUnV8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 125711F00897;
+	Tue,  1 Dec 2026 13:25:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130281;
-	bh=a8brNt6J592fQxJL66jhX/99kb7xszgRG7OdDtO6vvk=;
+	s=k20260515; t=1796131525;
+	bh=+bK4L7E/Ottirqz0h/1PWinpgx3D6vRR+arTzfJp1Gc=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Y4m7ODKrmY1pY9l4qlpMy6jomi84jLtKrJGl5Vbjj2NJg5QY0amVWMDcU4lHSrcPs
-	 SV5QUdm/HL7p85Y0pjwilDe5thI7TNQL9GpnmOPGbpnYEZtTJaVjj73HXL4Ew4YGf6
-	 9WLdQKvoUKqEX4rirRsuhuvvo9hxZ3Biqgc7WxOFRuZa4//sgVeP1bKrWWntXLmGml
-	 5Nzod2sHGf6sLtQN7vPc3TTTcKGC+Zm8how8p8ifQX3ytp0mA1wqU1SYNkql07qJ8i
-	 NbWtoP7az7/ByXiuurD7gQ84Ah5W+qLcjUO/gcifPWm/z6Zj/5OJSGSj/iP54F4+Fi
-	 00O0C7pI5QruQ==
+	b=JEJqUnV8VpR6bWWL6OjSNu8kJ4JUpD6PeD2m/s7hJJu+Ey0LWE38WQnFNm8lwvctN
+	 ITnvGLyF76osP/e6IuN6ZFD/3VD3MYmQU2TnQ1D0fXySlXtKdL1tCHbxggmaBWVIAd
+	 1kTMOjaAlwjUeWv/PfAr7s9OvsUz48lITdDfOmlAAVYogG9cINXGN2l/BkU09yVObr
+	 pYo5e+kWHwoTEw8lXt5R5dl7AVQh+ADVKe0URRp1JCu8UQ+ruW5XZBaPdomM9ROCix
+	 7eoy52q5q5/V3mJFd3pcMvbArJxphpUbC/a0xJv1C/RCZC+nakJopwCMS8EcaJlcJu
+	 Ad+hv5FW5t71g==
 From: Christian Brauner <brauner@kernel.org>
-To: Jens Axboe <axboe@kernel.dk>, Hannes Reinecke <hare@suse.de>, 
- Pankaj Raghav <p.raghav@samsung.com>, 
- Johannes Thumshirn <johannes.thumshirn@wdc.com>, 
- Breno Leitao <leitao@debian.org>
-Cc: Luis Chamberlain <mcgrof@kernel.org>, 
- Christoph Hellwig <hch@infradead.org>, linux-xfs@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- kernel-team@meta.com
-In-Reply-To: <20261120-iomap-bdev-isize-v2-1-f25cc668fbc1@debian.org>
-References: <20261120-iomap-bdev-isize-v2-1-f25cc668fbc1@debian.org>
-Subject: Re: [PATCH v2] iomap: don't update i_size of block devices on
- buffered write
-Message-Id: <20261201-zugefallen-dreikampf-aphorismen-256d675170b7@brauner>
-Date: Tue, 01 Dec 2026 14:04:36 +0100
+To: Fengnan Chang <changfengnan@bytedance.com>
+Cc: Ming Lei <ming.lei@redhat.com>, Christoph Hellwig <hch@lst.de>, 
+ "Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org
+In-Reply-To: <20261201034922.203226-1-changfengnan@bytedance.com>
+References: <20261201034922.203226-1-changfengnan@bytedance.com>
+Subject: Re: [PATCH] iomap: disable I/O polling when direct I/O must wait
+Message-Id: <20261201-irrtum-gemobbt-entgleisen-1f3cb0ad4ff4@brauner>
+Date: Tue, 01 Dec 2026 14:25:22 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -68,18 +63,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-04696
 
-On Fri, 20 Nov 2026 12:24:39 -0800, Breno Leitao wrote:
-> We are seeing this warning on an arm64 linux-next host while the ublk
-> selftests run (stress_01 deletes the ublk disks under fio buffered
-> writes):
+On Tue, 01 Dec 2026 03:49:22 +0000, Fengnan Chang wrote:
+> With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
+> asynchronous kiocb in the submission path. That wait does not poll, and
+> the caller, such as io_uring, cannot poll before __iomap_dio_rw()
+> returns.
 > 
->   WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x37c/0x490, CPU#40: iou-wrk-3496756/3497370
->   Call trace:
->    pagecache_isize_extended+0x37c/0x490 (P)
->    iomap_file_buffered_write+0x38c/0x5d0
->    blkdev_buffered_write+0xcc/0x138
->    blkdev_write_iter+0x32c/0x4e0
->    io_write+0x77c/0xff8
+> Such writes usually do not poll, because a mapping that needs
+> completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
+> that mapping is reached, and a bio for an earlier mapping may already
+> have been submitted as polled.
 > 
 > [...]
 
@@ -98,6 +91,6 @@ trailer updates or similar. If in doubt, please check the listed branch.
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
 branch: vfs.fixes
 
-[1/1] iomap: don't update i_size of block devices on buffered write
-      https://git.kernel.org/vfs/vfs/c/dfd4ce60416c
+[1/1] iomap: disable I/O polling when direct I/O must wait
+      https://git.kernel.org/vfs/vfs/c/a302736c8c0a
 
