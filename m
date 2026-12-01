@@ -1,63 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113886;
-	b=gYWYi6JT+SzMVUpooLY0SzgNYJRwmAENpJ730LW1+JK/VdCMrHwJw/2YBgCzIy17FTXT
-	 plFTpYbN45BPxV2IszwK3DUG2Ifo52TM4eqz/QguIX+HPinA5SS3xpR3NP8RwIS45K8/f
-	 mGtHr5xjhJTkyc/v/IxeBwgThv/LQDvcpMqmtavHUOJiZaGX/nWXRVVGJvRWJIYuDt7c3
-	 NHxpdr2CvuSxwXYP0nd+cTYFUIOJCy/QqXQe0zTrRT2qpTqUSBStY9r/wpM5b51XR+Qvp
-	 PXRynr+ptefRCQn/OfHPlDuVhF21gDRt+TSHatex0Uv6XAgTQcMU5FohPlRNcgC6WyA==
+	t=1796114923;
+	b=oLZjTlqbrQp1Xxu5z+4/LDzGdy1uFWYiPf2RvYvzeB47O7cCag5drhqkdi3g4pqg5f90
+	 gqE5E0npMPFqEYyHYGucP27KKNbNegOwq7qfJNV1Mt8sThnF0j1bPxgrKXPevJyp1CnI2
+	 6wXcR2pGogOKmCnQEvbLY0fkYVrIKpHO5kCtvcEz5xXyTH0eHxIg8RbWgNtzDFfw5/aLj
+	 kbGBSilnd8/QoxOmCZ4L7ASLH1/D9/M4ofUGwXvd6gxqYKjkLwverxTBDqqiPbWBwkQox
+	 AUJAuflEC7LEcxDXFS3B3XK5vVdIQRgvhfecxvNXJne88DzdCVmgSqdWKIR12fnzM/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113886;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-SRS-Rewrite;
-	bh=qMXnv1iG2T8bq0R2P1FDWoWhUdmehDKkrfBzNY10exE=;
-	b=OTTdxSYLeJO7h/8Ya24D3jYSRGtp+uwNzueZv5B2zjPPIfOjX+4MFOpgi3aaFiYELcxV
-	 b/wjyeqOQa8Ln1+qyAFhpk1wrHEdD5uMnct3FrFPt3/Qp4rz1WwRls1h5QomgxzBcJvai
-	 HZ/POvGpOCmU7AmvwpSzEfHDQFfMMan6zhCZq9Eb2zrpGKgK1GmA/bwY04SjieDMfoBUj
-	 9OOP3QnMn2ivW90ZzVwfpy+oYHntvhq33XK8gPknZAJbmCuhH0eWcmUgOKTb4FnmBbxa1
-	 A8w6HtLP+6JAL4bdNwXS64X/z4l2Y/gkwdQYOYlY8mSbS2StPLhPlMBTGpl8eAbqZ5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BTP9QBZ2fh+8BoARD9rzdXWGKe2kI739N9ER6+oAs18=;
+	b=1E2Y0xw9oDzgZFrPp6f3RPszjBBU2VzQN/l8Z+dNXREPPCo7zoT0L/itY+tBf1N5bC4y
+	 nqTLedvouAft4oL32VE3SzXmDVkFiIYBobW6S9xQnr4Hh+xSFW3i7X8/FIlzND8Y9QBfY
+	 W+Src3MPHiah94mTBY1KxCFQOdkZRygwbXsOR3Pi5SwC7MQgSr/k09mBz8bd9i1lJtoEU
+	 T/JbOMKMV+92+lxBlQQqgd5UhLPKmSE078DvCRy5oW2pTA432hE0rbCL8EwH6J8YduD8p
+	 DrLLegqscCk5/1AhA8+WjR4jd009TwqrtgEI70jzvQ7SVJLKWRNdTmKnHCay/WSWnlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cxa1PzVm;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrMIfGBF;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37398606A31A;
-	Tue,  1 Dec 2026 08:31:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37398606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5BD606A320
+	for <linux-xfs@vger.kernel.org>; Tue,  1 Dec 2026 08:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB5BD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cxa1PzVm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Transfer-Encoding
-	:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=qMXnv1iG2T8bq0R2P1FDWoWhUdmehDKkrfBzNY10exE=; b=cxa1PzVmIY+uAF69qhZxz8PzsL
-	5UFgT9AjWh8U0xmHe0yxIFGDu/bfDrsVcoPm3BIAHpw2AukiBY2tT2xdisZkNGiAXkbe9jKrEJe38
-	KPuRBj4I/sGvOfSyCp9IR7kQwbEkrHPZr2Xnrq/Ea5Y5YbO0k12majHDF7fmNbkEp+BBkvaUjwOUR
-	EUSx0a5L+NInPyAaT/nIyIXnQPULKuRZ0ZMuckrjjl9RVYMuj/5bO2XJ2hH/AFKjD6TL9phLdYE22
-	PFJgYrYij3yIKv2rM25oPztQxoWj0G1vuSCjsmCiwYRcpje9JPd5DTLDVTU+dmq2mS8eBGnoi95k5
-	6ZoKqPqw==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJGm-000000071Ry-0Mgz;
-	Tue, 01 Dec 2026 08:31:24 +0000
-Date: Tue, 1 Dec 2026 00:31:24 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: zhangshida2026@163.com
-Cc: Carlos Maiolino <cem@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Christoph Hellwig <hch@infradead.org>, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Shida Zhang <zhangshida@kylinos.cn>
-Subject: Re: [PATCH v3 2/2] xfs: optimize getfsmap by reusing and advancing
- the refcount cursor
-Message-ID: <aw6F3HAc8VNri_ZZ@infradead.org>
-References: <20261201074947.3338021-1-zhangshida2026@163.com>
- <20261201074947.3338021-3-zhangshida2026@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrMIfGBF
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso5951313b3a.1
+        for <linux-xfs@vger.kernel.org>; Tue, 01 Dec 2026 00:48:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796114922; x=1796719722; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BTP9QBZ2fh+8BoARD9rzdXWGKe2kI739N9ER6+oAs18=;
+        b=FrMIfGBFfyAoq9YmnnQaweiIehNISOUZlNJOFv5pI/7oMrOnL62992Hlpu4Baj98WK
+         oHUAUxH6R7WDGQQlRWH0/CWPwG+c4H1/se6vvZAa6pBnGeI13mhxHSF9V1nEm8AX/dFl
+         DFzIXgcUnDS+QSxwtWBKTQ1isN/PUmxsuXquoAygocwxQNmCTUacv9ILji7bZC84t16k
+         DHi56P0O366GoNHuvmw0TLG81FvnbfpDngfpyo9qYSS/3A+XoY9Ql+gk8X+ocBpEAklV
+         RJ8I/HE8TSevbgSzK0WY0ErrSFe12Pvm8OfB6J+M1jcf7YAwgJV8FgyXfOZ1oJqWMK0k
+         71eQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796114922; x=1796719722;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BTP9QBZ2fh+8BoARD9rzdXWGKe2kI739N9ER6+oAs18=;
+        b=XUhpLqBC4lXDiZHGHmEWeURtkbIplAXD0DmB5I24rMeS2xqvctvTF8TEfGpPuV9KYt
+         9cCrAouY0fjt/yMSp54NGz+kj24c8t9rjLw+gyeSdRQnCzmCai+NhR0L/t81u8AuBiSy
+         6mKGyQ2l/KLrxpWF8ceth0Je7oC5PbeFc/wTakMPBuwp4XO5W/BUffr593fDYfR9ANWb
+         DDSALCowIWe1jMsSMo109Bmj2Iv7L7X9nj7Pl+yLKaaioyAXxNqDw4suqU4veSriXb6q
+         vhz1FoRGVxXG9nB5SS9msZCOOZuTI+qY007au51eRGcGR2jKjQoyJnxq6dlYmkN3yFp6
+         Y9FA==
+X-Forwarded-Encrypted: i=1; AL+hErFXcbkmD3PdUkIW7oDf+UeoJWlrtf+nVjAJFITqZhR7Wr/mnoc2MGHVL8DJs60uJeeSkPn7ZjbBu4o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2Z/O7PW4Y/HpsScdWnUZyz5J93sa0hfoFSueqpOn/dqq/y07C
+	zDBH9KZ6k5UZSRl8/7Qg9S7s3ROuo38bdBxxpNo+BWR3Ka16Cj5CO3RY2U1kU7u7E6c=
+X-Gm-Gg: AZFdTZfVVI5ffGZfSx1upu/vjTE0U7QQMKKMMv/Z3dHcpcI9A+yrE7GDU58hz0QRn3L
+	iFzpwl/67yOpUWT6cDsgoJaP8kwwIbsxTQid1foBJWmk6Dxltiu+7z8SdPUqBu0HpnaSpP0Nz8Y
+	801rbVYeg277r90D1JUeR/j0vQuI4kDqBKTo0tmr1RugXx+b3UdXcKOAspIOYKk5TSrC+PxflL8
+	t0iIl5St75C+c/l13aRwiR+EZLVguHjqxkzxRy9CONjZOIwL3W2GtCwpPExIKMYmDAaErks6Le0
+	SX76PYrj4rmEQ2Ae0LA1jmzbQZuQn1JrI2PmrSyqtdEsi4/Ocgf744yek8t0KqKuNMMXP0NvQuA
+	KTpgEDtkxqL+WEHJlNqrkeNEwJ3kXl37oW94FjcmT7jn0AwE9txmTCUuuhry9gkuiuxsns+SBAA
+	f6SNOQkG1eY1borEGS0lA6zquuKuTz5YAlbrXGrlAUx2dWaCREzzNV9E9ax1uz1G3pFFiwRtKia
+	ZTr+9HCE9SyDBVw3GHMFhskb/pfsKcIp2OyHO8KICrXrqLR9p+dO4+CWQOG3x012x3X/pys9j7b
+	+jLDmKZZ7ymE4xdk55mNU+2CFDKNrV0yObSrOamII0capvIPOouEhxS5xACIIgmhkmgNIzzh3Ra
+	fJvbNx3gugFyGHZw=
+X-Received: by 2002:a05:6a21:4383:b0:3fe:feae:d0e5 with SMTP id adf61e73a8af0-400aeff58a8mr30231897637.51.1796114921820;
+        Tue, 01 Dec 2026 00:48:41 -0800 (PST)
+Received: from [10.255.0.229] (34.224.142.34.bc.googleusercontent.com. [34.142.224.34])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea748csm18967189a12.4.2026.12.01.00.48.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 00:48:41 -0800 (PST)
+Message-ID: <1c2ff9ad-243e-4ebc-8f3d-aa2d1f21f09d@gmail.com>
+Date: Tue, 1 Dec 2026 16:48:35 +0800
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -67,57 +91,55 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iomap: disable I/O polling when direct I/O must wait
+To: Christoph Hellwig <hch@lst.de>, Fengnan Chang <changfengnan@bytedance.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+ "Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
+ tom.leiming@gmail.com
+References: <20261201034922.203226-1-changfengnan@bytedance.com>
+ <20261201080800.GA26780@lst.de>
+From: Fengnan Chang <fengnanchang@gmail.com>
+In-Reply-To: <20261201080800.GA26780@lst.de>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201074947.3338021-3-zhangshida2026@163.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Tue, Dec 01, 2026 at 03:49:47PM +0800, zhangshida2026@163.com wrote:
+
+
+在 01/12/26 16:08, Christoph Hellwig 写道:
+> On Tue, Dec 01, 2026 at 03:49:22AM +0000, Fengnan Chang wrote:
+>> With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
+>> asynchronous kiocb in the submission path. That wait does not poll, and
+>> the caller, such as io_uring, cannot poll before __iomap_dio_rw()
+>> returns.
+>>
+>> Such writes usually do not poll, because a mapping that needs
+>> completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
+>> that mapping is reached, and a bio for an earlier mapping may already
+>> have been submitted as polled.
+>>
+>> For example, an ext4 unaligned write that covers a written block
+>> followed by an unwritten block needs sub-block zeroing, so ext4 passes
+>> IOMAP_DIO_FORCE_WAIT. The bio for the written block is submitted as
+>> polled, and the task then waits for it without polling. On a poll
+>> queue the write stalls until the request times out; NVMe then reaps
+>> the completion from its timeout handler, after 30 seconds by default.
+>>
+>> Like synchronous kiocbs, do not poll the bios if the caller will wait
+>> for them: clear IOCB_HIPRI before submitting any bio.
+>>
+>> Reproduced with an io_uring IOPOLL write of 4 KiB at offset 2 KiB to
+>> such an ext4 file on a null_blk device with poll queues: the write
+>> failed with -ETIMEDOUT after the request timeout. With this change it
+>> completes and reads back correctly.
 > 
-> +	bool			rc_done;	/* no more shared records to find */
+> Looks good:
+> 
+> Reviewed-by: Christoph Hellwig <hch@lst.de>
+> 
+> I've seen you've also posted various other polling fixes.  Any chance
+> you could try to wire up your tests in blktests or xfstests so that we
+> get test coverage for these cases?
 
-overly long line.  Just stip the "to find".
-
->  static void
->  xfs_getfsmap_del_cursors(
-> -	struct xfs_btree_cur	*bt_cur,
-> -	int			error)
-> +	struct xfs_getfsmap_info	*info,
-> +	struct xfs_btree_cur		*bt_cur,
-> +	int				error)
-
-As pointed out last time, please just put the final alignment in place
-in the previous patch instead of the churn here.
-
-> +	/* Advance to the first record that ends after agbno. */
-> +	while (rc->rc_startblock + rc->rc_blockcount <= agbno) {
-> +		error = xfs_btree_increment(info->refcount_cur, 0, &have);
-> +		if (error)
-> +			goto out_error;
-> +		if (!have) {
-> +			info->rc_done = true;
-> +			return 0;
-> +		}
-> +		error = xfs_refcount_get_rec(info->refcount_cur, &info->rc_cur, &i);
-
-Overly long line.
-
-> +		if (error)
-> +			goto out_error;
-> +		if (XFS_IS_CORRUPT(mp, i != 1)) {
-> +			xfs_btree_mark_sick(info->refcount_cur);
-> +			error = -EFSCORRUPTED;
-> +			goto out_error;
-> +		}
-> +	}
->  
-> -	*stat = flen > 0;
-> +	/* Shared iff this SHARED record overlaps the query range. */
-> +	if (rc->rc_domain == XFS_REFC_DOMAIN_SHARED &&
-> +	    rc->rc_startblock < agbno + XFS_BB_TO_FSBT(mp, frec->len_daddr))
-
-As point out by Sashiko last round, the iteration above should just
-break out once the record isn't in the shared domain, saving potentially
-pointless iteration‥
-
+Sure, I'll do it later.
