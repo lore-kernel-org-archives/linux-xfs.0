@@ -1,54 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201200;
-	b=Ui6HpIrQ9zFi8yhAIMOuqQAZWx9TC0Y4c696FgKSuJIGVo5H2sdH+xYyD+/kq38yc0Pk
-	 LrclzhoCIEU/ufEfPpReZsK95MKIwjb3e9fBcLrgqMO6HwUHhcj+7iXjAM1C81HzBgG96
-	 j2pSadI0Vfnz0Ya2TNdU45bgG/BbMNYo33B7O3pxCrtyLb6Vn+5jZwWzmLZu9x7gePdKQ
-	 KqKbJBTA4bI0v2rfcll+9EbaZ3F91+NzvWusl5msY41xOZFPPCyQL69+U8Wpsbtou3aZF
-	 TGQH/1RlH3YY4yU5hclReU8CF4cFRzo8d7nh7lwXxZV0N8wLY1VzVJQs3pkCis16eCw==
+	t=1796201399;
+	b=vXBnCNSFm5fmSM45+sRoc31UH4i4XEgkfOS34svvR2V/+WuDdPHErWgwXprBYNmYILkq
+	 voh9WWj4/ZZSyOehuOtrkbWZA6bFUzQGekdkR84lz/xkfi82VMNBOxpyLz7Nkh82Zqb7d
+	 MNwWh0PsDES6fsT4xKckoGCkVuS9SNVUYETzlIj7UH9b3QBVQz6wZvySBJVDrydq/OTV1
+	 xo3vjK6W6HLn7dSg8w/A/AdsKOaFhDOQjf1Nlx9Tjh2NiG4MfwMGOqdpH/j6uLLu0KGb/
+	 oQ5vCBO9sTbbUrLXi1vAeVG4sJ5REcglixd++o166hKDxGWOR7c7KZciVJMgqmo5SpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201200;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Jm/nR6fX6k62H5wMs229dUStsBgM7iv9so0dADM4niA=;
-	b=0Y0feV5n/O7Zpz3sy6b337V64Jo/S8OkBzuE9Or7GhpoQi62gR5OPyz4P1JDQ0DiIhud
-	 s4zF1zC+41uor52tivX1Sn3z1ooncsc0CmSXpadPcFCOQqxrbNkNqhro06d+RJ2Vly9Vr
-	 GSryZ++MzswuqSNBxzw8+Q6GdsHjPw2ij6a6e3KBpjlL6PrquclXQL0Xf0Q3rEf1MLflO
-	 CdbwB3AjY6ZJxtGPT+l/cUNZ9I1jSaQsau9/83HX3wfJ1lpZnO3N+haatSB7jHj3nU3ZV
-	 39vy66gluQIRdxEVLVJi1yi31wTsqfwtOrQvPGhI/+3UrgPSUGhXu2AMOs9S5hv4gmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201399;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=BpLWiXdOSkjVKRGmNYXm5we+2KCglmGRWP3Cc3nYEi4=;
+	b=IUE/evuomZ9CxvFeAjv1/BC+mfO0Gjbr+Qog2fvlhd+p+oo1xuvB8RBG0yAA8knrZ6Us
+	 8hNKIT4Q06AYbkqBBrwF81nLmtj34c5s7/uEWYRXADtE9avWblFjKLsRhBEJzZHl2bfls
+	 /aV8jA06QnEPpYQc6RL42WxQh8lHQhGwAetdz4INbUcaTyA2ukUmemsjQWlRwhFiNqfuT
+	 a2W6gtL2rc2RsoWFt8gQ/KBayKd3gn7g/unhKlOdqTqCGIyMOz9+mjAjAYvMppBbfytVY
+	 +HiRHGkcdLKTPaqwaScSRjOtMPlUbjD3W/e7CldgUsCtscVOtERvhYNZz4WUJWlNf3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+SkZw0V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjURNkRB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890DF606A686;
-	Wed,  2 Dec 2026 08:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FA0606A682;
+	Wed,  2 Dec 2026 08:49:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+SkZw0V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB9C41F00896;
-	Wed,  2 Dec 2026 08:46:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjURNkRB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478871F00893;
+	Wed,  2 Dec 2026 08:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201200;
-	bh=Jm/nR6fX6k62H5wMs229dUStsBgM7iv9so0dADM4niA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=h+SkZw0Vz571UhCYw2/R4pmjZLNwf/an59sHlnSR6bFWZqeRdze86cI7knTMiodiG
-	 xn7gCYXb0pRu5YJrwyQ3NgF6d2xzr4bVWGUDF6++FuL34VhJzbXCHPdzTf6A9VZj+a
-	 3GXiqltKZ5YAwEv4NRB+PZRfS2+SbX7+jOaewwKUKSoHhfByyYQDFVUPBJ3ljhSS66
-	 gDpfxcmFbBIa3ScGchWH2kHiYqsOK5HsEe2ZhBPtkMXprzEMPvMhrBALdCxyobq0jz
-	 ddizLTyR447JRf78gAj3X+6iut4nLDh/rn5ZMI4esokTTIoQmDHMCZoOOkoLju65dd
-	 gJITsH3S+G6Gg==
+	s=k20260515; t=1796201398;
+	bh=BpLWiXdOSkjVKRGmNYXm5we+2KCglmGRWP3Cc3nYEi4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UjURNkRBL3TmATX6HSEy2pg9OSXPPdUKtu7jRlPz6nZgO2z3MIcmRSzQUEqQ6/RNF
+	 BqDGJZCUt13NvOa6naTkkSnjiTYsMCcPx2qsz/ZStx5dlExvEPw5Bjz78wg1A8Ti9p
+	 wT4/Hq849WvzGPiNG3lnLft731dBv30Ev7IeRVXy3zyciznv2FTQiTqWTy6IxZOrRT
+	 iIlWrw1WK597P+VmhGnO3ZkDGVvo/EXvTDHBaJoK6+MzJbWny8wMYKMW27LaydSxYI
+	 gCR8rDaHeQ9FVH6fPnMkGe7a2pWnAIkgOiSTX+jygR9tCyyJTT0nFl8czVo+oA+kPq
+	 ySfKD3uISXt0Q==
+Date: Wed, 2 Dec 2026 09:49:50 +0100
 From: Christian Brauner <brauner@kernel.org>
-To: linux-fsdevel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
-Cc: linux-xfs@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
- "Darrick J . Wong" <djwong@kernel.org>
-In-Reply-To: <20261123091523.3976398-1-takano32@gmail.com>
-References: <20261123091523.3976398-1-takano32@gmail.com>
-Subject: Re: [PATCH] iomap: fix kernel-doc warnings in iomap.h
-Message-Id: <20261202-tonlage-unkosten-gechartert-d5f9565bdd03@brauner>
-Date: Wed, 02 Dec 2026 09:46:36 +0100
+To: Jan Kara <jack@suse.cz>
+Cc: linux-fsdevel@vger.kernel.org, 
+	Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, Mike Marshall <hubcap@omnibond.com>, 
+	Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, Dave Kleikamp <shaggy@kernel.org>, 
+	jfs-discussion@lists.sourceforge.net, Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
+	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+	linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev, 
+	linux-block@vger.kernel.org, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+	linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
+	Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org
+Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
+Message-ID: <20261202-hinab-zeitbegrenzung-magie-9f013deca023@brauner>
+References: <20261123085601.21199-1-jack@suse.cz>
+ <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -58,40 +64,12 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-04696
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
 
-On Mon, 23 Nov 2026 09:15:23 +0000, TAKANO Mitsuhiro wrote:
-> kernel-doc -Wall reports eight distinct warnings for include/linux/iomap.h,
-> each printed twice:
-> 
->   struct member 'fbatch' not described in 'iomap_iter'
->   struct member 'private' not described in 'iomap_iter'
->   No description found for return value of 'iomap_length_trim'
->   No description found for return value of 'iomap_length'
->   function parameter 'iter' not described in 'iomap_iter_advance_full'
->   No description found for return value of 'iomap_iter_advance_full'
->   No description found for return value of 'iomap_iter_srcmap'
->   No description found for return value of 'iomap_iter_next'
-> 
-> [...]
+On Tue, Dec 01, 2026 at 03:21:44PM +0100, Jan Kara wrote:
+> Can you please pick up this series? Only drop patch 13/13 because that does
+> more harm than good but otherwise this looks ready to go... Thanks!
 
-Applied to the vfs-7.5.iomap branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.iomap branch should appear in linux-next soon.
-
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.iomap
-
-[1/1] iomap: fix kernel-doc warnings in iomap.h
-      https://git.kernel.org/vfs/vfs/c/5604e5ff3e6c
-
+Done.
