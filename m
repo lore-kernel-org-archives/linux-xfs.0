@@ -1,45 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199619;
-	b=bQ/s12cP3NkoKyD+xbY2bJr/P2/1yZDZ2nlwp+dqYZOoGp19ScM34pc3MG+0tVLoewPl
-	 1CoVsA2aD0Mwj6cEgrVquo2niKcKmWmtxpJuzaw8ZXVJ8n0dHydRMDi+4szRe4SQuaLWi
-	 X18MBfN6H6/Kw+cpr2UtdOes7ZvbICmFW5btHgGyTO5ZIuouCM93/PJRuTVKg//aash/L
-	 ir3K5kAENxl7QqEEpD/oC+IoxWB5eZsoclm4eOJ37Xg8hLLfhA9ud8NyFWzIPEhv1T++H
-	 LCWwzuyUKxfFLvniQz9qYcdDiAFWA+af6R5DWzFCg2RPkrXo4H6b2SCFyGg0FARDU3w==
+	t=1796199674;
+	b=nZiCL2EhW2hYny4R7mTZOd8to3geazx5kcO20OTKD8+PjpjaRninsCuMbCaOYSGvTZ4T
+	 5PpFuUzG87hXsQiRxykyBqK3Iu0/gicOAWrAV0vIq7g7w6PUrzpk9lOFWjPU40cyEd+Mp
+	 p57bZLcEP8hKcsSwbMdbNPoevTV3haBwkVD6oDajo8baQCqKM79yQPdSb+CsDuFGBqm86
+	 NDuTHrUs+4Z5wjo94UkRB3BEvy5VQ3ztP5MzGWCmONVQrb/ZbiIMu0i0U+ZdKv6GjL8UT
+	 QyCDEvoKk6bcU0JwOzAdRgXmrW2FQ+TOyfOhY8gj0j3HHeUsCo035x/75U+ADO9MYcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199619;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=BVF2hUuNZ7XsnjUbGGJTIhqsLlyjqy2NPILoEpI0Ep4=;
-	b=MqVszYokq3D5B8w5FzmEn+VoIYrXnxOCa7UbjBjm3/hbCOz1zDkgNhcxliQggeG/dW0H
-	 THoMivAjZA8D6QjM7m5DRlDkTTiowmDS+zole9V2B0T6TYotSf8bmksXQCekMz3DXBMIp
-	 6JYAxMPxnygfIWuV6Wd8jgm3E0qB6Bpea60xkNUIgp4mY2lKB/4F4DtSAEY6Fw8EBfp3o
-	 Ruc9tGha266iuhJ/m00I69vTfcDkx1Fg/XUBPUXAX0HswkLWD03GYw+SZGb+gbqktj/fh
-	 O5W4j3xMLrsmj4xz14Ig4gvO9CUkK5dpWr7IpMmrAFuXCKKKwSwUpsQFrtnrcdY6z6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199674;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-SRS-Rewrite;
+	bh=GdSvRGeDEWj8Iwz+VmfKcc/s9ayWDTrsKOH9szeqPRE=;
+	b=DBKGOJdHBJyVHJrFiNzxQ4u9Vo0qyZZDUzRvlScAL/mUBtgKkm57594Zt6vhm2n0t9xX
+	 EfnAF0gOPfdfN6nBFfldRTpn0P2cE5QOxI6fax0YHU2UiE7z8V+P1TyOd9ahGWgWtowVx
+	 Lj9N6HnCNU4m2q+7FF+9HtS342FVE0NSuJRXZouplXtHPk5rERXmwvLkPNylSlKB4Otq2
+	 m3EAmpMkVlxQmTiBHwoDM93QEt2eRDK0rVrD+dOWrwtlnR4wOecswDC7VNIeLGKxT+6vR
+	 g6Br78Otk3cH9aoAL3/AlxcwXmcNtbQL9kRsdOOG3F96m/EG89o6nbFaSyjybc2L+0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=lst.de;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MA0rGuw2;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78330606A322;
-	Wed,  2 Dec 2026 08:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78330606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id B5BEB68BFE; Wed,  2 Dec 2026 09:20:08 +0100 (CET)
-Date: Wed, 2 Dec 2026 09:20:08 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2DC6606A31A;
+	Wed,  2 Dec 2026 08:21:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2DC6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MA0rGuw2
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+	Content-ID:Content-Description:In-Reply-To:References;
+	bh=GdSvRGeDEWj8Iwz+VmfKcc/s9ayWDTrsKOH9szeqPRE=; b=MA0rGuw2UBxrJL/lo9Sco+pHjB
+	la7ueufHJt82k8M3Qs7SxCpf1P3qYOY/zwb6gGljSkPoQbBgrUv3MGZNCmHj+0oStyStoxl0MHC3S
+	g3EPzyIDXKtxdmdpVW4ERjQ9PnC2zQ1sobZJVJxbau5RNahy1JBX+hTbJSkCe3rIisl5sUonwqHeC
+	0zcWb+/YtS4kISk7CsnDCOUkHhKXK7sWfcLqogevaupxoEEIZiOsixM6mqxZvOE+JM4jL9C5RrIA+
+	WCP19j+JhP6XyBu6SdAARutHC1NkOulDOSByIitrKs7XuKXjaAqyBeSqxr9qNwoeursTMStmvc7cT
+	jsAH9Niw==;
+Received: from 2a02-8389-2301-9f00-1d8d-b225-bb4b-bd8f.cable.dynamic.v6.surfer.at ([2a02:8389:2301:9f00:1d8d:b225:bb4b:bd8f] helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYfaL-0000000Adnk-0Aw1;
+	Wed, 02 Dec 2026 08:21:05 +0000
 From: Christoph Hellwig <hch@lst.de>
-To: Fengnan <changfengnan@bytedance.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	"Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
-	tom.leiming@gmail.com, John Garry <john.garry@linux.dev>
-Subject: Re: [PATCH] iomap: disable I/O polling when direct I/O must wait
-Message-ID: <20261202082008.GA5166@lst.de>
-References: <20261201034922.203226-1-changfengnan@bytedance.com> <20261201-dagegen-dorthin-feinschliff-8edb53131611@brauner> <0afaa2fd-95d8-4b83-b863-bce2cc267ac4@bytedance.com> <84dd8106-5b90-4245-a44c-59375382e54f@bytedance.com>
+To: brauner@kernel.org
+Cc: linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	changfengnan@bytedance.com
+Subject: [PATCH] iomap: don't call sb_init_dio_done_wq from the simple dio read path
+Date: Wed,  2 Dec 2026 09:20:58 +0100
+Message-ID: <20261202082058.1799710-1-hch@lst.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -49,120 +65,36 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <84dd8106-5b90-4245-a44c-59375382e54f@bytedance.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Wed, Dec 02, 2026 at 03:53:14PM +0800, Fengnan wrote:
-> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -68,8 +68,14 @@ static void iomap_dio_submit_bio(const struct iomap_iter *iter,
->  
->  	atomic_inc(&dio->ref);
->  
-> -	/* Sync dio can't be polled reliably */
-> -	if ((iocb->ki_flags & IOCB_HIPRI) && !is_sync_kiocb(iocb)) {
-> +	/*
-> +	 * Only poll a bio that starts at the beginning of the request and
-> +	 * carries all of it, and only if the dio does not wait for completion.
-> +	 * Once that bio is submitted the iteration is done, so a short I/O
-> +	 * can't make __iomap_dio_rw() wait for it later.
-> +	 */
-> +	if ((iocb->ki_flags & IOCB_HIPRI) && !dio->wait_for_completion &&
-> +	    pos == iocb->ki_pos && bio->bi_iter.bi_size == iter->len) {
+Since commit bcb0d867a601 ("iomap: use bio_complete_in_task for
+buffered simple dio read failures"), the simple read path doesn't
+ever use the per-sb dio aio workqueue, so don't initialize it.
 
-iomap_dio_bio_iter_one already has some of this just before the call
-to iomap_dio_submit_bio, and iomap_dio_bio_iter_one already has a
-slightly different check for a bio that covers the whole range for
-atomics a little bit above, which seems to miss pos check.
-
-Maybe consolidate the entire logic there, something like this (untested):
+Signed-off-by: Christoph Hellwig <hch@lst.de>
+---
+ fs/iomap/direct-io.c | 7 -------
+ 1 file changed, 7 deletions(-)
 
 diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index d7105b5dba7d..750c2a445282 100644
+index f00b0841fdd0..0d6ce1a30b2c 100644
 --- a/fs/iomap/direct-io.c
 +++ b/fs/iomap/direct-io.c
-@@ -64,16 +64,8 @@ static struct bio *iomap_dio_alloc_bio(const struct iomap_iter *iter,
- static void iomap_dio_submit_bio(const struct iomap_iter *iter,
- 		struct iomap_dio *dio, struct bio *bio, loff_t pos)
- {
--	struct kiocb *iocb = dio->iocb;
--
- 	atomic_inc(&dio->ref);
- 
--	/* Sync dio can't be polled reliably */
--	if ((iocb->ki_flags & IOCB_HIPRI) && !is_sync_kiocb(iocb)) {
--		bio->bi_opf |= REQ_POLLED;
--		WRITE_ONCE(iocb->private, bio);
--	}
--
- 	if (dio->dops && dio->dops->submit_io) {
- 		dio->dops->submit_io(iter, bio, pos);
- 		return;
-@@ -342,6 +334,7 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
- 		struct iomap_dio *dio, loff_t pos, unsigned int alignment,
- 		blk_opf_t op)
- {
-+	struct kiocb *iocb = dio->iocb;
- 	unsigned int maxsize = iomap_max_bio_size(&iter->iomap);
- 	unsigned int nr_vecs;
- 	struct bio *bio;
-@@ -356,7 +349,7 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
- 	fscrypt_set_bio_crypt_ctx(bio, iter->inode, pos, GFP_KERNEL);
- 	bio->bi_iter.bi_sector = iomap_sector(&iter->iomap, pos);
- 	bio->bi_write_hint = iter->inode->i_write_hint;
--	bio->bi_ioprio = dio->iocb->ki_ioprio;
-+	bio->bi_ioprio = iocb->ki_ioprio;
- 	bio->bi_private = dio;
- 	bio->bi_end_io = iomap_dio_bio_end_io;
- 
-@@ -368,15 +361,26 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
- 				bdev_dma_alignment(bio->bi_bdev), alignment - 1);
- 	if (unlikely(ret))
- 		goto out_put_bio;
--	ret = bio->bi_iter.bi_size;
- 
--	/*
--	 * An atomic write bio must cover the complete length.  If it doesn't,
--	 * error out.
--	 */
--	if ((op & REQ_ATOMIC) && WARN_ON_ONCE(ret != iomap_length(iter))) {
--		ret = -EINVAL;
--		goto out_bio_release_pages;
-+	if (pos == iocb->ki_pos && bio->bi_iter.bi_size == iomap_length(iter)) {
-+		/*
-+		 * Only async bios can be polled, and polling is only supported
-+		 * for single bio per kiocb.
-+		 */
-+		if ((iocb->ki_flags & IOCB_HIPRI) &&
-+		    !dio->wait_for_completion) {
-+			bio->bi_opf |= REQ_POLLED;
-+			WRITE_ONCE(iocb->private, bio);
-+		}
-+	} else {
-+		/*
-+		 * An atomic write bio must cover the complete length.  If it
-+		 * doesn't, error out.
-+		 */
-+		if (WARN_ON_ONCE(op & REQ_ATOMIC)) {
-+			ret = -EINVAL;
-+			goto out_bio_release_pages;
-+		}
+@@ -1001,13 +1001,6 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
+ 		goto out_dio_end;
  	}
  
- 	if (dio->flags & IOMAP_DIO_WRITE)
-@@ -385,11 +389,7 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
- 		 !(dio->flags & IOMAP_DIO_BOUNCE))
- 		bio_set_pages_dirty(bio);
+-	if (unlikely(!iomi->inode->i_sb->s_dio_done_wq &&
+-			!is_sync_kiocb(iocb))) {
+-		ret = sb_init_dio_done_wq(iomi->inode->i_sb);
+-		if (ret < 0)
+-			goto out_dio_end;
+-	}
+-
+ 	trace_iomap_dio_rw_begin(iocb, iter, 0, 0);
  
--	/*
--	 * We can only poll for single bio I/Os.
--	 */
--	if (iov_iter_count(dio->submit.iter))
--		dio->iocb->ki_flags &= ~IOCB_HIPRI;
-+	ret = bio->bi_iter.bi_size;
- 	iomap_dio_submit_bio(iter, dio, bio, pos);
- 	return ret;
- 
+ 	bio = bio_alloc_bioset(iomi->iomap.bdev,
+-- 
+2.53.0
+
