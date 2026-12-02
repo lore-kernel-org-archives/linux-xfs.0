@@ -1,46 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174552;
-	b=0SqmJ5RoZUjv/uDh+8pbm/hHuPQo60O9RCoiSWGwUiCW8EW1EIMI4kvbCxbIvbxKd9XN
-	 7ozKRnMy5ozgiVV8uyjcv4cX4qdB58q8pi6k4rUEHNIbNeHVncFbDPdFSrDLhrU6StQst
-	 8+QIYSB1uSsahsbAnVn2UpvkHwOjRoC2k2GcwFujSlnCpYYnuwDgnRe4Q4vJgoxpvPaPM
-	 +5ft9lAeCcqE7ww86aDFEE2uweEO+Lvq6oFaCeUf0j3FOnQbDCNU+m2RvPlB1OayoRK4Y
-	 mUjh8z2VM+sv/H3zP5Wz2QQ10p452C2T/6O2BWEDc3j5Xt+Co37cFSPyYnaDgejAHZg==
+	t=1796174548;
+	b=WfNpYzfZ0ZTdopPRnMH2S9dYldWc0PiQc5ORE/iANAX6C6gAWx4yC+yaq659lZayRqmR
+	 0TpWlu/c72D5AqSzkHlJILe4ijNBKGuAzCC0kTDIFodz5r9HjZ6ueV1Ticx8o5gAHoAr+
+	 pMydhPYdegDGov6r6POixiJegX6HdHWqND8yZW3HdL6Y5hA3EXcPUTGZO5U8j1UMELdj/
+	 XHMsWKbZfhISepktb8jxdqXfVLISYxz4ZwY7jTBuSSQn4ZuvlC6FoDcqeTrSI8OTtZq+M
+	 aQj+gnRW8cffgjM8vsb8GxxWP7LNn0+qB4Zrx3UNn+kFlMJoWnltUpeBOqr4tLPPlAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174548;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=u10vcl+VlB6ZeShROkDDfig4cajrpqOC9SE1qRfjLx0=;
-	b=qRaqjTXRUarkLr05IrJTLUWWM+P91LHe7vLPlRSqp+wFANsLjrA4MuMzmwzyf4zC+Npf
-	 c111y+Z12UZmz3kJPI9KRi1isd+Y15O6ikdSN/qzmo3BJNdgWMhP73oWePHcln59SqFAv
-	 R0m44TaK3KbZEjnr0nWvU3m3w/LQXE46EAXZJHO/u518LdySJVM0M2Z1W7lkVtPSmwp8u
-	 yJAPnafQMAqAOu8paPpqITM11H/fpp87KyfVmipRYbrRKTATtjZtcc4BF2AVMqgU2rCah
-	 +Blcap0+Huye87/1vfylTnBKGZ1r+zYJ6YPt8zcspdG95hzhqAngnvgbzRtSVNJS8yQ==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=iOfyjN58TivdwHrOUG3tP/HVQMqkTSdOfUBI7QotXgk=;
+	b=ZFLoV/EIIVrhAcXGRRTHtTHKZjQBYdR9eUmI/zNRkoBhCPqY3a0pcvmO5/TAZ4C/t5V6
+	 6n8Dpr2Ji0IGPm7jtpN9DGGjppSbnFcLm8ws8ErEQpqGlR+oKjsqlzBENcI4b8A3cwN17
+	 oVTsQGDzar9PcCjQnrwc6a0Hwnbi5vjACfkzChHd0WBWTZVb4UE66CPjCH15gZKnG40lW
+	 wD1hau4gDxbUPmM+WPhgj9tOGfsRumjtlSK04S6DrDcuCygayZT6SjPU3s0dUidMRxE3R
+	 VLUeLIQmCvgxv//cFbBRSM78OQunihOwhsrI1q6BEyyCInvv2pZTI1uez/gsI+iXi0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cNdKe1xB;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q31xQS3R;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B9D606A339;
-	Wed,  2 Dec 2026 01:22:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B9D606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB787606A322;
+	Wed,  2 Dec 2026 01:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB787606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cNdKe1xB
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q31xQS3R
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=u1
-	0vcl+VlB6ZeShROkDDfig4cajrpqOC9SE1qRfjLx0=; b=cNdKe1xBXtafz+oX4J
-	08cCRtkXYAHAYAHo82DUZq427Lg1x0tzEqKLzz2zjmjBVZjnfFpH6l2QETrdKuHj
-	vG8lYmkUB3UQCWWjeswwlruI1ia8D3Jg/Kni7lCwcxgfkUBhemgXQvzRrbByiiMJ
-	GxjUPds8Z4iSBcEm0cZrgTR6c=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=iO
+	fyjN58TivdwHrOUG3tP/HVQMqkTSdOfUBI7QotXgk=; b=Q31xQS3RbiGu69oidh
+	B3Tw2DQa45sdY3W+YtwHMCHzG7x0P2GPmHycrYQTQwfne6skSSQ5G9A++a+jGBty
+	iRV65lKfmONpxyJonTTtU1uGXH+nDZCZHrSRE/IpHS4KttSXp/QJWQlugpYme+Ct
+	8mX8lbpgGpWMwD8sd3WidVNhY=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD376Owcg9rCSiYJQ--.18561S2;
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD376Owcg9rCSiYJQ--.18561S3;
 	Wed, 02 Dec 2026 09:21:54 +0800 (CST)
 From: zhangshida2026@163.com
 To: Carlos Maiolino <cem@kernel.org>
@@ -50,10 +51,12 @@ Cc: "Darrick J . Wong" <djwong@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	zhangshida2026@163.com,
 	Shida Zhang <zhangshida@kylinos.cn>
-Subject: [PATCH v4 0/2] xfs: optimize getfsmap by reusing and advancing the refcount cursor
-Date: Wed,  2 Dec 2026 09:21:50 +0800
-Message-Id: <20261202012152.3846288-1-zhangshida2026@163.com>
+Subject: [PATCH v4 1/2] xfs: factor out a xfs_getfsmap_del_cursors helper
+Date: Wed,  2 Dec 2026 09:21:51 +0800
+Message-Id: <20261202012152.3846288-2-zhangshida2026@163.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261202012152.3846288-1-zhangshida2026@163.com>
+References: <20261202012152.3846288-1-zhangshida2026@163.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -64,64 +67,89 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD376Owcg9rCSiYJQ--.18561S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZryDCF4DZw1DGF4DJFyfXrb_yoW8KryUpr
-	Z5Kr43Cw4Dt3WxZanakw12gF4Sq3y8Aa18Wr9xG3y7CFy7JryIvrn2gF15Za42kryxCr1F
-	qw4q9ayYkFWktFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zKjgshUUUUU=
-X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC6BJnc2sPcrKQKwAA3x
+X-CM-TRANSID:PygvCgD376Owcg9rCSiYJQ--.18561S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFykWFW7Gr47tFykXw1rtFb_yoW8tF1fpr
+	ZrJa4fKw4kKa1kWF18J34jqF4Svw4Fyw48Kr9xCa429w45Jr13J3sYqFyFkayqkr4rZrW5
+	Xr98AF18Gw1SkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEjXd7UUUUU=
+X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC6BJnc2sPcrKQPAAA3m
 
 From: Shida Zhang <zhangshida@kylinos.cn>
 
-GETFSMAP walks the rmap btree in increasing startblock order and asks
-the refcount btree whether each record's blocks are shared.  Every
-record pays a cursor alloc/free and a root-to-leaf btree search, even
-though the next query is almost always the next refcount record.
+The data and rt device getfsmap walkers open-code the same rmap btree
+cursor deletion at group boundaries and at the end of the walk.  Fold
+it into a helper in preparation for caching a refcount cursor across
+the walk.
 
-This series keeps one refcount cursor per group, positions it once, and
-advances it with xfs_btree_increment() as the rmap walk moves forward.
-Patch 1 factors out the cursor cleanup so patch 2 can add the cached
-refcount cursor without duplicating it.
+No functional change.
 
-Measured with a kernel-isolated FS_IOC_GETFSMAP loop over the whole data
-device (3000 reflinked 256KB files, mkfs -m rmapbt=1,reflink=1 -d
-agcount=4, Kunpeng 920 + NVMe), mean of three interleaved A/B runs:
-
-                      original    this series
-  walk time           3040 us     335 us   (9.1x)
-  xfs_btree_lookup    11.9%       ~0%      (% of cycles)
-
-The full fsmap output is byte-identical before and after (6421 records).
-
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Signed-off-by: Shida Zhang <zhangshida@kylinos.cn>
 ---
+ fs/xfs/xfs_fsmap.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-v4:
- - the advance loop breaks out at the first COW record instead of
-   iterating through the COW section (hch); output unchanged
- - del_cursors final alignment placed in the prep patch (no churn)
- - shortened the rc_done comment and wrapped a long line
-
-v3: https://lore.kernel.org/linux-xfs/20261201074947.3338021-1-zhangshida2026@163.com/
-v2: https://lore.kernel.org/linux-xfs/20261126013009.533557-1-zhangshida2026@163.com/
-v1: https://lore.kernel.org/linux-xfs/20261123075048.3658960-1-zhangshida@kylinos.cn/
-
-Testing (7.3.4, Kunpeng 920 + NVMe, mkfs -m rmapbt=1,reflink=1):
- - data fsmap byte-identical base vs series (6421 records)
- - with COW records present (reflink + COW writes), fsmap is
-   byte-identical base vs series (245 records)
- - realtime reflink (rtrefcountbt) path exercised: fsmap over a reflinked
-   realtime volume is byte-identical, 1000 shared records
- - full xfstests -g auto: 1166 tests run; the 29 failures are
-   pre-existing/environmental (none use fsmap) and match the
-   unpatched base kernel exactly
-
-Shida Zhang (2):
-  xfs: factor out a xfs_getfsmap_del_cursors helper
-  xfs: optimize getfsmap by reusing and advancing the refcount cursor
-
- fs/xfs/xfs_fsmap.c | 146 +++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 121 insertions(+), 25 deletions(-)
-
+diff --git a/fs/xfs/xfs_fsmap.c b/fs/xfs/xfs_fsmap.c
+index 041bb2105ec..6cef6f95026 100644
+--- a/fs/xfs/xfs_fsmap.c
++++ b/fs/xfs/xfs_fsmap.c
+@@ -202,6 +202,17 @@ xfs_getfsmap_dev_compare(
+ 	return d1->dev - d2->dev;
+ }
+ 
++/* Delete the btree cursors used by a getfsmap group walk. */
++static void
++xfs_getfsmap_del_cursors(
++	struct xfs_btree_cur		*bt_cur,
++	int				error)
++{
++	if (bt_cur)
++		xfs_btree_del_cursor(bt_cur, error < 0 ?
++				XFS_BTREE_ERROR : XFS_BTREE_NOERROR);
++}
++
+ /* Decide if this mapping is shared. */
+ STATIC int
+ xfs_getfsmap_is_shared(
+@@ -545,7 +556,7 @@ __xfs_getfsmap_datadev(
+ 		}
+ 
+ 		if (bt_cur) {
+-			xfs_btree_del_cursor(bt_cur, XFS_BTREE_NOERROR);
++			xfs_getfsmap_del_cursors(bt_cur, 0);
+ 			bt_cur = NULL;
+ 			xfs_trans_brelse(tp, info->agf_bp);
+ 			info->agf_bp = NULL;
+@@ -585,9 +596,7 @@ __xfs_getfsmap_datadev(
+ 		info->group = NULL;
+ 	}
+ 
+-	if (bt_cur)
+-		xfs_btree_del_cursor(bt_cur, error < 0 ? XFS_BTREE_ERROR :
+-							 XFS_BTREE_NOERROR);
++	xfs_getfsmap_del_cursors(bt_cur, error);
+ 	if (info->agf_bp) {
+ 		xfs_trans_brelse(tp, info->agf_bp);
+ 		info->agf_bp = NULL;
+@@ -989,7 +998,7 @@ xfs_getfsmap_rtdev_rmapbt(
+ 			xfs_rtgroup_unlock(to_rtg(bt_cur->bc_group),
+ 					XFS_RTGLOCK_RMAP |
+ 					XFS_RTGLOCK_REFCOUNT);
+-			xfs_btree_del_cursor(bt_cur, XFS_BTREE_NOERROR);
++			xfs_getfsmap_del_cursors(bt_cur, 0);
+ 			bt_cur = NULL;
+ 		}
+ 
+@@ -1027,8 +1036,7 @@ xfs_getfsmap_rtdev_rmapbt(
+ 	if (bt_cur) {
+ 		xfs_rtgroup_unlock(to_rtg(bt_cur->bc_group),
+ 				XFS_RTGLOCK_RMAP | XFS_RTGLOCK_REFCOUNT);
+-		xfs_btree_del_cursor(bt_cur, error < 0 ? XFS_BTREE_ERROR :
+-							 XFS_BTREE_NOERROR);
++		xfs_getfsmap_del_cursors(bt_cur, error);
+ 	}
+ 
+ 	/* loop termination case */
 -- 
 2.34.1
 
