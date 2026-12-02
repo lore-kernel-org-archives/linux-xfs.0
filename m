@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196515;
-	b=nymvQ4DC/TylsDx5hu0rVt1TyYX84breAlvb0/jaI87U4/xKvUCX5074zcr/Wwx0AAS7
-	 EuEIi3kVB8Yfpq9sfjtMcXmItNaEp+iVSatq+wj2jgg69yMSiNAq6+WGkYBzwYeWAicMB
-	 vDR2Xbn3kOQxyVneL41dhcWIOmATEBbum0vaY7TZFRU3wOZmfrk1cF4i2zvL5jUtwWUrD
-	 Y2s0YUCOFPyGJF+eEInIq5i55PSoW+Jf5dhtcP2oNpqqoy9uYp8ngxZ4Xp2Dcto7zF5rq
-	 PbY+HYBmeEfWDBTJwmH58k2bT9m3JSGTkbQXR5g0FqO4KBn40yulmgiML/oQi65j7/w==
+	t=1796196533;
+	b=dweMRcDjy4l1b0cjzROFWiCI3ztQdnjQgzLnfqp6hP8883C1yNQioDEjQO4P+cgvuhfL
+	 m1zfm7sYHeRk9rgTh45DVaK5Um1UoUNuwYjnh4Cwfdw7wOd1rB5MC53wX1HJThzERcQJU
+	 spuIXvKL1XPpeaCDt1cnvg2NIBIh26SyeBpr2/51RoaTd8XKo6CXM5p4mvR20ZTmkVW92
+	 ok6NTBJ1gpXab70pEfEZOjmGpHEOYNFmrlAnxcKxMywIOyT5VxYkIib1dw5UpIU8zPJq6
+	 Xq6IaPv2ljoVrrPhdf0dkP5mQUQPTlg5B6JnHHPRZq4MmLtMuS0vDTWBy8MgxFVCysQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196533;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-SRS-Rewrite;
-	bh=8zGW2XXtUIJISqmJVIMgQRqq20/Vv188IBwIvenkAnw=;
-	b=l+eb8AUNt4ySAgDwxAFQJSVi9oGgDF0NNeSF7yx/2Z/DWO6YzaYYN6F5A756RJDgnJAA
-	 BFim3NkHzq/rK+dFM/zQ7LND6l+1tl37C3e/PVpJTCrhJ00TlvYDV45r1XpT+VWy2OUuC
-	 aBA8DFZsIAHxZsGO5gbhGR0BmeC1vz43iorRQ5D4AQ+zih60kZh+RtfO4v4BfDtbCsH4n
-	 Bq6H8zDYC09NdJBWD1X213LXAVxfPfm+5Gptocm8mxXyRbKs8VH5H1nVwQq7wZ0WdUyTg
-	 i5tpZsZZtnmN2l0C7c9Q+Flm6kKRtIkKPlNbIQHabSq3MA6HMfpyLqbzU41BMX6MWMQ==
+	bh=Hespp7aiFKDweebXAEMabtijhCwI7tf5NZ1fdJ+QsCc=;
+	b=JMxcClktECzWgtADCy/4D4jxNeppE+4gsJKVnkC7ME6X8xqO7ioiMlMahqUhh+dPeQ+5
+	 JV2nwxN403IF93oKpNCvYdNf+Lb3VmbdwyaPBOm6/Oqor4gD70VItaCZm7tvk5ghaZkux
+	 jr8N6BalmwAWyTlpdwL2t2zR+CSyY62sk/btzlMli/Wr02SNMgnkedQXJMo9HuCKCCAHn
+	 PIj4MgUVQ5SsIAPU4QeRyQI0FNX2cW/mXMrOcxS9J9+Cj1EqJukaApFiXxs0LjU1fM9kF
+	 tPSUW+osRKB7+cDhOxLibViP7GbYIp/9INlwyO0ZYJigm4Ufc8hwkMVeMpZ+fqPAD+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vRZmW0s8;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ox2wAhIt;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0F4606A31A;
-	Wed,  2 Dec 2026 07:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E0F4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A02A606A31A;
+	Wed,  2 Dec 2026 07:28:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A02A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vRZmW0s8
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ox2wAhIt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
 	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=8zGW2XXtUIJISqmJVIMgQRqq20/Vv188IBwIvenkAnw=; b=vRZmW0s8ZjAdWzTEKZBBadzHIe
-	nZJqigm70dduszuM1gS3H7hOorcnSaO+tT3H6QgbIKV6TJInVJSOqTH7YZZCaYXR6oFTQfGnyD5S1
-	ivjYXbnGdH3HNPoVLwgsVwFbgBalHI4SFoXZyB5sUWJQHWSj6ym87n2pgRcrV7ucTiuPUrGrpCPZP
-	m1y3mLT/SC21bs+WG6THdqgTpJyr9IK8w6LtDNRUMayECdsxc6DbhBaKL17omPDVl2rXAJe9xKTvp
-	vbz5SRqQS4C8E54BNR++gJb8K4sIexTHER05Zpq0rfr5CcO4cb+Q0pxc/uofNVHMVEXKMfW84eYsL
-	jLtdnrVQ==;
+	bh=Hespp7aiFKDweebXAEMabtijhCwI7tf5NZ1fdJ+QsCc=; b=Ox2wAhItjm8kDisJTJRcBInlSE
+	hCKUfwjMI+Mo5OnP3nQP+O9kNIG5BuQ1f8NazOew68Fx9BFAiqyJcyOzgcVgXsYpMpHoGz6aFYSdu
+	sEGXaScf01/++gp4k9i2ky1LNZ9XGemGj873xKLkGnZtg/H82eseHyK6yuaTw/LGggRpdKXM8lOmC
+	MdOPfF/3zd3MlWJtTRiO28aKKTCqSYigCp+yfpNyEh34yOTFymhjO77CcamZKj4o2Mgyx+GpSxg7p
+	wKtKGc+WwK7uH0ayqWUEVREQBZopqod2iPoR91nqDFQD45qhYJBY6P20Sz51s02VuK+VRefYfF7Rj
+	JFEG1HzQ==;
 Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYelW-0000000AVgC-0eZy;
-	Wed, 02 Dec 2026 07:28:34 +0000
-Date: Tue, 1 Dec 2026 23:28:34 -0800
+	id 1xYelm-0000000AVi1-2Vtj;
+	Wed, 02 Dec 2026 07:28:50 +0000
+Date: Tue, 1 Dec 2026 23:28:50 -0800
 From: Christoph Hellwig <hch@infradead.org>
-To: Zheng Shuhao <viennaoffh@gmail.com>
-Cc: hch@infradead.org, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org, cem@kernel.org, djwong@kernel.org,
-	kees@kernel.org,
-	syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] xfs: fix slab-use-after-free in xrep_newbt_free()
-Message-ID: <aw_Iouzu7DU0LAXj@infradead.org>
-References: <179594961807.35052.14164978078383342786@gmail.com>
- <aw6MR-oAfzOE5HTg@infradead.org>
- <179612565993.8180.4618957562824780414@gmail.com>
+To: Stian Halseth <stian@itx.no>
+Cc: Christoph Hellwig <hch@infradead.org>, Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org, "Darrick J . Wong" <djwong@kernel.org>,
+	sparclinux@vger.kernel.org, Jan Engelhardt <jengelh@inai.de>,
+	Dave Chinner <dgc@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH v3] xfs: fix unaligned access to rmapbt high keys in scrub
+Message-ID: <aw_Ist5fucVFQeje@infradead.org>
+References: <20261111103047.604541-1-stian@itx.no>
+ <avSHkadYwEjnKF87@infradead.org>
+ <637ac952837ebabd9fdd1c28bbff09cc5ebb83cb.camel@itx.no>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -70,20 +69,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179612565993.8180.4618957562824780414@gmail.com>
+In-Reply-To: <637ac952837ebabd9fdd1c28bbff09cc5ebb83cb.camel@itx.no>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Tue, Dec 01, 2026 at 07:47:39PM +0800, Zheng Shuhao wrote:
-> > So the condition here is not "is the file system shut down" but:
-> > did a defer_finish fail for this chain, and the logic needs to represent that.
+On Wed, Nov 11, 2026 at 08:01:42PM +0100, Stian Halseth wrote:
+> In fact struct xfs_rmap_key is already packed in xfs_format.h. The trap
+> comes from reading it through union xfs_btree_key. The union itself is
+> 8-byte aligned which is why gcc uses an 8-byte load for rm_offset.
 > 
-> I see... Would `if (!list_empty(&sc->tp->t_dfops))` be the right check
-> here? Or should I add an explicit flag? That would make the change more
-> involved. I'll take another look.
+> I guess we could mark the union __packed. The consequence of that
+> is that every key access through the union would be turned into byte
+> loads on strict-alignment arches. If you would like, I could test and
+> measure exactly what that means on sparc64.
 
-Using the control flow instead of global state is usually preferable.
-I.e. check which path can free the autoreap information and treat them
-differently using a goto or similar.  I think the only relevant call
-is xrep_newbt_free in the xrep_newbt_free loop, but I'm not an expert
-on this code, so please double check.
+Did you try this?
 
