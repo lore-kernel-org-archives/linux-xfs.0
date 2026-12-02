@@ -1,64 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230742;
-	b=d19IhlSrBPfpnQyBMDtJ25CLZCt0lPRhzx03hnpR1htrxBubL52ZSCOAqfk1kHS5XRDu
-	 f9lvCqb9TgjEaV5ZBWwobFkIanWELiE/w38cBEeDqKa7zdmjLjDE8thq/IflycVeE0h8L
-	 mTniLy4JMqQhXszIdF3MDwWYeE7VudvE9s5ox3dQePkRe+FDWaLk+jkCciQmRbIKl7xmY
-	 2GCjS/QwGAbe8tSxBq+2uvs2LMYq90D53+BezC+7lOzq3P0ZBms2lNNyd06GJafEMVTy7
-	 bsIRRoV4gKIhGLnMTP48pB8pSdk+K7vWSdGFDyf4EmmwA42qGcuKnSpFDzXlOGqbF8Q==
+	t=1796238144;
+	b=jtWe93aDNy4kyHmU8keysosgM9OyXIQpWceGT/NGClyhk/EeTR5F0+vsvK0Bm73OXfVF
+	 btXIaU+UNZJEymwR1rbAfTccFPfBCw7QBaFbZDjv/7ifJ+U0LTLMVpTSTkYoYoNotlMCU
+	 PBAUOzQ2aSBiPkohyldrBRAwbPMa+V6b6BK8BEwSxMPqim5hKemiToc0WdhhipR4MbBg7
+	 Rxb+SgZatp+e4fMuTfwjcWgHdJj11o3zPAGRG1xH1UBD9YOyutRhuIMPRpbWvE9GLr5F2
+	 xaCDzQOP0vIgLckrQRNltBY1cSMLdDfZCvZLrn6NJFpqyaqK4q9uFYejQAUy7b8uPPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230742;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HHWem00G8Gahpb1/Wmkqx8FmClIL7Qz2ORw6Q6L7T+s=;
-	b=lCAqUB8GxShHITEQAAyOalkoXeF/dEl2jygHBXZPBHewkD6ij3wOFcngvwu66z0Pb4+X
-	 qhX0g8z1sunSlxzRjFzfT3VD5puuKR3JiVhN37df3AFBuHP0i58CU/tFFl3ZOfScPZLDM
-	 0pYs2lunqNUqGoLFdBPVP6k0JEa1Fv/IhXmWfrml58Hsj/JbYE4HE68Xx+ut00127ayTV
-	 2DDxUIXVEofRddTC5iUQ72sB4WWkJS3fWruCyb30tEQcU+tsCY8sPoXzTYXhs6XwbS3xN
-	 IgTkjhlwFmNccTEfumbM95uEI4ZsZq5eM2lbkmm3kfvglNnvISv4n7rBC2STynmg6+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238144;
+	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5hsbOFsd4rZmNZPUd09tNu2I6Zl9BbEvxtIEVrLLnwM=;
+	b=pqT6DFdXhwayQmL1rkXlo4g8hCS2qBOuOTiYy2a6MbNt3pHECOjwpC1oICnMgn7Sqo5P
+	 oCC9G6dqykzEwz17703QUSmDAl2Hz2pn5LBnHetbdddG1QF6snL7udFHmpDkoVHDMZvjb
+	 XAEHO1sVwgEPee12yjKv32TadmFgeyRJbZCoOx1sw8hJrS02KgePnOoPxVxOvR/+X3Z2H
+	 qmKmzhHjSEkbMQOko/J4QDC+0Iczql7Fs1EnK5oZ4h4ygWKKTIgk4a8mZQCBVHoqCz9nX
+	 brRMwBswcapXuhwbb0E5YdZwUDhb2J02wB3gzpoECG3ObeSYQu99nizCeD3g2GIumUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaULFp0e;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=itx.no;
+	spf=pass smtp.mailfrom=itx.no;
+	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b="j/LZnuEG";
+	arc=none smtp.remote-ip=91.189.121.228
+Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932E5606A31A;
-	Wed,  2 Dec 2026 16:59:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4547606A32C;
+	Wed,  2 Dec 2026 19:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4547606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaULFp0e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6741F00893;
-	Wed,  2 Dec 2026 16:58:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230742;
-	bh=HHWem00G8Gahpb1/Wmkqx8FmClIL7Qz2ORw6Q6L7T+s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IaULFp0eaiNLYS2Onf1Y89K5diCPnlmVeY0Pr1uqSHug8/jDLuOKxIRU1D64DWtPp
-	 K63yY+O+UkByRjOdqFufxcEY1VoC1LrnVgSdpAmd3NfeLYa1ueVchqil8eMl6ZIUnP
-	 J8NGW+aJZERXq50Pic6MdX2CtvlDk+JTBveOon7JMS3SI8El/8zVjUX77n0T/HgXXp
-	 sU/+8DwFIKeZESu7xAfdFE8MV5ArcEm1ghF4vN/3cougrUVXnwyTlJDJqkQpY0mcaZ
-	 asIggrfHXRUy9hkxGaS+q8fqc/kUpn2KyUTFegMHpvAWWkAxMV6r2oqiVTsACimsQC
-	 lDCUUC/BXcZvw==
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
-	"linux-ext4" <linux-ext4@vger.kernel.org>,
-	"linux-btrfs" <linux-btrfs@vger.kernel.org>,
-	"linux-f2fs" <linux-f2fs-devel@lists.sourceforge.net>,
-	"Eric Biggers" <ebiggers@kernel.org>,
-	"Christoph Hellwig" <hch@lst.de>,
-	"Carlos Maiolino" <cem@kernel.org>,
-	"fsverity" <fsverity@lists.linux.dev>,
-	"linux-xfs" <linux-xfs@vger.kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	david@fromorbit.com,
-	"Darrick J. Wong" <djwong@kernel.org>
-Subject: [PATCH v20 22/23] xfs: introduce health state for corrupted fsverity metadata
-Date: Wed,  2 Dec 2026 17:56:52 +0100
-Message-ID: <20261202165653.767961-23-aalbersh@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261202165653.767961-1-aalbersh@kernel.org>
-References: <20261202165653.767961-1-aalbersh@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=j/LZnuEG
+From: Stian Halseth <stian@itx.no>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
+	t=1796238141;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=5hsbOFsd4rZmNZPUd09tNu2I6Zl9BbEvxtIEVrLLnwM=;
+	b=j/LZnuEGrdcIPpOtiHsG87CXB/4taGHLHpan7PoNUa1Tk8RHrzYk1iRA1pLzJKlgl6VpCu
+	M5WAiNXK9cWq+c3ZBOVTEnbM67WTToXhWfIWjUhIiN7LlxVEDDLNqHuxs+xYTdQzemb6my
+	o6lyp3/afIvriWArZ/C0UAZ/rya0s04=
+To: cem@kernel.org
+Cc: linux-xfs@vger.kernel.org,
+	djwong@kernel.org,
+	dgc@kernel.org,
+	sparclinux@vger.kernel.org,
+	Stian Halseth <stian@itx.no>,
+	Jan Engelhardt <jengelh@inai.de>,
+	Christoph Hellwig <hch@infradead.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v4] xfs: mark union xfs_btree_key 4-byte aligned
+Date: Wed,  2 Dec 2026 20:02:11 +0100
+Message-ID: <20261202190211.1241960-1-stian@itx.no>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -70,129 +65,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Report corrupted fsverity descriptor through health system.
+The high keys in a rmapbt node block are only 4-byte aligned, but
+union xfs_btree_key is 8-byte aligned because of its 64-bit fields.
 
-Reviewed-by: Darrick J. Wong <djwong@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+xchk_rmapbt_check_unwritten_in_keyflags() reads rm_offset through the
+union. The compiler may use an 8-byte load, and on sparc64 each high
+key takes an unaligned access trap:
+
+  Kernel unaligned access at TPC[105a54d8] xchk_rmapbt_check_unwritten_in_keyflags+0xb8/0x160 [xfs]
+
+Mark the union __packed __aligned(4). Every btree key in a block is at
+least 4-byte aligned. The compiler now reads the 64-bit fields with two
+4-byte loads. A plain __packed would force byte loads for every key.
+
+Fixes: 38384569a2a8 ("xfs: detect unwritten bit set in rmapbt node block keys")
+Reported-by: Jan Engelhardt <jengelh@inai.de>
+Closes: https://github.com/sparclinux/issues/issues/115
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Cc: stable@vger.kernel.org # v6.4+
+Signed-off-by: Stian Halseth <stian@itx.no>
 ---
- fs/xfs/libxfs/xfs_fs.h     |  1 +
- fs/xfs/libxfs/xfs_health.h |  4 +++-
- fs/xfs/xfs_fsverity.c      | 25 +++++++++++++++++++------
- fs/xfs/xfs_health.c        |  1 +
- 4 files changed, 24 insertions(+), 7 deletions(-)
+Tested on sparc64 (T4-1, 7.3.7) with a 3-level rmapbt on a loop image.
+200 rmapbt scrubs went from 23.7M alignment faults to none. Writing a
+file with 20000 extents took the same time as before. With a plain
+__packed it was 17% slower.
 
-diff --git a/fs/xfs/libxfs/xfs_fs.h b/fs/xfs/libxfs/xfs_fs.h
-index c80133784419..84d62b7506a9 100644
---- a/fs/xfs/libxfs/xfs_fs.h
-+++ b/fs/xfs/libxfs/xfs_fs.h
-@@ -422,6 +422,7 @@ struct xfs_bulkstat {
- #define XFS_BS_SICK_SYMLINK	(1 << 6)  /* symbolic link remote target */
- #define XFS_BS_SICK_PARENT	(1 << 7)  /* parent pointers */
- #define XFS_BS_SICK_DIRTREE	(1 << 8)  /* directory tree structure */
-+#define XFS_BS_SICK_FSVERITY	(1 << 9)  /* fsverity metadata */
+When this reaches xfsprogs through the libxfs sync, it will need an
+__aligned() define, for example next to __packed in include/xfs.h.
+
+v4: mark the union instead of changing scrub (Christoph).
+v3: https://lore.kernel.org/all/20261111103047.604541-1-stian@itx.no/
+v2: https://lore.kernel.org/all/20261110223927.558557-1-stian@itx.no/
+v1: https://lore.kernel.org/all/20261109134853.1659991-1-stian@itx.no/
+
+ fs/xfs/libxfs/xfs_btree.h | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/fs/xfs/libxfs/xfs_btree.h b/fs/xfs/libxfs/xfs_btree.h
+index c4337ab24..1fe1137a9 100644
+--- a/fs/xfs/libxfs/xfs_btree.h
++++ b/fs/xfs/libxfs/xfs_btree.h
+@@ -28,6 +28,11 @@ union xfs_btree_ptr {
+  * The in-core btree key.  Overlapping btrees actually store two keys
+  * per pointer, so we reserve enough memory to hold both.  The __*bigkey
+  * items should never be accessed directly.
++ *
++ * Keys in a btree block may be only 4-byte aligned.  Without the
++ * attributes, the 64-bit fields make the union 8-byte aligned.  The
++ * compiler may then use 8-byte loads, which trap on strict-alignment
++ * architectures.  __aligned(4) needs __packed to lower the alignment.
+  */
+ union xfs_btree_key {
+ 	struct xfs_bmbt_key		bmbt;
+@@ -37,7 +42,7 @@ union xfs_btree_key {
+ 	struct xfs_rmap_key		rmap;
+ 	struct xfs_rmap_key		__rmap_bigkey[2];
+ 	struct xfs_refcount_key		refc;
+-};
++} __packed __aligned(4);
  
- /*
-  * Project quota id helpers (previously projid was 16bit only
-diff --git a/fs/xfs/libxfs/xfs_health.h b/fs/xfs/libxfs/xfs_health.h
-index 1d45cf5789e8..932b447190da 100644
---- a/fs/xfs/libxfs/xfs_health.h
-+++ b/fs/xfs/libxfs/xfs_health.h
-@@ -104,6 +104,7 @@ struct xfs_rtgroup;
- /* Don't propagate sick status to ag health summary during inactivation */
- #define XFS_SICK_INO_FORGET	(1 << 12)
- #define XFS_SICK_INO_DIRTREE	(1 << 13)  /* directory tree structure */
-+#define XFS_SICK_INO_FSVERITY	(1 << 14)  /* fsverity metadata */
- 
- /* Primary evidence of health problems in a given group. */
- #define XFS_SICK_FS_PRIMARY	(XFS_SICK_FS_COUNTERS | \
-@@ -140,7 +141,8 @@ struct xfs_rtgroup;
- 				 XFS_SICK_INO_XATTR | \
- 				 XFS_SICK_INO_SYMLINK | \
- 				 XFS_SICK_INO_PARENT | \
--				 XFS_SICK_INO_DIRTREE)
-+				 XFS_SICK_INO_DIRTREE | \
-+				 XFS_SICK_INO_FSVERITY)
- 
- #define XFS_SICK_INO_ZAPPED	(XFS_SICK_INO_BMBTD_ZAPPED | \
- 				 XFS_SICK_INO_BMBTA_ZAPPED | \
-diff --git a/fs/xfs/xfs_fsverity.c b/fs/xfs/xfs_fsverity.c
-index 1c1cc5a6462b..cc1c42df7ba3 100644
---- a/fs/xfs/xfs_fsverity.c
-+++ b/fs/xfs/xfs_fsverity.c
-@@ -98,8 +98,10 @@ xfs_fsverity_get_descriptor(
- 	if (error)
- 		return error;
- 
--	if (is_empty)
-+	if (is_empty) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ENODATA;
-+	}
- 
- 	/*
- 	 * Make sure we can open large file on a 32-bit kernel
-@@ -110,8 +112,10 @@ xfs_fsverity_get_descriptor(
- 
- 	last_block_offset =
- 		XFS_FSB_TO_B(mp, rec.br_startoff + rec.br_blockcount);
--	if (last_block_offset <= xfs_fsverity_metadata_offset(ip))
-+	if (last_block_offset <= xfs_fsverity_metadata_offset(ip)) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ENODATA;
-+	}
- 
- 	desc_size_pos = last_block_offset - sizeof(__be32);
- 	error = fsverity_pagecache_read(inode, (char *)&d_desc_size,
-@@ -120,10 +124,15 @@ xfs_fsverity_get_descriptor(
- 		return error;
- 
- 	desc_size = be32_to_cpu(d_desc_size);
--	if (XFS_IS_CORRUPT(mp, desc_size > FS_VERITY_MAX_DESCRIPTOR_SIZE))
-+	if (XFS_IS_CORRUPT(mp, desc_size > FS_VERITY_MAX_DESCRIPTOR_SIZE)) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ERANGE;
--	if (XFS_IS_CORRUPT(mp, desc_size > desc_size_pos))
-+	}
-+
-+	if (XFS_IS_CORRUPT(mp, desc_size > desc_size_pos)) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ERANGE;
-+	}
- 
- 	if (!buf_size)
- 		return desc_size;
-@@ -132,12 +141,16 @@ xfs_fsverity_get_descriptor(
- 		return -ERANGE;
- 
- 	if (XFS_IS_CORRUPT(mp,
--			desc_size < sizeof(struct fsverity_descriptor)))
-+			desc_size < sizeof(struct fsverity_descriptor))) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ERANGE;
-+	}
- 
- 	desc_pos = round_down(desc_size_pos - desc_size, blocksize);
--	if (desc_pos < xfs_fsverity_metadata_offset(ip))
-+	if (desc_pos < xfs_fsverity_metadata_offset(ip)) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ERANGE;
-+	}
- 
- 	error = fsverity_pagecache_read(inode, buf, desc_size, desc_pos);
- 	if (error)
-diff --git a/fs/xfs/xfs_health.c b/fs/xfs/xfs_health.c
-index 239b843e83d4..be66760fb120 100644
---- a/fs/xfs/xfs_health.c
-+++ b/fs/xfs/xfs_health.c
-@@ -625,6 +625,7 @@ static const struct ioctl_sick_map ino_map[] = {
- 	{ XFS_SICK_INO_DIR_ZAPPED,	XFS_BS_SICK_DIR },
- 	{ XFS_SICK_INO_SYMLINK_ZAPPED,	XFS_BS_SICK_SYMLINK },
- 	{ XFS_SICK_INO_DIRTREE,	XFS_BS_SICK_DIRTREE },
-+	{ XFS_SICK_INO_FSVERITY,	XFS_BS_SICK_FSVERITY },
- };
- 
- /* Fill out bulkstat health info. */
+ union xfs_btree_rec {
+ 	struct xfs_bmbt_rec		bmbt;
 -- 
-2.54.0
+2.56.1
 
