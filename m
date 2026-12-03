@@ -1,83 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796337306;
-	b=S0kIA9qtWv9z2hc3l0vXR4t6UyGrt9TMWJ5NLcgvAgAOxRLfEd16EuY0CmTnyozTuE+m
-	 x4d8Pm0ci6I7mLzS1UxuTd/z21V+0zt2gPHnqTNPW/2OmxPCmEJjTeq1c9Nzmtg9Lkkv4
-	 jVUOMZh7TXcq/D8EA/uHqajFwKmT+k4kvkRBZguRLK1+NBI8wRdHRo8/GQytgltFqA48H
-	 AFQtvmJd24EJMJY6YAVNtS35oWt0iZ7wbOrKLAhgBYIvPZeSgpD6IwAZqQvGD4r3eMgb7
-	 EjpmEr/8ag14DiO3/sn9wj5x9kM8ItcnJmAUB+URkwHGQf7tULT+B2DgmooL1p8hYiQ==
+	t=1796338328;
+	b=c92lpIFOLA9vuILLUzCsl86g8j0WKFfqgBZSQ7AC0LG6giyF4+SE4NxRaCEcBrJZK6L2
+	 gzKJ+1xu7sIhm9iBSVo0JK8atmnyE344Kc102o+DVbzuf9ogWeFbchwzpXUHI4j6CCnDV
+	 T2ug+kJB1L8yH08MHJvJdxRvne6eKB44Deveh6u+8tYzXRdvIc01wMI9SL1FpJCiN9CWS
+	 XvTGOp7EWbec5HdSzUBSmwDvgLxgmGSlfS/4NcFMiD2TcQ2/izwkcNrYgP27nJW1ixv/T
+	 msQpLowp+i8Qe0xT+HfDWz/oZTESl6g/QRoo13bamu0Fif2KQPQ3q1noFYm4I/HBRNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796337306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338328;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=bg0G6hE1+kyUv4jXNCvxxozRjTnnogD1LIaUnXd0+uA=;
-	b=Kv6273ZuUApGtX12N81stAjyoZ6Mn+Z0/sDw7qE1w6g2gIsgtj7ebEvMCRDMMBon5Ss2
-	 eKjQ9jtx/VzZ5iBS5C9oyddwFGiX5476OkBTcMVGWG3QEm0gR+56BlthJchfHUad3bfrQ
-	 M3ljqG7bHtHHKsswbyTyHhLQ190SJcCc3S4KrEr4OGhKW5/ODjLeuIGHLRmXvlcCWRSx4
-	 inHm/0RUhsURHVvbOYWWdrGlTnBav4jJJHQABgDt7BAK6+7ezTrfHoL9hS2yoT7SnMxqJ
-	 EIeWuUpMDpKq/DwdIqkzETJ1ZznyNEgfFwErct1+72AYoheqNwBK2U8lgEq5P66qOyQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EyBnXjsA1IRbl+/CjFlE5s5ESRe1+dkvfK5pMAs2G38=;
+	b=srkbhw/4lliJu7kfx8zM1qkW+TcV5Wc/gLd8a4eTlmKSQclxyN/yeeW8DjwG2Tnz82WQ
+	 BxQewafCY1svTBYpXkzDmFjAFbyJ4V/PETATXw+ReCXb8FoDBCZX0APX6kQx2JwrefKjV
+	 Smb3ogqHEo9KdyK8cMbVQplRHCv5R7T68zSIdlfopHwjrYF7evFVOoQFBdFwfauQU1woE
+	 bCpaVfiMgxQkBEF3FWgmeqWZ79K0f6hUpPvhWLlM0pHA0g7odj2hdThdakA+aLq0KJQKx
+	 pCjK5HfuraXqRIT7o5g/9ZOHSF3JdHvLMjLULwu1gnPKPBAp8n7iX0RvhN8z3kA0O+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s6608M0S;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0gBeAqX;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301C9606A336
-	for <linux-xfs@vger.kernel.org>; Thu,  3 Dec 2026 22:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301C9606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620D1606A32C
+	for <linux-xfs@vger.kernel.org>; Thu,  3 Dec 2026 22:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 620D1606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s6608M0S
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so2009135e9.3
-        for <linux-xfs@vger.kernel.org>; Thu, 03 Dec 2026 14:35:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0gBeAqX
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55b8cd4e2abso941781cf.1
+        for <linux-xfs@vger.kernel.org>; Thu, 03 Dec 2026 14:52:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796337304; x=1796942104; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bg0G6hE1+kyUv4jXNCvxxozRjTnnogD1LIaUnXd0+uA=;
-        b=s6608M0SmSenVBQWbD6APkqBW4U/7URGJRHdxMbwnfLW/AGggl0IdJCE+L5oU8ThKi
-         9uzn0P21an3IUSkBAwaw2EzQPqdMdfmniEVCs/KvRradLRLQQweBUzxhWjsPaIvnAeJA
-         UcoeJLEYVW7/iXBj1YJ/mdV305BEXy46XS0bKuGEe5kCbfXQYMy7A6uSnqzsUOI9reRy
-         hF/t5OIl2D7LX2liQ8MYfm427l1Wx8NR6Bmzsyn35QgVCI420/Wxx/1rMMO5pfzoGErQ
-         MX1wtmis1J3Mc+Xa+WwKQ0TswRaU5O4DJHQKPFE/zUva99pneMbbPTZe1XJHB5nB/mD5
-         82sg==
+        d=gmail.com; s=20260707; t=1796338327; x=1796943127; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EyBnXjsA1IRbl+/CjFlE5s5ESRe1+dkvfK5pMAs2G38=;
+        b=c0gBeAqX57zTNcPjPCm/68JpeRcPnqHgGAuF4EdKh07Dm3pZ5mOecpkgoamvevELKS
+         JM3ud57KVtIHsuwRuHKmn7Ckb05eTcYa+WP7mnbH8JF8I832vm2NXeb/c+wl6yMZM0Xd
+         3RymjL3aNWHRMWraB/YrlQWNqPHnQb3Ie3acfupNxR70jWW9bfhqHLdj1bs5fyvCVuhg
+         pU+wvMyymW/EqmGFUQUaUvsIVBgfochkV2PIP1n4GhV2IqdqjaBZsI2Stym4DxxVX+JG
+         08s8Z5G/gZFGOXQN9uGIZ4nnCYW3JTBPlFoaVuohhvJcLuMA1Lae/menY1RMAC550Fhk
+         6x4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796337304; x=1796942104;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bg0G6hE1+kyUv4jXNCvxxozRjTnnogD1LIaUnXd0+uA=;
-        b=U6NkEYGGJPiaqca7vYkcCVjQM2UnY6p+e0I27WbtyA6x7Se3TIL9gmijzi/TLQJpNR
-         EBbr3bvKy6nwTcsOPASr+ip2OAqbw6I1vcJWi3LoKd7OVi1zJgIJYEXlNeN6JtN2uv8Z
-         O0Yd6vaVv97hFE8LYpnduh12SUu4aa4hTE8a7YaQPxqJQYtj0rXBA7S695fFEoE0OCc1
-         /JODKw1tkxChXqOB22Q0RR0p7Sc2K/fwvsHOW70TGIxUYEX+4FPxAUQCPTMPXBVDFa4P
-         bDdCwPofFxwYglff5m3i83sEIzxbqsYhLwCSkQHqsFIaVZWyrUSiFfTrugnYTPj4piVu
-         2+8g==
-X-Forwarded-Encrypted: i=1; AL+hErFhTS6ZBniE8OOTYN+pfnE8+u3pXKtSLz5eQcOFiV+LpF3ZE18ljYwUYKbVn5RuRJNIdFMtqRXYnAg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gv1vVqCNbor01obMafWhTpZMevbiXRY/LIQcWvhJ9G9l20VVN
-	cqq1Jk0reR4EEBE3WH6SqZVXEvNOuaIIAGhsxqFY+FTJ4Y3fgzT8lM6M
-X-Gm-Gg: AZFdTZf25LpBbZB0P4sRJT85VV2qG6XvuNV3K/qHjnYni4KxaIax/NByQsizCIiYd4P
-	aThdiV7k1eh1v41d5CSnnoN0cIX30XR5dOmAx+A2i0ra60hOwPUC1iyvawhkedAhcfGY3zsYEUb
-	8H+VYvy8Rweiij/8f6Rl/Vbvunh/ol6XTznFlYGP8nBCyIreGFin/pWzMpxNzR6848vxMsIiLWi
-	iQ/AC6PxE4PZ6xFDskTJQZegHWquCseiWUUP581U4KtbZrk9LT2HAGrw64v7EuBpeYiFr20QZtI
-	/xnh8O3bPFi8GZE1yTQMtQTdq5ZzWFbcN9Q7BeU/lJMTaGHiGnPN9r8DGbVAT2vSLmtRvBmPCsF
-	6VssqwSkFCjGgfBqrN8TQ+9bFwCs4Ics4edSOQ2IumA4XnzOB6vMtqOWvPF8SN0LfvTPK22TvIh
-	fAUoBu5LAjqi/DaRLKH0HVaITwLSMv3POEPAb1Gxypqa50R6yfr78pi3E4OC5LVvW/W52jm4Qd4
-	rli+rV3tSw+JLF6L80w1FqFBZB9tI+b4RtEsU+yiK66VojLDn+YXqfPBvPJ/stkoIRdKyRsm2Eo
-	hSmC/6BrxF5QEBwg/MADRm0EOQ==
-X-Received: by 2002:a05:600c:800e:b0:4bb:6118:4f57 with SMTP id 5b1f17b1804b1-4bbeb8cb1f3mr1287475e9.18.1796337303467;
-        Thu, 03 Dec 2026 14:35:03 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6ea33bsm1328345e9.4.2026.12.03.14.35.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 14:35:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796338327; x=1796943127;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EyBnXjsA1IRbl+/CjFlE5s5ESRe1+dkvfK5pMAs2G38=;
+        b=VhPvr+qqkLv9y17PFSq5uTR7x5AuwqzqPsJpzJpwtGfHSjhWMUFClqeYYpYx5e9nti
+         93WwisaiA3I3fg9PQrM4XKZ0kjDun90mdsfueC2u4JSq8xtZe+8e7e4xmB9nqA2MvzNY
+         Fi5IPtJjsuyQjNbCuuPXBGspbGwycAu1ufKzvQFkgdQL58Yxcs6oDpbmQFwZVzneFzik
+         lYj8SS0e2ZIuEbjsA7olu95j/6mi7BEXXdrRs6GdCYDoOE4a6Ju+VBjWJ7Yg5fzAL7gV
+         RX5vc1sWRGYsM0cKqbz0d2FYhCY05sq/MOTmabmgDxCL0MorIDgv4zJSEk2fN1DYqFFe
+         eL+g==
+X-Forwarded-Encrypted: i=1; AL+hErEUEMHZ6A3g5FmEstk7JQIigFm9XYt5BTeNR1N2L2dXJVGydl9I9jKIlpKaLhArN8Zv0+4IN3+R+EQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8kdvdTvhtHP3ag+i5PLsTEjbpFnDNsq6DbrcnZCQ02TX+yHhZy
+	dD6Ogi+7PAWkMC30CjK3+oPPJOoUQ+HEqfGt9JEnZmDtDs/0nFzLrdWT
+X-Gm-Gg: AZFdTZcsxhL1dWfuZNRWx7e1fKkKU7edZuy+2XZuU17QSka9s6UzZcIc3Vkdwqy7bzd
+	QJP9qZivYxJg1jc3td54tpx3Oa+ajhiq6s/n8Qci+TnOJit2k2jrhgG624TmLxon4o025rdBln3
+	ra25aTdNhHbtro0XPb4nJCft/fl4Yzjo+eQLTj7jahlGAlcfB1VhNzA8zybwj2HDixxUK0uEY44
+	LafNI3Hdz9VfELW3vc3KYHJiNxt5yh3+E90Dd19z1vKVCh8rfUmhD4ZmfdqbsZC6V75mDmCVGuI
+	XEqSmW7mA2cL1S0FDSREZg0ciiXBbrsGZvbEEMOarpJeCkWWAkt5OAThuB3x9M60F/Q8AF6iDcg
+	wGW6bamn0fYDq9xNrkS6p4UuIptbZFF73K810t33hHTA1S1Ynb8T6Lf+yQAGnunPangbOpYIPG8
+	YUzjWZRLENX8bQRIJHNdTtNZN8N9uaY4chf1o8Vl7HRwf4zEbeiPiCa2qxI7PAONRAItUCqFGaN
+	Lctg2gXWaPlSri0zG4tZd+4NaOMUBFhqDh80QedBT/vIb+sp48W6DPjnv5d8qCuAfu+LYYL5iA/
+	+NKfG2Z92B4vfCSMSKbk/Kqqu9MtEcZbC+lE2N1LhSI8y4cC9X3c5cNsU9g2tm0NBgGOaF//Pin
+	9/fLulfPNby4jYJsEONoerURx6wGPJUJAbvvv9Q==
+X-Received: by 2002:ac8:5cd2:0:b0:55d:846f:ca93 with SMTP id d75a77b69052e-55e38d7dc89mr1433951cf.54.1796338327399;
+        Thu, 03 Dec 2026 14:52:07 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e36649c3csm3377701cf.14.2026.12.03.14.52.05
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 14:52:06 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Carlos Maiolino <cem@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	John Garry <john.garry@linux.dev>,
+	linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH v2] xfs: don't reset max_atomic_write on a remount without the option
+Date: Thu,  3 Dec 2026 14:52:01 -0800
+Message-Id: <20261203225201.52120-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -86,181 +98,62 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=4f5c966b3328a25b0432cd289bc3d4d618d6609018baeb563460f7544937;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Thu, 03 Dec 2026 23:34:58 +0100
-Message-Id: <DNBGFEMGA8HN.PZZWEE69Y3EK@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v4 6/7] ntfs: support the fileattr API masks in
- ntfs_fileattr_get/set()
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261202215427.798262-1-koray.fra@gmail.com>
- <20261202215427.798262-7-koray.fra@gmail.com>
- <CAOQ4uxj-fy+Js_03YGQdpgb=nje6K583wZC_wRgrEbwShPqEAA@mail.gmail.com>
- <DNBFX0TWI3EJ.11K0JQ9YMMN1T@gmail.com>
- <CAOQ4uxgRSEoRD97_KY2X0aoYRwnzE9r7xbr4b7TaodAnEQVbsQ@mail.gmail.com>
-In-Reply-To: <CAOQ4uxgRSEoRD97_KY2X0aoYRwnzE9r7xbr4b7TaodAnEQVbsQ@mail.gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---4f5c966b3328a25b0432cd289bc3d4d618d6609018baeb563460f7544937
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+xfs_fs_reconfigure() applies the max_atomic_write value of the remount
+options whenever it differs from the mounted one, and without the
+option that value is 0, the default.  So a remount that does not name
+max_atomic_write resets the limit:
 
-On Thu Dec 3, 2026 at 11:29 PM CET, Amir Goldstein wrote:
-> On Thu, Dec 3, 2026 at 11:11=E2=80=AFPM koraynilay <koray.fra@gmail.com> =
-wrote:
->>
->> On Thu Dec 3, 2026 at 5:55 PM CET, Amir Goldstein wrote:
->> > On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.co=
-m> wrote:
->> >>
->> >> Add support for the new fileattr API with masks in ntfs_fileattr_get(=
-)
->> >> and ntfs_fileattr_set().
->> >>
->> >> To check for unsupported xflags, add fileattr_has_invalid_fsx_masks()
->> >> helper and use it in place of the previous checks in ntfs_fileattr_se=
-t().
->> >>
->> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> >> ---
->> >>  fs/ntfs/file.c           | 72 +++++++++++++++++++++++---------------=
---
->> >>  include/linux/fileattr.h | 31 +++++++++++++++++
->> >>  2 files changed, 72 insertions(+), 31 deletions(-)
->> >>
->> >> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
->> >> index ca088e7d636b..44c025c7280a 100644
->> >> --- a/fs/ntfs/file.c
->> >> +++ b/fs/ntfs/file.c
->> >> @@ -150,6 +150,11 @@ int ntfs_file_release(struct inode *vi, struct f=
-ile *filp)
->> >>         return 0;
->> >>  }
->> >>
->> >> +#define NTFS_RO_XFLAGS (FS_XFLAG_COMPR | FS_XFLAG_ENCRYPT | \
->> >> +                       FS_XFLAG_CASEFOLD)
->> >> +#define NTFS_RW_XFLAGS (FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
->> >> +                       FS_XFLAG_NOATIME | FS_XFLAG_NODUMP)
->> >
->> > I think you may have misunderstood or missed my comments about introdu=
-cing those
->> > in the prep patch, or maybe I missed your answer, so I will repeat it =
-here.
->> > Include the above and below in the prep patch...
->>
->> Ah, yeah, completely forgot about that.
->>
->> > #define NTFS_XFLAGS (NTFS_RO_XFLAGS | NTFS_RW_XFLAGS)
->> >
->> >> +
->> >>  /*
->> >>   * ntfs_fileattr_get - inode_operations::fileattr_get
->> >>   * @dentry: dentry to report the flags of
->> >> @@ -180,6 +185,9 @@ int ntfs_fileattr_get(struct dentry *dentry, stru=
-ct file_kattr *fa)
->> >>                 xflags |=3D FS_XFLAG_CASEFOLD;
->> >>
->> >>         fileattr_fill_xflags(fa, xflags);
->> >> +       fa->fsx_xflags_ro_mask =3D NTFS_RO_XFLAGS;
->> >> +       fa->fsx_xflags_rw_mask =3D NTFS_RW_XFLAGS;
->> >> +       fa->has_masks =3D true;
->> >>         return 0;
->> >>  }
->> >>
->> >> @@ -207,65 +215,67 @@ int ntfs_fileattr_set(const struct mnt_idmap *i=
-dmap, struct dentry *dentry,
->> >>  {
->> >>         struct inode *vi =3D d_inode(dentry);
->> >>         struct ntfs_inode *ni =3D NTFS_I(vi);
->> >> -       u32 allowed =3D FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | FS_XFL=
-AG_NODUMP |
->> >> -                     FS_XFLAG_NOATIME;
->> >> -       u32 readonly =3D 0;
->> >> -       u32 linuxflags =3D ni->linuxflags & ~NTFS_LINUXFLAGS_MASK;
->> >> -       unsigned int new_fl =3D 0;
->> >> -       bool forced_immutable;
->> >> +       u32 linuxflags =3D ni->linuxflags;
->> >> +       u32 rw_user_mask =3D fa->fsx_xflags_rw_mask;
->> >> +       unsigned int new_fl =3D 0, mask_fl =3D 0;
->> >> +       unsigned int new_linuxflags =3D 0, mask_linuxflags =3D 0;
->> >> +       bool forced_immutable =3D false;
->> >>         int err;
->> >>
->> >>         err =3D ntfs_emergency_state(ni->vol);
->> >>         if (err)
->> >>                 return err;
->> >>
->> >> -       if (fa->fsx_extsize || fa->fsx_cowextsize || fa->fsx_projid)
->> >> -               return -EOPNOTSUPP;
->> >> -
->> >> -       /* chattr passes the unchanged read-only flags back to us too=
-. */
->> >> -       if (NInoCompressed(ni) || NInoWofCompressed(ni))
->> >> -               readonly |=3D FS_XFLAG_COMPR;
->> >> -       if (NInoEncrypted(ni))
->> >> -               readonly |=3D FS_XFLAG_ENCRYPT;
->> >> -       if ((fa->fsx_xflags ^ readonly) & (FS_XFLAG_COMPR | FS_XFLAG_=
-ENCRYPT))
->> >> +       if (fileattr_has_invalid_fsx_masks(fa, NTFS_RW_XFLAGS, NTFS_R=
-O_XFLAGS))
->> >
->> > If has INVAL flag return EOPNOPSUPP? do you read how weird that sounds=
-?
->>
->> Personally I find it fine lmao, but I can see what you mean.
->>
->> > Why not has_unsupported_?
->>
->> I did it with has_unsupported_ originally, but
->> fileattr_has_unsupported_fsx_masks() is a bit too long and I'd have had
->
-> Yes it's a mouthful. If you prefer shorter something like:
->
->   if (!fileattr_check_fsx_{flags,masks}
->
-> Is also fine IMO.
+  # mount -o max_atomic_write=64k /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  rw,relatime,inode64,logbufs=8,logbsize=32k,noquota,max_atomic_write=64k
+  # mount -o remount,noatime /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  rw,noatime,inode64,logbufs=8,logbsize=32k,noquota
 
-Yeah, that is better, I'll see if there is anything better than "check",
-but I like the format.
+Start the options of a remount from the value in use, in one block
+with the inode32 setting.  A remount with max_atomic_write=0 still goes
+back to the default.
 
-Thanks,
-koraynilay
+Fixes: 4528b9052731 ("xfs: allow sysadmins to specify a maximum atomic write limit at mount time")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+v2: one FS_CONTEXT_FOR_RECONFIGURE block for both inherited options, as suggested by Christoph Hellwig.
+v1: https://lore.kernel.org/r/20261202210828.24694-1-evanfengff@gmail.com
 
-> Thanks,
-> Amir.
+Applies on top of the inode32 remount patch, https://lore.kernel.org/r/20261130001917.56901-1-evanfengff@gmail.com . Tested in QEMU with mount(2), mount(8) and fspick()/fsconfig(). fstests -g quick plus 178 remount tests give the same result lists as with v1 (XFS_DEBUG, xfsprogs 6.1.0).
+Found and written with the help of an AI coding assistant.
 
+ fs/xfs/xfs_super.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
+diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
+index bdab50bce3c9..808be1bafe3e 100644
+--- a/fs/xfs/xfs_super.c
++++ b/fs/xfs/xfs_super.c
+@@ -2319,10 +2319,13 @@ xfs_init_fs_context(
+ 	mp->m_allocsize_log = 16; /* 64k */
+ 	mp->m_read_bounce = XFS_READ_BOUNCE_LAZY;
+ 
+-	/* A remount without inode32 or inode64 keeps what is in use. */
+-	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
+-	    xfs_has_small_inums(XFS_M(fc->root->d_sb)))
+-		mp->m_features |= XFS_FEAT_SMALL_INUMS;
++	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
++		struct xfs_mount	*cur = XFS_M(fc->root->d_sb);
++
++		if (xfs_has_small_inums(cur))
++			mp->m_features |= XFS_FEAT_SMALL_INUMS;
++		mp->m_awu_max_bytes = cur->m_awu_max_bytes;
++	}
+ 
+ 	xfs_hooks_init(&mp->m_dir_update_hooks);
+ 
 
---4f5c966b3328a25b0432cd289bc3d4d618d6609018baeb563460f7544937
-Content-Type: application/pgp-signature; name="signature.asc"
+base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
+prerequisite-patch-id: 93a7ebbeb52b34e90e778b08c274509b56e37733
+-- 
+2.39.3 (Apple Git-146)
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxHukgAKCRDmj22qf5IG
-XItzAQCpDufG2otd5DBLH8ZQvWiyXC5Eilm6cDP3YLZCtwUkYgEA+LDctO3zt92Q
-TgcL1IIUFZtv/02LpgJkS5XuG/ToIQk=
-=VjAx
------END PGP SIGNATURE-----
-
---4f5c966b3328a25b0432cd289bc3d4d618d6609018baeb563460f7544937--
