@@ -1,110 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313048;
-	b=NhlHD09yPXepCWt2fxWjaUA82iXiKmyEGUgdA951jvh/73MZmIR4droyXgEdCVOXwQUR
-	 CkI5ChTuhKFIUFRxN39c5gWZmEdqWtyvm9o/d4FMXAl3lXqHR6JR/rg+c1fwuLy7bWLZQ
-	 GPtok2468z9aYVeLVnnhp27bMnJYsPhYm9VfTxOfO+9Z64DtAMPx3ZnjhyyzsuI9HqSPF
-	 5bLZ4SK8WGVKRyTgNIczopnNXAH+RRmtEROp+bvQwJaTLgTvuCnUD9Sx7u3H7FBf+piMT
-	 Lykgx1UOvnWlHvLkfQVgUvsODCkr3qIoH1NFHEZuJvwemf/eq6jr6EICA8CqtSUUH7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313048;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gcAM82bGPIwCbgwxlHBPVLyP+xi8AY6ff45oQdvLbs4=;
-	b=3tfDoZZY6ymaNCjkyCzRo4YthFeBcWCkJKFdcG/r0CgDMp+YjFkBW5O/Hon03PDXkQUG
-	 bciSXJcUJUBrdCgAwjiwNsRYGuoTADyfIwhxPSLYDDqIUQFk1mKM2FUegG3+va74+j+me
-	 vw3yxt7Ngf6b0x7LaiRYf4vfl0Zvhd89xqO53V7cjoMgNuGxQa0Qta1gs/DJa1rSHoorL
-	 HoRQGBbrXw/mUZaG0HtjchaujegINvwm5xtcGrFadqYCm/3Dk/y44Sud00CSlt/fG0Dc1
-	 om/9VmaaTZa3T6ARzzN7sQ+1wElVpJGVsv8xW85LydtUNMI4yYB7OJ06gYMTDJ7cMuQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=oDUtnD8y;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UTHqJXPs;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796313576;
+	b=od5iMrxP+BJmGndyfW3XkWj4njfe/tl4vcaxmb9EkPxw+mmqMi01R8QNlFq6Juve+qwD
+	 yrC0dY1J8W07I4QSu4CM+eIChN5ixcZznitha9/UwHRZa2sw8BxtMjdwR1tGEsDBzjCUO
+	 QGV6bBpb8nPVowV4OGjGeyfU11dPlAyBxLbvOJP0+9VVaMkMQL2Q+ZBo7o8OPVmQaDrVS
+	 x9c9H8cSDve3z3pOOS6QiTkPokvEizNKlUSiMnBtcXGvzTLBt8MmDymesPL7IuDww0pIV
+	 bS21zjX/b9+wWGz85kRIvzUENu9SWLSiO348hRuK9V3/xXPBuopBJofrTUCJd5qBl9Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313576;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XymPZlwqhZwEDN4MByRMPFzR4W7NqRsep1/NmZNQgBQ=;
+	b=P8nhpORFlV+7jdHT4rBUgH0uIYrCDkz1HJ36fkFQX9rxne6Hq7/qiFELrh83EtoZ3M5Y
+	 7Fl2viUDmWPdfrXjm/4egDqGS7sX4YmcZjPy2LcBKh/ZQGo/uLk4V3ZGyTMfDOU5catVq
+	 ZqmEPLDk/WPw77drPi0wijwXfzcdbWjNINhd5ldT+2/fUCaYpPf1xeeqUaUCG6TaAygrw
+	 2z2CsOemNNDu95FWlRtYuqOnK4evcrg4ucBWWr+yDR4z0y07cOqdLATccoUcGOZSKtHL9
+	 yg9Uc4i4OKBd+cB/r0JjiL3tFGdLngAfQc9GIk+f13ghMPNMHpaylZGfJhIMv4AJzMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M+Nfe4pE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C914B606A32C
-	for <linux-xfs@vger.kernel.org>; Thu,  3 Dec 2026 15:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C914B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CFBF606A689
+	for <linux-xfs@vger.kernel.org>; Thu,  3 Dec 2026 15:59:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CFBF606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=oDUtnD8y;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UTHqJXPs
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id A7B17138036B
-	for <linux-xfs@vger.kernel.org>; Thu,  3 Dec 2026 10:50:46 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 03 Dec 2026 10:50:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1796313046; x=1796316646; bh=gc
-	AM82bGPIwCbgwxlHBPVLyP+xi8AY6ff45oQdvLbs4=; b=oDUtnD8yxvVzyalD0W
-	F7lsHMMT4HYSlvbgBAhD3eupE5qqByuSdFzvhXVk4c1Dm3Ec6GK60Q/qbEb5hR3X
-	GpTUx2CYYcX3Eitc9GJa4NK/2m2Hd0pR3iLmABXSYeariwyBCe+KyrVFoIepc5fL
-	I5H0ul07URkiQvTXDsPVAdstVRl6xUrwiu10BSf6hEN8otrD9p5gQpKhyJ00orDC
-	69e+oLzN0SVZccRaeOfS0qfOuVgiyYCC8VauugJ2UKd/HhrtdH8B7FYDJ8ikMeUJ
-	ygWVUp9t1x0zTW4H35uatQ+8HR9zGxnCN2Fmc24cAUQqurTxjkbDBhlnm/bfqxQO
-	NT8g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1796313046; x=1796316646; bh=gcAM82bGPIwCbgwxlHBPVLyP+xi8
-	AY6ff45oQdvLbs4=; b=UTHqJXPs0W5E5p+dbmB5yMPisMvbzmsSAooACSUyxaxk
-	Bws3NuuaVPWD/z8aPyKUVt0tVEfVzaL3lNaux2sSf7mkdCqn+gtC8R9bAIBp0XIg
-	G5J5shLltKtamU79a7ZkTdbmQcp/17Gdxcaqbem3uhXse/Xp0sor0hiWRajGyUZI
-	HoPx6iygfAq8ZZjredre1UANtgAMUPNDZbByBq8pZg+kcgIZgv+8K5qeQlnCpf3t
-	EsWfuwXJSpTTfM7dEG9d7V4i5t8uciMErj+wHb7odbG/CZYyacAgKa8cht5Wo72x
-	quu42tAS1hgGFoAkenMMOz4EgCzGpjQQCicpkPBQxA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796313046; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LXhmc0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:HE1hHChip5y2MmqCOk4BSBr4ZMm0yA2ZPFtyMVFrpJ0BJsd
-	3UNgOXMLvii9pdJY/NYWYYlmKWYGrtgSC2i2HMSQ0K8FPqk+NOFNriU6OQl9xjvx
-	0m6Ama7etsklftjZ5B/RVSAZVnjHEeVAgf7ztcrBKiUTgFUQ005mplhha+exrhIx
-	BNenF1F9QyjuRHA+40+VzL0k6tm/VhKUaMhXkeLV6+EcxVR1jDZc62JtKe5/k87p
-	pExr6EoMSzR/ps/JpJRr7U3q+bXlThpYt97+QPOpD5HnQ3tM/+kIojaUn1qyXIWw
-	SUIUG39ssR+4bfPRi6tFZq3z6JSIk/8uhfZd1zQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:OEeALp5Nuldnjgd486C4UJKJX0DZNLUJ3bqHup8nIBc=:NZP9BPnFWIWqR8J4mv9sGzb1iLj8tfp8GHmcN9IqodI=;
-X-ME-Sender: <xms:1o8Ra6-zIRgYyTCgwN2zuUq95vNqw4rzyBV522ZM2VLXsnNbJ5EtAg>
-    <xme:1o8Ra1iPq9CLOtz3qzG_vlTDdV-RCuDps64JI7Mhuuo8kX82YYRfAhb71DMNYcILl
-    OU9UyCzDFssUrzJFTBWNYr7YP4d8zkwGY-NAPgclQr0P84oII_R_KTY>
-X-ME-Proxy-Cause: dmFkZTGDLN+AHrwCoN0VAXF6Iw+RiAByF6+BNYjvBc2giSJhxttfW1Vs4hCXdAYwWrsJ2X
-    ehOlDxj5OSiRRU0HxnJY4O49jbWV4j4hAkvLupcT7GJctY/Atfl9Rxb+GZuMx/qmGSO8C+
-    begG8v0d4IRdU0aFrHvr8im38ZUmozmy0RmUuhAivKoL8ti3AWV4NsxJ7Ut67S+Gt2QpyI
-    WSrrmmMNBKQh8F3Jg+5frVtYlW/PCqcAidmN7edzh67vvLqCaPMhvUmHsNTpXovi5utFcx
-    VB9cU5Hi34Xmh+xNq/FOCH4opDCDFZnHbb31NUZdpZpqHGqDaJqziBXG/a72o+QphEBQTB
-    8erk2r7p1emwNP1EkUHV4R3WIBq2gp0pWWpiUuUwhV24jcr+1qRAUEfRZUslTp1jOGx7Rw
-    RxweTwUcVc09+hUIyHxyjLMVM0+FYMRt4AIHnHGyj6dPxM4bgqJyN+v7692juzRSQguuCU
-    Y1Nt1LwLwVp78ZKt0OiMuWCE1j4r/YPbiWbxyY1fuscOkEQT8+l7u4WdvvXKLhCR1YB0OQ
-    QgGp84x+jh39t4a7Z7f/q3JSCYxFuPjWyCyQ6Bi2VFRxvHz8JvR8nGxRVN4j4aakmQdK5y
-    kqaaYC1um8krUlJWHEXHoGAzOu+4wheAiOs/qViycAvWLzPmjLNZXkEGqY1g
-X-ME-Proxy: <xmx:1o8Ra3GEMUSttS0zHaPMxgAb8o9YZ721-0PM_xxrACShBuT3HL4fLA>
-    <xmx:1o8Ra_w31epusE7w5kNyOvX37Lwz61hMF8KSbkfZrc_DyEPGSemk6Q>
-    <xmx:1o8Ra8pRUDnsy7EdvJ4w-p7qd7uMnbGaC1E0ydD5Qt6fr_3JHHkHMQ>
-    <xmx:1o8Ra5g1Ez4S_M2aog_oj212pD62TSBSwuawHeAMHE5QTRNBAvt50w>
-    <xmx:1o8RayJf_nNP5bDUVqKI91bqfGRMTA5GdITvVyucKqPjsTiPe9H7gMtJ>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 722B8B6006E; Thu,  3 Dec 2026 10:50:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M+Nfe4pE
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so17044421a12.0
+        for <linux-xfs@vger.kernel.org>; Thu, 03 Dec 2026 07:59:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796313575; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LxyHuW8a8SXBM4lF+JF/w0JbPO0Si36C9lf0tdv6RtinAHXJU36ZrNSLS+10A5N273
+         LfDrV4noACFAkvRhHmZiLdmlIz+TSYf1SbO5MpknJv5AW5sGyqIQz2jF+Wph3ywPXwu2
+         rWao5zRSogGrlFx62Br0bCwfWnqYJNJnXrRwEEO7onGaP/AAcLP+Juqjbjod1F6madHs
+         699RLEbokIrjaVZPz1ACJIgJCykFF8TjcuT7f1VpDn517vZ6NL3niaWF48sznVlJZVni
+         kJhlvQZ7+ABE2xxBsYVwOFOTqVWPT5oKFI/vDWcVDsipMz+RxgFJdLO/BXFO3/2c9Phr
+         xOaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=XymPZlwqhZwEDN4MByRMPFzR4W7NqRsep1/NmZNQgBQ=;
+        fh=jutPR8Zms0gQ9hL8fewPqXb6gosRDa2RHjhtFAfTtjY=;
+        b=n87Xxebt9Tw1qu8hnJEbST8Go+w4zkntJHcfm+rDv2MEnmh+Km/qBpCPCzuCcZARx/
+         /kxFuniLIptSJ+nnhZMT52LmZ3SwsMXRaJ++Yfq05i56ZCfuzBaESXm7ftSLJ9TkEn1U
+         cDOqzp/hrb2Xg2bmpNabQLaLv+qTqYZDWq0WYFQaZHCf56V/eKmk85Ki4PNdNXe81G6Z
+         sun5GPcixAnFsyzYPjWzR3qgo/IjxRmXJTe0BRsflGqBXD87rJYOlDb+q11Qrt6jhhjO
+         gFIhbR3J93R53FBeyNzoYyvHwmls7lUr5Q2CWwE0OUgibTa5bUNFPJkH8IRhLQcgs56n
+         oR5Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796313575; x=1796918375; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XymPZlwqhZwEDN4MByRMPFzR4W7NqRsep1/NmZNQgBQ=;
+        b=M+Nfe4pEQ7Xb51XPsjCUcMZnmQLHwr1FrAopl7VlLr8035K3ISf18f1t2RdylVIb6Y
+         JaFGMXEkz58LfiFjkXqA3Lb0t/wfj0IhHEFx7xfi2cvyOnwBdOmDQUsdpaMHEx2lu06m
+         uHaR3OIvYo5Wdqb3K1FVUi4vGINuXHZGx63Z5ZSxhFpe7tvxPdE4whSXovUBrNyQ4IzA
+         9c48DiQ1ltc6WicLiR1MdzUk5o1yzHshvqdyezDNWnrmZ/yQWhnHVx/vmenu86+9ntPN
+         i4OLjIDtjm/tMPnYugyIYPRwSBGncJsk12DTr6DTN2A/BYFgYOCG//WNgbLWI9U2Bhz6
+         sxIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796313575; x=1796918375;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XymPZlwqhZwEDN4MByRMPFzR4W7NqRsep1/NmZNQgBQ=;
+        b=dA8pniu1/VFtytv4rl4yTi3IQIptWqjddq2G7VV5khSeTJJoK08CC0jLxKhME6x8dk
+         igPNLhDwmCCcqazo0KlyPe6Wlf/V8pXMYa8ESdqBXEjgc3VCYdfIltUSbFzWfuhzl2tS
+         Hfhua7jvYSfOVsDRiyL5uJ7yWnF19s7veZPGFDE6gqWV+bGywdeaMjnN0NwmNFtQI3YY
+         Fclak0WoID3EJzf4w/ODbqVNxFdAj82JVKN4SComuynWnXtffabO6gk8u6r9zKUpCXn7
+         0B5L5UQzMS6jEQSE5yzl+n9cbb+LPC99JFfpvkPAZGnlZfHpWGTlzGkQ+b2k90Ac1qOF
+         XfYg==
+X-Forwarded-Encrypted: i=1; AL+hErGms93dGAhIesedXgEQJu6kDMI3S1xS1A5xhyPlvXK4gMd+hkC+f6+0gLlWBWz/Ksw1UAA+/x7ZD9A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9gHRnCssx6UefDphMpJEtm+3lBwNuWKGPFKtqjNALLV3Ln2b2Z
+	pYRBm5EhFj9YLg6iTgc6HhxW+YFHlxSr3JAt9C7gNovWLkyMrxgAKNHDIYcErdDis4568qYXx/m
+	Z89PUQbW4XOQpoCkQxT3zkYa3HzWBEDMNEW19xhw=
+X-Gm-Gg: AZFdTZcnB8/+KIL9F3qBTQt+/HjF9TSb1XCMivPAjoMe6YWD5KOf6Wlv50ZoRctZTER
+	YkgFo6FG959sgMPzWk/5odJZy+UsHuiV4BIpfd3aEJP18E1GfinfPB9hxEfGdeyMwbZtjC5P45H
+	d/eRzZSBp+HWLgjsVkdINozoC3j2PK+UQW/naEpNo3AEB7mLzfsIgG/7Dxv7v2dhQwH6bmuTUys
+	qKvxrX1bzXgFUZmya5vsu8pQUyEQzJoUNfhMcL4sL0QHLWb0Icz7wYd0SyBbRgKx210bye7iArr
+	4wXurR7f667D8rxKHqluNiQ5HTDkNowuOC+fXmeMDErhzHF5wDDCal+hHQcbkjXALFIrGGHsmyn
+	H6mTJIZSh8aCzWwEu811gK5UB+mGXYR4JCJq7saoA6VSZTW6PPnLRWUX78P4Ko6UjDS5FEQ==
+X-Received: by 2002:a17:906:a099:b0:c2e:350b:7220 with SMTP id
+ a640c23a62f3a-c513a99a637mr2816276966b.9.1796313574544; Thu, 03 Dec 2026
+ 07:59:34 -0800 (PST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -114,96 +104,132 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A0wJU0XoqJgc
-Date: Thu, 03 Dec 2026 10:50:26 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Zorro Lang" <zlang@kernel.org>
-Cc: "Darrick J. Wong" <djwong@kernel.org>, fstests@vger.kernel.org,
- linux-xfs@vger.kernel.org
-Message-Id: <20261203-b4-xfs841-compare-once-v1-1-25ac85599035@bacik.io>
-Subject: [PATCH] xfs/841: compare the tree once, after the last mkfs
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-5-koray.fra@gmail.com>
+In-Reply-To: <20261202215427.798262-5-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Thu, 3 Dec 2026 16:59:23 +0100
+X-Gm-Features: Aa3M54rFhYPTNl5dUXcJuvF5kiXBk057U0n_xXrge0mxmYPmA0lwYxkoji4PlDM
+Message-ID: <CAOQ4uxghYbaZpS8_BA-8SvkNVY=wYsxTPDP3LsYCvieH_w5nBg@mail.gmail.com>
+Subject: Re: [PATCH v4 4/7] fs: advertise COMPR/ENCRYPT xflags in file_getattr()
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-xfs/841 fails on v7.3-rc7 with xfsprogs 7.2.1 because the first of its
-three images differs from the other two:
+On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
+ote:
+>
+> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT and update
+> fileattr_fill_*() helpers so file_getattr() and FS_IOC_FSGETXATTR
+> advertise them too, in preparation for upgrading fs/ntfs to the masks
+> API ([1] and newer versions).
+>
+> Since FS_COMPR_FL is read-write only with FS_IOC_SETFLAGS for some
+> filesystems, put it in FSX_RDONLY_MASK but not in FSX_COMMON,
+> following the FS_XFLAG_CASEFOLD example.
+>
+> Since FS_ENCRYPT_FL is read-only with both FS_IOC_SETFLAGS and
+> FS_IOC_FSSETXATTR/file_setattr(), put it in both FSX_RDONLY_MASK and
+> FSX_COMMON, following the FS_XFLAG_VERITY example.
+>
+> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.com=
+/ [1]
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> ---
+>  fs/file_attr.c           |  8 ++++++++
+>  include/linux/fileattr.h | 18 +++++++++++++-----
+>  include/uapi/linux/fs.h  |  2 ++
+>  3 files changed, 23 insertions(+), 5 deletions(-)
+>
+> diff --git a/fs/file_attr.c b/fs/file_attr.c
+> index 3b3e84226f71..5e8979e2bb44 100644
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 x=
+flags)
+>                 fa->flags |=3D FS_VERITY_FL;
+>         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
+>                 fa->flags |=3D FS_CASEFOLD_FL;
+> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
+> +               fa->flags |=3D FS_COMPR_FL;
+> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
+> +               fa->flags |=3D FS_ENCRYPT_FL;
+>  }
+>  EXPORT_SYMBOL(fileattr_fill_xflags);
+>
+> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
+ags)
+>                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
+>         if (fa->flags & FS_CASEFOLD_FL)
+>                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
+> +       if (fa->flags & FS_COMPR_FL)
+> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
+> +       if (fa->flags & FS_ENCRYPT_FL)
+> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
+>  }
+>  EXPORT_SYMBOL(fileattr_fill_flags);
+>
+> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+> index 4db19556981a..898511c04f3f 100644
+> --- a/include/linux/fileattr.h
+> +++ b/include/linux/fileattr.h
+> @@ -8,21 +8,29 @@
+>  #define FILE_ATTR_SIZE_VER1 40
+>  #define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER1
+>
+> -/* Flags shared betwen flags/xflags */
+> +/*
+> + * FS_COMMON_FL/FSX_COMMON are preserved through an RMW cycle via either=
+ UAPI
+> + * flavor. They must NOT include flags that are read-write via one API f=
+lavor
+> + * and read-only in another (e.g. CASEFOLD, COMPR).
+> + */
 
-    ERROR: Filesystem images differ!
+This comment ...
 
-mkfs.xfs -p copies each regular file by SEEK_DATA and SEEK_HOLE, and for
-an unwritten extent lseek reports data wherever the page cache holds a
-folio. The test reads every source file between two mkfs runs, so the
-runs do not see the same map of those files:
+>  #define FS_COMMON_FL \
+>         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
+>          FS_NODUMP_FL | FS_NOATIME_FL | FS_DAX_FL | \
+> -        FS_PROJINHERIT_FL | FS_VERITY_FL)
+> +        FS_PROJINHERIT_FL | FS_VERITY_FL | FS_ENCRYPT_FL)
+>
+>  #define FSX_COMMON \
+>         (FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
+>          FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
+> -        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
+> +        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY | FS_XFLAG_ENCRYPT)
+>
+> -/* Read-only inode flags */
+> +/*
+> + * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
+> + * The respective flags may still be read-write via FS_IOC_SETFLAGS.
+> + */
 
-    mkfs 1             unwritten ranges with no folio are holes
-    _test_iteration 1  diff reads each source file and fills the
-                       page cache over those ranges
-    mkfs 2             the same ranges are data, copied as zeroes
-    _test_iteration 2  nothing is left to fill
-    mkfs 3             same map as mkfs 2
+... and this one are very nice explanatory comments
 
-In a run that records what lseek reports for each source file around
-these steps, the map changes across the first diff in 150 of 940 files
-while the extent list of every source file stays the same. 150 files
-hold more blocks in the second image, which has 578 fewer free blocks
-than the first.
+THIS patch does not change their meaning it only follows it
+for adding the respective flags.
 
-A delalloc extent can change the map in the other direction, since
-lseek reports all of it as data until writeback leaves the parts that
-never held data unwritten. No run has shown a change from this, but
-writeback between two mkfs runs would cause one.
+Would you consider adding those comments in patch 2 which
+changes the macro names and adds an explanatory comment to
+FS_XFLAGS_MASK?
 
-Fix by comparing the directory tree only after the last mkfs run, and
-by syncing the test filesystem once fsstress has finished.
+In either case, feel free to add
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
-A version of the test with sync -f on the prototype directory where
-this one calls _test_sync passed 10 of 10 runs in KVM guests with KASAN
-and lockdep: 5 on v7.3-rc7 and 5 on a development branch based on it,
-with xfsprogs 7.2.1. This version has not been run, and no run without
-the change was made alongside.
----
- tests/xfs/841 | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 
-diff --git a/tests/xfs/841 b/tests/xfs/841
-index 175e709c701ab..629c68ad68af0 100755
---- a/tests/xfs/841
-+++ b/tests/xfs/841
-@@ -82,6 +82,12 @@ _create_proto_dir()
- 		-f rmdir=1`
-         _run_fsstress $FSSTRESS_ARGS
- 
-+	# mkfs.xfs -p copies each file by SEEK_DATA/SEEK_HOLE.  A delalloc
-+	# extent is all data to lseek, but once it is written back the parts
-+	# that never held data are unwritten and report as holes.  Write
-+	# everything back now so that every mkfs run sees the same map.
-+	_test_sync
-+
- 	# FIFO (named pipe)
- 	mkfifo "$PROTO_DIR/fifo"
- 
-@@ -174,14 +180,16 @@ _create_proto_dir
- 
- echo "Test: XFS reproducible filesystem image creation"
- 
--# Run three iterations
-+# Run three iterations.  Compare the directory tree only after the last one:
-+# the comparison reads every source file, and lseek reports an unwritten
-+# extent as data wherever the page cache holds pages for it, so a mkfs run
-+# after the comparison would copy blocks of zeroes that an earlier run left
-+# as holes.
- hash1=$(_run_iteration 1)
- [ -z "$hash1" ] && _fail "Iteration 1 failed"
--_test_iteration 1
- 
- hash2=$(_run_iteration 2)
- [ -z "$hash2" ] && _fail "Iteration 2 failed"
--_test_iteration 2
- 
- hash3=$(_run_iteration 3)
- [ -z "$hash3" ] && _fail "Iteration 3 failed"
----
-base-commit: 71641219a506ac62bfa231592394265ca812670e
-change-id: 20261203-b4-xfs841-compare-once-25ac85599035
+Thanks,
+Amir.
