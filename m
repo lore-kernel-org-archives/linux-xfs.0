@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796256333;
-	b=Q4bttxQ9epE0ybo6TiQlaC4SPShdF8cdwuXkSKS0gwebjwXwycTSpbRriq1IV/KXedM1
-	 ynE1vMwIlrVrZ2Ru1YUSd0ZPZyBZTCcb6WIMGqMmwyY0fMdnMINtXBB5fx1Y7it1JN2FE
-	 Dube0JIgkwMiLIm0n4UsRVzlc13peVoNDvdObEMiM7Mfm/2V+BRMVb8rFyMHBqOwZhNKi
-	 iVhvPAAGSVTJZYhECUoj6n98DMImtVvjIr3CydIzxKQgTKFRFGi25DysT5k4LJlK72giq
-	 uNxYThmZOTancSbcaXY+aJ1kEc5WtNtRNBrPiz5GaiVvY2acZiFPBAXwlG4cbPQooeg==
+	t=1796284451;
+	b=YVcFMjPaTe2uPmzJDl9bZ9W0iHt1hHJeWBHTokKpfAsoZoObeIc5WLOOTPe7vSucEBFG
+	 nmAsDgdSNtctOsV31Cgvez/ZljPyZ5pqjbe2MqOPkMwwkDNpX+3AyjL9uJh2/HDHw9xLd
+	 t3knULvi+3SNw1v+E8GV2EOVaLmfzxCYA/68YbyDpLv3uJJkjOeD74/RiQNKqWBp9otOg
+	 4jFbdQ6EeCzGCxInfNynQpMwL7c2NauhOlO9HDqt35pg9JOcgct97Ikxj2HGR9UdiTfYZ
+	 P9IWNxF/FY36PfDYP5g2nhL2PNjYwFZDeKsLAf+RZ1MOV272sGbSFJh4pUo1fhYtYVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256333;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nkgkz7/PnksWGVMLzKa5Q8gysbZgT6tpXphEZe16YSo=;
-	b=x8HKudekxMu3ZxMNEF+6ITQgIt2DN3fmg1n5ADjv7aZOJxNolDnAeMeGXSKSUsTgbf/Y
-	 ajYNHAssN5nl8etM2fFJTzxXH06O/FOavlHmvaFHxlSf4BVOBCLYtclGR2+UG6G23s+R1
-	 Vhvf7Ti0oPF/B56XPk5njpb29KoJXCg1Eq0/fmhNb3aF+Vsotaa02AxOWw6sskZLl+h9f
-	 xil7lXfOPVlfXaN6iXBFMR8Q57UOtTGwWNPY+mEssucuiH5DukRkvjfh0kcJQf7RsjRfh
-	 arOnxmVY4/Rcbasja95wo4PCg8Cl1mSbl/LcZTMXQzrw6WX05GnNhTgWWAeVAbqiVJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284451;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=xCBV2c5NZNNkkT4xBE9CGRnuUtB81PbOAwWatDJTnJHrgG8/A1U2Stl6gGCPeG7KipJn
+	 6FhrW5VsOqr7vhtAItGjYUF/SLrivqn1y1bdibO8X6EwE3f1isIpRqAzjNJCuqegLJHWV
+	 v1sRa+W+x/QLL/0smgwewsqEbokWWPG/MI0Xx/k8UMDqPqZVLiIEyiBGSb6OaHKQASm7S
+	 /IvQ7T2dbd4vFp7/PriK2OSFpHq/t+9Tfc5k1EkXzCugqoVGz4jPUwPFaq12ilULRAFNQ
+	 6gSzgfe+MGI5a3XA2mz0il33/E6WT8iUVQypcLDHIgGpt/HTKuCwl79FXofb38dOTuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq35Byu4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=scSAfeJd;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CBF606A680;
-	Thu,  3 Dec 2026 00:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 600C5606A322;
+	Thu,  3 Dec 2026 07:54:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 600C5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq35Byu4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 645841F00898;
-	Thu,  3 Dec 2026 00:05:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796256332;
-	bh=nkgkz7/PnksWGVMLzKa5Q8gysbZgT6tpXphEZe16YSo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yq35Byu4q8jjmm18+UKgSqXxUAjCOmSLYKGuwEcHbZ0LWogqBxEfgVi+dQjpRJqUB
-	 Ymo0mNze3y7VLUHD4zcEmaOjlbNTyghhZgHWuXsKdKQPORMr3UiBQDP381/eR2afyI
-	 6yo0hHBW4rim3fMppMhIzwhPoRARZkl2NTjKL2J0/b1ZrHHp67opi2eMA9XOMiOeZz
-	 YpRQg3U+r3/IJyQKMn2iwVGDtU9dD4Skowf4wwEW6fhltRFwHECvQhMdmwXFkH09v3
-	 W8q1jiYRgk8vOfWB3OJw56d0+u4He/1QOUxrVe95KHa6Tel3GmYvALU6DkNvp+U6NJ
-	 ffm8+9PRgv40g==
-Date: Thu, 3 Dec 2026 00:05:30 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
-	linux-ext4 <linux-ext4@vger.kernel.org>,
-	linux-btrfs <linux-btrfs@vger.kernel.org>,
-	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
-	Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>,
-	fsverity <fsverity@lists.linux.dev>,
-	linux-xfs <linux-xfs@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
-Subject: Re: [PATCH v20 04/23] fs,fsverity: reject S_APPEND on fsverity inodes
-Message-ID: <20261203000530.GE338490@google.com>
-References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-5-aalbersh@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=scSAfeJd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=scSAfeJdvS0wdGN0QKF2Awx5h/
+	2sBo5CPP7Z0T/fR/9xxz4LGwZjKDXeDIuZ9HMo2Ms5hxuummVRI+fp8gKafyfoptlfjtoUls6ttfT
+	5RqKZSQcokpFTE2fzYoQUdzJt1LVMf4MnSbxOETvftXRnLQsjwokYlZd4PkaKX7qvnJVZhLK4TG0r
+	g6uc7i2OyqNRA00KkfmTP54QkoM0t9gzDKE79ww96jXpcYUX0QvUoto+yziWfzdfeWVmB6Hh3TFHD
+	PUMSw5WY/JTfmz0SgcrKhtW7pR4f22B/zhHJomDY8aXXAmACM4wxRZBDgeAgrqVIecPEJydCmVMeI
+	LgIip3Qw==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ1dq-0000000DmbA-0TGl;
+	Thu, 03 Dec 2026 07:54:10 +0000
+Date: Wed, 2 Dec 2026 23:54:10 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Stian Halseth <stian@itx.no>
+Cc: cem@kernel.org, linux-xfs@vger.kernel.org, djwong@kernel.org,
+	dgc@kernel.org, sparclinux@vger.kernel.org,
+	Jan Engelhardt <jengelh@inai.de>,
+	Christoph Hellwig <hch@infradead.org>, stable@vger.kernel.org
+Subject: Re: [PATCH v4] xfs: mark union xfs_btree_key 4-byte aligned
+Message-ID: <axEgImi7E_3hEs7h@infradead.org>
+References: <20261202190211.1241960-1-stian@itx.no>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -65,47 +67,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202165653.767961-5-aalbersh@kernel.org>
+In-Reply-To: <20261202190211.1241960-1-stian@itx.no>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Wed, Dec 02, 2026 at 05:56:34PM +0100, Andrey Albershteyn wrote:
-> fs-verity rejects enabling fsverity on append only files. However, there
-> are two cases when FS_IOC_SETFLAGS can turn inode append only.
-> 
-> The first one is right before the lock is taken in the enable_verity(),
-> making original check useless.
-> 
-> The second one is after lock in enable_verity() is unlocked, therefore,
-> when merkle tree is being build and after fs-verity inode is sealed.
-> This one is not critical, it just sets incompatible flags on inode but
-> append-only inode will not get any writes anyway.
-> 
-> Fix it by checking S_APPEND again under the lock, serializing this with
-> vfs_fileattr_set() and reject S_APPEND on fsverity inodes.
-> 
-> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-> Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+Looks good:
 
-Does this patch solve an actual problem?  It is not mentioned.
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
-Setting the append-only flag on an inode has never caused writes to
-already-open fds to be restricted to the end of the file.  Similarly,
-append-only files can be truncated, unlinked, hardlinked, or have holes
-punched in them if the syscalls were already in progress -- even though
-those are operations that the append-only flag normally prevents.
-
-The lockless check of IS_APPEND() in fsverity_ioctl_enable() seems
-consistent with that.  It's considered an operation that's blocked by
-append-only, but it's accepted that it could occur anyway if it happens
-to be ongoing at the same time the append-only flag is set.
-
-I assume LLMs don't like the existence of the race, and this is why you
-added this patch.  However, I don't think it makes much sense to change
-here unless we commit to also change all the instances in the VFS (which
-are for much more common file operations than enabling verity).
-
-Also note that if someone does have the append-only flag set on an
-fsverity file already (which was possible before, by setting the flag
-afterwards), then this commit breaks the usual FS_IOC_GETFLAGS +
-FS_IOC_SETFLAGS sequence for changing unrelated flags on such files.
-
-- Eric
