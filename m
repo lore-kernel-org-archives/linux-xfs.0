@@ -1,52 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333575;
-	b=xELNHz4DsT8JHSBaWliuuJT1khFYycw0LrboDZfe7KaR3A1zuhr5iNs6htPnvBmo7pYP
-	 kX1bczRhOMZxSCMPzMzG8xgVVCIAGQ6tMLXnip9l7F8NPPUEXMuEeKBCbO4J9l2dZ85f4
-	 u59QSWUeEBXQbpk9YOe1ZiDGXcMyDuy0oOLli7F/zD+rSaKyNtI530qUWb61sqRXMUY1S
-	 g61xhzlPX5kILPq7+I1r+V780BULV4G0j48L2y375THWgj0+QQhUXn8xsYg8LJfEmvCpu
-	 ypdR0kFeFAfO7XG6f9k+iJp44pKH3I07XTqW8h071Jb6DQL9oSk3up6diZ428vH7FkA==
+	t=1796334837;
+	b=oCYoymb3ntqvXFezeS7A/xoCw1oAcjlSAgarzoJPnK4xMFMD5z46t4mdlOCJEzeSwZQe
+	 O+RScUQtTx5+UWhuTwBejOFoW6nw2PXyhw+G5eKkHqMTpXThx5TyNj1b/Vs3uDw1xMpEd
+	 9m7zAMAZMxbMQ4IEJ9/ld024tIq/rSfOXHw58KFhiEC9EqTxo/Zc4RElqX24WqnDg43p2
+	 dMpMHtrQJxdmSQeZr3JukEKvJ5TuEa6oXw4OZxE328IzUzCWcznBYBE7Gq2Rsv5ltu6CT
+	 dQSBmZ19i1sp3V9ib4hTIVjth+VIX+fCXF+uy/go5giqyNpRo25pRx5xGHMz5w4bQYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333575;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Bpi3lU1yu34dd1gLYPHu1yKP35ALA8aiAOVnFmAZ2pk=;
-	b=T2sREY65OJJTw+W5pOwro/sWrm8BEpNrsSONQWioY9eKY3nvo7c6wDY4inRf2ZggqUDU
-	 0til1k+VbD2qKNi5wxVCIHgrsCc6hlLNpCj4bH6ycbXaHwbK17CJJIJ39CEjsL2LpAUKL
-	 tORsS78lVbTdCF1FPFtG8PQXt+LYxCJqStuWl4+RAAlhnwdzHY/y3uOUe20UT5TUrOarz
-	 N/6WBVuy92Hpms7FguX8FYx7xaYD6/hcZub5WUVOfl8QuA2bLO+vDvqp0I4x7zqJMOjgf
-	 X5uKV9fiCnW+iGN/1uwzSwgrNkToDtpCvsX4/nbdX3FyVPipKJDHzrBP7soHtI+urQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334837;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=op5cUWqsUldsmax2Zv6OT6uSFDWafSeK9hUoCEaq3jM=;
+	b=cXKJFpXrZEaZxN+t3u2J9NYEvCSuk6HWEUI6aRncthpgdhjPiAiqqjZq/MDWUyviPeHJ
+	 Duc5LXZm6ovoQ0pTLuBDwr+NeGPedbELchFvLwyBqb/6DQCCP/gayAUhTwxXFZ9b/Bc2x
+	 I8mwmgGE5s6HorbhLNMpmcsMth9BGYS10FkRtyzvZaLwnChnDf79y2l4cqrUQAAGlaWRl
+	 gtZPbv8EizYoMXJonRlmu11CJFOts+TGi90admz5llj6h6Lbim+G53+lXLzvpbLggtScJ
+	 57HxdHLJ2DPlkcU/vJUbGPCUHGA+widJa0MV59fTZWkU0fTuTeqMJNjsKsn60dw4Kfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPBh4jtu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ov1M1KN;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DDB606A32C
-	for <linux-xfs@vger.kernel.org>; Thu,  3 Dec 2026 21:32:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4232606A32F
+	for <linux-xfs@vger.kernel.org>; Thu,  3 Dec 2026 21:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4232606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPBh4jtu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26EDA1F000C2;
-	Thu,  3 Dec 2026 21:32:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796333575;
-	bh=Bpi3lU1yu34dd1gLYPHu1yKP35ALA8aiAOVnFmAZ2pk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MPBh4jtup1d86ywj1QxjKJQyq845WfNBc1L8fGOcxKdK6fGdIA8rJJOz/woRoSOS2
-	 Y92+NYWd3EDo1ydfS+y5OFmhl5RGOFTCwB6wfKAm03k7VCkJZpNnjzlpQ+GcBR5lBK
-	 9Xs5jGZnCcpyn4AfiRLOjhRb8rX3AKE4p+592u1THdWveIb/5x6cFHG330bF7W3BaJ
-	 cp52DTYcSLsauOSGxS72iCByxJbtVoyrFzOO6tlA78YHeQWGChxz9oueNQFuN8lJ04
-	 12Yj7ktfOrhwz6BVeOf9hqfIhzVbIZ5JFfLWvMlSy1bVq2IY8inb6pmmTqR7ujEHGt
-	 gbGfaGZehlB/w==
-Date: Fri, 4 Dec 2026 08:32:46 +1100
-From: Dave Chinner <dgc@kernel.org>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Carlos Maiolino <cem@kernel.org>, Dave Chinner <dchinner@redhat.com>,
-	linux-xfs@vger.kernel.org
-Subject: Re: [PATCH] xfs: initialize AIL head for a zeroed log
-Message-ID: <axHf_uNhO38LK5vw@dread>
-References: <179621433268.2670992.10410960334637658373@skku.edu>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ov1M1KN
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so175217f8f.1
+        for <linux-xfs@vger.kernel.org>; Thu, 03 Dec 2026 13:53:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796334835; x=1796939635; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=op5cUWqsUldsmax2Zv6OT6uSFDWafSeK9hUoCEaq3jM=;
+        b=0Ov1M1KNi0LA+PUKKfGVK0WF41ZZQviK26mdFXrstl5vYo1Ka8AcJi8zLtaG3ROawO
+         o7viMgzgxA1jdPs8XIfaHinfBTxemSr8ZpjFC5KYNH47aDBBBbtFXlbDQfzCnIfQBu9D
+         sqoDjhRnzkhAca5g0bytZ0Tn3/J9p6zKJjB3C/eOoYKSLprcfaPXzChPH9pw4gl8lWfQ
+         UTDf18qMQ4X2fZ/KrnXS8ZYeRN5+pr7MOjDQ1ntrKrexMK1hvoln/spepSuxgPzCtxh2
+         AUDQFtnP5Dnwh+Kfo4v1KsaU7lX+UWsu05TP4pC23FgOIFyoLzBd4E/lGVhS2cnfMBmd
+         DyAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796334835; x=1796939635;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=op5cUWqsUldsmax2Zv6OT6uSFDWafSeK9hUoCEaq3jM=;
+        b=WYZEFAZtf/vZCefNqW9Gud7u0N9ByOSGDWSAFMk9/MYpZZdCUBVlX63aTjZ+wUMqzC
+         P46SdoAtvbk69SVuyw3FP+7tzK57DkLgGcUpp8AVkcaNPhgvq2t/0Yey9H6K9MCPxhlv
+         KrDVNB+lMbSxcOdLGHJDi18ZuSSkhCjau3PkVCMQYzq/HvQX264AhRwwTLgpm0S8zlj2
+         t+3uivB4A4ADxhdvneyPqXjNU7PeLFAD9DDgcN6fPo/Kp4Y34zrGNvdAzqOqfowNCdME
+         koK6dg+H4uD3ZtHpGc1Qz9jtnD3OWLBYR9O9Bt/muruC9WSqdh/rpEUBOeBqqGJ1a2Et
+         5Rqg==
+X-Forwarded-Encrypted: i=1; AL+hErEHEShiWW/8zeWRdv7vVgkIu/IDpqPMnL2Hx9zcsXbnG8Rm+O60U0KOAiY4UckZZbIQ/to3RD1P4UE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9I0hmoKOru7k9r/+CDq79NgldIl3Bz06cB3B8LRYhuaFHC6IQG
+	iMvvfOAbZGhpK6gAoyLFug+7Rmi2iucmd/pfcI1Kmb4jlslBLU0F9rIe
+X-Gm-Gg: AZFdTZez5uQrVnxtrJNzH/+Uzt6j3PKdd2FBIsMi4rO6u2KdYVgAAd1T61y+5l7GtDT
+	EBCRtowa4oD2KyAStTgSsA/YjgtHtDKEOF9aKvPatXp0XiRYAjUBB1DU3jMYLE8PeN/Dhrchv6i
+	TeuI1lTxbdGWFGrEq45pW+FdOTL5MbAk5LoaSLvryLysnTJRBu9p3MoLG+sGYOhzQ4cEBV2sOVa
+	pZhrbOOL5Yrqh8KxU3NCUAC8hN5H6zSlWdq+0175C+aD0iYZPHhycEDVcophgNRV3Y84/HBKdO+
+	rOvvx0QTfF1lk0nMguIRkYQczEM/F6OdpbK2XeAJaCfZmpZDpBbtqycyUNkNtKr9idajOLJiXwz
+	vCiGJnWVKdh/nzHcCYcxyl6EtdblBQ9uW8/En94BPOwS/U+6Y8ftk1dEvCs70Mlb4dtWH9yVUjO
+	M6m32nWakqwXS9NYw32J/336Lp2u1qqVQqNHXZx/3qYn/ZtdLUS3tKL0zL15rHSr/MmjYtbdJk5
+	Hkj2Et4+MMMoPd1dk6dIcvE3NFEIZj/6WdNrChPuor3OdmMsxw6dJPey/Q7X9rTscqU5kb61iL0
+	Qqw0vJ0886XzfpHuIuHGiIBudA==
+X-Received: by 2002:a05:6000:29c8:b0:4a7:518f:bebc with SMTP id ffacd0b85a97d-4d1e909b455mr200605f8f.25.1796334835079;
+        Thu, 03 Dec 2026 13:53:55 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8a92sm1501508f8f.19.2026.12.03.13.53.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 13:53:54 -0800 (PST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -55,86 +86,173 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179621433268.2670992.10410960334637658373@skku.edu>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=1e93f55c0f952f382b76b9b2e0ade2dd28fba6a78fc7b2f2c57668f8b53f;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Thu, 03 Dec 2026 22:53:50 +0100
+Message-Id: <DNBFJWNK4Z1W.1VKSECCWXD9YI@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v4 4/7] fs: advertise COMPR/ENCRYPT xflags in
+ file_getattr()
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261202215427.798262-1-koray.fra@gmail.com>
+ <20261202215427.798262-5-koray.fra@gmail.com>
+ <CAOQ4uxghYbaZpS8_BA-8SvkNVY=wYsxTPDP3LsYCvieH_w5nBg@mail.gmail.com>
+In-Reply-To: <CAOQ4uxghYbaZpS8_BA-8SvkNVY=wYsxTPDP3LsYCvieH_w5nBg@mail.gmail.com>
 
-On Fri, Dec 04, 2026 at 01:51:04AM +0900, Kyuwon Cho wrote:
-> For a totally zeroed log, xlog_find_tail() keeps l_tail_lsn at its
-> initialized 1:0 value but leaves ail_head_lsn at zero. The first CIL
-> checkpoint then returns the apparent distance from 0:0 to 1:N to the
-> byte-count grant heads. That distance underflows, grows both grant heads by
-> roughly 4 GiB, and makes later transactions wait forever for log space.
-> 
-> Initialize the AIL head from the already initialized tail LSN in the
-> zeroed-log path.
-> 
-> Fixes: c1220522ef40 ("xfs: grant heads track byte counts, not LSNs")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> The reproducer mounts a crafted XFS image with a totally zeroed log,
-> creates a fragmented file, and requests an online bmbt rebuild. Mounting
-> the image and requesting repair require root in the initial namespace.
-> 
-> The decoded trace is:
-> 
->   INFO: task test blocked for more than 122 seconds
->   xlog_grant_head_wait (fs/xfs/xfs_log.c:217)
->   xlog_grant_head_check (fs/xfs/xfs_log.c:279)
->   xfs_log_reserve (fs/xfs/xfs_log.c:387)
->   xfs_trans_alloc (fs/xfs/xfs_trans.c:174 fs/xfs/xfs_trans.c:260)
->   xchk_setup_inode_bmap (fs/xfs/scrub/bmap.c:100)
->   xfs_scrub_metadata (fs/xfs/scrub/scrub.c:709)
->   xfs_ioc_scrub_metadata (fs/xfs/scrub/scrub.c:813)
->   xfs_file_ioctl (fs/xfs/xfs_ioctl.c:1537)
-> 
-> With this patch, the zeroed-log mount and scrub sequence completes
-> without a log-grant hang on fe6ff8d5d675. The patch also builds on the
-> current XFS tree at a6d9628b631d.
-> 
->  fs/xfs/xfs_log_recover.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
-> index 457617979668..f61255094ef3 100644
-> --- a/fs/xfs/xfs_log_recover.c
-> +++ b/fs/xfs/xfs_log_recover.c
-> @@ -1264,6 +1264,8 @@ xlog_find_tail(
->  
->  		if (xlog_get_cycle(offset) == 0) {
->  			*tail_blk = 0;
-> +			log->l_ailp->ail_head_lsn =
-> +					atomic64_read(&log->l_tail_lsn);
->  			/* leave all other log inited values alone */
->  			goto done;
+--1e93f55c0f952f382b76b9b2e0ade2dd28fba6a78fc7b2f2c57668f8b53f
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-No, that's not right. Setting up the initial log state is done via
-xlog_set_state(), and if we don't have a valid record header to pull
-the state from, then the journal should be considered corrupt.
+On Thu Dec 3, 2026 at 4:59 PM CET, Amir Goldstein wrote:
+> On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> =
+wrote:
+>>
+>> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT and update
+>> fileattr_fill_*() helpers so file_getattr() and FS_IOC_FSGETXATTR
+>> advertise them too, in preparation for upgrading fs/ntfs to the masks
+>> API ([1] and newer versions).
+>>
+>> Since FS_COMPR_FL is read-write only with FS_IOC_SETFLAGS for some
+>> filesystems, put it in FSX_RDONLY_MASK but not in FSX_COMMON,
+>> following the FS_XFLAG_CASEFOLD example.
+>>
+>> Since FS_ENCRYPT_FL is read-only with both FS_IOC_SETFLAGS and
+>> FS_IOC_FSSETXATTR/file_setattr(), put it in both FSX_RDONLY_MASK and
+>> FSX_COMMON, following the FS_XFLAG_VERITY example.
+>>
+>> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.co=
+m/ [1]
+>> Signed-off-by: koraynilay <koray.fra@gmail.com>
+>> ---
+>>  fs/file_attr.c           |  8 ++++++++
+>>  include/linux/fileattr.h | 18 +++++++++++++-----
+>>  include/uapi/linux/fs.h  |  2 ++
+>>  3 files changed, 23 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/fs/file_attr.c b/fs/file_attr.c
+>> index 3b3e84226f71..5e8979e2bb44 100644
+>> --- a/fs/file_attr.c
+>> +++ b/fs/file_attr.c
+>> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 =
+xflags)
+>>                 fa->flags |=3D FS_VERITY_FL;
+>>         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
+>>                 fa->flags |=3D FS_CASEFOLD_FL;
+>> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
+>> +               fa->flags |=3D FS_COMPR_FL;
+>> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
+>> +               fa->flags |=3D FS_ENCRYPT_FL;
+>>  }
+>>  EXPORT_SYMBOL(fileattr_fill_xflags);
+>>
+>> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 f=
+lags)
+>>                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
+>>         if (fa->flags & FS_CASEFOLD_FL)
+>>                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
+>> +       if (fa->flags & FS_COMPR_FL)
+>> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
+>> +       if (fa->flags & FS_ENCRYPT_FL)
+>> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
+>>  }
+>>  EXPORT_SYMBOL(fileattr_fill_flags);
+>>
+>> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+>> index 4db19556981a..898511c04f3f 100644
+>> --- a/include/linux/fileattr.h
+>> +++ b/include/linux/fileattr.h
+>> @@ -8,21 +8,29 @@
+>>  #define FILE_ATTR_SIZE_VER1 40
+>>  #define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER1
+>>
+>> -/* Flags shared betwen flags/xflags */
+>> +/*
+>> + * FS_COMMON_FL/FSX_COMMON are preserved through an RMW cycle via eithe=
+r UAPI
+>> + * flavor. They must NOT include flags that are read-write via one API =
+flavor
+>> + * and read-only in another (e.g. CASEFOLD, COMPR).
+>> + */
+>
+> This comment ...
+>
+>>  #define FS_COMMON_FL \
+>>         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
+>>          FS_NODUMP_FL | FS_NOATIME_FL | FS_DAX_FL | \
+>> -        FS_PROJINHERIT_FL | FS_VERITY_FL)
+>> +        FS_PROJINHERIT_FL | FS_VERITY_FL | FS_ENCRYPT_FL)
+>>
+>>  #define FSX_COMMON \
+>>         (FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
+>>          FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
+>> -        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
+>> +        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY | FS_XFLAG_ENCRYPT)
+>>
+>> -/* Read-only inode flags */
+>> +/*
+>> + * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
+>> + * The respective flags may still be read-write via FS_IOC_SETFLAGS.
+>> + */
+>
+> ... and this one are very nice explanatory comments
+>
+> THIS patch does not change their meaning it only follows it
+> for adding the respective flags.
 
-i.e. totally zeroed logs are an ancient Irix mkfs behaviour, and has
-never been done with linux based xfsprogs utilities. All journals
-created by Linux mkfs.xfs have a unmount record stamped in them so
-they have an identifying UUID in them to associate them correctly
-with the parent filesystem.
+Yes, that makes sense.
 
-LLMs are teaching us that having untested/untestable legacy support
-in code modern code bases is a significant source of bugs, so
-I think we should just reject totally zeroed logs as
-corrupt. Clearly we have -nothing- that actually tests
-mounting a filesystem with a totally zeroed log.
+> Would you consider adding those comments in patch 2 which
+> changes the macro names and adds an explanatory comment to
+> FS_XFLAGS_MASK?
 
-As we are close to removing the deprecated V4 format altogether, it
-doesn't make sense to me to jump through hoops to try to correctly
-handle ancient on-disk formats that most likely don't exist in the
-wild anymore. Let's just reject filesystems with totally zeroed
-logs.
+Changed:
+https://github.com/koraynilay/linux/commit/a39a0f05594c501324a2b5c1bfae4037=
+ec56f479 (2/7)
+https://github.com/koraynilay/linux/commit/f11560e0e73663d0b8c01a188ae6242f=
+48a8711b (4/7)
 
--Dave.
--- 
-Dave Chinner
-dgc@kernel.org
+> In either case, feel free to add
+>
+> Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+
+Thanks,
+koraynilay
+
+> Thanks,
+> Amir.
+
+
+
+--1e93f55c0f952f382b76b9b2e0ade2dd28fba6a78fc7b2f2c57668f8b53f
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxHk7gAKCRDmj22qf5IG
+XFzuAQC2j0R8ruXID3IUxzsqdoXje1LdPoBNr/QTDen8XKsRCQEAjXUOfSRdlPn4
+tzBdoY9bzl61rFpg/qk2c9q0SNhFWQA=
+=dQ5T
+-----END PGP SIGNATURE-----
+
+--1e93f55c0f952f382b76b9b2e0ade2dd28fba6a78fc7b2f2c57668f8b53f--
