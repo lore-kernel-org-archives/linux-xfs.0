@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346359;
-	b=1btBPBEWXRy5cY+8UuY7I1xIODAbd86qL8d2CF/LUod/+4gHdmLa4XAAE8YcShXGDelo
-	 dyu2fqUgIJxcZJPBXvKjc36TL+IgUf4QjtLjoJhkdncW5bnVs1GLI/KLWhPFqGDQYBViF
-	 2D9sgXs6e6AKsH2KwsdzY1jtibeQz0PzrvYQraupg+3uWZErrRe+TzDS7fa1vlhnlL2DR
-	 1RkrsHBNzBsEcb4zX7xZC49sbJekY6k4kODm9hNzkQZ3ILYRNFsR/IMinI41kJO80HdZX
-	 ht0AgNJBm8GmM47f79WFWroVrrEZXJ+okkDsieQxYhnHBU5OEh7+JJi1lYHmCqy2Kyg==
+	t=1796360522;
+	b=m17wQ9rHXH5n7HzZJbQJAEeytmbPDlPydJ6vD7qbeS7kLDIp6x8nRjjgMYUz0JmxR+CI
+	 nFXSfBJ810dtG0W0P3yCQqvlSJOXhaATz9mQPCjAWXbaQyARxRFNGgOVP0FrdIohBHRuL
+	 oaRtq4umLWxkkP4HVdzI3A0ThnTCZlwHqwsDR0Jb3hTJv8UX/wEUOCXVUSOr7jQX3f97M
+	 D7I2BJDO/GfTMdgoLhCpkJB4BzdvuV/Oi3KNk41WT014q4IKawWcph/xD5rhhrwwnEAEv
+	 f8Vex/V6Cg+Mo1uFUO96JuKTV5POuH6BRHorDwrMug3Q6aUSZ4iZDRyWi44Qqi5UBrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346359;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-	b=bKXFKvDGM7pZN5eJVf3G+t3o+Gtfx3ajjD4VW97PQNHV/imCxnChlrh4+f22nkVT9xAB
-	 /QCZr9iFf8oANMDC5qnDbjmaU62Di9rl089lwBP2LnYYRML8KO7t1fIPogixtTumvoUWl
-	 j/rYuiY3YUyrovKnHxwyu66tFYNg/PfyDh9xBPz/cDLR+9Q6EEUvAgj0Sfn2c4AoTFcKC
-	 ffa6F4hXh+EqngvdrHSuYBmtnQqCS2fclS5qkLMDzBr7S6LflM7sTw3EEXdvxMFhtvrd5
-	 B01E533KbyYAnHhWi0QIDMBVOMVeV7GBhgfOS/xvuYJnxYANQ6t9633tp2GvkNaDmzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360522;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Bcu+LtWY8Ob1Px3R9OLHxBKb3frRjY42TRfOw7wey/A=;
+	b=5lzwEaJkKeQli3rtSlMeowqyTcTjtLSyHOC27Q0NUuaRTQyivQWn8lx+ncO3Pz5VAdEc
+	 LzvAvkoQR24e+DLaE5nB+aJ4CCL9PviBBjoo36/9Iu6apROGGmg/ASU3g8dxFEHbCD01C
+	 RCM+qE/0c+2brSluieODDVK6zXC5XKCrwNQUVqGllYAsGwZcAgrUzhdq6um/0uESIm1BW
+	 Ud8NaB+55XvxYs3fuhfoqlx+13KRhkCRYdMhZHUMovPS1arFGSOIIcrk4elNXnsKS0Ozo
+	 Lfdm6/JtgKED98lKy5u8eDGyoW2F6FPMTRKmQd4mw/IdFNcLH1lMrL93Tx5+3Q2STJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wx5OiveJ;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=BXPIbkzx;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=jicfI1qN;
+	arc=none smtp.remote-ip=125.209.209.22
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621C6606A330
-	for <linux-xfs@vger.kernel.org>; Fri,  4 Dec 2026 01:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 621C6606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E65606A322
+	for <linux-xfs@vger.kernel.org>; Fri,  4 Dec 2026 05:02:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E65606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wx5OiveJ
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so76793b3a.3
-        for <linux-xfs@vger.kernel.org>; Thu, 03 Dec 2026 17:05:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796346358; x=1796951158; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-        b=wx5OiveJ8O4sOotNwXjjv8UWhcN9WPQ19FkbKzkwXq5kUbbEWJFigOPwHAMmRl4LKy
-         kYnwx4CEpqL/QY2hJmz7uJw0aIZH1Ofq4TutQ1cXSIe6W8/su9x/o9QrkQYEkq6LVILG
-         3n6gVNZEW7j7dFuppTXAeP4AEOLPZaGmaiq3Ul7sn8fvsvZSGOm0yr3d/Q+Mf5SrMY//
-         +OargB4+DGPeeXtCBHzSFrQnEjPRsCKPNvPOBDLIK5g29jIiweREtlCqL++4IiDHY7rB
-         SO/peWFOTN64yJ4liq6V7Ait9snLel1aUKCcY21/d4GjFi6nnnHNe3qxe8i6zzB/yCKX
-         lR3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346359; x=1796951159;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-        b=KifoGrEKaUKE+9pq++1SDwY5AYLKMKZ2/riFYkx7lNSZJBfnlYxbBXBr6w6/o/G1hi
-         6M73T9eL/xMoLJMdla5mC8qMqDSPlxVk1g1LZHG7vTK0rP4SlkvPhJc2Vb3MGk3WNFLM
-         uPwLX696GwCUzLPKTITyp0hrHLJEFg4YG47zGoy393sOY8TnTLj6wd+xB/HQ/fbuxN6u
-         oJgojUnbtFvSBNcTDRTYaruIgAxme8GgncX/nmpTdFJL3WNMG6PBXUV/FhdXkrgq8Xfx
-         asZv6IWzBt7fqyW+YZN3/gIQLjzxhTCzy2wDcVdJnR2+WTmMdTifknrK8Hdwwr7H/zKs
-         iR2g==
-X-Forwarded-Encrypted: i=1; AL+hErF7/D3LmE86fhEJ+FqGnzMu5+yk7//kh0gsBKFRbm8Zg7TLC+h9fVitqamLhneEJ3fWHZZgfDfqNR4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8TyY3R1D7m5IjfuH2/sFtyIfy3OvJaFROKt/qgdz4yenIz4h9v
-	MtEOB/WLkKUYK/uHJOGHK+Ze/yGeKilxhi+C/bwVwR4q0iHsY1Plojsy
-X-Gm-Gg: AZFdTZeqaSjZ9g6roRX1G9KL/Ue+13liB3nznRxLLf6ldpv/FveDO0mZSgBSv4vwISX
-	IflNY3YyF6TrsYZJYoRR+a3bi2JYi8jZwqkUJfsmk4m+OsynMPn0QDjYKURvWghzcX2sHRPyfLm
-	v5oSJxGCEM5h6lBwu/+b69/ga4aXmO1zKRD8igsO4/ORIHdETLW+aerJ9uetYDRgBKeEuu62zXZ
-	ba0MhLBNfoDcw61Y+uURujZK/+Rc42poizOey+OnemskifKeNwbEUKzTj5PflSBvcWblpSI3np2
-	/7j7dbLJ7XRJz1pYuEwn38R44BLYv4ASCWcVrfCz1APW+d5cxlfPsTm+jdI10MUbk0j0SfJ2LHK
-	MbYk01YYPakJkqY1hRxH5EoTFOdpPmspEC7CtOQYWV19ikulWLvrtONynLVq679cwoJGDutqWDb
-	lJEY+uSQgosw5q19ADddCGNwbf1w9xLFL4zu/JnfywKn39qGIXVts7QZjPyIo/r0y5Jl1GB5NfW
-	kM5rJKesPWlWGAZOAgjAMlgJX2ITUNU/Qqhm7ll+6fOfjrYtmZbNyGMIisBKMkiO6t0IWYkxryR
-	On8hgPf19+ANVWV7yw==
-X-Received: by 2002:a17:90b:57ce:b0:3b3:fe22:2745 with SMTP id 98e67ed59e1d1-3b5e0684d50mr290407a91.45.1796346358575;
-        Thu, 03 Dec 2026 17:05:58 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d78d88sm6836735a91.13.2026.12.03.17.05.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 17:05:57 -0800 (PST)
-Date: Fri, 4 Dec 2026 10:05:55 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: ernest.borowski.git@proton.me
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Baolin Liu <liubaolin12138@163.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 10/11] ntfs: zero the rest of a new cluster after a
- short buffered write
-Message-ID: <axIR80g42pw0ZB7C@hyunchul-PC02>
-References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
- <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=BXPIbkzx;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=jicfI1qN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796360519;
+	bh=5g6kJyTWdReTVCs40bn/soTgwYaK8/1Qsa2VwXC91UA=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=BXPIbkzxlPvk41xVufjOzvn2BuJ/ErYWhVwiIQiyjB9hSIvnJqvHPDL5ignAgPM5C
+	 4n5+VSgX13H7OSaCZ1pNegp/J9uoLVBee+sLc9e8jElCNddat4mgGh0VQehegCoFzP
+	 5rfBdgnt9sAdAyuRxeYES+o/j+XsBQ5Eu9Gil/wqlzDLifxzxRmpztKxAt4fVfQq6S
+	 Mw46MxVR3X3QFcj1plEs2R/W7nxcnfZJV9mIeEf5zTylALcxgZ/GLMXn5h/05njn5q
+	 zW/1L52SQfHkJuXNQaMVdKT+5j6snDDsiSvpORWVf2x3Gqub1pKjckS9/xuKJrBymK
+	 AT7PmmTBa3Hkw==
+Received: from kr1-hmac-real-0 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id rmnbujXORfiVwJDI8EOvzw
+  for <linux-xfs@vger.kernel.org>;
+  Fri, 04 Dec 2026 05:01:59 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796360519; bh=5g6kJyTWdReTVCs40bn/soTgwYaK8/1Qsa2VwXC91UA=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=jicfI1qNDfAyGLGI5kAvalY11aw7OanDmQ0mcWnCUxoontnP1NifmXg0dOfozfPBh
+	 2Eoy4JftaVblt3TU4D6vFTzNOLmWlwKm7iWCL0M5bqu/Yj4fi4aC6KSuFcgZM0AwlP
+	 g/PknnB6grvSCAuiBXudjkG6hUF1YQmF2HlXAOSpYSbDUD1sZYUzw+HZF3j1e3oRm5
+	 khSwCKV5uNTOKHb9eLxCScQFF7J6PRyK0+yjEeb2j3W2HSlAJBe3rAX+Oi5BSfGotx
+	 XkXojghVa5DuRWBkkgegdG4ifOUZuFJmk0d5oMrNkOfFdwdF2ybrkAZHFFOq697gpu
+	 UQ/B+ZdhjJfGQ==
+X-Session-ID: 5G1qWXzyR-2pSp+xqMBk5A
+X-Works-Send-Opt: w/bXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA3YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: YqnZKqMlFqJZ+Hm/Kxu/+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id 5G1qWXzyR-2pSp+xqMBk5A
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 04 Dec 2026 05:01:58 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Carlos Maiolino <cem@kernel.org>
+Cc: Dave Chinner <dchinner@redhat.com>,
+	linux-xfs@vger.kernel.org,
+	Dave Chinner <dgc@kernel.org>
+Subject: [PATCH v2] xfs: reject totally zeroed logs as corrupt
+Date: Fri,  4 Dec 2026 14:01:58 +0900
+Message-ID: <179633801253.494204.1100990545060336375@skku.edu>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -104,79 +86,56 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me>
+Content-Transfer-Encoding: 8bit
 
-Hi Ernest,
+xlog_find_head() accepts a totally zeroed log and xlog_find_tail()
+returns without a valid record header to pass to xlog_set_state(). This
+leaves the in-core log state incomplete. Since grant heads started
+tracking byte counts, the stale AIL head can make returned log space
+underflow and cause later reservations to hang.
 
-> +/*
-> + * Make writeback write all of [start, end), the rest of a cluster that was a
-> + * hole and that a short buffered write filled only in part.  Folios in the
-> + * page cache keep their contents (the zeroes __iomap_write_begin() put
-> + * there, or data an mmap write added meanwhile), and only their blocks in
-> + * the range are dirtied: other clean blocks of the folio may be holes, or
-> + * delalloc clusters the write did not reach, which the caller punches out.
-> + * The rest of the range is zeroed only while the cluster is still delalloc:
-> + * once a write fault or writeback has allocated it, what an mmap write put
-> + * there since may be on the disk only, and zeroing the page cache would
-> + * overwrite it.  The caller holds the invalidate lock.
-> + */
-> +static int ntfs_dirty_cluster_tail(struct inode *inode, loff_t start,
-> +				   loff_t end)
-> +{
-> +	struct folio *folio;
-> +	loff_t next;
-> +	int err = 0;
-> +
-> +	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
-> +	while (!err && start < end) {
-> +		folio = filemap_lock_folio(inode->i_mapping,
-> +					   start >> PAGE_SHIFT);
-> +		if (IS_ERR(folio)) {
-> +			next = min_t(loff_t, round_up(start + 1, PAGE_SIZE),
-> +				     end);
-> +			if (ntfs_pos_is_delalloc(inode, start))
-> +				err = ntfs_zero_range_unkillable(inode, start,
-> +								 next - start);
-> +		} else {
-> +			bool uptodate = folio_test_uptodate(folio);
-> +			size_t off = offset_in_folio(folio, start);
-> +
-> +			next = min_t(loff_t, folio_pos(folio) +
-> +				     folio_size(folio), end);
-> +			if (uptodate)
-> +				iomap_dirty_folio_range(folio, off,
-> +							next - start);
+Linux mkfs.xfs writes an unmount record containing the filesystem UUID
+to every new log. A totally zeroed log is an ancient IRIX format, and
+there is no valid record header from which to reconstruct the current
+log state. Warn clearly and reject it with -EFSCORRUPTED.
 
-Instead of marking this range dirty directly, how about zeroing it with
-iomap_zero_range()? __iomap_write_end() marks exactly the zeroed range
-dirty.
+Fixes: c1220522ef40 ("xfs: grant heads track byte counts, not LSNs")
+Suggested-by: Dave Chinner <dgc@kernel.org>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v2:
+- Follow Dave Chinner's suggestion and reject a totally zeroed log as
+  corrupt instead of initializing the AIL head without a valid record.
+- Rebase onto the XFS for-next branch.
 
-    if (ntfs_pos_is_delalloc(inode, start)) {
-        ntfs_zero_range_unkillable(...)
-	continue;
-    }
+v1: https://lore.kernel.org/all/179621433268.2670992.10410960334637658373@skku.edu/
 
-    folio = filemap_lock_folio(...)
-    if (IS_ERR(folio))
-        continue;
-    if (folio_test_uptodate(folio))
-        folio_mark_dirty(folio);
-    ...
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
+A reproducer is available on request.
 
-> +			folio_unlock(folio);
-> +			folio_put(folio);
-> +			if (!uptodate && ntfs_pos_is_delalloc(inode, start))
-> +				err = ntfs_zero_range_unkillable(inode, start,
-> +								 next - start);
-> +		}
-> +		start = next;
-> +	}
-> +	return err;
-> +}
-> +
+ fs/xfs/xfs_log_recover.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
+index 457617979668..32a6a6983a47 100644
+--- a/fs/xfs/xfs_log_recover.c
++++ b/fs/xfs/xfs_log_recover.c
+@@ -518,11 +518,8 @@ xlog_find_head(
+ 
+ 		/* Is the whole lot zeroed? */
+ 		if (!first_blk) {
+-			/* Linux XFS shouldn't generate totally zeroed logs -
+-			 * mkfs etc write a dummy unmount record to a fresh
+-			 * log so we can store the uuid in there
+-			 */
+-			xfs_warn(log->l_mp, "totally zeroed log");
++			xfs_warn(log->l_mp, "totally zeroed log is corrupt");
++			return -EFSCORRUPTED;
+ 		}
+ 
+ 		return 0;
 -- 
-Thanks,
-Hyunchul
+2.43.0
+
