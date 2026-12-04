@@ -1,115 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362386;
-	b=zpD9l1T94YHHyBz6jD6p/1PonQIsLfcSGRUBWqvgrNZnoT25pmD3N3beC9uOSMnyyMLZ
-	 N0b9F+gvfEAiqNMdEcjw3yeHSjbtyj/D+wTNGbSytQ2kt4w+eC0bwWVS/1oevtzA/C4PK
-	 xut9mlUQDByikax0OHDW9n1T/PIBMEjz2ZxRFJx18rbAUommVOuFP6+wcxJ2cLOSQrXMo
-	 se8hnaSY0BXBqa7qt50+vpO7sVLLcHFINSxdKZK7VnTRAm5Nuz+ts7EQl688P8bNZMxlq
-	 65DR5GZGJ94rMXaKFC5A1Mb0I1uUv7p5MhTGkySBwsW0cb3FGKiWvj+4sJQLyoJ0Hag==
+	t=1796369058;
+	b=k8UUO2267tmxJvk9Dv1Z/DgQQacYm13Hz/rHorDfCKH4fSDIR9jYpiF42qqHQX0Lt7bE
+	 WGy8QTzKoiXhzRDrOXUEG7n0haeoj0jyIT3+eYVJrRfjKsgzx9XfD3kOE2caCoCL9ZAQJ
+	 Nj6k/yX1a7wSHEDiYXYO4kg+gSjoS9FBFQ7zTHGRvm8pulFJf5wUNZbHTk3/r6y0zqflj
+	 nw3uS3Ogh1N4eXDMZi0z0K81ANB6lykMlnNWRuXVrukeHms5HmzpzHq8ZztjOfsrcxQ/l
+	 gpiGTA1/CWVxYG/kJyOiaZiCd7jEBtJmSF8n6Ubq2xs0FE8+GEQVVUej8E1H17cl+XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362386;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7AL0HEZRW7mKXuu/9ULw+cRD4tun9Ku40ZIO0Z9jdNo=;
-	b=bfdaPIyTHdRA2PVXbUztIZFMnlE4NbzwuJm78R6MZzDFKvL5dL3Sqrx71Mg5Ordx2K8z
-	 UXIR+uG4h7haIYXKrS+7uaqfBz+lq6MPxRBL9IdIrpbs8jIGbd8kdD3S3M57uMyJfLQY0
-	 RmewumcSCpG6HL6WuddAF/GRc7+r9FbgI4sEcWmXY3DqQ3peRQztiVXG4Mbzma92s837D
-	 CkM5S+pv2bt5++qo3JJ0w57trR24bab5rasLvGhTwR4MCVcF4pbhqu5K0u6gOVrtn2NcG
-	 oQ0LHMDoQCxGwqdZonbM2Af8Ye0jsv352udBu85u12yOc+aLPGS7qOMNnUXp0PSTdHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369058;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=de8YgCAcYezj2cM0nTkFpRaxULa+4+H6ZO8POG/0zaw=;
+	b=ms4L7+ZsjJiOsL7jAmh6LNtK3LRg9NOjVYKArIeNSddzprOiugE+7i8baML00Pz32Ovv
+	 vijVCMbv8xBuE5IvlrXH55uufrpGg5a/fpKfxNOgb4U7yCpJXi/kZLB08TfSmMkRr63kp
+	 UF/eFwWMSg2/AqyAvPy53vZ8RTLDR7KM0A8ScGYmrAumhZUHnmWAHgnKE6TjAJIyL8ibi
+	 N4e0QPngRR0jixcWzVLJ6E+HHouzZaXEFONXc6rGEQbDJ+rV9eum3cAR9a9WN/GsooMP6
+	 6HgQi3UKgJeuN8FwrkXv/snvS/EGqMctzj3/VTgRat02GLjezzOfkZ+1U2uO0uAcjZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sandeen.net;
-	spf=pass smtp.mailfrom=sandeen.net;
-	dkim=pass header.d=sandeen.net header.i=@sandeen.net header.a=rsa-sha256 header.s=fm1 header.b=HjmDQp0x;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=XKe24ENI;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0H0uRwuW;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 254C3606A322
-	for <linux-xfs@vger.kernel.org>; Fri,  4 Dec 2026 05:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 254C3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sandeen.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sandeen.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC20606A322
+	for <linux-xfs@vger.kernel.org>; Fri,  4 Dec 2026 07:24:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FC20606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sandeen.net header.i=@sandeen.net header.a=rsa-sha256 header.s=fm1 header.b=HjmDQp0x;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=XKe24ENI
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 26A241400181
-	for <linux-xfs@vger.kernel.org>; Fri,  4 Dec 2026 00:33:04 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Fri, 04 Dec 2026 00:33:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sandeen.net; h=
-	cc:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796362384;
-	 x=1796448784; bh=7AL0HEZRW7mKXuu/9ULw+cRD4tun9Ku40ZIO0Z9jdNo=; b=
-	HjmDQp0x+tK/D2OgKAiV1pxCqBePSEiW6vAq+frlq8MFVBghfIQqB8Mwllw+tPq0
-	bakck7W7IVJZuX7VocoDU1jtecVrMeadCfEWB3R7BR+h3EcYTKWmuaNpTvHqkFR5
-	oTgYGmJKGVkDzg3lFfwx8LeOzbp8RitZUsst52cqt3DH8v8LVwGlxE0zMyilU+5I
-	i7wKZTdRpaNz+UBTo2DzrLFacdNKrTKy2QqhauVbFDfeZXVj4Mso0P0J6TZeBrJ+
-	afGocjqt99hPwJSqhA4OGThoy1s79hWoBQHooJAsyUB9N3sEXsXPI9H6f0Sgt9MX
-	LskBhPi2xJC/UdfSVlQdJA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796362384; x=1796448784; bh=7
-	AL0HEZRW7mKXuu/9ULw+cRD4tun9Ku40ZIO0Z9jdNo=; b=XKe24ENIO2U28ls6k
-	zk2axEdYgO/KHsec/wlB+gzernmYreCjsOMv+dPfOwzy822ncNwpsST7GV/q31Mr
-	8Y8IHecQ8XuZRdhYOhRKZb72fi/Hqv5XGOz8yLzlRJwf4E1FM9H0fohIbqVTS/Ir
-	UXo41HWs9gL3zexqHr3GM6J2qDSiiySRTieRsVucqRjuG7r34qij/Dz74RbqZ1Xr
-	+DaimyTuNXbu7s82vjMQWWxRXE6zKa9Piz+hbAY7ngQ/s/p/wTKE84mh8SkTHYGQ
-	U+tGN5qABx2QrbSFVx8fWXOmluBdrqLE8RUdHrk1TgncVYQU2g68pJ+urp5v7Fj/
-	+Pqlw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sandeen.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796362384; d=sandeen.net;
-	mf=PHNhbmRlZW5Ac2FuZGVlbi5uZXQ+;
-	rt=PGxpbnV4LXhmc0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:yUq/rrFPlgjbvaxw1pMZbwzes8PhmeH0fXsHHbw9l/Zdz1X
-	G0d6ZV/jFjHP8sRGxdVgen8sHi9HFwT3ZoitEpdJrNFrIyWvhMR7eklbf0n8bRLZ
-	gYxHFTfJ2NFcHA+Up2d8lhRzb7l0AJJKmPZYhn19QYawDKmbIN8aaW/2U7l4r29W
-	XeoOs7LrzuwAnu+Ay9RPerXljhXuKqnOerrOtXtOHI70nfMNpTPbx1778ZcxwhCm
-	NH1QFTYUwWJwDcK8GtbMHqQlxc1Wy7+f4SebFozKgN9w+a1l5ucJYK+fKsR50ES5
-	DawuIBdXh7H40Y43MsjX1b6tlExz6N56IVQgTZg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=content-language,content-transfer-encoding,content-type,date,
-	feedback-id,from,in-reply-to,message-id,mime-version,references,
-	subject,to,user-agent;
-Message-Instance: m=1; h=sha256:EBUSe3AVl3d9qD3ORIuPZv0D0VBqva7f6hhbLjbfFFs=:yykBuhtcdoUHk7lIwHY0Z62HyefFAohjQU2vUtpLKbI=;
-X-ME-Sender: <xms:kFASa2yE-E9Am1LoaifLE_I_vgQLtUS23P7Ho8h68PkOypPfgqJAZQ>
-    <xme:kFASa5N--bXCJKGqVB2vQ8cDXfNfVTLpQP9H06DjCIYNpMJeCjBEv36-6fqpI-vHP
-    xKq_K_zz2M7WgN0AqIaxfhg3uoX057G8YHVTfDTy7ct6bMILD7MZCjQ1A>
-X-ME-Received: <xmr:kFASa99hmUhOwjzWZcgF_Vj2Lj5MHI13c-TsnU4mZMs80G4UW89cxpRa-QDCKMwHzhgiOM2ucQ2ah4qY1A33--VL>
-X-ME-Proxy-Cause: dmFkZTGwFDhFZdf4HqEfggiFKAYk+NJJ1PJyF+PJSpugcJfwWvnP668I/pRjIK/0daKarw
-    E+mziJWm/Gv2gnCkWqYw/QpLj/vZDlREFDSjNs435xRhL94B0uFIavwaSiPbJ2KaRgMw9j
-    DFOHa5zDXQM2kZfuxFMsnoEQ1D+leDSj1O5ue2TlJ6prMS0QXDhaUNXnfiuEJ1naS+1ejO
-    y6sHwXp4IU98AjFNVhrv28eq48aW51eS5+tx/E2JOUMjn8kWCASuEwNlkquMsEMv46fGjQ
-    3HnGXSKHz7bN06Q/zOXsnl+5rhldGnrxaUB0gY7/x8z9+AfGgMqfFchMwgH24mPz7b1Aea
-    gnMJ7BtIZOoYRuR9UxREypkZUoo2liAtxPUEjRLE+oHpjXEStTl/q37wgFSBiQeWxWV+gU
-    Kg3EfdzSqRhFisi2rwrv0do37ddEdEGYIWwXXE2cA4tb3lE7CKgoHapAzltEGi3I6j611c
-    8C/L71WzwmJrAsdkhhTykODzEPkAYtaAYmAANm9D81BjF5rTuvE8ckUHPMkHuTI3/8H39T
-    4GgdYXu2HqxE0J8aUnyrSrJ1hV4rGWNHx7tZ67g+83CojEdRfw+sdAn/QUc2xj1Mva2T8w
-    qlX1pRSD+5q3E1EjoZZ20ixRfat3SL/KvidtxgCk99eHFOwKztYp9cKrVtqw
-X-ME-Proxy: <xmx:kFASaxqHRru5wYswnpDSurGboh6Ptup87pUznctbniK5J0NHvc36cw>
-    <xmx:kFASa37XhdMt31u4yv6vsZH7t8H1fePdLaxvWhEU6xn4xCIP94xmVg>
-    <xmx:kFASa5Phav3vDpBO67bqKpr1hOKtIjiLN3bH7gx8erBJhjlF4qiLAQ>
-    <xmx:kFASaxMnr2lurO20Jaw5LbmEvruVnSP0XkK4fX0o4g4WGUEINP5lxA>
-    <xmx:kFASawzRsnMSyBJG0GuHdr9d0cFvP2fG99hLBX3vPYrAnSvrVszWsMZg>
-Feedback-ID: i2b59495a:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA for
- <linux-xfs@vger.kernel.org>; Fri, 4 Dec 2026 00:33:03 -0500 (EST)
-Message-ID: <e43ecbb4-7c36-425f-b559-6387fe912342@sandeen.net>
-Date: Thu, 3 Dec 2026 23:33:03 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0H0uRwuW
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b6b22be970so282366b3a.1
+        for <linux-xfs@vger.kernel.org>; Thu, 03 Dec 2026 23:24:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796369058; x=1796973858; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=de8YgCAcYezj2cM0nTkFpRaxULa+4+H6ZO8POG/0zaw=;
+        b=0H0uRwuWHMpPrBb5lPfXXR/oweyb7c51BZqjOl3jiK4qEG2bt5lvo0LC8zYme05Kvf
+         KQnSMIPXTTikN4suCVT3jqA3DrutteSFqENUl06C5Sr7MAIh/QvwuFlAgomAIU7ayZ3Y
+         08rwsbKXnOlSWh2nV1vQ1iO+0GDHrvkDT8SZ7vQC9APLY0O1HU5ev19sLIIRZXb2QkUY
+         SX3IIVi9FXMtN9TPiFJ+0QWuLy+8U4uez9qji8+vhKkYwOyKKpSTCH1an4ZSen0l+2Pi
+         IdvJmtrL9dj9bm6cF04OE82nKGeuqqJz7A43nhqkhTP6G39AUtKjaf9i1KEUskq8K1ti
+         FKbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796369058; x=1796973858;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=de8YgCAcYezj2cM0nTkFpRaxULa+4+H6ZO8POG/0zaw=;
+        b=tFEEYII16YcnAvG9160vagrwW87jycGTbthoLFhHV6hzts8xnZsSQYQG0IAr0nQvFY
+         7EGFSyXhI2uZWZd87DdI5e+XdMKe3CgESnJ/nUZy2Tav+ovwvyYUSy2+jD7F4S7EmGXN
+         CP8cMf4Py+gOiOWtaSP0Y0gReVqEQrydC7eNs47HQ51CP3fgXJc/z6V09QBuev6sL7SV
+         tuCjJWssm1pbxXog8LbS3ix5tocO32xQBeHCB1hVRYww4txB2f39UfBpJBiL3peJYIkS
+         CVE0BhQsd1Vn2rG0Gcm+9Hf0cTLDJ+nHDtd0R4ZQs0ErCeHlC1EjZc2An60AfWZwtvtA
+         Qa8g==
+X-Forwarded-Encrypted: i=1; AL+hErGo9HSOFPJfMrbgj5pd2hRfOoLW+E/PE03pXHBdOlA1gwMt6+o/tdM3CVL+B89TaePMZr3ay/t5MfE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WnK8OvfUsc2zBCS4Y3S6KEoU1bH7m3lefunMOneI3JP+CrQm6
+	AXV5XZoauI/BOorZjQKtSGo6NL2r8uCxmqrrzso/f6l0L6KM/9Z0dlNbdZL8ZqgmzrnyIA==
+X-Gm-Gg: AZFdTZeDW8orulOxAkZhXOf5tVWO2wpPfC0fBD51afrLOKofsQqa6/FNiZ5MC7dEP1r
+	WIlpRX5gahr7X5ege9a1824IIrCNE7MtIH7hgb1u7sUZLVECMMaL8J3gtZhmhr1x9IXTCu/2A1H
+	F19XWJ2m5/SLT+JYaUyy/litsEvu3DGFkA4AUUBPO6dPWBjhcmWs+AURsid1dznqphNtyK5tZLy
+	8MzyzbmabGgIuUsK4Qyj7Qytq2yIrd4JEw5eUTwXBtKvuMZIrbVp3ihDopx6+p7EUAJqU/a5axU
+	VQfjLw04ksO1uLxjTtg+47wzqFHOpRXGNxf1skYMHtXjgKbV4hrDk8yGBtHHQrzreYXxVRoJXbS
+	DjOeHbtHkl4VXpWTkGAOlGttdqq2Kn75m2I/mppJ92kBEjQB3q5WC6fBZacqdxpofSaHSY0IpNK
+	LOhOOrc48p8+8jWP5HW4ShUb58xbLw34Jv9VGQzfi0k3xBa9BS5BLbEfFuhwT7JkwPvF/+sh3vA
+	V487CGNArOBL0WIkReG0YustJs3HoN2ZakKxbMasrdVJZlty+HB+LbEPNFD+1c63eagplw2sE49
+	4TgXAFBmDEiiWz8F3Ypi+N5TkcIdoqwlWLr8SsKPlBZQNuOMEB8YwaxYuG0N
+X-Received: by 2002:a05:6a00:2d9b:b0:8ac:3a71:38a6 with SMTP id d2e1a72fcca58-8de2e7c4df1mr1345803b3a.52.1796369057683;
+        Thu, 03 Dec 2026 23:24:17 -0800 (PST)
+Received: from DaejunLaptop.vivo.xyz ([98.98.232.247])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1358b3c4sm936020b3a.49.2026.12.03.23.24.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:24:17 -0800 (PST)
+From: Daejun Park <pdaejun@gmail.com>
+To: Christoph Hellwig <hch@lst.de>
+Cc: daejun7.park@samsung.com,
+	Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org,
+	Dave Chinner <dgc@kernel.org>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Brian Foster <bfoster@redhat.com>,
+	Pankaj Raghav <pankaj.raghav@linux.dev>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] xfs: skip the fsync flush when a later flush has completed
+Date: Fri,  4 Dec 2026 16:23:06 +0900
+Message-ID: <20261204072352.4356-1-pdaejun@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130125841.GB27971@lst.de>
+References: <20261126-xfs-fsync-flush-seq-v3-1-830f5dd79fae@samsung.com> <20261130125841.GB27971@lst.de>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -119,90 +104,63 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] xfs: reject totally zeroed logs as corrupt
-To: linux-xfs@vger.kernel.org
-References: <179633801253.494204.1100990545060336375@skku.edu>
-Content-Language: en-US
-From: Eric Sandeen <sandeen@sandeen.net>
-In-Reply-To: <179633801253.494204.1100990545060336375@skku.edu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 11:01 PM, Kyuwon Cho wrote:
-> xlog_find_head() accepts a totally zeroed log and xlog_find_tail()
-> returns without a valid record header to pass to xlog_set_state(). This
-> leaves the in-core log state incomplete. Since grant heads started
-> tracking byte counts, the stale AIL head can make returned log space
-> underflow and cause later reservations to hang.
-> 
-> Linux mkfs.xfs writes an unmount record containing the filesystem UUID
-> to every new log. A totally zeroed log is an ancient IRIX format, and
-> there is no valid record header from which to reconstruct the current
-> log state. Warn clearly and reject it with -EFSCORRUPTED.
-> 
-> Fixes: c1220522ef40 ("xfs: grant heads track byte counts, not LSNs")
-> Suggested-by: Dave Chinner <dgc@kernel.org>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> Changes in v2:
-> - Follow Dave Chinner's suggestion and reject a totally zeroed log as
->   corrupt instead of initializing the AIL head without a valid record.
-> - Rebase onto the XFS for-next branch.
-> 
-> v1: https://lore.kernel.org/all/179621433268.2670992.10410960334637658373@skku.edu/
-> 
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> A reproducer is available on request.
-> 
->  fs/xfs/xfs_log_recover.c | 7 ++-----
->  1 file changed, 2 insertions(+), 5 deletions(-)
-> 
-> diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
-> index 457617979668..32a6a6983a47 100644
-> --- a/fs/xfs/xfs_log_recover.c
-> +++ b/fs/xfs/xfs_log_recover.c
-> @@ -518,11 +518,8 @@ xlog_find_head(
->  
->  		/* Is the whole lot zeroed? */
->  		if (!first_blk) {
-> -			/* Linux XFS shouldn't generate totally zeroed logs -
-> -			 * mkfs etc write a dummy unmount record to a fresh
-> -			 * log so we can store the uuid in there
-> -			 */
-> -			xfs_warn(log->l_mp, "totally zeroed log");
-> +			xfs_warn(log->l_mp, "totally zeroed log is corrupt");
+On Mon, Nov 30, 2026 at 01:58:41PM +0100, Christoph Hellwig wrote:
+> >     32 AGs, 512 clients:              4812 -> 3256, 0.5 -> 21.6 s
+[...]
+> The  32 AGs, 512 default number looks a bit worrysome.  What is the
+> file system and log size in this case?
 
-xfs_repair should fix this case I think, probably even without -L.
+80 GiB with a 64 MiB internal log. The log is the mkfs.xfs 6.6.0
+default; I set agcount=32 by hand. With 8 CPUs, mkfs.xfs 7.1.1 gives
+this device 4 AGs, or 8 if it is non-rotational. With 8 AGs, the 64 MiB
+log and a write back cache, 6 boots per kernel:
 
-However, I think it's worth saying that explicitly, as we do for other
-corruption cases detected at mount time.
+  clients  MB/s base -> v3  v3 vs base, 95% CI  max latency (median)
+   128     1786 -> 6587     +269% [+261, +276]   0.4 -> 0.4 s
+   256     3090 -> 4650      +51% [+47, +54]     0.3 -> 4.1 s
+   512     4202 -> 4638      +10% [+7, +14]      0.4 -> 24.9 s
+  1024     4358 -> 4532       +4% [+0, +8]      10.2 -> 27.1 s
 
-I don't /think/ this -EFSCORRUPTED return will emit any repair instruction
-in callers (feel free to correct me if I'm wrong) so I think it might be best
-to add:
+With the default AG count, v3 shows no throughput loss, but the long
+latencies remain.
 
-   xfs_warn(log->l_mp, "Unmount and run xfs_repair");
+[...]
+> And this looks really weird.  The changes are fairly minimal, but
+> if reproducible something is wrong as we should not slow down
+> workloads that do not have a volatile write cache.
 
-as well, to make things crystal clear for the user if they ever hit this. And now
-that this is fatal, I think both should be raised to xfs_alert() rather than
-the lower priority xfs_warn().
+Thanks. On a write through device, with 24 runs per kernel instead of 3
+over 6 boots, the slowdown did not reproduce:
 
-So, I'd suggest:
+                        v3 vs base, 95% CI
+  4 AGs, 256 clients    +0.6% [-1.3, +2.6]
+  32 AGs, 512 clients    0.0% [-1.1, +1.1]
 
-+			xfs_alert(log->l_mp, "totally zeroed log is corrupt");
-+			xfs_alert(log->l_mp, "Unmount and run xfs_repair");
-+			return -EFSCORRUPTED;
+> Is this just the extra atomics?  Can you check if the overhead
+> disappears if you only maintain the counters if data or rt device
+> cache flushes are needed)?
 
-Sorry for the late review on V2.
+In the dbench runs above, gating the counters on bdev_write_cache()
+showed no gain. With the CPU as the limit, the counters seem to cost
+about 2.5% at 8 and 16 jobs: fio 4 KiB overwrites with fdatasync on a
+write through null_blk, 6 boots per kernel:
 
-Thanks,
--Eric
+  jobs  v3 vs base, 95% CI  gated vs base
+     1  -0.4% [-1.2, +0.5]  -0.5% [-1.5, +0.6]
+     8  -2.6% [-5.2, +0.0]   0.0% [-2.0, +2.0]
+    16  -2.4% [-5.6, +0.8]  -0.9% [-2.8, +0.9]
 
-> +			return -EFSCORRUPTED;
->  		}
->  
->  		return 0;
+So v4 will keep the counters only for a device with a volatile write
+cache.
 
+[...]
+> So the default log about is 64MiB?
+
+Yes, up to 128 GiB. For a larger file system, mkfs.xfs 7.1.1 makes the
+log 1/2048 of it. On a non-rotational device, many CPUs can make it
+larger.
+
+Best regards,
+Daejun
