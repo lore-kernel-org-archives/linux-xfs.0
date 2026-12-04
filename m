@@ -1,50 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373922;
-	b=KgD7sNYk1INds6mNUrCh/y4XHtzfT8+fkNcfq5wl0VPvSdsdT4Nw3njKzignYlbzCw/4
-	 EToc6s1Lq0C25dUxRtzReDuXuLZraZtXXvCyt8ZVmeb+VWR98xIVEvOAbNoNphXpNDI5W
-	 BLNrXrwTW4PbXmR00f7YzL5WSI90Pz4a83HlTQtEgy2b+w+KZ6VgUUE0xkBqp8+L5gb+5
-	 Kbw3ZXh5stwxvdSe+BEgwZ0Sp0kGCOmktZN3JJ9wStxGt7Ba/lBEPIKNtS83FXJ/jlgNv
-	 uZIkN5vzHwfR2QPxbrgmSRWk8nU7QXIYyK+TXFn3GCOCp4RPRHQPvvo/4Jw3MqTGRqA==
+	t=1796374653;
+	b=pfUDSwDAb6JtUxYNJSUo3k6poN7ax3LdLkoSswiAzuZSmNpGn7+RmuCgVb6X/EpZ9KPe
+	 TrEwCps8HBJnNpv2fblwPS+Nk9bRDXv9+JDzhWqfP12rN9stlG+ze+rXp0BQwUWicCkTH
+	 j+1+IumTho3b2q2kuVXXS+QEdxeUDoxATXcPnWLRynAT8Y8Jg5HDw7zOBYqmzXK3wgLW7
+	 v/Z1sNqSazu4WHH5LGEv1HNl6S1BQ7IqJQB3x0FoJ0VPKbwtO3WF9GQmN1SFsXavNmGJk
+	 12pd1OeABcUjOddjJPfzDpXqaFthOrmjgoNn/cByxVuPwwiYEkRsNxkGP53ltgfEVdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373922;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=QAY3/nhM7oy9ujiLOg7IxptrUZkvfJvsRx9GzteClaA=;
-	b=FxDzUei6lmrlPx5KFr2RsTq9mVxMD1ZwIgqbbUKfHgQW8polpgBf1/dkcCA701BPADbV
-	 tLhUhquCK6Krl6XipvutObSED9H/eOPgDBfX9NfwLdXo/0nyA6ZM625XmlyyPMo3mu7W5
-	 u7IYhhqEbgOdIaI7GXWXix6r8THonPZQnXilQumWloMfTX0uQysSLaE4RjGd+IlTk7X0a
-	 il/0RHvYQVyddFRBEXSVnWkzMG8CrzdrI8cCw0M6sD6bRUn79lzHx06oqSOEg8C3ihw4z
-	 pPehS1YMf9llg59DJXLZVs9ZZCIghHKxprLduiM3XNJlqybE1uzY7EPzhKOt9rX3DPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374653;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=e8KtORSu9bSh8a060Gau4AVTVBB9EfqnVoi/jMY8v0E=;
+	b=FYbWOcQ4zFXYyYXwGjSxfl7z0zw28uY8icxYnY8CXColfPs5JzEU09A5wHTnYlELIjnc
+	 QheoQ6RarLgpKELGPeROOiRMoYgi6mkzGpoR1Vbau8JQRFmxDQHwZkZdNhplN8LkCWjgp
+	 OlA26CZmbsYKcqZE6qmNDj59rHmvnsYWW5YG30Z53MGdMJP/0U/UxHIuuqPgGlBbJniiL
+	 Zp8cVWRDhU2bx6eqG6UTAq6PXulzrSU+J6OwQJgoYG/ziTmwvELiu441IQgdRVgiAz7Nm
+	 CE9AHMl+ph5uEfu8A57wdQFWOiw1b5z08ppU4j0NW6eklGsuyRCBL347MwXtrE1Iz+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qWU1KaQQ;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27F09606A681;
-	Fri,  4 Dec 2026 08:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27F09606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 360E968B05; Fri,  4 Dec 2026 09:45:17 +0100 (CET)
-Date: Fri, 4 Dec 2026 09:45:16 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Daejun Park <pdaejun@gmail.com>
-Cc: Christoph Hellwig <hch@lst.de>, daejun7.park@samsung.com,
-	Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
-	Dave Chinner <dgc@kernel.org>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Brian Foster <bfoster@redhat.com>,
-	Pankaj Raghav <pankaj.raghav@linux.dev>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] xfs: skip the fsync flush when a later flush has
- completed
-Message-ID: <20261204084516.GA19163@lst.de>
-References: <20261126-xfs-fsync-flush-seq-v3-1-830f5dd79fae@samsung.com> <20261130125841.GB27971@lst.de> <20261204072352.4356-1-pdaejun@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3846E606A322;
+	Fri,  4 Dec 2026 08:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3846E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qWU1KaQQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=e8KtORSu9bSh8a060Gau4AVTVBB9EfqnVoi/jMY8v0E=; b=qWU1KaQQ2XpqmzTppBWawkTEqt
+	X6EBF8ca9frFR8av3qna1DRa8w10H8ePGIhfvhYYqUZe8YipWyt8bYR+HlJ+ZQleARnHFngnIPVpY
+	oxyJzERpgn7Wb4r2J66PMW512t0eoATnjByRyB3tEplVChvV4xHikxhnZ0nPK9WWyG0NyQthPO2fO
+	kZIYdM4KldKmoIoeWx9A+6DNrClSMejZv+iBdjtkx+8LGstuAPQ9wMgyftvy3Q3ZUoLpM9X+uRj9v
+	qhdCGMZmz8CDF8gnBY2rsGRYvTDn2p0dMrO6mu9DQDLubDKBuWTKcJy3orczrchGVG1ufMICdfKO2
+	RIXMsApg==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZP6i-0000000HF6R-1Xz9;
+	Fri, 04 Dec 2026 08:57:32 +0000
+Date: Fri, 4 Dec 2026 00:57:32 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Zheng Shuhao <viennaoffh@gmail.com>
+Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	hch@infradead.org, cem@kernel.org, djwong@kernel.org,
+	hemanth.selam@gmail.com, shinsj4653@gmail.com,
+	syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] xfs: fix slab-use-after-free in xrep_newbt_free()
+Message-ID: <axKAfM1uEnYL5x_n@infradead.org>
+References: <179630412330.565.9260762935217160800@gmail.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -56,18 +67,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204072352.4356-1-pdaejun@gmail.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <179630412330.565.9260762935217160800@gmail.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Fri, Dec 04, 2026 at 04:23:06PM +0900, Daejun Park wrote:
-> > So the default log about is 64MiB?
+The email format is a bit odd.  It obviously is a reply continuing
+the previous discussion, but it breaks threading and adds a new subject.
+
+On Thu, Dec 03, 2026 at 09:22:03PM +0800, Zheng Shuhao wrote:
+> On Wed, Dec 2, 2026 at 07:28:34AM +0000, Christoph Hellwig wrote:
+> > Using the control flow instead of global state is usually preferable.
+> > I.e. check which path can free the autoreap information and treat them
+> > differently using a goto or similar. I think the only relevant call is
+> > xrep_newbt_free in the xrep_newbt_free loop, but I'm not an expert on
+> > this code, so please double check.
 > 
-> Yes, up to 128 GiB. For a larger file system, mkfs.xfs 7.1.1 makes the
-> log 1/2048 of it. On a non-rotational device, many CPUs can make it
-> larger.
+> I considered changing the control flow, but found that this would make
+> error-path handling more complex because the defer-finish failure paths
+> would need to be handled separately.
+> 
+> I therefore kept the existing control flow and used a standard list
+> traversal to check whether the exact deferred item is still pending
+> before unpausing it.
 
-Are these tests on really small file systems, or using a VM with very
-few CPUs?  Because I haven't really seen 64MiB log in real life for a
-long time.  Including these numbers as a worst case might be ok, but
-I don't think they are realistic in practice.
+This now pokes into defer_ops implementation details.  I spent some
+time looking at this, but AFAICS the call to xfs_alloc_commit_autoreap
+in xrep_newbt_free is always superfluous.  The only way we can end up
+in that error path is with a file system either already shut down,
+or about to shut down due to corruption.
+
+So xfs_alloc_commit_autoreap won't have any effect and we can just
+remove it entirely.
 
