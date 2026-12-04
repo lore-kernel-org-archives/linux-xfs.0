@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409943;
-	b=4B/vOPzD2mLpo6DhaoWV9+N60HJPJDUh95wZClGZH3aRopzX2BwOAPSQkwcYL1SVXl/b
-	 3feesNIN2hPwgyKMqHa9Iu7A9pDR+Zn9ihrP4zHcyRHxdP+x7dNUuH6hzFL0EqBVVfdok
-	 2+GVx6AdygB64FiiJnT6ViM0sQrxtvUyiz9j8NbzZSWxQ03w6CO9qvELi8nxqogOUS7kl
-	 BdudprP0BZ/Pim+qOuggBpmPO4JecKmjqjcfFIfvlicwCGdG7fx6NH04muoAC8aTgDLr1
-	 z0cZT88JzeL0gobs+MQDI4YucyumPhCC3h6Y5a5yNGqG+vnpOnXXJ5ckQq0UMetAhag==
+	t=1796410629;
+	b=0WSVxJgI/AdJAyl8qXsg5hll0Z0U+FuYV1Cm+UMJcbk0cdl3/GpP2OWfKOtw3BhPS+pK
+	 BTJypF1BdkwSa34K7a1n9ubWO6FN5KBfCWvNyGuu2c2EFLhluHQVtIVDBO1pGz2ZlssPA
+	 GfPQqy2elOdMpJa3KQJIXeWaMVp5LkL2AznAJZ5tkw9YpXqy3tvivHoQazZDqVrxciq5u
+	 BTUAO8P68Wavv753N7ywUVpeWuBkfqmnbu+S2jZ1XOMVk6pZUszjzicVYU7Y9VqGs+uoy
+	 qdkhgjrcZ4w0pvyyGXbkgpl9+xD2s2bYpz/G7ubXRqEVTQ7taiy03jqG8ft3GMQOZQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409943;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=HbZEHUWg0KbLSzTgGYhcswf4+scpaBrURrB8n7UxJcQ=;
-	b=FhVnw0Ff2wvvUq2btDLPVf1WvMv+TuMESzZrqrMJrs+ENJppnI7kqRdVpOFp+dqS9ll4
-	 yEUvpoQBX2xaEMnfS0H8ZPN1q7e/sROsrKjvcHwMWovA2eYWuvIA4/8MHalmkY3wx5IMN
-	 9bf7Q5JATG8lrvbEb91hU2D+miWA/wmbdKAjv/Y1ug+dGvmlj+M3RJUd1WqLOSbHSvd8Z
-	 dZPqgyenJWVPFj91pTMgIYuO3KDmg3F8M0qq3tEhdwbXLM+xDwDQZGBQ+Be0SKypFPNY5
-	 gZDpVOi4rX4wXYxHleq0Tsh5wdi4TroN6tOJRZQ/Q9AGf9ewrS85j9VQBxk6O03O/sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410629;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=kcZ6LufAu7lLCLLN0fZjipbWhutUtIdgldPZHn7BBXI=;
+	b=3JdfYJzFmElMm+e5o3BetNZXSeBgQ5Qe46Sm3d7lu3i91/cCc5yGRSoxmiEcDGdvLfD0
+	 tdTra00E4qXNS89X4T3skzRGHHGkBjZnn4lh9PzxkzMF5S1DCCGBBUtWEypG8xk58N8Tp
+	 VJ/CKnGpkwdj7JujE7Jfz6dvb7WZrIT4ZdrpZczs5FnWlJJXbo8e52W6/4cekB8wOHc+N
+	 JFfFOO3CBkxmEQ6eFe8oLKpqI8mSFbVyB/37PCVY0ac6WU8T9YPUqaiWJDb4FaicYjH1d
+	 TZOX65P+VHSX/IlVxO3z3P9i209g2ZGYsGgBwz0LCJXPaPLFHFXBFsqIGhGxjgmc5zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="y7tVoJP/";
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GYLD/5nN";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8EC3606A32D;
-	Fri,  4 Dec 2026 18:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8EC3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B722606A334
+	for <linux-xfs@vger.kernel.org>; Fri,  4 Dec 2026 18:57:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=y7tVoJP/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796409939; x=1796669139;
-	bh=HbZEHUWg0KbLSzTgGYhcswf4+scpaBrURrB8n7UxJcQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=y7tVoJP/yHewPb+HTigANXRXNii+Q7dWLU8ACEbuA/MCn2us8QIZx04LnyuqpIsUu
-	 4y3pK7Hpx3JFFGLndbdBOeQEZbRe6N+1b16WUybszKZNCC9r3PTZtF4ZMG8bn7YYOM
-	 DXQzKLcR98fmlqd8XDYtuBYrJI8OkuPhca34scOJlhM88z+UnJ+nBOYtvbaC9p+efV
-	 LhEgB4xDSekY8szHT2Gc2zfa9PhAtCM7M6QCy1GtqWuSenzd8tx/StEW6E+RRYN5Sz
-	 ++Md7mLcX96FK23mfS3RO8+MG3IEwpTWPAKOjFyV8uzhAHsgiK1aowxS6W8CVzgBFV
-	 eMKn7B977VAYw==
-Date: Fri, 04 Dec 2026 18:45:34 +0000
-To: Hyunchul Lee <hyc.lee@gmail.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 10/11] ntfs: zero the rest of a new cluster after a short buffered write
-Message-ID: <179640993156.153832.13990347933545472276.b4-reply@b4>
-In-Reply-To: <axIR80g42pw0ZB7C@hyunchul-PC02>
-References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me> <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me> <axIR80g42pw0ZB7C@hyunchul-PC02>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 406bfe7d5d530cfbe43d157c29c930ddc3e28b03
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYLD/5nN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25EEE1F00A18;
+	Fri,  4 Dec 2026 18:57:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796410629;
+	bh=kcZ6LufAu7lLCLLN0fZjipbWhutUtIdgldPZHn7BBXI=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=GYLD/5nN1qVUVn8wrggbJcN1kxf+c1SyYifeQarYXp7seUpr3871LmK9fdfF/DDFJ
+	 8f7C9WSLkhqi6o98nE5rhbjq+8rAoJYLe76yy4iAi2g/vryQAOV783UZv9GOQpKGlm
+	 jDd4HcAdHInt5yom+vHwTRall/gRfR5foC77N7YIAnnthRr0sDrTvEN103rdyjUtek
+	 Ie1djKM1DVUsPtwWZshvpaTH1P0x08jUdHtcizhizIw1iFcdYePzKICgcyHHiSmDoG
+	 89VoKJq3gswtadrpjQVGzd6+D/3951/Adwwa38n4JPeW5Kld+Z2D4dHBbv8vBMgum/
+	 hFphPODjgiBWQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9173808236;
+	Fri,  4 Dec 2026 18:57:09 +0000 (UTC)
+Subject: Re: [GIT PULL] XFS: Fixes for v7.4-rc6
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <axL1pbLFOslQ5Eij@cronus.toxiclabs.cc>
+References: <axL1pbLFOslQ5Eij@cronus.toxiclabs.cc>
+X-PR-Tracked-List-Id: <linux-xfs.vger.kernel.org>
+X-PR-Tracked-Message-Id: <axL1pbLFOslQ5Eij@cronus.toxiclabs.cc>
+X-PR-Tracked-Remote: git://git.kernel.org:/pub/scm/fs/xfs/xfs-linux.git tags/xfs-fixes-7.4-rc6
+X-PR-Tracked-Commit-Id: c4f79502c168f1694109ab91afa5e57a678787e1
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 294b459c630dc42a563775b968cd70daa23b093c
+Message-Id: <179641062766.1825494.8088192593103946746.pr-tracker-bot@kernel.org>
+Date: Fri, 04 Dec 2026 18:57:07 +0000
+To: Carlos Maiolino <cem@kernel.org>
+Cc: torvalds@linux-foundation.org, linux-xfs@vger.kernel.org
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -63,57 +67,16 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-Hi Hyunchul,
+The pull request you sent on Fri, 4 Dec 2026 18:25:18 +0100:
 
-On Fri, Dec 04, 2026 at 10:05:55AM +0900, Hyunchul Lee wrote:
-> Instead of marking this range dirty directly, how about zeroing it with
-> iomap_zero_range()? __iomap_write_end() marks exactly the zeroed range
-> dirty.
->
->     if (ntfs_pos_is_delalloc(inode, start)) {
->         ntfs_zero_range_unkillable(...)
-> =09continue;
->     }
->
->     folio =3D filemap_lock_folio(...)
->     if (IS_ERR(folio))
->         continue;
->     if (folio_test_uptodate(folio))
->         folio_mark_dirty(folio);
->     ...
+> git://git.kernel.org:/pub/scm/fs/xfs/xfs-linux.git tags/xfs-fixes-7.4-rc6
 
-Thanks, the first half is simpler, and patch 10 of v5 [1] now does it.
-While the cluster is still delalloc, only this write and its zeroing of
-the cluster's edges can have put data there: a write fault allocates
-the cluster.  So zeroing the whole rest of the cluster loses nothing,
-and since [start, end) never leaves one cluster, one check and one
-ntfs_zero_range_unkillable() call cover it.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/294b459c630dc42a563775b968cd70daa23b093c
 
-I would keep iomap_dirty_folio_range() for the second half, though.
-That branch runs when a write fault or writeback allocated the cluster
-during the copy.  With 1 KiB or 2 KiB clusters a folio holds several
-clusters, and folio_mark_dirty() dirties all of its blocks.  The blocks
-of the clusters after this one, which the write reserved but did not
-reach, then look dirty to iomap_write_delalloc_release(), so they are
-not punched out: writeback allocates them for zeroes, or past EOF they
-stay reserved.  That case is from reading the code.  Our reproducers
-give the same results with your version as with mine, as none of them
-has a write fault allocate the cluster during the copy with clusters
-smaller than a page.
+Thank you!
 
-With your change to the delalloc case, the reproducers of this series
-(short_copy_stale, delalloc_tail_zero_failure, killed_short_write and
-the others) still pass on Ubuntu and Arch:
-
-  https://github.com/xerrni/linux-ntfs/actions/runs/47382064876
-
-[1] https://lore.kernel.org/all/20261204-b4-ntfs-delalloc-fixes-v5-10-1cd02=
-67df2cd@proton.me/
-
-Thanks,
-Ernest
-
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
