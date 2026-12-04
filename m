@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381765;
-	b=BBPiz1fiNoSx32XGnKe48pRE1+/DwsNe9zIbWkO/WXwSotSThlWsgXFEaJv2166V6+ov
-	 KbUjZqI9ZTv2cdrrrSgC2x87gLH+KDi5qEjdhSbfRirEedmfydme1/NC/pgF5rb5wFTcC
-	 s/mUWqblw7+OBSaER1H0Uj6nFIIfcPYyfsuC5uom2WZLkYQh2ZrC9sNUzHFaGAxBPLUjE
-	 KlKb1uDoohztTQ4FXNrGjwZSIxNW2ovVeXwUnjseD81VfVL3CKEjIsCezOYhtFh6JwiIM
-	 o/+Y/wxBKHnpE7vOTwSlLT7PIyjwZJZ62bWo7oxbck7ul2Oysm+XdItUWrwmgMrkdnA==
+	t=1796383617;
+	b=LaGscZ9oXJ+dfrnJG4d9tmti40jPhcKx0IP/f0z3Lyx/RFsKIwPRXBkysJ+eRoYOPU2u
+	 ldTr2QYzmtS2wlhBst+pa5OKBSJuyY2gaj15EvMrdQfeyi65OVbLd41BEZLh2Kl3OEgZX
+	 LDEHiNC923CyIk55y8Bk4AA9pjNJx09IrVz1Jx2ajqUQrWc0VP6WsnsckLT5eAS7FiIkk
+	 HV/vUfzg2M3pE1B8bqMxnBzC+THjAwbTbTXfYJJgf1mzZ496viN2beUg53M0wFclS1VNE
+	 9O4Fh7au1sSx0EWoDOIRJEWzVwIdG7+3EucQZ6iyXFH7CoAgePiIMh7M7213KufhoRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383617;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7QtjC9JAIMfKNt/vr35jK6oq0EuatVyncPvwS6shav4=;
-	b=44sE2L6YVGeR3ttzSB+90k7M5VB4b2/XLLhWUlGJsdmmxA2mpRR95IqeNzl/zObDoe6T
-	 meE1fZ+1oiBddvfBRBcEyOG3daiTur6fKFevNs8FDYm2Z/ZyCm77Ylg8EPg7IYfE/XuH6
-	 lCXs31Xl2M1tLL4TmffiM+ho55ZY64C9zmbKxjz27UAwIhdLhwgJanD9pHrdcivjgTxWJ
-	 1i2Bf2kaKTlKHEysTUN9aeeflJ4sjf/+B4lUoDvPoUk/UtbTL1cVOW6m5GuvGw4THg4SQ
-	 2HKhNSwgw9M3z3vQJo+w3gMK6X1HUM/NCdePb+JVOBKs+S/HS2JTxa5gmu7GBRB6asw==
+	bh=zWNYFGOfqOAk4T3vBz8NoZoR6VLqz4Ln+IQrQbdQGIY=;
+	b=mdEdsAwi5HQXEJ85m2ljQ+p9OHIZ4l89juA/ppd6DWBimvLMewpH71J1jRESzghZ8SPc
+	 wcMmo8hALu6GrXd3PQlPu1KQgmInxHSdk100yJ1e0vyBFA/LpAlaE5dfTw0xXBfIu4KKO
+	 NihjiaXGPlm6C3wysZZXhX2YjN88AJm+FPeogfrQwfyO2izWIVRAz7IiUKtyG8Wg4wXbb
+	 ydWNjQdT2qROB0/tUsI7l0lTKm7gG3TPEC685Zpdkzbn9VDXAsaUSURmvhTOdZUj9p95h
+	 2lWXS0R1L8Ae6HpqjGuODLTcCVhxoPY/RAJTuQIErgOy0OvdoHOMvK4QL2HFWcfibUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF5DnmBx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh+kW3k6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E27606A681
-	for <linux-xfs@vger.kernel.org>; Fri,  4 Dec 2026 10:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3703D606A334
+	for <linux-xfs@vger.kernel.org>; Fri,  4 Dec 2026 11:26:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF5DnmBx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFC751F000CE;
-	Fri,  4 Dec 2026 10:56:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh+kW3k6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18C6F1F00931;
+	Fri,  4 Dec 2026 11:26:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381765;
-	bh=7QtjC9JAIMfKNt/vr35jK6oq0EuatVyncPvwS6shav4=;
+	s=k20260515; t=1796383617;
+	bh=zWNYFGOfqOAk4T3vBz8NoZoR6VLqz4Ln+IQrQbdQGIY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KF5DnmBxhIFntPqVPXEy7DEOuT+YEI4L86iZQ/1b7vlVsJZKGuuDQHMW8y7vXNtSv
-	 2+K0M2hVFGtrtTXuR7g6mCFxWNPAgfMFgc5F+7lgymbQPdag0YIABewLxqATZRFRmA
-	 M9asWqidOxFIIMpdfbDp/VF2pPFzYDxk2nv9lZcoHETvl/HGIJ0qcVTqRtdRlG4+6e
-	 XdczaJFPsyiR8Xb6t3X7GBnV3QbNdTq0IZCTZO2DZg7Kma2HUdw7cFn58EJluFCMV5
-	 gBkTHScCsyzPU0Sa63mXBX8Qc53FgYk3KseakbFk9ECKtaRgrDNw9/Rv+zAMVgtXj3
-	 jr0DIZ/506xiQ==
-Date: Fri, 4 Dec 2026 11:56:00 +0100
+	b=kh+kW3k6zmPa20V9f6Js66KIyh1/Qe4pWskRkeobMW3Y/7U/qhDCKO87cTvt8FAnr
+	 cmI3M2cFjIqUkcs9yj3B1TOjRnRJ4EPspSdT/lLGT3Oy0QWQ00i48lJShqcomSLZgT
+	 +iYGaIaUPIF/zgrMzeRlWWq7tfIMSPunD/KUhnBXzL8KTnZmAEQEOyRsIaItGiNjr9
+	 JVl6ZoHpdmcK0kBmUjzlSD/MunGcSvroQXy3GbF1JJOaKD4TP9PMFaX3DfjVRXKJv/
+	 +6hD2w/SD6xEwVhdHMMca93RyyteaRF8UCeE7W0c9H3TSLu/njXfx/mtsijLX5ID1a
+	 L7VVettSwPefA==
+Date: Fri, 4 Dec 2026 12:26:53 +0100
 From: Carlos Maiolino <cem@kernel.org>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Dave Chinner <dchinner@redhat.com>, linux-xfs@vger.kernel.org,
-	Dave Chinner <dgc@kernel.org>
+To: Eric Sandeen <sandeen@sandeen.net>
+Cc: linux-xfs@vger.kernel.org
 Subject: Re: [PATCH v2] xfs: reject totally zeroed logs as corrupt
-Message-ID: <axKcQOJal4TQsLTC@cronus.toxiclabs.cc>
+Message-ID: <axKjfQ9WjsokE7YZ@cronus.toxiclabs.cc>
 References: <179633801253.494204.1100990545060336375@skku.edu>
+ <e43ecbb4-7c36-425f-b559-6387fe912342@sandeen.net>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -58,73 +58,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179633801253.494204.1100990545060336375@skku.edu>
+In-Reply-To: <e43ecbb4-7c36-425f-b559-6387fe912342@sandeen.net>
 
-On Fri, Dec 04, 2026 at 02:01:58PM +0900, Kyuwon Cho wrote:
-> xlog_find_head() accepts a totally zeroed log and xlog_find_tail()
-> returns without a valid record header to pass to xlog_set_state(). This
-> leaves the in-core log state incomplete. Since grant heads started
-> tracking byte counts, the stale AIL head can make returned log space
-> underflow and cause later reservations to hang.
-> 
-> Linux mkfs.xfs writes an unmount record containing the filesystem UUID
-> to every new log. A totally zeroed log is an ancient IRIX format, and
-> there is no valid record header from which to reconstruct the current
-> log state. Warn clearly and reject it with -EFSCORRUPTED.
-> 
-> Fixes: c1220522ef40 ("xfs: grant heads track byte counts, not LSNs")
-> Suggested-by: Dave Chinner <dgc@kernel.org>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> Changes in v2:
-> - Follow Dave Chinner's suggestion and reject a totally zeroed log as
->   corrupt instead of initializing the AIL head without a valid record.
-> - Rebase onto the XFS for-next branch.
-> 
-> v1: https://lore.kernel.org/all/179621433268.2670992.10410960334637658373@skku.edu/
-> 
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> A reproducer is available on request.
+Just found this after my first reply.
 
-Paraphrasing what Dave already told you:
-
-We shouldn't be requesting the reproducer. You should be sending it to
-xfstests without requiring a request.
-
+> xfs_repair should fix this case I think, probably even without -L.
 > 
->  fs/xfs/xfs_log_recover.c | 7 ++-----
->  1 file changed, 2 insertions(+), 5 deletions(-)
+> However, I think it's worth saying that explicitly, as we do for other
+> corruption cases detected at mount time.
 > 
-> diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
-> index 457617979668..32a6a6983a47 100644
-> --- a/fs/xfs/xfs_log_recover.c
-> +++ b/fs/xfs/xfs_log_recover.c
-> @@ -518,11 +518,8 @@ xlog_find_head(
->  
->  		/* Is the whole lot zeroed? */
->  		if (!first_blk) {
-> -			/* Linux XFS shouldn't generate totally zeroed logs -
-> -			 * mkfs etc write a dummy unmount record to a fresh
-> -			 * log so we can store the uuid in there
-> -			 */
-> -			xfs_warn(log->l_mp, "totally zeroed log");
-> +			xfs_warn(log->l_mp, "totally zeroed log is corrupt");
-
-			The string change is unnecessary.
-
+> I don't /think/ this -EFSCORRUPTED return will emit any repair instruction
+> in callers (feel free to correct me if I'm wrong) so I think it might be best
+> to add:
+> 
+>    xfs_warn(log->l_mp, "Unmount and run xfs_repair");
+> 
+> as well, to make things crystal clear for the user if they ever hit this. And now
+> that this is fatal, I think both should be raised to xfs_alert() rather than
+> the lower priority xfs_warn().
+> 
+> So, I'd suggest:
+> 
+> +			xfs_alert(log->l_mp, "totally zeroed log is corrupt");
+> +			xfs_alert(log->l_mp, "Unmount and run xfs_repair");
 > +			return -EFSCORRUPTED;
->  		}
->  
->  		return 0;
 
-Other than the unnecessary string change, this looks fine.
-
-Once you get a test case for this in xfstests, feel free to add:
-
-Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
-
-> -- 
-> 2.43.0
+			Yes, this version is much better than what I
+			initially proposed. Give the user the
+			information on how to fix the problem
+			.
+> 
+> Sorry for the late review on V2.
+> 
+> Thanks,
+> -Eric
+> 
+> > +			return -EFSCORRUPTED;
+> >  		}
+> >  
+> >  		return 0;
+> 
 > 
