@@ -1,50 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376951;
-	b=DOEnUWG1g3nACFnzSu7+SGhIiXRyYpVMnhEjN0vWnzfzTuMlnH6yf+YFk6xeHecOdB7z
-	 TNOzQWbLk/INwfLtCXd0JMWikF21rhSI+2Pwf9IRBBjHluptFzsj3Uws+kPJ8UX+EVXUy
-	 UBaoWeBrQhLpBlyKRx5lQEiRQReFYjhF4pvadlRSqrk2ByX/GoWKQ4z6P1DcN+ALwXFSq
-	 HOoSX8op6DvNcaKHFjC9MzXOcliu+syHzjAyj6fp2qZkCkFJq4SeZvZD5ntctHpLz7Pyt
-	 6O7VeHay+B79l7TKXg7HJw6l68roLEtV5argY9YHdwA/i4ifHEc9dm5AnQRhR5xPlgg==
+	t=1796379236;
+	b=Stc/eXgwN/U1JMP9qWH9LHKA/qQkYSmxjnisTNwmicW4nVaTaPAjk4iBZ2a7MCaC6K7B
+	 FguYc6Jw95JCZSFw1zmxNsMtfvWt/DhPcUGRoQAVyDVwsxaHGWrmFgEnkpMUO2owQ1kn0
+	 q0IoFDQdlmBhd9MDFITQLUoo2dykjGg6sIxkQB77HY0NHWNRZdrXF7NpkAkODEJyxBaYX
+	 jZkUPQotBEt3nAKzEgxbcuzYiFsgFBmTmFr/bhdAGU9t9H4LUc01buCVa1ovQhDV4oBne
+	 4IqjSBLNs6Ka+f5ETo9j0tRDqdzKpZlHXsdEoSiOZNT9HG24ArUudmiHZXzPuy7HtAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376951;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=MDnM2Wo8YQdPPUVEOKLmqXhD3AzFbqhfCfaA6DjeOFk=;
-	b=4EobjW/Zh/alKlM9pA62azsHy9kqAzK66uUtwEiGoFbB+SBo50T0d6BP7lEKrVK+jtCQ
-	 PY02Q3zO1RXWgC8sQPwKajZQu6/Acfc97Lm8nPv+QPpBYu/YerDwMhANM7ec9jG5zVA9R
-	 jM2UlC7na9KhAjuLG8y+zZWI4F4wpO9XfTJnGioGgDl0nIxLUm6DtIO5a+qFJs0mLhJ1h
-	 WurK3NCqIQxQUNDvpywsDwAIygUOs+trHVxuNsQM60GoraqSftFZHlruQDZjd/DaCS6fZ
-	 k4QLjxjApmzzqPoO+0UjDbnxPDWhKIcnGtsB8Hd+PvDXv/HA5s9WbOwt8jGl9qGKR/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379236;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=Gg6VSNLgy7XxoHR0hYQ+UHNUZSl8SDxprnt+88xjq14=;
+	b=1r77Ju3RQOhbc2CKfPWzbkniFEuzA82cD4Vo1eY0i71RWBLc0ijEKTRRmWv2AZasjbis
+	 leftzpKANfLa0eNK58DVv/W5hCJTT9rsh7rSjfuVRBuY+RL4NB31fthQi/zRpILQ40mi5
+	 T9HRAsJfsPZCz6y4uv5Toz+ix/fN+wv9XI2ZL03stQjcN6NJlYXsaq9V5Ph4p6PTHaFRb
+	 6By2qx/Mxg2q6B0kP6sOYcC277Lvlu4Ayb5vw9F8IIFLj4oZg00Gu7nFcoSxU4wpsE9ha
+	 eexTu9pJtFc5HA9YkfeCSN9lI5YKgBFlYYGCdEqd9Ls/3vD8c7r0qYmAL6K4BHQI7bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3sJASVS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF727606A32C;
-	Fri,  4 Dec 2026 09:35:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF727606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 4F5E068B05; Fri,  4 Dec 2026 10:35:47 +0100 (CET)
-Date: Fri, 4 Dec 2026 10:35:47 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: ernest.borowski.git@proton.me
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
-	Baolin Liu <liubaolin12138@163.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v3 00/11] ntfs: delayed allocation accounting and stale
- data fixes, part 1
-Message-ID: <20261204093547.GB22717@lst.de>
-References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me> <20261204093514.GA22717@lst.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8835606A322;
+	Fri,  4 Dec 2026 10:13:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3sJASVS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394C71F000CE;
+	Fri,  4 Dec 2026 10:13:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796379235;
+	bh=Gg6VSNLgy7XxoHR0hYQ+UHNUZSl8SDxprnt+88xjq14=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Q3sJASVSHQ/8yvSvk5j8Y3AdlRe18NRRJa7XC3TPO0XNN+itWkvXv/lw/oHTcr5CO
+	 O5wvG7+DVdrCItCdcJyonPmwpeAMILa+efQxyT1L7PHnQg/yg4EL0hsCF7aFIzFJIy
+	 B/ICaGlaZh0rsHmTbILyktV2lrVAW9A1zHgElbay3t2jeYOCG4TUlsSTg7szsCcWWk
+	 sBtlK0KgWEwqikRP8IZfahgrb31yWxhGDS5xrGI4ipLY/Q3lzjWRp/wJGuXcGWDrCL
+	 0pvAj4tdyHm9bp0gYK05TFzDH/bDO+sWmr9saS8ixetW4cZzyeYaY9O8S9t4UYPQ8F
+	 yC5AcZ6ooaUEg==
+From: Carlos Maiolino <cem@kernel.org>
+To: Stian Halseth <stian@itx.no>
+Cc: linux-xfs@vger.kernel.org, djwong@kernel.org, dgc@kernel.org, 
+ sparclinux@vger.kernel.org, Jan Engelhardt <jengelh@inai.de>, 
+ Christoph Hellwig <hch@infradead.org>, stable@vger.kernel.org
+In-Reply-To: <20261202190211.1241960-1-stian@itx.no>
+References: <20261202190211.1241960-1-stian@itx.no>
+Subject: Re: [PATCH v4] xfs: mark union xfs_btree_key 4-byte aligned
+Message-Id: <179637923181.161209.17008637290736359657.b4-ty@kernel.org>
+Date: Fri, 04 Dec 2026 11:13:51 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -54,13 +59,26 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204093514.GA22717@lst.de>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.3
 
-On Fri, Dec 04, 2026 at 10:35:14AM +0100, Christoph Hellwig wrote:
-> Can you please point tot a git tree for review?  I can't get this
-> applied against either master or linux-next.
+On Wed, 02 Dec 2026 20:02:11 +0100, Stian Halseth wrote:
+> The high keys in a rmapbt node block are only 4-byte aligned, but
+> union xfs_btree_key is 8-byte aligned because of its 64-bit fields.
+> 
+> xchk_rmapbt_check_unwritten_in_keyflags() reads rm_offset through the
+> union. The compiler may use an 8-byte load, and on sparc64 each high
+> key takes an unaligned access trap:
+> 
+> [...]
 
-and this was meant to reply to v4, sorry.
+Applied to for-next, thanks!
+
+[1/1] xfs: mark union xfs_btree_key 4-byte aligned
+      commit: e51ca8b8ad513297a5abae549c8dc3c45791c7c2
+
+Best regards,
+-- 
+Carlos Maiolino <cem@kernel.org>
+
