@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380659;
-	b=fpSsbals7hd3YaYh59Rgt7xfjzJIiQEwKwke1ZYfg5r+h7EqfParwkXYqSpFU0boZE29
-	 l+qQCeM/XUpjiJ3ICIEeEDkw8HNWVLHWKGGL6Z+8Rw1PN5yv4b/oz8ol3P6cUSkykh/eV
-	 7KstpSZG+7ZZ87EAHq5fT3fqpYjIummjDggbadkNgpjSSE5tsn7CHICrJLUU6i1OA6De/
-	 +kW00tHAgFxcf/mDDAysMxawn/Fs9MpXGa5SDLVX6fARhcPbtcjhE6yxoA74JqDuFTKJK
-	 UCmcE3+72N7z0uA7U7fu86NoDsBzj4p5Mr5luJLGzOW4i5nRTbvD07a1LW+AzTcL5cA==
+	t=1796381765;
+	b=BBPiz1fiNoSx32XGnKe48pRE1+/DwsNe9zIbWkO/WXwSotSThlWsgXFEaJv2166V6+ov
+	 KbUjZqI9ZTv2cdrrrSgC2x87gLH+KDi5qEjdhSbfRirEedmfydme1/NC/pgF5rb5wFTcC
+	 s/mUWqblw7+OBSaER1H0Uj6nFIIfcPYyfsuC5uom2WZLkYQh2ZrC9sNUzHFaGAxBPLUjE
+	 KlKb1uDoohztTQ4FXNrGjwZSIxNW2ovVeXwUnjseD81VfVL3CKEjIsCezOYhtFh6JwiIM
+	 o/+Y/wxBKHnpE7vOTwSlLT7PIyjwZJZ62bWo7oxbck7ul2Oysm+XdItUWrwmgMrkdnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381765;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L9jMNuJR//SeHi7+jpCn3mfWgVMdaG2OQbW7Rw6SSJY=;
-	b=kxIg/80EWdiiI/GsFnwsXi2yPMVClgY0Xd88fvbZ4aPJXSWwx41yXRqb7APEGg+TizlD
-	 LJt5fxRUsfGqi1DOZvrqEGPZzOfWWiKzH2/qenhkYFk+bJKLSZwa96XTC9CCXz6hM8lHH
-	 lhNCmBTWzFQA99viDGA/yFjW5WbrmY9tLlzQfxmFR7lNcgGuh2fEt6GdzzAga7bI3P/H8
-	 zwrolx06aCCCNInXrJOrD3MZB8Cx21FHKqrN+9wedkNNc7/+MhBmBRYDElY/oQWk0A1mY
-	 Thg+kI3jmIP/ly6EPEd0yPhvXQOK0FLzC15E103fOjV3P5SLCTxPUQb7x6MQ3xpnAdA==
+	bh=7QtjC9JAIMfKNt/vr35jK6oq0EuatVyncPvwS6shav4=;
+	b=44sE2L6YVGeR3ttzSB+90k7M5VB4b2/XLLhWUlGJsdmmxA2mpRR95IqeNzl/zObDoe6T
+	 meE1fZ+1oiBddvfBRBcEyOG3daiTur6fKFevNs8FDYm2Z/ZyCm77Ylg8EPg7IYfE/XuH6
+	 lCXs31Xl2M1tLL4TmffiM+ho55ZY64C9zmbKxjz27UAwIhdLhwgJanD9pHrdcivjgTxWJ
+	 1i2Bf2kaKTlKHEysTUN9aeeflJ4sjf/+B4lUoDvPoUk/UtbTL1cVOW6m5GuvGw4THg4SQ
+	 2HKhNSwgw9M3z3vQJo+w3gMK6X1HUM/NCdePb+JVOBKs+S/HS2JTxa5gmu7GBRB6asw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVqsH0Qk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF5DnmBx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64532606A33F;
-	Fri,  4 Dec 2026 10:37:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E27606A681
+	for <linux-xfs@vger.kernel.org>; Fri,  4 Dec 2026 10:56:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVqsH0Qk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77FA91F000CE;
-	Fri,  4 Dec 2026 10:37:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF5DnmBx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFC751F000CE;
+	Fri,  4 Dec 2026 10:56:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796380659;
-	bh=L9jMNuJR//SeHi7+jpCn3mfWgVMdaG2OQbW7Rw6SSJY=;
+	s=k20260515; t=1796381765;
+	bh=7QtjC9JAIMfKNt/vr35jK6oq0EuatVyncPvwS6shav4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gVqsH0QkLaTVPC0A+2NxqMg8VWzUR6G9x0doKcnylxnadEucUPE2I6nxxUvOif0dz
-	 YJrIXExG8n37G3J4OB0B8Iywi+3vjePGR76lpqi++SUAdNzl7YEpl+sL//ugSvgWJm
-	 UQL6AZSrj97Fg0UKs1b7kXv7wsb3RNyumms0QExzqHeMusRWQ22bTF2HZvl8DsyIy1
-	 AJ7Jxybuv4U5xee+cLpPpJj71s6PIV+6RoZnDcd3p/qJ3cUsOaxLaWoE/9hQuDfqpb
-	 ohcdlMD7M7MX1L3KvO3OkSdtT3xuvbZ3cYw3bUo+ZmiXt3UqxZij5xebQu8qTZOZB1
-	 ifUeQQgLC2Lgg==
-Date: Fri, 4 Dec 2026 11:37:34 +0100
+	b=KF5DnmBxhIFntPqVPXEy7DEOuT+YEI4L86iZQ/1b7vlVsJZKGuuDQHMW8y7vXNtSv
+	 2+K0M2hVFGtrtTXuR7g6mCFxWNPAgfMFgc5F+7lgymbQPdag0YIABewLxqATZRFRmA
+	 M9asWqidOxFIIMpdfbDp/VF2pPFzYDxk2nv9lZcoHETvl/HGIJ0qcVTqRtdRlG4+6e
+	 XdczaJFPsyiR8Xb6t3X7GBnV3QbNdTq0IZCTZO2DZg7Kma2HUdw7cFn58EJluFCMV5
+	 gBkTHScCsyzPU0Sa63mXBX8Qc53FgYk3KseakbFk9ECKtaRgrDNw9/Rv+zAMVgtXj3
+	 jr0DIZ/506xiQ==
+Date: Fri, 4 Dec 2026 11:56:00 +0100
 From: Carlos Maiolino <cem@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
-	Fengnan Chang <changfengnan@bytedance.com>,
-	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH 1/2] iomap: don't call sb_init_dio_done_wq from the
- simple dio read path
-Message-ID: <axKX7q8I9sXbYSp-@cronus.toxiclabs.cc>
-References: <20261204091101.2533591-1-hch@lst.de>
- <20261204091101.2533591-2-hch@lst.de>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Dave Chinner <dchinner@redhat.com>, linux-xfs@vger.kernel.org,
+	Dave Chinner <dgc@kernel.org>
+Subject: Re: [PATCH v2] xfs: reject totally zeroed logs as corrupt
+Message-ID: <axKcQOJal4TQsLTC@cronus.toxiclabs.cc>
+References: <179633801253.494204.1100990545060336375@skku.edu>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -62,40 +58,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204091101.2533591-2-hch@lst.de>
+In-Reply-To: <179633801253.494204.1100990545060336375@skku.edu>
 
-On Fri, Dec 04, 2026 at 10:10:55AM +0100, Christoph Hellwig wrote:
-> Since commit bcb0d867a601 ("iomap: use bio_complete_in_task for
-> buffered simple dio read failures"), the simple read path doesn't
-> ever use the per-sb dio aio workqueue, so don't initialize it.
+On Fri, Dec 04, 2026 at 02:01:58PM +0900, Kyuwon Cho wrote:
+> xlog_find_head() accepts a totally zeroed log and xlog_find_tail()
+> returns without a valid record header to pass to xlog_set_state(). This
+> leaves the in-core log state incomplete. Since grant heads started
+> tracking byte counts, the stale AIL head can make returned log space
+> underflow and cause later reservations to hang.
 > 
-> Signed-off-by: Christoph Hellwig <hch@lst.de>
-> Reviewed-by: Fengnan Chang <changfengnan@bytedance.com>
+> Linux mkfs.xfs writes an unmount record containing the filesystem UUID
+> to every new log. A totally zeroed log is an ancient IRIX format, and
+> there is no valid record header from which to reconstruct the current
+> log state. Warn clearly and reject it with -EFSCORRUPTED.
+> 
+> Fixes: c1220522ef40 ("xfs: grant heads track byte counts, not LSNs")
+> Suggested-by: Dave Chinner <dgc@kernel.org>
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 > ---
->  fs/iomap/direct-io.c | 7 -------
->  1 file changed, 7 deletions(-)
+> Changes in v2:
+> - Follow Dave Chinner's suggestion and reject a totally zeroed log as
+>   corrupt instead of initializing the AIL head without a valid record.
+> - Rebase onto the XFS for-next branch.
 > 
-> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> index f00b0841fdd0..0d6ce1a30b2c 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -1001,13 +1001,6 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
->  		goto out_dio_end;
->  	}
+> v1: https://lore.kernel.org/all/179621433268.2670992.10410960334637658373@skku.edu/
+> 
+> The issue was found by an LLM-guided test generator that we are
+> developing as a research prototype.
+> 
+> A reproducer is available on request.
+
+Paraphrasing what Dave already told you:
+
+We shouldn't be requesting the reproducer. You should be sending it to
+xfstests without requiring a request.
+
+> 
+>  fs/xfs/xfs_log_recover.c | 7 ++-----
+>  1 file changed, 2 insertions(+), 5 deletions(-)
+> 
+> diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
+> index 457617979668..32a6a6983a47 100644
+> --- a/fs/xfs/xfs_log_recover.c
+> +++ b/fs/xfs/xfs_log_recover.c
+> @@ -518,11 +518,8 @@ xlog_find_head(
 >  
-> -	if (unlikely(!iomi->inode->i_sb->s_dio_done_wq &&
-> -			!is_sync_kiocb(iocb))) {
-> -		ret = sb_init_dio_done_wq(iomi->inode->i_sb);
-> -		if (ret < 0)
-> -			goto out_dio_end;
-> -	}
-> -
+>  		/* Is the whole lot zeroed? */
+>  		if (!first_blk) {
+> -			/* Linux XFS shouldn't generate totally zeroed logs -
+> -			 * mkfs etc write a dummy unmount record to a fresh
+> -			 * log so we can store the uuid in there
+> -			 */
+> -			xfs_warn(log->l_mp, "totally zeroed log");
+> +			xfs_warn(log->l_mp, "totally zeroed log is corrupt");
+
+			The string change is unnecessary.
+
+> +			return -EFSCORRUPTED;
+>  		}
+>  
+>  		return 0;
+
+Other than the unnecessary string change, this looks fine.
+
+Once you get a test case for this in xfstests, feel free to add:
 
 Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
 
->  	trace_iomap_dio_rw_begin(iocb, iter, 0, 0);
->  
->  	bio = bio_alloc_bioset(iomi->iomap.bdev,
 > -- 
-> 2.53.0
+> 2.43.0
 > 
