@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796502121;
-	b=Qbv4gxXP/ABr9htvwi+J8ivE5jcnUzc8sGIqT8d2a2jfOl6nzaH0Kj/ydfvKWKqArJif
-	 xrQKKpTT5t1Edvdkv6AAuWyPT0mO6bx4JVaDBuVrrJ3clmq6uQffWbbm3G8SzlKblzMre
-	 vdlokL2nIqa4hq9PhwlGJgp/jqRYjNI0dynNj8i9NBLeNdx5VUv87ikOhkORg330eIo5x
-	 lt9MSSmnJmoYSoqmOCHb52QNs4MHTphlNz/7LWiZ+5wEAKbzO8d28kjMVGa/PD1QiOAJ5
-	 jMF9XUsVCWgXHeq4Bp3U1LPQsHKy/iKgIVzATUciicR+9Oa/qXQr1Oxf7Jkf0HaMMnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796502121;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SqY1fLNQroQMU6IBPv4AHuZNZ4eYKrX5ysnyM+UNwfc=;
-	b=cXRS37ABP8vvMv8sX10YKXegLThT3uHGhWABYD6S6Me01thjy1lxKEQBp9lRC85ZMa9g
-	 mIHxqQdi8yeuqQjAsoTU7RSU4J3opue5TyCHn1x9vT4IthqvnH1e0gmDD3Z0Mb+K/XG0V
-	 t4uEVBoBYsuUZbtuoDt+SV0j0vP9q+6/XA3hg2buN7WF+AjxfZPrZKUnScKU/Vqb131FE
-	 +Ct2nz+1IcK7oEe67nvQE1XP+534qBfT6Vc6IznSuMXAuoxBV0otFHn7yA1y9kxHnol13
-	 lmaOVmrd3KiVqWCrPPTs8m+R1Z8uTq8R5YBG44cYgk4WogygJ0tiyeYQDTGwsUc6iQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aEE7VQkO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796502304;
+	b=F+XtbNtVuYW8b/ltvqzjsmKS+6jw+1YzZYuVe9mLI72QY5TSZ9g0yH9s5PjIRbYQcQMz
+	 5x+cs8nJP1onpg/Dy44Tetq82Pz/GCu3ZG3v7haOCwqljZqgu8uMA9wkXrHUeXOv39nZX
+	 rbVq/CBaM6gUmP0n1C8+sGZfqvsMaoSJ7hqwkbkAYd0e/H32MKjBs60XwmC8/f/L4rEI6
+	 OTmqT861RDklyArW8h6LZhzj4lxFvbwZpVvEI5Tcjt9xiR2W3LL4HmNOyZFlv5wWD33rh
+	 CycPaqe1eGeUEJw7w6DbpwF5yDvfHiDo4H8E7Wmlv8hZn7yv4vsD9LfrR75/ojk8IJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796502304;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=uhCI48ka5yMI+ivMb8pKOlYApp7G0cLLZrpGdobY0XQ=;
+	b=mY/abq81uIPRJCh9ZPVQUO6IWEPqkq4bDd/jIX7HgyOZtaxJcK8MihMBUL8xIo6m+fNr
+	 i3RHJk1/Jyak3WD6dsVQ/6sIBlOPoyDY8OjkSxbqBAtMiD+Ca6AP48ngMunraIKeM0sDg
+	 Mq2bSvcgcDOh+cPLcJD+oaBX9Lm3Spythc0OOqEjBwplRGbOnbasXIp3W0/kGJY78l2W0
+	 4bYj6Kpp81TjuwCaD9OVf9n/EidkQAGTWVX5jV20ufExfLKuPFXNBPuPtuiiW6rK9i2zV
+	 yPNRRfyniNz8t6qw1wjGKVoFoOd7QETYFUVgYqY/nsmzI4RgnQRJKT28fOYqsFlT3Qg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="fOZ3/xuf";
+	arc=none smtp.remote-ip=95.215.58.42
+Received: from mta1.migadu.com (out-42.mta1.migadu.com [95.215.58.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9203F606A330
-	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 20:22:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9203F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1F6606A31F
+	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 20:25:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A1F6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aEE7VQkO
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so2544086a12.2
-        for <linux-xfs@vger.kernel.org>; Sat, 05 Dec 2026 12:22:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796502119; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MlPB39BsjLvxbDvOVeRJcrniLIUD5EVJjSnbyCpG8mr7Vcn5kCWVVUSZxfOckhZ1EC
-         lLq9XmlP3xEN0MauFsQLAvQDefW1rb3mhA6OHzCp6aT1gY1mG/9r9wOr8SrUx1dVeUfD
-         sG2OZoZ6h9AaohY1MwJtVR3IJYg7zRXmjJdeRqpbt4Z+HLbR0X1l29tfSzc5bzg4eGFM
-         qPKBU56W1Kb+jNAWRNxrESkvPKeKHDgEx/fX1usfxgWkSE4187QkRuxJX1oFUVQ1HOl8
-         iQXcg+pXUD1N5fKZf2nugd/aSPVpl9oGzwE0mT6Vt1xLNFLAs3riYgy2+kX8IPuJ5oo/
-         XUpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SqY1fLNQroQMU6IBPv4AHuZNZ4eYKrX5ysnyM+UNwfc=;
-        fh=OHDKGoYtR2XY8XgOVU0JapthBDnd4UaoJMTzns3ajCI=;
-        b=rMZG3FcK7DnEPPIBnD5Obp3aWG9/0FLOIKCwQF3o+jH/4/Qp0z66x1TXfNUgYPfbT7
-         LHmIlguwvfn/Kkux0JSYYp0ViDeJHTr4XAbHg3zmbipOm7OruCHdSbws2naqX5meWkmz
-         /6fh+i+INDaw7trjuuBV5QPWw3aQ1Qo7uQNIyDHG5rUzB+P76iO3rFV+vqufQ98O0r45
-         byXy3iDpl7d14Petd2h1+9cKcRLZ2Nu8fZl3zQWaTmnoSH7jsQP3km23vQMU4T3uCpL2
-         Fpml5sxzhI95yHxyQkgOpIwWZARUo43KRx1V+I4EJzTUDfoBI+MFNyWz5FzCUg2k+wmN
-         orkQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796502119; x=1797106919; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SqY1fLNQroQMU6IBPv4AHuZNZ4eYKrX5ysnyM+UNwfc=;
-        b=aEE7VQkOnHo1XmLMeU2aBdAGYUz/Owx3Tjrjw5lxo90nKmMczaFZ6KwtDDtGFshqC8
-         EcU+3KN+LnXfRu4+W3T0Az9RPWefA8K1hLjhjgym98VHELbQKx+vye4mxIp1roN3eDI2
-         gJVogZcp7pCzDQSu+T/W0y92D3GxPbisAhQduDyBm9hx8p31qUVYlIn3QN3MBRX7bouD
-         WTqT+S7H/EY/b6H2FFgQfPZBmiH7TkMBeTnD9BJS9qELoR4Ts3/7isxVQ/vqjhfNNGnw
-         bNXqTjux9z5U6Dm6meACdXFvOpFU5odf8RSMdThnSnsubYsWKVOKTW1mjoglPQPLSVN5
-         LfAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796502119; x=1797106919;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SqY1fLNQroQMU6IBPv4AHuZNZ4eYKrX5ysnyM+UNwfc=;
-        b=WtzKd6RslU0FfOu2Hd5Dd8OJqBM4UfwAq7xTjNTfBPpjPvtFeuRMbviLq8C7IJYIIO
-         bonrdH8+W19JRhmGpMwWXq7uaUwFp19V9c/ymMYjk0LT1SHyS+BGiHtWIIUWItDA/bC4
-         Wfa9zWN4WcResrRh+V0QHFbmLo0ChjqI2KShEg8vA+Vf8arxwMtzgW2G8R3hcdxSNgq6
-         6mVH7e0x/RSSfP5wmReWHf3uyzHr7oRU4irr/0Y9PxGTaNatnrehl1YtFiM7DxKG6PBp
-         5m9RzVCEfAcz5hna8h2u+ZFFIgTiBT8ZKVILBBP8LSZz3CViFIa7ZlMElQ99L8QQERcw
-         Qu+A==
-X-Forwarded-Encrypted: i=1; AL+hErHRgc2idFQS49j8Q5/R4hUSD/02FMd3tSaNuj4F7FjAngAx8e/oTb5r8Qt4JuqU6CBEzut6nbpiC9M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaMg7BS6g0SKlaHhM52qeQJu2Mqefg1KyyCpgVwrvik8k8kKf3
-	rCpqYpBwFps4l0WDVFFxKTiqOL16/NBEwUdhKd589zL4JUJse9rC0qun1y+dK47H9ssvi27Oy1a
-	4ajCebb7Hqjnt4oGc6FSvxZ4EjGhaKX8=
-X-Gm-Gg: AZFdTZd7OYeWtDW576bWyNUqPf/NPrjd/Ui9df9RVV7RNgshOzXmsUJs3XTA4LFNNgt
-	CXhhf4PHUvyVhERtfOI809K9kMakR20rDdwgkHqFf5UqPbEewXg98FUcyWo20r7aIbDNc4hpDz9
-	9vsOu2bS0me4iImd6pvgMKnCUCIOh8W/ooVpz9Prpr97T77AN5/3okXKnjHfdwMmngQhgVcesfc
-	oJlSYc3iXWZXadOW6Il2dJSbAdDJdv0rgl48nQQBLI9aWm+gclafbVpi1Lcn5YRI1RqVSGmHvbr
-	nCTKE8K3j/bN4F/ju7ydg/FK8CArbCRbycF35zf/2ZXPaxI7qiOOwV8RmZZnr6TBHiedW5d/PmK
-	3YBhBe2/vg+fK9sY0ygjSsDvH07f3SgxwrJEXe99u67eINXVco2cJKaLXEsnn1Wu/g9ZaCQ==
-X-Received: by 2002:a05:6402:c9e8:b0:6bb:13af:f613 with SMTP id
- 4fb4d7f45d1cf-6bcc173d793mr3693507a12.36.1796502118783; Sat, 05 Dec 2026
- 12:21:58 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fOZ3/xuf
+X-Envelope-To: linux-xfs@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5DAc17Wcl28OZqw+duH7KnuTg5iQkEF9VAcHlA0r4zc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796502302; v=1; x=1797107102;
+ b=fOZ3/xufFkJwHoEPvYkUY2/mSDEDUn4CTpLnqtXLC4FdBvB6fYxGREV5Wrxf5rq2y+JgLHSf
+ 8DNFnPIYafcNDhUviD7AQ7wK9NO4i+0MKCfVrqYHzH/gqN4mOwv/7l5UTgPuGYD0mQ2syhhyP+x
+ Rr5AWQKGv9mftUDGpP8JNPsU=
+X-Envelope-To: linux-xfs@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 037887ebb5709291;
+	Sat, 05 Dec 2026 20:25:01 +0000
+X-Mizu-Trace-ID: 037887ebb5709291
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fa86388b-0b47-4454-a7e9-82437d17c43c@linux.dev>
+Date: Sat, 5 Dec 2026 20:24:58 +0000
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -104,169 +58,83 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-10-koray.fra@gmail.com>
-In-Reply-To: <20261205142411.164484-10-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 5 Dec 2026 21:21:46 +0100
-X-Gm-Features: Aa3M54qU6mDe2DsbqovOgF1sIeGPM_dEgsX3WoZ8IwCL_f1Nsw6bxJnEXsNOUuQ
-Message-ID: <CAOQ4uxiFsxiLx6ZwFvEhSVN9v9rykc6f=U_thFTJ05Me-Dn8qQ@mail.gmail.com>
-Subject: Re: [PATCH v5 09/12] fs,ntfs: advertise COMPR/ENCRYPT xflags in file_getattr()
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: (2) (2) [PATCH v2] xfs: check the disk address for hardware
+ atomic writes
+From: John Garry <john.garry@linux.dev>
+To: daejun7.park@samsung.com, Carlos Maiolino <cem@kernel.org>,
+ "linux-xfs@vger.kernel.org" <linux-xfs@vger.kernel.org>
+Cc: Pankaj Raghav Partha Sarathy <p.raghav@samsung.com>,
+ Pankaj Raghav <pankaj.raghav@linux.dev>, "Darrick J. Wong"
+ <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ Dave Chinner <david@fromorbit.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <b34aac03-0d43-4ed1-9561-cb6e0e9c582f@linux.dev>
+ <b1fba95d-97c8-44ae-a5be-6d2fba7e7e78@linux.dev>
+ <20261112-xfs-hw-atomic-align-v2-1-c90394805e7b@samsung.com>
+ <20261113025544epcms2p575490538b97c26387515f8b5fc90c321@epcms2p5>
+ <CGME20261112082952epcas2p1f902c4243d451635ff27fe1a1c5035fe@epcms2p1>
+ <20261116073903epcms2p13ca5bac24c591ae487f0b30dc45b87f8@epcms2p1>
+ <96330e94-d3c0-447c-aef0-7c56b24e122b@linux.dev>
+Content-Language: en-US
+In-Reply-To: <96330e94-d3c0-447c-aef0-7c56b24e122b@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 5, 2026 at 3:25=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
-te:
->
-> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT and update
-> fileattr_fill_*() helpers so file_getattr() and FS_IOC_FSGETXATTR
-> advertise them too, in preparation for upgrading ntfs to the masks
-> API ([1] and newer versions).
->
-> Since FS_COMPR_FL is read-write only with FS_IOC_SETFLAGS for some
-> filesystems, put it in FSX_RDONLY_MASK but not in FSX_COMMON,
-> following the FS_XFLAG_CASEFOLD example.
->
-> Since FS_ENCRYPT_FL is read-only with both FS_IOC_SETFLAGS and
-> FS_IOC_FSSETXATTR/file_setattr(), put it in both FSX_RDONLY_MASK and
-> FSX_COMMON, following the FS_XFLAG_VERITY example.
->
-> Since during FS_IOC_FSSETXATTR and file_setattr() (without masks) the
-> VFS strips these new xflags (because they're both in FSX_RDONLY_MASK),
-> ntfs sees this as a change on already compressed or encrypted files and
-> rejects the operation. Fix this by checking for fa->flags_valid.
->
-> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.com=
-/ [1]
-> Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> ---
->
-> Amir, I kept your RVB since I just copy pasted your change, but tell me
-> if I should've dropped it.
+On 11/16/26 08:11, John Garry wrote:
+>>> t_awu_max is the HW max, and you are saying that it is not aligned with
+>>> the AG size (and so need a disk alignment check). However, opt max
+>>> should be (aligned to AG size), so we could check that vs size instead.
+>>
+> 
+> uhhh... I thought about this a bit more, and I am really not sure on the 
+> best solution. On one hand, atomic writes whose length is above opt max 
+> should not use HW atomics. Or, more specifically, the user can't expect 
+> HW atomics to be used. However, if HW atomic is possible, then it would 
+> be silly not to use it.
+> 
+>> Thanks, agreed. v3 will check the size instead of the disk address,
+>> in both xfs_file_dio_write_atomic() and
+>> xfs_bmap_hw_atomic_write_possible(). The limit is the one max_opt
+>> applies: the smaller of bt_awu_max and the largest power-of-two factor
+>> of the group size. Below that limit the existing br_startblock check is
+>> enough, so v3 drops the disk address check.
+>>
+>> v3 puts this limit in a helper that xfs_get_atomic_write_max_opt() also
+>> uses, so max_opt and the checks use the same hardware limit. The checks
+>> call the helper rather than max_opt, since max_opt is 0 on a filesystem
+>> without reflink. When I tried max_opt there, the one-block atomic
+>> writes went to COW and failed with -EINVAL. The helper returns
+>> bt_awu_max when there are no groups, which is the rt device without
+>> rtgroups.
+>>
+>>> BTW, with your proposed change, since HW size is not aligned to AG size
+>>> and we only check the size vs HW size for HW offload, it is in theory
+>>> possible to have an atomic write which straddles the AG and is rejected,
+>>> right?
+>>
+>> Userspace does not see a rejection. Such a write maps to two extents,
+>> so xfs_bmap_hw_atomic_write_possible() returns false and the write goes
+>> through COW. 
+> 
+> Yeah, I was really asking if HW atomic could span 2x extents before we 
+> catch it.
+> 
+>> This is the same in v2 and v3. In v3, a write sent to the
+>> hardware is also aligned and no larger than the group alignment, so it
+>> cannot cross a group boundary.
+>>
+> Maybe what you have in this patch is ok. I'll wait for v3 and consider 
+> it more. Sorry for the hesitancy.
 
-It's fine
-thanks,
-Amir.
+Hi Daejun,
 
->
-> Thanks.
->
->  fs/file_attr.c           | 8 ++++++++
->  fs/ntfs/file.c           | 3 ++-
->  include/linux/fileattr.h | 9 +++++----
->  include/uapi/linux/fs.h  | 2 ++
->  4 files changed, 17 insertions(+), 5 deletions(-)
->
-> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> index 7ca19364d8c9..fe420e350bc7 100644
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 x=
-flags)
->                 fa->flags |=3D FS_VERITY_FL;
->         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
->                 fa->flags |=3D FS_CASEFOLD_FL;
-> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
-> +               fa->flags |=3D FS_COMPR_FL;
-> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
-> +               fa->flags |=3D FS_ENCRYPT_FL;
->  }
->  EXPORT_SYMBOL(fileattr_fill_xflags);
->
-> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
-ags)
->                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
->         if (fa->flags & FS_CASEFOLD_FL)
->                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
-> +       if (fa->flags & FS_COMPR_FL)
-> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
-> +       if (fa->flags & FS_ENCRYPT_FL)
-> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
->  }
->  EXPORT_SYMBOL(fileattr_fill_flags);
->
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 50be49f4c913..7882e256133e 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -227,7 +227,8 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, =
-struct dentry *dentry,
->                 readonly |=3D FS_COMPR_FL;
->         if (NInoEncrypted(ni))
->                 readonly |=3D FS_ENCRYPT_FL;
-> -       if ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL))
-> +       if (fa->flags_valid &&
-> +           ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL)))
->                 return -EOPNOTSUPP;
->         allowed |=3D readonly;
->
-> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
-> index 3a8a00545686..4779aaf81b9f 100644
-> --- a/include/linux/fileattr.h
-> +++ b/include/linux/fileattr.h
-> @@ -11,17 +11,17 @@
->  /*
->   * FS_COMMON_FL/FSX_COMMON are preserved through an RMW cycle via either=
- UAPI
->   * flavor. They must NOT include flags that are read-write via one API f=
-lavor
-> - * and read-only in another (e.g. CASEFOLD).
-> + * and read-only in another (e.g. CASEFOLD, COMPR).
->   */
->  #define FS_COMMON_FL \
->         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
->          FS_NODUMP_FL | FS_NOATIME_FL | FS_DAX_FL | \
-> -        FS_PROJINHERIT_FL | FS_VERITY_FL)
-> +        FS_PROJINHERIT_FL | FS_VERITY_FL | FS_ENCRYPT_FL)
->
->  #define FSX_COMMON \
->         (FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
->          FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
-> -        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
-> +        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY | FS_XFLAG_ENCRYPT)
->
->  /*
->   * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
-> @@ -29,7 +29,8 @@
->   */
->  #define FSX_RDONLY_MASK \
->         (FS_XFLAG_PREALLOC | FS_XFLAG_HASATTR | FS_XFLAG_VERITY | \
-> -        FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING)
-> +        FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING | FS_XFLAG_ENCRYP=
-T | \
-> +        FS_XFLAG_COMPR)
->
->  /* Flags to indicate valid value of fsx_ fields */
->  #define FSX_VALUES_MASK \
-> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
-> index 337bb00b0e64..54d970dd30dc 100644
-> --- a/include/uapi/linux/fs.h
-> +++ b/include/uapi/linux/fs.h
-> @@ -295,6 +295,8 @@ struct file_attr {
->  #define FS_XFLAG_CASEFOLD      0x00040000      /* case-insensitive looku=
-ps */
->  #define FS_XFLAG_CASENONPRESERVING 0x00080000  /* case not preserved */
->  #define FS_XFLAG_PROJID                0x00100000      /* project ID */
-> +#define FS_XFLAG_COMPR         0x00200000      /* Compress file */
-> +#define FS_XFLAG_ENCRYPT       0x00400000      /* Encrypted file */
->
->  #define FS_XFLAG_HASATTR       0x80000000      /* no DIFLAG for this   *=
-/
->
-> --
-> 2.56.1.dirty
->
+Were you planning on progressing this? I don't remember seeing anything 
+lately.
+
+I am still thinking that limiting atomic opt max to always be aligned 
+with the AG size would be best. After all, we do recommend to format the 
+FS for the desired atomic write size.
+
+Thanks,
+John
