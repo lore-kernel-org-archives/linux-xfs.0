@@ -1,92 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424365;
-	b=DBBUk5TL9li0eCq90alu8fr/dok0QNyLMckPstys46uSL/ukbshTC7BXPeeDY0SKq2vR
-	 WQwcjyBSEG4Q2Ta//oikf01wPUhkpbUqz8z7cjZU6odUTEspTt3bmy669AJz0rbzRv8VV
-	 +yUvBKoLEujjnR6F6EIKLZjEy4COnJTdhEZdFWSU/sFzrfip/5OWiy3QnCYvzIGTtaog9
-	 Q3oD2acFcYM2xRdeuD9c934M/ieVHQI9pckOJmbg84RVEcVilgHqFyKGPvevk4Hs7PPRB
-	 ADW2i+AgxQNFvttAt7zH4O32vlA34xb1FVOFFaZ3gi7EHjfJlgImHJT49spkUIyhdgQ==
+	t=1796433717;
+	b=zU67jqPBO+PIxOeSxp4oBcqrPVeI/7kliKzRA3F3I9UvHG0HLUCwLoSWrIj2BJrXjl5h
+	 nhTHgWNTaJT6khQpdgRI5zEEkSA9vs2axYipyuccphYSZamlwsijdBwXupNYraOIilUCn
+	 OJCSrlI8/97JDKlx4qgIqbzOXw+jRYFQP/qRrmAvuxIXJoYkd0QPE8gZJjK3Hn54E5Q3i
+	 SVOEI9yTEwfDDruyATuiGhTAaoLW6IwK6hlxIFzhZ5svJ4npE+gll1d93NSO86lqZVRD4
+	 o89OPPbB2og4ywam/JF+fosjX3ycULtV94cfEOlICg0GycNSA6srVKxqPsDUZo7/1mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424365;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VzWTrrH5rqQlTz2ei7QGlbz6QW1AZbXnFH36NbTM3PY=;
-	b=shh+CR+qe9uJEzdWXFsKr2kaYKddu7bzXj411w0w83cMtGdebJE1JPo/9ZFV1Yw+0zdT
-	 kXjI36JaBJaf4RpkP38HVT9aRb0HenwZyEfk4ddVVmnXUJ13HyB947mckVC+xIophmMA5
-	 ypu48GKSOT/ZDdx5d1/DYHMLykl76uLLfYMlVtMfxpthZFL5PLMx1Nw2aErHhC9sU6DWo
-	 XEVOHX8IuOCoEW+qZfTtb5CzijBvpXuJ9J0rwdL43GsfDdt2aDEDXXhtz73YDuxYxt8mG
-	 hSs7zlJmjqMytueXxk1wy8Vwp6W9rx6KSfcNeX8vEuws+jdrageBfRNZQ/ClnFHOnfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433717;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=GT3JMP1NX7dIzOsMHBuIOJo8PypQQsaya+rI1znwl6Y=;
+	b=q2nSrbe0wwRwyHUjzf1rbFTIkM/YOuJL+VarpRD5MdKTXlCVMEoQTvrmJUJgu7Ro+cv7
+	 UmQjZ9OA+mFx0DcQMx0nsGfWlbm+KGSQOnTspKS+lFLhZoz7IKaPqQ1RCpQgDRh536NgK
+	 JDZ1HeSuD1ARpA6LsGw4UUeXKS8uZwhBH2I5dpLze2sz+hB8WWOKN6x6C10764epMTa7V
+	 4A3CEQTq3aVjR/eDvEli03PJjA7RDdjNEAi0uRCqZHjv/t/NEH7EX+LKuFZB3Ecs/qaXH
+	 RcXUAkEb5zZaQjfcOWqAcsv0cChHJ1hJdoiXLUJxBhcNKEdSEFYLoFE+hkn2ArrYmRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKxIrzEQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E6B606A339;
-	Fri,  4 Dec 2026 22:46:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKxIrzEQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03471F00936;
-	Fri,  4 Dec 2026 22:46:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424364;
-	bh=VzWTrrH5rqQlTz2ei7QGlbz6QW1AZbXnFH36NbTM3PY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XKxIrzEQsHxkMl0Eh4wFPU+k1imE80f52JJxx08hWnqS8BAAVyVaDNG8M8jtIOALW
-	 R3WK+5S/25OUELtRZWT7b0fCAq6j34fQPtGCRVqwVGjXlmH5hq14eoBfB+4CsH8lTo
-	 QSy9De11gF2mastGtWfzV9QV8UWve8jMwh0ih8AubAQP7sphghgyQAwJTXqyjmKPrh
-	 +9gn774R3qtYGPDDgY4pKvOVA6ewbxXoZhbf9G/9WBHhdolWz07Wgy9blCP7L0Qrdc
-	 sHYu+FGGqg+IZZU32CkS/lPZq8uDA62Z4h8K49n5I3EomeM3PV2wUjPIejrMR1GrSF
-	 tN/6/+UKYdHyA==
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 84643198003A;
-	Fri,  4 Dec 2026 17:45:55 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Fri, 04 Dec 2026 17:46:00 -0500
-X-ME-Sender: <xms:okITa9u2CBJA0_HNvl1aP7ARis-oMysqg2gnhxA1DBoLCm3M6ylb2Q>
-    <xme:okITa5dTgXgXVPqtxCk0jnNZnQ13LJmuwKXnf-nfuBVwLWaFVFYdEM8w31MBskW9W
-    a2MM9prqRlnjeQePU3XFYojOxcUjlopKDxGgfG5L2fvC5lNZg1cWTDs>
-X-ME-Received: <xmr:okITa8ZDYl2nbKMsSyBhILtCnVVjAYrXg4_bjM1zQhSP5ROcnMuoJatpCvw>
-X-ME-Proxy-Cause: dmFkZTFC5LXTcv36HxrCZC7SLu2dOeAJJXSH/JcSsE+wpUYvT4pz7QT05FXGZ0qNcwS0U8
-    h1YI0D08+EqqWDkKPehiYzirh1bcI8Ntj77cEc0kSs3K5dZ57kyh15526tYF7uHEZt2HBL
-    gwMkS3Y2kIxMni5hfQT4M6f3oxfWfR5GwToJoWcDRt+2t71FFw5gEJ/ivTxszkKfMtt+wy
-    XMIFj2l7MP1/hPX1wfQy57GYyI6+EgzVqVFyxemk5tm1Gk9N0yoOKy1SPEaSlc1yvo6z8+
-    k6HaXYaZGkrc6sFN5nl8hCeFY3U+UOOnT1x9QMdYKS9rLwG6eYJ39lvS/9YqHyBDDgaJH4
-    +cl3+KimeDMX6t7+clZqvBXqt2Y9HSym1ua0Pz6ej+2NNTKnoXPZctSOpn162W7V4Ln+la
-    Ws3B1STj3fZrH1JJY7n44YIWEU89up2sgDNqz7mcGc08c9SZbVVSWnCgMlau2CFWfyCa41
-    z/2xJTmFLHGl4rI7AwBhiIisYX8/QaHF9UOLioEXV6pknEYBDULNHqX749SWbXqahWHj3F
-    Cyn5JN4emDgNhQfTvzs5RSCYsFnL6uNX3ijKdNEmAmPc+36ky1NOCWC+Hc8iPOMDy5rfhS
-    kdDlL35F4E5/0Sp2GHnYPE4MHbK0b7nU9Y3FCroLBOoS1m2149rauDEhXzUg
-X-ME-Proxy: <xmx:okITay5KCn2J5JFWI-mC4VKiO-gbqoti6tTvP-lZz4BKRyoIa4mKTw>
-    <xmx:o0ITa8A4kSWOeZBaDAHnVpavadIj3j-2MVNpeNPM-9jjgHOHqw1cLQ>
-    <xmx:o0ITa1l2Y8pEQORma3PyWB5HduOlg43pHqY_sQ84j6Cm1XkZcdCW6g>
-    <xmx:o0ITa3mi7h-J4nKddZ3-oN_CoL-B0r8So1HSut1FWW-xZ9nu9wqM1g>
-    <xmx:o0ITa0fwfzRryaKE8XhHwdQ22qJ5QLs03ydOwZ4EWEBhrR5L6lmKpHJv>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 17:45:52 -0500 (EST)
-Date: Fri, 4 Dec 2026 14:45:51 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Harry Yoo <harry@kernel.org>
-Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
-	hch@infradead.org, abuehaze@amazon.com, akpm@linux-foundation.org, 
-	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
-	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, jackmanb@google.com, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
-	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
-	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
-	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev
-Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
- for costly __GFP_NORETRY allocations
-Message-ID: <axNCXqd77MnUVhlO@shutemov.name>
-References: <20261001082152.2879289-1-dipiets@amazon.it>
- <aw12ZA6QugnWNSnX@thinkstation>
- <axHjfsDZpq0Oj3-W@shutemov.name>
- <axK6nSmiF7FYG4kM@thinkstation>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13251606A32F;
+	Sat,  5 Dec 2026 01:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13251606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jh9Yd73Bjz1rqd8;
+	Sat,  5 Dec 2026 09:21:25 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id 74445405FF;
+	Sat,  5 Dec 2026 09:21:46 +0800 (CST)
+Received: from huaweicloud.com (unknown [10.50.85.155])
+	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgBHhPMoZxNrNOv1Gw--.45158S4;
+	Sat, 05 Dec 2026 09:21:46 +0800 (CST)
+From: Zizhi Wo <wozizhi@huaweicloud.com>
+To: brauner@kernel.org,
+	cem@kernel.org,
+	dgc@kernel.org,
+	jack@suse.com,
+	djwong@kernel.org,
+	hch@lst.de,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	yangerkun@huawei.com,
+	chengzhihao1@huawei.com,
+	houtao1@huawei.com,
+	yi.zhang@huawei.com,
+	wozizhi@huawei.com
+Subject: [PATCH] iomap: cap DIO reads at the last block of the file
+Date: Sat,  5 Dec 2026 09:11:50 +0800
+Message-ID: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -96,52 +67,96 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axK6nSmiF7FYG4kM@thinkstation>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:gCh0CgBHhPMoZxNrNOv1Gw--.45158S4
+X-Coremail-Antispam: 1UD129KBjvJXoWxGr4xZF45JFyxAr1UZF4UXFb_yoW5Gw1UpF
+	n8tFyfKrnYqrW2qr1xZF4rAw1S9w1rZF17Xryrury5uF1UJF1agryrCFyYvayrKrn7Ar4Y
+	qFs0g34xGr1UZw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv2b4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x
+	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0E
+	n4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I
+	0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWU
+	tVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAF
+	wI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa
+	7IU17KsUUUUUU==
+X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
 
-On Fri, Dec 04, 2026 at 01:12:34PM +0000, Harry Yoo wrote:
-> On Thu, Dec 03, 2026 at 02:05:24PM -0800, Kiryl Shutsemau (Meta) wrote:
-> > On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
-> > > > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
-> > > >  	bool can_retry_reserves = true;
-> > > >  	unsigned long alloc_start_time = jiffies;
-> > > >  
-> > > > +	/*
-> > > > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
-> > > > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
-> > > > +	 */
-> > > > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
-> > > > +	    !(gfp_mask & __GFP_THISNODE))
-> > > > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
-> > > 
-> > > Does this apply when the order is not costly but reclaim_compact_order
-> > > is promoted to a costly order by defrag_mode?
-> > 
-> > No, the check uses the request order and the promotion happens later.
-> > 
-> > I think the question is whether, under defrag_mode, a __GFP_NORETRY
-> > request whose reclaim and compaction get promoted to pageblock_order
-> > should skip direct reclaim like a costly one does.
-> 
-> Yes, that's what I meant. Thanks.
-> 
-> > Such a request of order 1-3 currently compacts at pageblock_order,
-> > reclaims at pageblock_order and compacts again, then fails without
-> > dropping ALLOC_NOFRAGMENT.
-> 
-> which should be avoided given the purpose of this patch.
+From: Zizhi Wo <wozizhi@huawei.com>
 
-I am not sure. I can see it both ways.
+__iomap_dio_rw() only rejects reads that start at or past EOF. A read
+that crosses EOF keeps its full length, so the bytes past i_size are
+still processed, and a hole among them is zero-filled into the caller's
+buffer with iov_iter_zero(). Those bytes are reverted after the loop and
+never returned.
 
-The request is not costly, but under defrag_mode the only way to serve
-it is costly work: reclaim and compaction at pageblock_order. That is
-what this patch spares costly __GFP_NORETRY requests.
+The extra work also costs performance for every iterator. For a
+user-backed iterator it can also fail: if the pages past i_size are not
+writable, the read returns -EFAULT instead of the bytes it did read.
 
-On the other hand, non-costly requests are expected to reclaim and
-compact. If these skip it, block device writes get order-0 folios
-whenever no free unmovable chunk is around, even when one pass could
-have made a whole block for them.
+Cap iomi.len at round_up(dio->i_size, i_blocksize(inode)) - iomi.pos.
+iomap_length() bounds every extent operation by iomi.len, so nothing
+past the last block is read or zero-filled.
 
+i_size = 8K, block size = 4K, read at offset 4K with length 8K:
+
+             0           4K           8K          12K
+             |            |            |            |
+  file:      [============|============]
+  request:                [============|============]
+  returned:               [============]
+  old:                    [= 4K data ==|= 4K zero ==]   <- extra zero-fill
+  new:                    [= 4K data ==]
+
+Use i_blocksize() and not the device logical block size. With
+IOMAP_DIO_FSBLOCK_ALIGNED, i_blocksize() is the unit iomap checks.
+Without it the unit is the bdev logical block size, which is only
+known inside iomap_begin and can differ between mappings (xfs rtdev,
+btrfs multi-device). Rounding up to i_blocksize() is still correct:
+those filesystems reject a block size smaller than the device logical
+block size, and both are powers of two, so the rounded length is a
+multiple of it.
+
+Truncating the caller's iterator would give the same bound but is not
+safe: btrfs and gfs2 reuse it after a partial read and i_size may grow
+between attempts, so the part beyond i_size must stay in it. Capping
+iomi.len leaves the iterator untouched.
+
+Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
+---
+ fs/iomap/direct-io.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index f00b0841fdd0..b1a6583b57fb 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -738,10 +738,20 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 
+ 	if (iov_iter_rw(iter) == READ) {
+ 		if (iomi.pos >= dio->i_size)
+ 			goto out_free_dio;
+ 
++		/*
++		 * Reading or zero-filling past the last block of the file is
++		 * pointless, and the zero-fill can fail with -EFAULT on an
++		 * otherwise valid short read. Cap this call at the end of
++		 * that block.
++		 */
++		iomi.len = min_t(u64, iomi.len,
++				 round_up(dio->i_size, i_blocksize(inode)) -
++				 iomi.pos);
++
+ 		if (user_backed_iter(iter))
+ 			dio->flags |= IOMAP_DIO_USER_BACKED;
+ 
+ 		ret = kiocb_write_and_wait(iocb, iomi.len);
+ 		if (ret)
 -- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+2.52.0
+
