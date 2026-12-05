@@ -1,95 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433760;
-	b=IulMDrXt8VsmmefYvQ0utrWUtEEpTgQYHu5CwJaKUCgKawo77YSLkJSOkA7hO4IDCF22
-	 XHVI7B54oGEUkxp0cL7EGpKLtAtBZasUIBpAjhduoPFHvJxCYy61NhW7OUMh9T5vMBlcI
-	 u6dlOjYuXyLIO7VRAYxzQ/W5IgxpT7QX3dmspjjtJfmRXQkKHDzkoFbOn/uBjvGe1QqhQ
-	 7oh5Gcj41s3GWuwn/3YAbaWWExfY3ujErBo1S8g2c0CB30cs0y3U7/U6C1Ijh8YUhjRzY
-	 CTh1jAAEVKMwlFvCMylRTIXmesWBYckFBpWw6XXRcEvrvPx+Ei87VGat+8rk/dxn6YA==
+	t=1796435314;
+	b=XaeiW4on6HSmpph5aXkAm28B+qs5JWZ328Ps7SpzTZ85G2pp0zC3SxJzc/4vdx2fXQ3h
+	 c3mIFujbD/Qtj8YRNrjfSocj85y7Vr4+Jk6IW6gmNXn1RFkvs+rAoRq+3qAXWOlSD7WOJ
+	 Nw9Iek/KsoqUd2DVfi/U9lfvU7yOIC1SuBbenopjykkmccleOBpHMXNZhcaRFgQmcWQdO
+	 f7h6ReBJenVU/CMs5P2KueVETqewzDUHtsuwjBcUBgL4mWDItUe9ztlSCjILpN6mPX9RU
+	 ZxtFTQavzrLWxVT3qTTKPl846B16vkYEJQpCGvF3K5sBdJSXLL3ACbO+cavXqPiFikw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RQM3m8u1zrYembuqK6C6E2kPJlZ6nC+RnLG6huIrQcA=;
-	b=iDckkNEopdXi2/vvimLGJucTtjEA+93xf8MaGQdOSVm36YMUJeuUdhGHJVHA0W0sKsNE
-	 MIDl6CWmaYMhpSqeLE0wb5HOnoMc7txMMZkbdvzIULrkyqyBFo5ef+LXNkHQ0BxuWbo4n
-	 J7vasM/VapaYT3i+gbeTPpcTKXHyD2BiIT5lVINzIN3YjfNKnMquYYUGc7wz3DlQuknQa
-	 BdIMwPwhMJ0yOGNwwmh3YIUzIYqFbw7oERoufUAtTu+zjXhhLJoi8mF8dxmV0m1F7LGOj
-	 +H0WODUZxIFeTh5k+YtZbv7D4YL5u1XnEspaU1VvtVrc8+hQ7bSsf7w8FN0zoAYlWTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435314;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:Date:
+	 X-Works-Smtp-Source:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=ErZU9fgu1ytKqksIEIrQZ2dbHLX07CzKi79Pcjk/cIc=;
+	b=HgaJl65RvtxGvu+B2LAJE42Fm0rVlaQtYZuJFoSmSkDFRnzTJROLfQkv9EsMw9OlQ/qq
+	 GHoMS9HuGpMrHJihXcxZHdoGqT9ZZc6OZtYgeomSsWCRZ6RFi6Kf9hKQOA4HIhkgs7wPA
+	 Dy9N2j3jQWq0BMvKOEzy3ZUonmM4tUHrW9IQ+X91kUvdTOnvpUbGFsCz981GsZPTc2/92
+	 VkcVOtNQET8pdfZb8vhtlzWUfdGkbu3AynPi2100X7/UdsCEbPiy5ShXjSrLE/d5qfVn2
+	 p0jEGYsj1jnpyUjsT+hRb42hKyrAUkIJjCKppFBoSuPZFQ42ayW7KHXzTUX7yvzD38Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MkcEJKg2;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=SPtAjwI7;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=lqqPFOdB;
+	arc=none smtp.remote-ip=125.209.209.21
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA752606A33F
-	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 01:22:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA752606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA83C606A322
+	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 01:48:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA83C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MkcEJKg2
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94999a08973so131546885a.0
-        for <linux-xfs@vger.kernel.org>; Fri, 04 Dec 2026 17:22:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796433759; x=1797038559; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RQM3m8u1zrYembuqK6C6E2kPJlZ6nC+RnLG6huIrQcA=;
-        b=MkcEJKg2y9ABAL3xoTbuBdqv9741uISrTAAdz4hiSytaiJmgdrIxuz0Lj2P5151V9k
-         BHKTNXfCMgiaG0kqS5ahCRK82z8jkfkskWdz5wlg/zpHa5HTQVwFAEq4tpiw3UOrKLmL
-         wgClQJKKHmEgHuIHfPl0jBaQ/lDV4oPAQyIk89gWlBGAenCotNwNZZPHg64TEh1a/HQx
-         jvD2uVgZcBBAlY7P4phc9xRZESZ/SXD4TaGOAaeyHwvnP7mPvb+nLTxOBBi1JIy+jgAB
-         pTtyONhQ6R2WqbNZR0r8zCn4s+hQPgqpwOFXAWUQcK2MDOUS2q3OBfkf4SOjoHmg5bKz
-         gZTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796433759; x=1797038559;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RQM3m8u1zrYembuqK6C6E2kPJlZ6nC+RnLG6huIrQcA=;
-        b=uJaV5WNtTQdjt4Hz6kz9Dug8nNREaEBj0nlwg+PLglGiLzpEGAvtPCsgV69nP1szor
-         efnHMM/T3E5v0RjZhv6xLV8CQOAmzv42jEzG47Ta2HCndnLsAF2+L3BOAEDKrqSIDcCb
-         tXRha2CkZpGuYkF/h8HYTgje+xnHwbUboHPHhwq23FW7C1iWMO75W6hbcibAHQ1n9Cw8
-         +ZwrGKJcRNl38CE5JmBpgZ3v7OX7oi+vzIgEFqrAteToXtFREt6vTHNQjP336+/7ae+F
-         i9klXv6z+mY7P//KAcRFVY8fyBu/Sz/hDjLGAjuNjunvY6EAQtgZDHvn4eLEXEu/pqAi
-         epXw==
-X-Forwarded-Encrypted: i=1; AL+hErHmflRLUq1wacKJieJoDJBcGc2Dd/G8ND+gD/fPXovwkA7Q5g2YqaV5XuJzJm2OqQFZ17TnMAy3EJ4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jARGOIsOM2B9BJBXBwRis5PlE6kVWSHSuwbXYSvkVwlnmsjRL
-	NGD/2rhvGj2OeR37DhBtpgs6VYs2x3HF7uU1gszWtNFqi3veKzVSaDCs
-X-Gm-Gg: AZFdTZfGQbSal1YC350tu9x/PXE9f0DymwQ55YvS8g+m/tjJSjaYvbyslSYGdDiUEi2
-	WMyLgPpZWy3JcecS3Z8gKRgs9itXIBq9/j05Bqw7xB4nBgqayt4GYLQkTAOz7dfKpDbInmCYZYe
-	Cv/LF/IHlVrqwkU3YGLBJzcKyD62Pw6aUf3TvEC+vfonDsLfxhh97N6XhMXVpMgZJ3Hw3q+fTlR
-	H0YeaPg8RNHvSNArDW1Pkr5BkEWjsBc4EIHLxRgegdE8Ll10wYOt7WyIg+FjMumO1ytG8Z2Wpmb
-	VJFUoTg8fGuB6Y30KW2Moq4Y6rUJj+3Ftzhj5IJvMasrqHYW9V+B3VKN/2u1dBaCPbyv2gXXKtv
-	AsgojghrGL78x1LkZ2fnh3otNLZDjQBDkIl+1zxZSiyZE8iU5T8F+AWjun+frGVK/z4w4hAXkek
-	QMdnacUs9QQDk1HVes8WfO2MI1eEwsLPGQp+VqzpC6RZSsG1o4hD/NLhrWbsw649Wtv2t8pWEaq
-	ItenK5B1cQFHxVKOhwZlowI0mx+MUg7rvvw5Cuf0IUUnoFtjnsfLe+fc6mKKscajQJW0/tBGPi9
-	HpLZImw3AtIKzyTwEGzbft1ceiynvCgEG2q4xOIM5uFMMWqWm3Vjrwuvt49TuT4egAQ+/nXARPi
-	87ueI2MseuCzKue24vGr4x0WQgTkSlQ==
-X-Received: by 2002:a05:620a:1d05:b0:945:c3b7:e704 with SMTP id af79cd13be357-94a827d77a5mr611437885a.39.1796433758697;
-        Fri, 04 Dec 2026 17:22:38 -0800 (PST)
-Received: from localhost.localdomain ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f47c9a8sm365328385a.13.2026.12.04.17.22.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 17:22:38 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	John Garry <john.garry@linux.dev>,
-	linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH v3] xfs: don't reset max_atomic_write on a remount without the option
-Date: Fri,  4 Dec 2026 17:22:32 -0800
-Message-Id: <20261205012232.34935-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=SPtAjwI7;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=lqqPFOdB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796435305;
+	bh=ErZU9fgu1ytKqksIEIrQZ2dbHLX07CzKi79Pcjk/cIc=;
+	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=SPtAjwI7oGKHwXuYs1FC+EsQ69z72IfaH4QFE+dpHtws9C37tbdJFUPmCm7Ghd0TS
+	 YlTeV9J0CGhO+UcWaBbRk2cyJnAAyR6TZwoOlIrLVFL2PGm8QA63YRkUH84zBCkE8k
+	 ZEQxcDU1V3v+syzhTsSUTizSJrRUkG4TeWK/kAmjb6hG981FusQ1m5kusyDaF8b6Gs
+	 CA8/41H0VSpMO3X882yDqSGPqMWCERTsP1Ymgig70tE/vX9tcvB7cLs9kBF6tk9HME
+	 6bhOftrw0UxLLrXHkftOA84JRtoDEcYAHsPMH3TO2lKYjl2PpBiAuFrbXCKruepj0g
+	 r1M1PfQDcxmzA==
+Received: from kr1-hmac-real-6 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id U9Xtd2a6TOyK59cZpM+3xQ
+  for <linux-xfs@vger.kernel.org>;
+  Sat, 05 Dec 2026 01:48:25 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796435305; bh=ErZU9fgu1ytKqksIEIrQZ2dbHLX07CzKi79Pcjk/cIc=;
+	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=lqqPFOdB6lg+h+7YyDg+Rj8rm4Q9OV74aYQ2Y/yiu65siFwIJez5OTac4Tm6yg2zO
+	 hRKeg5XSCgqo+zQpNJsp03oxE0KBzyhYQpb/7hH6txSunlv1FyQ+BDpPSDSbvUAFI0
+	 92nmX80nYlDJD0FuTFFIczboKeeL/+/P9YyTSVNlleHWcqTG8DQI9Er7eh8phDaoho
+	 FmtvoKcHC8T1WoC9MsTGJli6zk8vYUWV3oTVizQ957y/Gi1MnlDCEXDHiQOPe9MG1c
+	 SraAUqHg9cvZUM4nGmYg7GQP4Wh1XJhslhcDV9D94hTo+kwh+2r9cN6jGI9ptlN5+C
+	 id0IdktarZddQ==
+X-Session-ID: 4l4yjOOvSgKTiIkfnDUfIQ
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+Date: Sat, 05 Dec 2026 10:48:25 +0900
+X-Works-Smtp-Source: sqKmFAMlFqJZ+Hm9KAvZ+6E=
+Received: from [172.21.0.2] ([115.145.173.180])
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id 4l4yjOOvSgKTiIkfnDUfIQ
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 05 Dec 2026 01:48:25 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Eric Sandeen <sandeen@redhat.com>, Carlos Maiolino <cem@kernel.org>
+Cc: Eric Sandeen <sandeen@sandeen.net>, Dave Chinner <dchinner@redhat.com>,
+ Dave Chinner <dgc@kernel.org>, linux-xfs@vger.kernel.org
+Subject: Re: [PATCH v2] xfs: reject totally zeroed logs as corrupt
+In-Reply-To: <0824c692-66b2-47ee-8698-60b046b21b6e@redhat.com>
+References: <179633801253.494204.1100990545060336375@skku.edu>
+ <axKcQOJal4TQsLTC@cronus.toxiclabs.cc>
+ <0824c692-66b2-47ee-8698-60b046b21b6e@redhat.com>
+Message-ID: <179643157804.1720722.4849926977923821555@skku.edu>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -99,61 +92,14 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-xfs_fs_reconfigure() applies the max_atomic_write value of the remount
-options whenever it differs from the mounted one, and without the
-option that value is 0, the default.  So a remount that does not name
-max_atomic_write resets the limit:
+On Fri, Dec 04, 2026 at 08:48:50AM -0600, Eric Sandeen wrote:
+> So I think the test ensuring zeroed logs are rejected is probably
+> sufficient.
 
-  # mount -o max_atomic_write=64k /dev/vda /mnt
-  # findmnt -no OPTIONS /mnt
-  rw,relatime,inode64,logbufs=8,logbsize=32k,noquota,max_atomic_write=64k
-  # mount -o remount,noatime /dev/vda /mnt
-  # findmnt -no OPTIONS /mnt
-  rw,noatime,inode64,logbufs=8,logbsize=32k,noquota
+The xfstests patch is posted as "xfs: test rejection of a totally zeroed
+log" and covers both internal and external zeroed logs.
 
-Start the options of a remount from the value in use, in one block
-with the inode32 setting.  A remount with max_atomic_write=0 still goes
-back to the default.
-
-Fixes: 4528b9052731 ("xfs: allow sysadmins to specify a maximum atomic write limit at mount time")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
----
-v3: rebased on the for-next branch of xfs-linux (ab1a77ab136c), which has the inode32 patch. No code change. Added the Reviewed-by.
-v2: https://lore.kernel.org/r/20261203225201.52120-1-evanfengff@gmail.com
-
-Built and tested on that branch in QEMU with mount(2), mount(8) and fspick()/fsconfig().
-Found and written with the help of an AI coding assistant.
-
- fs/xfs/xfs_super.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
-index bdab50bce3c9..808be1bafe3e 100644
---- a/fs/xfs/xfs_super.c
-+++ b/fs/xfs/xfs_super.c
-@@ -2319,10 +2319,13 @@ xfs_init_fs_context(
- 	mp->m_allocsize_log = 16; /* 64k */
- 	mp->m_read_bounce = XFS_READ_BOUNCE_LAZY;
- 
--	/* A remount without inode32 or inode64 keeps what is in use. */
--	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
--	    xfs_has_small_inums(XFS_M(fc->root->d_sb)))
--		mp->m_features |= XFS_FEAT_SMALL_INUMS;
-+	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
-+		struct xfs_mount	*cur = XFS_M(fc->root->d_sb);
-+
-+		if (xfs_has_small_inums(cur))
-+			mp->m_features |= XFS_FEAT_SMALL_INUMS;
-+		mp->m_awu_max_bytes = cur->m_awu_max_bytes;
-+	}
- 
- 	xfs_hooks_init(&mp->m_dir_update_hooks);
- 
-
-base-commit: ab1a77ab136c24fdbc81291530963d2be5d482d9
--- 
-2.39.3 (Apple Git-146)
-
+In v3 I will use the two xfs_alert() messages Eric proposed, including the
+instruction to run xfs_repair, link the xfstests patch in the notes, and add
+Carlos's Reviewed-by now that the requested test is available.
