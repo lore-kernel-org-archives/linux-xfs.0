@@ -1,88 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796435314;
-	b=XaeiW4on6HSmpph5aXkAm28B+qs5JWZ328Ps7SpzTZ85G2pp0zC3SxJzc/4vdx2fXQ3h
-	 c3mIFujbD/Qtj8YRNrjfSocj85y7Vr4+Jk6IW6gmNXn1RFkvs+rAoRq+3qAXWOlSD7WOJ
-	 Nw9Iek/KsoqUd2DVfi/U9lfvU7yOIC1SuBbenopjykkmccleOBpHMXNZhcaRFgQmcWQdO
-	 f7h6ReBJenVU/CMs5P2KueVETqewzDUHtsuwjBcUBgL4mWDItUe9ztlSCjILpN6mPX9RU
-	 ZxtFTQavzrLWxVT3qTTKPl846B16vkYEJQpCGvF3K5sBdJSXLL3ACbO+cavXqPiFikw==
+	t=1796447072;
+	b=pHGYb+gs91t54Z1jD3ohepmftXtNMQhKVuJbbtL6GCV+oD8gmTyFj+Ms8XYAQJKRQsuk
+	 M6ournyd+//tqUlEBi/U7s8SWd0mTIJ26lWKPzQAXnCAtuF2sj0Crjha3gV+8O/QWKa7m
+	 O3odpcp49R90Aaim0ZriwsI2babFn+5HX2JAA/DLOLRCEpNPmz0BMwIn8NSL+w0lxKsZ/
+	 luY6i0pIvKgbUF9nCQKvAl/d37tobl5hxkQX20i7iXojsIyWxYswDmFpWZZfBNJiNgWu7
+	 dLL90IVcPWlj3sQnZW0mR3jmQMxOWdKCakaatnRxHXrKoFVtnZ39D/yD2M2VDYTZI5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796435314;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:Date:
-	 X-Works-Smtp-Source:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=ErZU9fgu1ytKqksIEIrQZ2dbHLX07CzKi79Pcjk/cIc=;
-	b=HgaJl65RvtxGvu+B2LAJE42Fm0rVlaQtYZuJFoSmSkDFRnzTJROLfQkv9EsMw9OlQ/qq
-	 GHoMS9HuGpMrHJihXcxZHdoGqT9ZZc6OZtYgeomSsWCRZ6RFi6Kf9hKQOA4HIhkgs7wPA
-	 Dy9N2j3jQWq0BMvKOEzy3ZUonmM4tUHrW9IQ+X91kUvdTOnvpUbGFsCz981GsZPTc2/92
-	 VkcVOtNQET8pdfZb8vhtlzWUfdGkbu3AynPi2100X7/UdsCEbPiy5ShXjSrLE/d5qfVn2
-	 p0jEGYsj1jnpyUjsT+hRb42hKyrAUkIJjCKppFBoSuPZFQ42ayW7KHXzTUX7yvzD38Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796447072;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=g/3wtB7bDaZucSVcUt0LK+3APOVMWj4BLmD5bHlSZMo=;
+	b=tmtmkZZkN4vfRubba1rTTACpG3ZNYcjpgtwVMcCTuLaYornSNI0rcdqVKxbGJIuYl3K8
+	 uN4pgOsNLsWNHWkFs40L9ndgG5+NfTjpeOWMvsmSR5mAALamO1hHtNNFgjkutiIZC0nLb
+	 sK2GxbRgxOWGDAD6OwNV+tTwVNM7qyxmv7mmH7OZTQrQq/io+6Tn/XOym3OoRpJ3XTKBX
+	 iAzEv6Lr3+dUwwd2WkwiLknAlONiWHqg8xG6Js62qK7xLqzL9oWsVzrmBCrDgp0/l6hC8
+	 wHd5kCaFuSV5FIue5zr00yO19MY0NcaHG3rGrab0z72IoYKqZPWmPY4jaJ/qda2kRGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=SPtAjwI7;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=lqqPFOdB;
-	arc=none smtp.remote-ip=125.209.209.21
-Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjNcLBAI;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA83C606A322
-	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 01:48:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA83C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA2D606A33A
+	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 05:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA2D606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=SPtAjwI7;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=lqqPFOdB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796435305;
-	bh=ErZU9fgu1ytKqksIEIrQZ2dbHLX07CzKi79Pcjk/cIc=;
-	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=SPtAjwI7oGKHwXuYs1FC+EsQ69z72IfaH4QFE+dpHtws9C37tbdJFUPmCm7Ghd0TS
-	 YlTeV9J0CGhO+UcWaBbRk2cyJnAAyR6TZwoOlIrLVFL2PGm8QA63YRkUH84zBCkE8k
-	 ZEQxcDU1V3v+syzhTsSUTizSJrRUkG4TeWK/kAmjb6hG981FusQ1m5kusyDaF8b6Gs
-	 CA8/41H0VSpMO3X882yDqSGPqMWCERTsP1Ymgig70tE/vX9tcvB7cLs9kBF6tk9HME
-	 6bhOftrw0UxLLrXHkftOA84JRtoDEcYAHsPMH3TO2lKYjl2PpBiAuFrbXCKruepj0g
-	 r1M1PfQDcxmzA==
-Received: from kr1-hmac-real-6 ([10.174.201.129])
-  by cvsmtppost103.wmail.worksmobile.com with ESMTP id U9Xtd2a6TOyK59cZpM+3xQ
-  for <linux-xfs@vger.kernel.org>;
-  Sat, 05 Dec 2026 01:48:25 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796435305; bh=ErZU9fgu1ytKqksIEIrQZ2dbHLX07CzKi79Pcjk/cIc=;
-	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=lqqPFOdB6lg+h+7YyDg+Rj8rm4Q9OV74aYQ2Y/yiu65siFwIJez5OTac4Tm6yg2zO
-	 hRKeg5XSCgqo+zQpNJsp03oxE0KBzyhYQpb/7hH6txSunlv1FyQ+BDpPSDSbvUAFI0
-	 92nmX80nYlDJD0FuTFFIczboKeeL/+/P9YyTSVNlleHWcqTG8DQI9Er7eh8phDaoho
-	 FmtvoKcHC8T1WoC9MsTGJli6zk8vYUWV3oTVizQ957y/Gi1MnlDCEXDHiQOPe9MG1c
-	 SraAUqHg9cvZUM4nGmYg7GQP4Wh1XJhslhcDV9D94hTo+kwh+2r9cN6jGI9ptlN5+C
-	 id0IdktarZddQ==
-X-Session-ID: 4l4yjOOvSgKTiIkfnDUfIQ
-X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
-Date: Sat, 05 Dec 2026 10:48:25 +0900
-X-Works-Smtp-Source: sqKmFAMlFqJZ+Hm9KAvZ+6E=
-Received: from [172.21.0.2] ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id 4l4yjOOvSgKTiIkfnDUfIQ
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sat, 05 Dec 2026 01:48:25 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Eric Sandeen <sandeen@redhat.com>, Carlos Maiolino <cem@kernel.org>
-Cc: Eric Sandeen <sandeen@sandeen.net>, Dave Chinner <dchinner@redhat.com>,
- Dave Chinner <dgc@kernel.org>, linux-xfs@vger.kernel.org
-Subject: Re: [PATCH v2] xfs: reject totally zeroed logs as corrupt
-In-Reply-To: <0824c692-66b2-47ee-8698-60b046b21b6e@redhat.com>
-References: <179633801253.494204.1100990545060336375@skku.edu>
- <axKcQOJal4TQsLTC@cronus.toxiclabs.cc>
- <0824c692-66b2-47ee-8698-60b046b21b6e@redhat.com>
-Message-ID: <179643157804.1720722.4849926977923821555@skku.edu>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjNcLBAI
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso1078078a91.3
+        for <linux-xfs@vger.kernel.org>; Fri, 04 Dec 2026 21:04:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796447071; x=1797051871; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g/3wtB7bDaZucSVcUt0LK+3APOVMWj4BLmD5bHlSZMo=;
+        b=sjNcLBAIP8efwgRy6zuJqHai7R1QRc6K4nBr5di7AhZAUQar5AF2KJbu3MJtPwpHBL
+         gP1JOLh3J0JUs9gehu/HZ4x/iL5ZHcO1JjA/T95UEu5H2jKxhdbdnJXoKH/SUCYNUKO/
+         t24vYdq2HtgwxU19mSb+ZPgExfYC9934j1fdGe4EiZQ6O9rttdHdOBykIsnuy0QbXQrI
+         J4sVdEKOf5CaNV117f0glxXAKnZJGRdO5taWE1CS6tnuubzBXNBQvOfKO2/9u4r1AhD3
+         UanMidfwNvBnauN2N4ZRHO+iECWNHKAonRx4N+0ZX+gT/x/DV+tSOMbIG/9zVxZuPsi7
+         QItA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796447071; x=1797051871;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g/3wtB7bDaZucSVcUt0LK+3APOVMWj4BLmD5bHlSZMo=;
+        b=ZO8FlGBCLN15Ak3b3r2br28d8TFoL5wbQuf7RrF+ls63J712EjgBkTTq4jPCgiCfzQ
+         8VYGLojGprEpekedy2a3cMpLtOr2ZmwM/GwH0gPw2ncM19shjZxs8Zo96JEUIfAub65P
+         T/epoYoPqGSyX2FMTsbnrasHrIk19lcyi+r4RhVzJpVntl256eG273nEwX+T7xdfmNJx
+         3CPpHzYmPQQbnVRNAQSoXmz0WcmgeVlIEQt0qi830QmiE0rSnq/YP6nFey/E0AD1OjIH
+         hVb0VxY8+pwoTGfD5U+BLsBozGhigg7jaa6VgzzmK4gVaoyxDUuLq77fbTKMrU5h4yBc
+         i/8w==
+X-Forwarded-Encrypted: i=1; AL+hErGm79Pi+nUd/tS5afKN9qb6+X6Gp4LumB/fFOK7lPEuf8Rs+22lzBVke+rY1y8YgLwVfY6ydCRxqOM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUpcvafb0lIB/z4zWZb/Ijw/AzEpG7+63HD6gbiXExmuqyVfSl
+	aMQuhswL/YjPv8Mw5JMBja7lqwrXRinX3P24G+Hn2iX+wRJTmhRTiJjvW8Ga/w==
+X-Gm-Gg: AZFdTZfxD76EAdlwSXTDRdrrrrwH4C77k7yqNfBE+GHhDoxDZDER5ooi9LhuNOlc7OC
+	nQFLg3uubwSyy81VmIUpZ6KdV9hRSUuntRp0SSvNUcFmPaCeYSQfJczrt4U+Lgl8okf2SctmIC5
+	0pRhMdPDztPVEmAMtAMXwcVsI7VZgFUJpsqUtIGSyL/e/kyxGi1DBYyJV2wSEzEKDLGMofz6P2S
+	HEOlzNt0Oc7mdoXwX/g2T9+7VFn1maCHLUPKxy54jg9wk9q01rW+UPRqVR25wXrTMjG5VyGxcSn
+	/4jKBaWEf7oWIDGL4kZdkjnOh4xhy8qzyBxCjklTtzV0liY9BTms0yaOpDO+GyCmDz92jBckqSs
+	4jOaWSkwVb7C9vFTGZiD9YJVzxbG0GHTR6w5YT7bst/elYj42YI3iBa5G2OVAzrlrlJIM1Zz0Dw
+	4EkkI5G4g7A7unoOPpzaQ4r74OBn58gsZqonR6v62B2ny7d06DTpKmni9HGiZdKt1UqQKFaijdz
+	Bv2uGVDaHogMLNsAHAnWFa5kJZAEonnbKHWEdXV6P5HM8sWF4XEh+dO3imwRfYyOwha3xBEvNF3
+	rfqaAfo430e8q0dleIEO074uzC1zCAcJAweHv7ZXg2V73jIFWz8yZMr79qRuPBn2kRYZl9bjzh4
+	z6Db19IcWag9HePr92iuut5XmlkcOKAekoQ==
+X-Received: by 2002:a17:90b:2e52:b0:3b5:c654:bd84 with SMTP id 98e67ed59e1d1-3b5e06bb7c4mr3704019a91.60.1796447070693;
+        Fri, 04 Dec 2026 21:04:30 -0800 (PST)
+Received: from localhost ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d486efsm12547772a91.9.2026.12.04.21.04.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 21:04:30 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 05 Dec 2026 05:04:29 +0000
+Message-Id: <DNCJC6S59TD6.1BZ9YS02I339A@gmail.com>
+Subject: Re: [PATCH 0/6] xfs: BPF data placement policy for zoned file
+ systems
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Christoph Hellwig" <hch@lst.de>
+Cc: "Naohiro Aota" <naohiro.aota@wdc.com>, <viro@zeniv.linux.org.uk>,
+ <brauner@kernel.org>, <cem@kernel.org>, <djwong@kernel.org>,
+ <dgc@kernel.org>, <jack@suse.cz>, <linux-xfs@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, <bpf@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <dlemoal@kernel.org>, "Hans Holmberg"
+ <hans.holmberg@wdc.com>, "Anuj Gupta" <anuj20.g@samsung.com>, "Kanchan
+ Joshi" <joshi.k@samsung.com>
+In-Reply-To: <20261201091528.GA27736@lst.de>
+References: <20261201043452.3866039-1-naohiro.aota@wdc.com> <DN94O5A0VHG4.20DQ0YGD1VAAA@gmail.com> <20261201091528.GA27736@lst.de>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -93,13 +107,48 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Fri, Dec 04, 2026 at 08:48:50AM -0600, Eric Sandeen wrote:
-> So I think the test ensuring zeroed logs are rejected is probably
-> sufficient.
+On Tue, Dec 01, 2026 at 01:15 AM Christoph Hellwig <hch@lst.de> wrote:
+> On Tue, Dec 01, 2026 at 04:56:50AM +0000, Alexei Starovoitov wrote:
+>> Sorry, but the whole thing is an overkill if 'hint' is the only goal.
+>> Here is a much simpler alternative:
+>
+> I have no idea how you think this helps?
 
-The xfstests patch is posted as "xfs: test rejection of a totally zeroed
-log" and covers both internal and external zeroed logs.
+The problem that you're trying to solve is the case
+where app doesn't call fcntl(F_SET_RW_HINT).
+and it happens at open() time where bpf hook is there already.
+The only thing that is missing is lsm prog cannot write i_write_hint,
+and trivial kfunc solves that.
 
-In v3 I will use the two xfs_alert() messages Eric proposed, including the
-instruction to run xfs_repair, link the xfstests patch in the notes, and add
-Carlos's Reviewed-by now that the requested test is available.
+>>   SEC("lsm/file_open")
+>
+> Requiring LSM privileges for hints is not helpful.
+
+What are you talking about?
+In this series one needs CAP_BPF + CAP_PERFMON to load
+and then CAP_SYS_ADMIN to attach,
+while bpf lsm only needs CAP_BPF + CAP_PERFMON for both.
+
+>>                   .dir = dentry->d_parent->d_inode->i_ino,
+>
+> FYI, ->d_parent dereferences aren't stable.
+
+Yes, but bpf infra makes them safe to read as BPF_PROBE_MEM loads.
+Sure, it can race and read garbage, but this is a hint anyway.
+And 99.9% it will be accurate.
+
+> This assumes you want to set hints on specific and not relative
+> path, and encodes a really bad and mostly broken ABI in a userspace
+> ABI due to the shared maps.  But even with that you can't easily
+> match for cgroup ID and other bits in here.  And for anything we'd
+> want to deploy the concept of a shared map with an implicit ABI
+> is just a nightmare.
+
+map was just an example.
+It can be anything.
+There is bpf_get_current_cgroup_id() to tie it to a cgroup.
+
+security_file_open() runs in the context of the task,
+so uid, pid, comm are also available for bpf prog to use as a key.
+
+So is there anything more than the hint?
