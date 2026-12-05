@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796502304;
-	b=F+XtbNtVuYW8b/ltvqzjsmKS+6jw+1YzZYuVe9mLI72QY5TSZ9g0yH9s5PjIRbYQcQMz
-	 5x+cs8nJP1onpg/Dy44Tetq82Pz/GCu3ZG3v7haOCwqljZqgu8uMA9wkXrHUeXOv39nZX
-	 rbVq/CBaM6gUmP0n1C8+sGZfqvsMaoSJ7hqwkbkAYd0e/H32MKjBs60XwmC8/f/L4rEI6
-	 OTmqT861RDklyArW8h6LZhzj4lxFvbwZpVvEI5Tcjt9xiR2W3LL4HmNOyZFlv5wWD33rh
-	 CycPaqe1eGeUEJw7w6DbpwF5yDvfHiDo4H8E7Wmlv8hZn7yv4vsD9LfrR75/ojk8IJg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796502304;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=uhCI48ka5yMI+ivMb8pKOlYApp7G0cLLZrpGdobY0XQ=;
-	b=mY/abq81uIPRJCh9ZPVQUO6IWEPqkq4bDd/jIX7HgyOZtaxJcK8MihMBUL8xIo6m+fNr
-	 i3RHJk1/Jyak3WD6dsVQ/6sIBlOPoyDY8OjkSxbqBAtMiD+Ca6AP48ngMunraIKeM0sDg
-	 Mq2bSvcgcDOh+cPLcJD+oaBX9Lm3Spythc0OOqEjBwplRGbOnbasXIp3W0/kGJY78l2W0
-	 4bYj6Kpp81TjuwCaD9OVf9n/EidkQAGTWVX5jV20ufExfLKuPFXNBPuPtuiiW6rK9i2zV
-	 yPNRRfyniNz8t6qw1wjGKVoFoOd7QETYFUVgYqY/nsmzI4RgnQRJKT28fOYqsFlT3Qg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="fOZ3/xuf";
-	arc=none smtp.remote-ip=95.215.58.42
-Received: from mta1.migadu.com (out-42.mta1.migadu.com [95.215.58.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796502341;
+	b=bZ9k+uOpXNmlkI4V3s8INwOqsDTWwMyb1Qa+xf7Sj2uz7xMWbNyCoY+6JtdSVbazt5UM
+	 S7NoEe/VuPscQ3glLIX7RpH1sBPrBn/atpcpFI3f7vNcp8AG4V32O77kAOY1WggzWDIQ3
+	 XRHogoM06SIXaA3BGERuEzSGcim74PVXXKZkxK8v6cJwYO6qMICQf6WMUliNXXpJjgQcW
+	 hrKn/gFMg30fFWaaFoDhIY8qnirXidv3KpQvjVqiR6MjChmABBahaxMsyXmktnNQBjtdX
+	 dMtzU2CL4FL7rTGaMgCCPEmnbj8j4ixECAGfZIb85XGBd/XfwC5o9Bs5qcX1Ry2lIKw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796502341;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/7P/3EB532pPb8wIr/089E8FBh2NqIpSAe+PjLEnoUM=;
+	b=WEEeijSfvtQ3tDsYMsmXitsYbWU6Es4adflQcje4c+fDnAMZ4w6ztEmeHWyIUiAB437C
+	 2nNbNGJo8+0qwlSjgf9tZeUG7A+0fw1kp5/WRizxKZ6Fr8opj59FNGpfmqJUbpjR2k7fR
+	 XPiDz7yFntMU9oe2D+Tr93+nPmsEYUGVeVyZPDvT5UKkTAAN5o4c+e5gpsX5yxy27Xv5D
+	 C3SkgKllKp1rEKANZczgAVGJGdi/hIasBlgQikpkI0oyFUS2v0lOLRG32WMpxc+BAnzR9
+	 DohRXxlzlGDPWib8NbDXwoz53tMeLHvJIFpyLab0xmjvTIIzk8Oe9XTBdvWtGX/GNvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m9Sd72hS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1F6606A31F
-	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 20:25:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A1F6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19A0606A32F
+	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 20:25:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F19A0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fOZ3/xuf
-X-Envelope-To: linux-xfs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5DAc17Wcl28OZqw+duH7KnuTg5iQkEF9VAcHlA0r4zc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796502302; v=1; x=1797107102;
- b=fOZ3/xufFkJwHoEPvYkUY2/mSDEDUn4CTpLnqtXLC4FdBvB6fYxGREV5Wrxf5rq2y+JgLHSf
- 8DNFnPIYafcNDhUviD7AQ7wK9NO4i+0MKCfVrqYHzH/gqN4mOwv/7l5UTgPuGYD0mQ2syhhyP+x
- Rr5AWQKGv9mftUDGpP8JNPsU=
-X-Envelope-To: linux-xfs@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 037887ebb5709291;
-	Sat, 05 Dec 2026 20:25:01 +0000
-X-Mizu-Trace-ID: 037887ebb5709291
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <fa86388b-0b47-4454-a7e9-82437d17c43c@linux.dev>
-Date: Sat, 5 Dec 2026 20:24:58 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m9Sd72hS
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so2686088a12.1
+        for <linux-xfs@vger.kernel.org>; Sat, 05 Dec 2026 12:25:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796502339; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ss+gYfc9ZVNh6q5O9QnbMEIf+yB5XDmEBKJRWZFmDXYHjzTon30QDsTb/X7fcxSu8r
+         W0V+gT74eayUdabEq/IBBtEGA+LxmnbQrFhPneYolu4wNjhTVVuRqtOHpbVuKviHRXiL
+         MYXXxAE0qpRNPootAfRO9Xz6hAWu+LyfrkFxnqmFSjZRh0PD0L5BifLHsRBGAP7MEUgr
+         R3YTCbpQO72w8VlMrPsBAkJ7qPL1ZTBjjV5U5ZGtEFrXYGyviCIiaWBcHECVoNpvKxZF
+         t6WOF3AamVNumeO4TCtUjjTvX+2DVnaC7+Kew9YMqA+MjFp8/V88wWx4g+AmsJ9ETfUj
+         8S0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/7P/3EB532pPb8wIr/089E8FBh2NqIpSAe+PjLEnoUM=;
+        fh=b12AxeJsX6qlD/9V5o4aitNHMOIxzH8GjyA6M3meBXs=;
+        b=Ucbxria4kFCWqOPks4C5PSf2DBJQ4dHLqRsRfzxDQeTEH09b1RoNAzQeso2YwlIBpS
+         2IjIWk4/OANG0LJlKKazEgGKfQ//4PZxH5A9kuUj7hyduCwoGXqb+0PEeBSbl5Whk7E6
+         ffPh2mIlPB3zYjHIVupzFXYXjEpWAB3mJrJV56z82UkDbtuCzKCi/bXhwMgQ/w7SOZq+
+         2ZQ+XptkH3w4eqZh/ETCvpmmL4DKA806B4PM4cBZq6aZKDt8qVCCBV0/IOo3YAgB4Ub4
+         hMsLXIMkdkpzNzk8Wea0j4XoL46XInkBkF5HQ47vj0Rto4gDdvu0DQV4MddhtB0GExGk
+         1Rnw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796502339; x=1797107139; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/7P/3EB532pPb8wIr/089E8FBh2NqIpSAe+PjLEnoUM=;
+        b=m9Sd72hS9xu5WVZ1o9uRfK4S7OnWFkS3iKJogIqkQuBrMZdnTzKAnr8I0kHAXSA0s2
+         GiaA24cZ+Ch9YDvI3MBltt1bs7eML/nP/yKg3qIcSbLy2ku6ZXK4N3dJ5pJNZSdbEA+k
+         HCxZ/SFcBxNFlyZQVQ690LNkkPCL92qazk4R55WmES/H6aG4NgiBcQ5qUXGTWOzaTicF
+         S0cb4KZsZUW82nbnUrcLlPRoabPkcX9Pt9nRRK2reVh69GU6KssuOFbSiRLS3Y7xlXia
+         RT5M2fc7mlw+crxdJwvyyG2Zlx95DbWwvCKFDKu34O5XgthNQdqx1JFqcRQ8HV8lRwOj
+         MJXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796502339; x=1797107139;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/7P/3EB532pPb8wIr/089E8FBh2NqIpSAe+PjLEnoUM=;
+        b=QORBVRFANOCKkmd+doAr10yNq31GiFM2PeN9TCfm7JYvieLdFMpiRly+fZsIuDsvTo
+         PN+7RVh7yFpDPFMFkib/boLUNSlmN+fyxAFbZ5mY5zBn0uMeD7jh22hQ+nvlCiqKlMyZ
+         BcmuMXKC69LqjFYbIE9qaTQR2EsLyeqyMDsfcfoYOb30shOePx3PpotShzjvvZgdEpsd
+         jGTATsOuusjBkz9SBvtt8z2T8CgBWozNGXMttceWx+8Zoi/+YKGOnobLzC93Ym8KnKqD
+         sTftG1bXOuNm62Tag81FBMZyS8l+VbSjQmjxozr9C7hVPmo/2qbgqNfyY2dPZyIa63iO
+         cNIw==
+X-Forwarded-Encrypted: i=1; AL+hErHv2K9vAyL3jPRWE6T8ztOicaXP0OogRJn0oKo3O8o4tvRlT8kVlG/CehdfCPxH2feO0Hl0dT8RV2U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvJ7LEqinvS3sunLZI7wsoKaT0rFJzF3peP/RbxAaD/sTFTg6X
+	Ui/6JZPgQHNSaeaRKjmiO/Dxfaxtm+alxA03rbc9NWL9VJI2KVm9Ib5Yk9fP8QtxY44gq7bjFx0
+	uT7374w23PGuM+8X/2eylycBYurUhigE=
+X-Gm-Gg: AZFdTZdjOQWwApiVP12VBZ7V8VWDmqM8yNBiYX7uJf4Ot6kcLWMqNmeSpf6WOoJEAuL
+	tAQZ8LX3R23nFeJ4c0gswXlgpSEsnDNLUOa6YLJbjIJRJUPbVvyvEzcnw1r+dNL8jQAtt8prqzq
+	xELTb5H6v0EE/kIJRdkEJUWpLw1IZpCjVY4Cg27F24pBR21+q8nMVX7XP8p3aUj58jaYkNp/NFM
+	SMRhV1HpkX1SfoW3foDVEaEbK5kixvDVAoBgEt/jUoA9ksC9zn4Pw44KQXgtIlV/M+Go2rebMXD
+	roX9beWNbUdmDbKuKm/AhZkftBxO3w+SsypzEOcPn2EH0HEj7gTk96vN4h/VGEJ+CKxnx7dDWG7
+	qklkI2KLCk46axF1sc/4bAdkigpuHTKjdw5ohovKBeFU3Uuf7c2SS/WdFQMWm/2A1U/cAVwQ=
+X-Received: by 2002:a05:6402:234b:b0:6bc:df72:a575 with SMTP id
+ 4fb4d7f45d1cf-6bcdf72b008mr1322558a12.12.1796502339260; Sat, 05 Dec 2026
+ 12:25:39 -0800 (PST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -58,83 +104,224 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: (2) (2) [PATCH v2] xfs: check the disk address for hardware
- atomic writes
-From: John Garry <john.garry@linux.dev>
-To: daejun7.park@samsung.com, Carlos Maiolino <cem@kernel.org>,
- "linux-xfs@vger.kernel.org" <linux-xfs@vger.kernel.org>
-Cc: Pankaj Raghav Partha Sarathy <p.raghav@samsung.com>,
- Pankaj Raghav <pankaj.raghav@linux.dev>, "Darrick J. Wong"
- <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
- Dave Chinner <david@fromorbit.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <b34aac03-0d43-4ed1-9561-cb6e0e9c582f@linux.dev>
- <b1fba95d-97c8-44ae-a5be-6d2fba7e7e78@linux.dev>
- <20261112-xfs-hw-atomic-align-v2-1-c90394805e7b@samsung.com>
- <20261113025544epcms2p575490538b97c26387515f8b5fc90c321@epcms2p5>
- <CGME20261112082952epcas2p1f902c4243d451635ff27fe1a1c5035fe@epcms2p1>
- <20261116073903epcms2p13ca5bac24c591ae487f0b30dc45b87f8@epcms2p1>
- <96330e94-d3c0-447c-aef0-7c56b24e122b@linux.dev>
-Content-Language: en-US
-In-Reply-To: <96330e94-d3c0-447c-aef0-7c56b24e122b@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-11-koray.fra@gmail.com>
+In-Reply-To: <20261205142411.164484-11-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 5 Dec 2026 21:25:27 +0100
+X-Gm-Features: Aa3M54qzTN2fyZ5QmZ34rEb_wUZfHEQQ3UD8UERuHaH5fGIsoJ5CsUB-S7zpnH8
+Message-ID: <CAOQ4uxhjfDp-dbu_BBQTqCz7jW8FLEXaGUfWnOHGai3j3_H8Pw@mail.gmail.com>
+Subject: Re: [PATCH v5 10/12] ntfs: switch from flags to xflags in ntfs_fileattr_get/set()
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/16/26 08:11, John Garry wrote:
->>> t_awu_max is the HW max, and you are saying that it is not aligned with
->>> the AG size (and so need a disk alignment check). However, opt max
->>> should be (aligned to AG size), so we could check that vs size instead.
->>
-> 
-> uhhh... I thought about this a bit more, and I am really not sure on the 
-> best solution. On one hand, atomic writes whose length is above opt max 
-> should not use HW atomics. Or, more specifically, the user can't expect 
-> HW atomics to be used. However, if HW atomic is possible, then it would 
-> be silly not to use it.
-> 
->> Thanks, agreed. v3 will check the size instead of the disk address,
->> in both xfs_file_dio_write_atomic() and
->> xfs_bmap_hw_atomic_write_possible(). The limit is the one max_opt
->> applies: the smaller of bt_awu_max and the largest power-of-two factor
->> of the group size. Below that limit the existing br_startblock check is
->> enough, so v3 drops the disk address check.
->>
->> v3 puts this limit in a helper that xfs_get_atomic_write_max_opt() also
->> uses, so max_opt and the checks use the same hardware limit. The checks
->> call the helper rather than max_opt, since max_opt is 0 on a filesystem
->> without reflink. When I tried max_opt there, the one-block atomic
->> writes went to COW and failed with -EINVAL. The helper returns
->> bt_awu_max when there are no groups, which is the rt device without
->> rtgroups.
->>
->>> BTW, with your proposed change, since HW size is not aligned to AG size
->>> and we only check the size vs HW size for HW offload, it is in theory
->>> possible to have an atomic write which straddles the AG and is rejected,
->>> right?
->>
->> Userspace does not see a rejection. Such a write maps to two extents,
->> so xfs_bmap_hw_atomic_write_possible() returns false and the write goes
->> through COW. 
-> 
-> Yeah, I was really asking if HW atomic could span 2x extents before we 
-> catch it.
-> 
->> This is the same in v2 and v3. In v3, a write sent to the
->> hardware is also aligned and no larger than the group alignment, so it
->> cannot cross a group boundary.
->>
-> Maybe what you have in this patch is ok. I'll wait for v3 and consider 
-> it more. Sorry for the hesitancy.
+On Sat, Dec 5, 2026 at 3:25=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
+te:
+>
+> Switch ntfs_fileattr_get() and ntfs_fileattr_set() to use FS_XFLAG_*
+> xflags instead of FS_*_FL flags.
+>
+> Add macros for NTFS specific RW and RO xflags.
+>
+> Add fileattr_fsx_ok() helper to let filesystems that support xflags
+> check for unsupported xflags and value fields being passed.
+>
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
 
-Hi Daejun,
+This is nice :)
 
-Were you planning on progressing this? I don't remember seeing anything 
-lately.
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 
-I am still thinking that limiting atomic opt max to always be aligned 
-with the AG size would be best. After all, we do recommend to format the 
-FS for the desired atomic write size.
-
-Thanks,
-John
+> ---
+>
+> The robot suggested the _ok suffix and it works very well IMO.
+>
+>
+>  fs/ntfs/file.c           | 48 ++++++++++++++++++++++------------------
+>  include/linux/fileattr.h | 30 +++++++++++++++++++++++++
+>  2 files changed, 56 insertions(+), 22 deletions(-)
+>
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 7882e256133e..68e66e7912ca 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -150,6 +150,11 @@ int ntfs_file_release(struct inode *vi, struct file =
+*filp)
+>         return 0;
+>  }
+>
+> +#define NTFS_RO_XFLAGS (FS_XFLAG_COMPR | FS_XFLAG_ENCRYPT | \
+> +                       FS_XFLAG_CASEFOLD)
+> +#define NTFS_RW_XFLAGS (FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
+> +                       FS_XFLAG_NOATIME | FS_XFLAG_NODUMP)
+> +
+>  /*
+>   * ntfs_fileattr_get - inode_operations::fileattr_get
+>   * @dentry: dentry to report the flags of
+> @@ -159,27 +164,27 @@ int ntfs_fileattr_get(struct dentry *dentry, struct=
+ file_kattr *fa)
+>  {
+>         struct inode *vi =3D d_inode(dentry);
+>         struct ntfs_inode *ni =3D NTFS_I(vi);
+> -       u32 flags =3D 0;
+> +       u32 xflags =3D 0;
+>
+>         if (NVolShutdown(ni->vol))
+>                 return -EIO;
+>
+>         if (NInoCompressed(ni) || NInoWofCompressed(ni))
+> -               flags |=3D FS_COMPR_FL;
+> +               xflags |=3D FS_XFLAG_COMPR;
+>         if (NInoEncrypted(ni))
+> -               flags |=3D FS_ENCRYPT_FL;
+> +               xflags |=3D FS_XFLAG_ENCRYPT;
+>         if (vi->i_flags & S_IMMUTABLE)
+> -               flags |=3D FS_IMMUTABLE_FL;
+> +               xflags |=3D FS_XFLAG_IMMUTABLE;
+>         if (vi->i_flags & S_APPEND)
+> -               flags |=3D FS_APPEND_FL;
+> +               xflags |=3D FS_XFLAG_APPEND;
+>         if (vi->i_flags & S_NOATIME)
+> -               flags |=3D FS_NOATIME_FL;
+> +               xflags |=3D FS_XFLAG_NOATIME;
+>         if (ni->linuxflags & NTFS_LINUXFLAGS_NODUMP)
+> -               flags |=3D FS_NODUMP_FL;
+> +               xflags |=3D FS_XFLAG_NODUMP;
+>         if (!NVolCaseSensitive(ni->vol))
+> -               flags |=3D FS_CASEFOLD_FL;
+> +               xflags |=3D FS_XFLAG_CASEFOLD;
+>
+> -       fileattr_fill_flags(fa, flags);
+> +       fileattr_fill_xflags(fa, xflags);
+>         return 0;
+>  }
+>
+> @@ -207,8 +212,7 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, =
+struct dentry *dentry,
+>  {
+>         struct inode *vi =3D d_inode(dentry);
+>         struct ntfs_inode *ni =3D NTFS_I(vi);
+> -       u32 allowed =3D FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL |
+> -                     FS_NOATIME_FL;
+> +       u32 allowed =3D NTFS_RW_XFLAGS;
+>         u32 readonly =3D 0;
+>         u32 linuxflags =3D ni->linuxflags & ~NTFS_LINUXFLAGS_MASK;
+>         unsigned int new_fl =3D 0;
+> @@ -219,43 +223,43 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap=
+, struct dentry *dentry,
+>         if (err)
+>                 return err;
+>
+> -       if (fileattr_has_fsx(fa))
+> +       if (!fileattr_fsx_ok(fa, NTFS_RW_XFLAGS | NTFS_RO_XFLAGS))
+>                 return -EOPNOTSUPP;
+>
+>         /* chattr passes the unchanged read-only flags back to us too. */
+>         if (NInoCompressed(ni) || NInoWofCompressed(ni))
+> -               readonly |=3D FS_COMPR_FL;
+> +               readonly |=3D FS_XFLAG_COMPR;
+>         if (NInoEncrypted(ni))
+> -               readonly |=3D FS_ENCRYPT_FL;
+> +               readonly |=3D FS_XFLAG_ENCRYPT;
+>         if (fa->flags_valid &&
+> -           ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL)))
+> +           ((fa->fsx_xflags ^ readonly) & (FS_XFLAG_COMPR | FS_XFLAG_ENC=
+RYPT)))
+>                 return -EOPNOTSUPP;
+>         allowed |=3D readonly;
+>
+>         /* Case folding is a read-only, mount-wide property. */
+>         if (!NVolCaseSensitive(ni->vol))
+> -               allowed |=3D FS_CASEFOLD_FL;
+> -       if (fa->flags & ~allowed)
+> +               allowed |=3D FS_XFLAG_CASEFOLD;
+> +       if (fa->fsx_xflags & ~allowed)
+>                 return -EOPNOTSUPP;
+>
+>         forced_immutable =3D ntfs_is_forced_immutable(vi);
+> -       if (!(fa->flags & FS_IMMUTABLE_FL) && forced_immutable)
+> +       if (!(fa->fsx_xflags & FS_XFLAG_IMMUTABLE) && forced_immutable)
+>                 return -EPERM;
+>
+> -       if (fa->flags & FS_IMMUTABLE_FL) {
+> +       if (fa->fsx_xflags & FS_XFLAG_IMMUTABLE) {
+>                 new_fl |=3D S_IMMUTABLE;
+>                 /* Do not persist an immutable bit derived from the mount=
+. */
+>                 if (!forced_immutable ||
+>                     (ni->linuxflags & NTFS_LINUXFLAGS_IMMUTABLE))
+>                         linuxflags |=3D NTFS_LINUXFLAGS_IMMUTABLE;
+>         }
+> -       if (fa->flags & FS_APPEND_FL) {
+> +       if (fa->fsx_xflags & FS_XFLAG_APPEND) {
+>                 new_fl |=3D S_APPEND;
+>                 linuxflags |=3D NTFS_LINUXFLAGS_APPEND;
+>         }
+> -       if (fa->flags & FS_NODUMP_FL)
+> +       if (fa->fsx_xflags & FS_XFLAG_NODUMP)
+>                 linuxflags |=3D NTFS_LINUXFLAGS_NODUMP;
+> -       if (fa->flags & FS_NOATIME_FL) {
+> +       if (fa->fsx_xflags & FS_XFLAG_NOATIME) {
+>                 new_fl |=3D S_NOATIME;
+>                 linuxflags |=3D NTFS_LINUXFLAGS_NOATIME;
+>         }
+> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+> index 4779aaf81b9f..d62b1cafea84 100644
+> --- a/include/linux/fileattr.h
+> +++ b/include/linux/fileattr.h
+> @@ -99,6 +99,36 @@ int copy_fsxattr_to_user(const struct file_kattr *fa, =
+struct fsxattr __user *ufa
+>  void fileattr_fill_xflags(struct file_kattr *fa, u32 xflags);
+>  void fileattr_fill_flags(struct file_kattr *fa, u32 flags);
+>
+> +/**
+> + * fileattr_fsx_ok - check if fileattr flags and values are supported
+> + * @fa:                pointer to the input request
+> + * @supported: bitmask of supported FS_XFLAG_* xflags
+> + *
+> + * Used in ->fileattr_set() by filesystems that support setting xflags b=
+ut do
+> + * not support masks.
+> + *
+> + * Return: false if @fa contains xflags not present in @supported or if =
+any
+> + * value field is non-zero while its xflag is not in @supported, true
+> + * otherwise.
+> + */
+> +static inline bool fileattr_fsx_ok(const struct file_kattr *fa,
+> +                                  const u32 supported)
+> +{
+> +       if (fa->fsx_xflags & ~supported)
+> +               return false;
+> +
+> +       if (fa->fsx_extsize && !(supported & FSX_EXTSIZE_MASK))
+> +               return false;
+> +
+> +       if (fa->fsx_projid && !(supported & FS_XFLAG_PROJID))
+> +               return false;
+> +
+> +       if (fa->fsx_cowextsize && !(supported & FS_XFLAG_COWEXTSIZE))
+> +               return false;
+> +
+> +       return true;
+> +}
+> +
+>  /**
+>   * fileattr_has_fsx - check for extended flags/attributes
+>   * @fa:                fileattr pointer
+> --
+> 2.56.1.dirty
+>
