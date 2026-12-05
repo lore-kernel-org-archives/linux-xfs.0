@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796475523;
-	b=EMiCD0CQPP0G9JRuEZCEw0Ku8+MW3ZgMGNxQvb7nkkuZmW/9cZYjjibzQB53Czq26bEE
-	 3Jl3zVkpu6L4B5WSyTQYn+0+ru+z01uYr3Ljeu/x7b5bFQ/TZwm64tBt6h41RKtALZxDZ
-	 22hbEyXzyYpNJWl6XeYE/+IiQn9Bt0fbK5IRoABH4j9amLuN8tc0Ge0OIoC9MTV7dwooX
-	 eQHsj8vMthVt8WjDBmz6YuuJCFZhmVDcIakFxjAb5Diiov3yEIWFP1o96Jn03ovy0+vEf
-	 goNNHj3W93HSTKXeq8jx4AFrqXCUi3RTOWDDBD7o3J0t7iCR9wgZ/TdVM9bk5P+sv2g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796475523;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796477135;
+	b=CIMbEZVlOGh8pw9U24VrnN3j9VRiP5/1baGhqWBweivUckfiqmEs9ucfgIz8DzFJ49XJ
+	 HFnxYrJUQcW9nn40iMC+tZX2uC3qDLM1g3i1yfhy1W4j3cPv5N3TkpU76/+N8kllq+/on
+	 ExMnYDC8ntt+SWrdhl0VfpZhKTzsb5/U54EtusR3cMbgFgNtWrJIWnU470QN1hrxE9N4/
+	 g2oMeu2gn4OiI55pPvluMSqUJc7STQKE1a7Svq2fOlS6a4GZ5rP8eR1wPwgxyLFcbSydV
+	 CabULvAQRMJrEXNNPFZhqkasF7Zu7uyXY3PIUqJssHriDdmm6L0EfEUTmZo5Mr9tlNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vEqcil6MzdFzpffb7MvyRtgfwNqyzJZb3K7ES7Tv0uE=;
-	b=xTduRhVsUn85FdmqeQy4vrz0FXFJM/NSbAssw0GQFj/+ulRmBH6fZN7jXJbIOuBFoCOV
-	 dqCs54+vINsvQirSeQO4w94ijElzXyzAJPVp27BEyhaTk3OhHL+h3XGSJj0Dvo9E+ohvj
-	 Uvj4BUArSU4aiy+pQGu2HeaX/MYnPfgjLy5ggeaS/db1S1tIjkXhdns0Ch93FJAYV27Bu
-	 uV0ngrd+1FUXkQhJqX5uOLVljpxlk/wPjFAtYtgrgyOshTJWB6yEOQXFeNMZ6iv/DO2fo
-	 VQquuNbfZHhfsy+g7A9rEhVhcpDdIeRlcY4m1AnJfwnbi2uESVoyunw7CY4WkGBg80g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6z61zASaNaHGf1YkHKEsgPbSy4wkBNIsS8PKI4iXfKQ=;
+	b=xLdGnE+FeoYpehArmbYEAjjwu+Z7mi4yqVL2RZYmyLWRKkRC8H24jqgvjI366J46SnYF
+	 J5fbOTDiD/HoSsLaUoYXcUyZj2OErDmvuAopQJ5HhG8LlyLFv6bZ9thFFbinQEMxSoRiQ
+	 Qol0rSAJHRrs7n9ghDXJ2b0plHEU7NHjoDZmk0bf08tiFy4J06iUg5qRK8eGfFzRfTImU
+	 fwynZTzO8juyh/G33h67WDDRyFPEiXxSY8Wz0jvUJgGR0cysjzukA+Cb8IJFPBkZrGejc
+	 BbLIUud0pCZZjbbDi7QVo/K2QR+XwvHvKSyVeWxcoPffJtpZo8HXhZVUZ83+3qFV+Kw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXhi1fn1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5CJOiuj;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43FFD606A322
-	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 12:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43FFD606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA62C606A322
+	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 13:25:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA62C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXhi1fn1
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3130820c88.1
-        for <linux-xfs@vger.kernel.org>; Sat, 05 Dec 2026 04:58:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796475522; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CHU/5B5eALB9iY+E7zxHZXLf+33M+apn9y4Xwri6MjT7kgVGIg4O17ZCZZg4o37tKs
-         ujzOdEMwn2LxgN5yYwvcakvLM96yoQ36kzxxc6VKO/spmLz1IFpmPzCL1odi1s/jK3JB
-         YAZ190hoglulX26XUdIYPQnvybUsExomSOfYyDr6xRWB/urxDddPehzm7R2WzHmOwbNK
-         r4GUWie0E4eENtgJmOd3KahlsP9XAGsXjKO69ZdAZ2nl4whZ5NEolZ1B2WOT/bs2Hrzs
-         zhD5SsepL8tcIf4kY/xHuliG7F06URTZ9yrjvqKb1bj2jxKhTRE08RdTfc4HZEcZ/97E
-         LCfA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vEqcil6MzdFzpffb7MvyRtgfwNqyzJZb3K7ES7Tv0uE=;
-        fh=DKJ8mu8978zZnKcxwd936NfdQy87dpUbJpe/9SiuLYU=;
-        b=mVBUoWRULK0U2jInzJdeofu3fqoWAlEzpwbZwdGOHbktaiQvfuiyLBnbVfwff2wsKe
-         BZLyee0Q/qLT6Q++KvakM61uf+JZieVGQyjl4+RsLzZ8UM1nCDNNFhcv/u/zqzNR4VYE
-         tjgYzXp6WvKheo7cO4VfHhCvkQTzk1FBvuYMFMRkc4+fIyuivNqWoSo7K5rzWt6XYfuj
-         ux18kzNFi27xdeKwH3NXZBe4ZJ+1OqKLDmIhRyShtUzpOn1ybdKJphPgTRS+uDDQNkN0
-         ptr8h26rzwpAXvXc9uJtcZYDcSAKijrqRjNjiMNLfqgc/QnFSaU0g94gKQpF6bMeN89+
-         VhIw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5CJOiuj
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1129285a91.2
+        for <linux-xfs@vger.kernel.org>; Sat, 05 Dec 2026 05:25:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796475522; x=1797080322; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vEqcil6MzdFzpffb7MvyRtgfwNqyzJZb3K7ES7Tv0uE=;
-        b=tXhi1fn1A7wwATIMkYl24La8eJm+WZpTk9UvuhL9qKXk/NR/JRUYgc+GTtEskgBoul
-         2bnLkv6RAmhhM36M583r/cz+/FsKNS5HflD5/QeLRK5MfIN4palt47Gws8AAH8iCg54g
-         LkhA/rLp9ZjDtSPv/Nl0Q/UqiLL5sZn74BVLMaFx8fKa0dl3eF0RcZNbRxAHDQ6AS9Bz
-         wVuw7N4BVYbgDGTUyegW72A07gmM/CaE7tguza1/H8+f2MfwMnsMId9h30ZhBnQCoAsv
-         C0G61VkQOSi+QW9dnv90vjxc26AWxMga2D3ctrg+YiUPOyZtpiQQRudMWRmyPtGZtHgh
-         AdNg==
+        d=gmail.com; s=20260707; t=1796477134; x=1797081934; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6z61zASaNaHGf1YkHKEsgPbSy4wkBNIsS8PKI4iXfKQ=;
+        b=W5CJOiujtK81xLnutm4j5ETcPQWDPZTxWLOJKv4/BWG9C5GWA3BX5FAWpi2gn+APvh
+         jm0td31C76tWxRPX1r821nA49+h/h4zlXi/Uhe9w2cDOv3dRLsOuj4tH4w3NH03qzcJ/
+         d4VJ/M8coobrHPfVGbStKvZ8tVG2qbts/mPoVTUfk+0uQLbLqlUT+tqV42fzD/86hFXV
+         cetgcKbxMosQVucE82SJskzxicssaY8Bpl2YHuoDmATVjwQIOsQpPyDU4xP4nTcHFUcr
+         uGiTfrKvSgcsznAOyPvZF5yCUQcp0oz77OaJsJEk1d9jT+r+SkwIAIAs7WxnbcgRhpPv
+         JAHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796475522; x=1797080322;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vEqcil6MzdFzpffb7MvyRtgfwNqyzJZb3K7ES7Tv0uE=;
-        b=g7v9gNZqRtVXLcxdiMtXpS7ep5hy7c3GmDEuXm0I6sys8FR0tshQWmCqfWpToCB99N
-         8E/QyfOqQJauSTuI+uf85vkbCjWs7ZwHgWxirEYlOT9DWpINliGMZLtWhxJ9eTZNtddc
-         0OV4PNAMYLeKZodjPgoMb/cHRmEbXRpsxx58wZgiIMYG79TPq1zHey0Dr4whOV+GOsvY
-         Xw/AQRg3S/2Di5K0oZnCdq34/zElbEeaMQfqFYuP6rqllQeYWkFcrzFLas6q4hT9kmdz
-         w9bkXPX4HwlG+mVM2BNm+QnpUU7pcSL2Ru2o+kNEdaM3g5BsrCSxgJhCH+cpLyfx8bc1
-         QKuw==
-X-Forwarded-Encrypted: i=1; AL+hErGWVqfCS7vF4kUbl+Oe2Winbk0LhfMDUGXeyoCfCVI10318IJOMoBsQwhWBQ2pxVi04XYomhIx8pKE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/pIQ3ew0C2y+O7escdNlUCWShCvpBHcTbnYpFB8judLfW9cW34
-	D7oCvXJUqf6P3f07A4jj2lyuXCK4ChFZxZzYYK4mLl71uKJeXRY+xbQBVRmlkGnEb4qfoR8F4g2
-	sl7QRQrteiMAy4RIeg4F6WmK7kQ/Otf0=
-X-Gm-Gg: AZFdTZcX0rt+3O8yPSbJz1qFPg4bfd/6pz8gz+6XRyvAKd2ZOl2SMB3qaDFlFXeRPj7
-	vfmM03Kkwww/+eQnlZO6mMYJp6m9mAcldnXEUR5fwLEGq76XkN8NayhGCGmqpVAj8Phv70svIMO
-	+S6Ad9GWkT4VlVAbOGOgwq3XoM/mSSxa4RFlqkUbxxHhbFNhtAEAF6gmDp6J0fzbz7HrTsSy5JU
-	C3WSdx/3mZ+8shqOLYRmAhK5WgAhYPmnC6Rt26nCzS4c6SkrhVEWxitx9oXPk+6KOvdjLoaNhV7
-	1PBfR7RQbHGSWSZByZWBDVNBUbSV4TBdMkD4g1JfKjLRWXq/5UVvNNaoV9hnn6t4eEdGZU1CAB0
-	OwCGaywZKyFt9gfjWCTckkGPjgxTcpbS3IUVlR9U=
-X-Received: by 2002:a05:701b:4213:20b0:1b5:888a:a1a4 with SMTP id
- a92af1059eb24-1b5d70e42b3mr4946726c88.19.1796475521981; Sat, 05 Dec 2026
- 04:58:41 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796477134; x=1797081934;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6z61zASaNaHGf1YkHKEsgPbSy4wkBNIsS8PKI4iXfKQ=;
+        b=jxF6V55vYlbT0ZlkcvNr92HXj3LBhe5RiH31RVlM2ceWFG6RQAvjX19xYRNSjChoTQ
+         3nBong5JYEbqhX813o7tCopbsTeu3d+FeB7nGRkBU9pFEiAZiO1kWMpj2SNGs47orvjb
+         YbyGdO5g1P5P9a+RU0k1YiJK4NFWIlmx08NR7RsSeQVw1Xq4koZYwPZozINQf3YmjtyI
+         Qn0CxsP4s4Pw2fphr5GhX0eNU3GNshdcTmFkr2sIL9a/u+jUcEc9yr82pQaVRF9/zAmJ
+         GrCsKYbreEgEx6SpCoB0Z5AKD/dI3GxcE2X1Uw4Oehf5w863N/hHdbM0hEnL+zTjmHQQ
+         fW8w==
+X-Forwarded-Encrypted: i=1; AL+hErGTXmp+KCkWVf5Y1ROjwdFg2qGIrkFPl3tZf3s0RdZ82nvZ7e7KSjUu+kA0vWMnpCPrhTQdWrdvWBk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtazfUY1eqiP+L82uji9e6dLLUaUD8XAO0iBnrB0fPRianbUbK
+	3l6NmA+bnlrS3e7biE9Yatpe72/hpDwWb7qgPnaUf5zAYJ8ZpelkoB9L
+X-Gm-Gg: AZFdTZeevOptjX3X8A0PeQ9+RqzVjrgl6X7UXRilje8suTr+B73X1IzrZ7AHlMFfOP4
+	Cpxjnm5jNO9lPd8ndZb1UNwghvHLLbM6BLGg3VeRlz14DKI+gZcFH2EqxheuzURPX6I1BnuZhlq
+	rxSNEzIg0fkRjuL4teZnOZW9SrNtp9Hp9bRj4aMPqmMipL2R2bdgOQiCjrv50DoC4lMH7xp04mw
+	oVJebFcq16V9orSw9Y4VZwQhetZYsJpZYLB9JEYWevVJJpsGKTCvxws242UYeVIkaqPc/tXQcja
+	Q5JzF3Wxt6Y+ppQ+aGN7A5p9mJ+Ere/+kVNVdWZjOMcPX0Ft5nW55xzFHnKkEvXiuao9GER56bD
+	IOGjNRyjh/j3DXptJbv8S12NUQgqjt2LtV2/D/rXWcFfMi1E4rluFkeRRHVQTTmnVcvAZ/NPmn7
+	5j7541szy20plj4cFxr2aGUPNrm9gjy/Dbooi4SbPCmktMuj2ucIURmVGocMzK1t0BXDzhcWHnV
+	53UNiOP3pjaHP4ljYRoDyyagjkl7vxOxccSJsaF22KpN7J6a5RFvQ5g4cNjt2MryzwL5xO/0y2g
+	dMOZD4dJ00FupM4jBQI4y7Lvbo8/RvHrjwNClsW8ft5J
+X-Received: by 2002:a17:90b:3806:b0:3ad:3e8:12 with SMTP id 98e67ed59e1d1-3b5e064ab74mr3887200a91.48.1796477133652;
+        Sat, 05 Dec 2026 05:25:33 -0800 (PST)
+Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881bfsm8685034a91.1.2026.12.05.05.25.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 05:25:33 -0800 (PST)
+From: Jiaming Zhang <r772577952@gmail.com>
+To: Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org
+Cc: "Darrick J. Wong" <djwong@kernel.org>,
+	Dave Chinner <dchinner@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	Jiaming Zhang <r772577952@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v1] xfs: stop buftarg shrinkers before draining buffers on teardown
+Date: Sat,  5 Dec 2026 21:25:24 +0800
+Message-ID: <20261205132524.3510711-1-r772577952@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -104,129 +98,126 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179630412330.565.9260762935217160800@gmail.com>
- <axKAfM1uEnYL5x_n@infradead.org> <179644866020.268.4885883217145755379@gmail.com>
- <axO3TkMoDOKFxWDm@cronus.toxiclabs.cc>
-In-Reply-To: <axO3TkMoDOKFxWDm@cronus.toxiclabs.cc>
-From: Zheng Shuhao <viennaoffh@gmail.com>
-Date: Sat, 5 Dec 2026 20:58:32 +0800
-X-Gm-Features: Aa3M54qy3e4LWxZnSY_DChAtn-nONjpjhScLcZyYgy8NeFzB98ZkOaxi4-PMScw
-Message-ID: <CAK5gB1hZGSrmErgVwMVFTiQ9JfEmDGv-JUJgTZjPHOUG5-bjnw@mail.gmail.com>
-Subject: Re: [PATCH v3] xfs: fix slab-use-after-free in xrep_newbt_free()
-To: Carlos Maiolino <cem@kernel.org>
-Cc: hch@infradead.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	djwong@kernel.org, hemanth.selam@gmail.com, shinsj4653@gmail.com, 
-	syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Sorry...It was my fault.
-I will be careful.
+In XFS, every cached metadata buffer holds a reference (b_pag) to its
+allocation group until xfs_buf_destroy() frees the buffer.  During
+unmount and failed-mount cleanup, XFS drains the buffer LRU list via
+xfs_buftarg_drain() before freeing per-AG objects, assuming all cached
+buffers are gone once bt_lru is empty:
 
-Carlos Maiolino <cem@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=885=E6=97=
-=A5=E5=91=A8=E5=85=AD 15:03=E5=86=99=E9=81=93=EF=BC=9A
->
-> On Sat, Dec 05, 2026 at 01:31:00PM +0800, Zheng Shuhao wrote:
-> > > The email format is a bit odd.  It obviously is a reply continuing
-> > > the previous discussion, but it breaks threading and adds a new subje=
-ct.
-> >
-> > I was told that new versions of a patch should be posted in a new threa=
-d to avoid mess. Sorry :)
->
-> This is not related to what Christoph is saying. You've got things upside
-> down.
->
-> Your "patch" obviously contains a reply to another thread, it is not an
-> expected format.
->
-> Whatever MUA you use, look at how it ends up being viewed:
->
-> https://lore.kernel.org/linux-xfs/179644866020.268.4885883217145755379@gm=
-ail.com/T/#t
->
-> To quote a small piece of your patch:
->
-> "
-> On Wed, Dec 2, 2026 at 07:28:34AM +0000, Christoph Hellwig wrote:
-> > Using the control flow instead of global state is usually preferable.
-> > I.e. check which path can free the autoreap information and treat them
-> "
->
-> ^ This is obvious a reply which very likely should not be in the commit
-> message. This has nothing to do with sending new patch versions as
-> individual threads. Whatever you did, you got the tooling wrong.
->
-> Not sending patches in the same thread basically means using
-> git-send-email without filling the In-Reply-To fields.
->
-> If you're having trouble with the tooling I'm happy to help, but it has
-> nothing to do what I told you, i.e. to not send patch versions in reply
-> to old versions.
->
->
-> >
-> > > So xfs_alloc_commit_autoreap won't have any effect and we can just
-> > > remove it entirely.
-> >
-> > I've gone through the code carefully.It seems that removing this call i=
-n
-> > junkit really doesn't seem to have any noticeable side effects overall.=
-..
-> >
-> > If the filesystem is already shut down, the remaining deferred items st=
-ay
-> > attached to the transaction until the repair unwinds and the transactio=
-n is
-> > canceled. If an EFI was already committed without an EFD, log recovery =
-will
-> > handle it.
-> >
-> > If xfs_defer_finish_noroll() fails, it cancels the paused items before
-> > returning, so the autoreap pointer can already be stale and must not be
-> > unpaused. If the final transaction roll fails after xfs_defer_finish_no=
-roll()
-> > succeeds, the paused items remain attached to the new transaction; tear=
-down
-> > cancels them regardless of whether they are paused. In the successful c=
-ase,
-> > the reservations have already been removed from the list before executi=
-on
-> > falls through to junkit, so its cleanup loop has no autoreap items to u=
-npause.
-> >
-> > I also found another route to junkit: xrep_newbt_free_extent() can retu=
-rn an
-> > error. The reservation that returned the error has already been removed=
- from
-> > the list; any remaining deferred items are canceled when the transactio=
-n is
-> > torn down.
-> >
-> > I also ran some tests after removing this call. It looks like it hasn't
-> > introduced any obvious problems, and the results are consistent with th=
-e
-> > baseline. I reran the ten tests that had failed in the previous run usi=
-ng
-> > fresh disk overlays and a fresh log device. xfs/310 passed after enabli=
-ng
-> > CONFIG_DM_SNAPSHOT and CONFIG_DM_DELAY. The other nine failures were al=
-so
-> > present in the baseline and list-empty results: four network-dependent =
-generic
-> > tests, generic/794's EOF-gap mismatch, three xfsprogs manpage-output
-> > mismatches, and the same reproducible-image mismatch in xfs/841. There =
-were
-> > no unexpected writeback or no-space errors.
-> >
-> > The focused reproducer also completed without a KASAN/use-after-free re=
-port,
-> > and xfs_repair -n exited successfully. The trace recorded one defer-fin=
-ish
-> > error and one transaction-roll error. This was a rerun of the ten faile=
-d
-> > tests, not a new full -g auto run.
-> >
-> > But is it appropriate to do so? It does change the original semantics t=
-o some degree =E2=80=94 is this the kind of change I shouldn't be the one s=
-ubmitting?
+	/* loop until there is nothing left on the lru list. */
+	while (list_lru_count(&btp->bt_lru)) {
+		list_lru_walk(&btp->bt_lru, xfs_buftarg_drain_rele,
+			      &dispose, LONG_MAX);
+
+Since commit 430cbeb86fdc ("xfs: add a lru to the XFS buffer cache"),
+each buffer target also registers a slab shrinker that stays active
+until xfs_mount_free() runs after xfs_unmountfs().  When reclaiming
+buffers, xfs_buftarg_shrink_scan() moves them from bt_lru to a local
+dispose list before calling xfs_buf_destroy() outside the LRU lock.
+
+If a shrinker scan moves buffers onto dispose, xfs_buftarg_drain() sees
+an empty bt_lru and returns while those buffers are still alive.  Then
+xfs_free_perag_range() logs a false corruption error for the non-zero
+refcount and frees the per-AG object via RCU.  If RCU finishes before
+xfs_buf_destroy() runs, xfs_group_put() writes to freed slab memory.
+
+This corrupts slab memory and triggers a KASAN slab-use-after-free
+report when unmount or a failed mount races with slab reclaim under
+memory pressure or /proc/sys/vm/drop_caches.
+
+Stop and wait on bt_shrinker via a new xfs_buftarg_stop_shrinker()
+helper before xfs_buftarg_drain() in xfs_unmountfs() and mount error
+cleanup, rather than inside xfs_buftarg_drain() which also runs on live
+mounts.  Keep the call in xfs_destroy_buftarg() (a no-op once NULL) to
+cover in-memory targets and early mount failures.
+
+Fixes: 430cbeb86fdc ("xfs: add a lru to the XFS buffer cache")
+Closes: https://lore.kernel.org/lkml/CANypQFY-+TvJ3Q47ExEwwAP1m9JJn5FFVmkA4-_M02oZRw6Xaw@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Assisted-by: Antigravity:Gemini
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
+---
+ fs/xfs/xfs_buf.c   |  8 +++++++-
+ fs/xfs/xfs_buf.h   |  1 +
+ fs/xfs/xfs_mount.c | 12 ++++++++++++
+ 3 files changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/fs/xfs/xfs_buf.c b/fs/xfs/xfs_buf.c
+index 6c93b4f5629c..12ed5015197d 100644
+--- a/fs/xfs/xfs_buf.c
++++ b/fs/xfs/xfs_buf.c
+@@ -1633,11 +1633,17 @@ xfs_buftarg_shrink_count(
+ 	return list_lru_shrink_count(&btp->bt_lru, sc);
+ }
+ 
++void xfs_buftarg_stop_shrinker(struct xfs_buftarg *btp)
++{
++	shrinker_free(btp->bt_shrinker);
++	btp->bt_shrinker = NULL;
++}
++
+ void
+ xfs_destroy_buftarg(
+ 	struct xfs_buftarg	*btp)
+ {
+-	shrinker_free(btp->bt_shrinker);
++	xfs_buftarg_stop_shrinker(btp);
+ 	ASSERT(percpu_counter_sum(&btp->bt_readahead_count) == 0);
+ 	percpu_counter_destroy(&btp->bt_readahead_count);
+ 	list_lru_destroy(&btp->bt_lru);
+diff --git a/fs/xfs/xfs_buf.h b/fs/xfs/xfs_buf.h
+index a4729253b56f..e509c1858b24 100644
+--- a/fs/xfs/xfs_buf.h
++++ b/fs/xfs/xfs_buf.h
+@@ -356,6 +356,7 @@ xfs_buf_update_cksum(struct xfs_buf *bp, unsigned long cksum_offset)
+ struct xfs_buftarg *xfs_alloc_buftarg(struct xfs_mount *mp,
+ 		struct file *bdev_file);
+ extern void xfs_free_buftarg(struct xfs_buftarg *);
++void xfs_buftarg_stop_shrinker(struct xfs_buftarg *btp);
+ extern void xfs_buftarg_wait(struct xfs_buftarg *);
+ extern void xfs_buftarg_drain(struct xfs_buftarg *);
+ int xfs_configure_buftarg(struct xfs_buftarg *btp, unsigned int sectorsize,
+diff --git a/fs/xfs/xfs_mount.c b/fs/xfs/xfs_mount.c
+index 60931cb00817..427ec42cd324 100644
+--- a/fs/xfs/xfs_mount.c
++++ b/fs/xfs/xfs_mount.c
+@@ -842,6 +842,16 @@ xfs_rtbtree_compute_maxlevels(
+ 				      mp->m_rtrefc_maxlevels);
+ }
+ 
++static void xfs_stop_buftarg_shrinkers(struct xfs_mount *mp)
++{
++	if (mp->m_logdev_targp && mp->m_logdev_targp != mp->m_ddev_targp)
++		xfs_buftarg_stop_shrinker(mp->m_logdev_targp);
++	if (mp->m_rtdev_targp && mp->m_rtdev_targp != mp->m_ddev_targp)
++		xfs_buftarg_stop_shrinker(mp->m_rtdev_targp);
++	if (mp->m_ddev_targp)
++		xfs_buftarg_stop_shrinker(mp->m_ddev_targp);
++}
++
+ /*
+  * This function does the following on an initial mount of a file system:
+  *	- reads the superblock from disk and init the mount struct
+@@ -1297,6 +1307,7 @@ xfs_mountfs(
+  out_inodegc_shrinker:
+ 	shrinker_free(mp->m_inodegc_shrinker);
+  out_fail_wait:
++	xfs_stop_buftarg_shrinkers(mp);
+ 	if (mp->m_logdev_targp && mp->m_logdev_targp != mp->m_ddev_targp)
+ 		xfs_buftarg_drain(mp->m_logdev_targp);
+ 	xfs_buftarg_drain(mp->m_ddev_targp);
+@@ -1379,6 +1390,7 @@ xfs_unmountfs(
+ 	 * the log and writing the unmount record.
+ 	 */
+ 	xfs_set_done_with_log_incompat(mp);
++	xfs_stop_buftarg_shrinkers(mp);
+ 	xfs_log_unmount(mp);
+ 	xfs_da_unmount(mp);
+ 	xfs_uuid_unmount(mp);
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
+
