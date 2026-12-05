@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796447072;
-	b=pHGYb+gs91t54Z1jD3ohepmftXtNMQhKVuJbbtL6GCV+oD8gmTyFj+Ms8XYAQJKRQsuk
-	 M6ournyd+//tqUlEBi/U7s8SWd0mTIJ26lWKPzQAXnCAtuF2sj0Crjha3gV+8O/QWKa7m
-	 O3odpcp49R90Aaim0ZriwsI2babFn+5HX2JAA/DLOLRCEpNPmz0BMwIn8NSL+w0lxKsZ/
-	 luY6i0pIvKgbUF9nCQKvAl/d37tobl5hxkQX20i7iXojsIyWxYswDmFpWZZfBNJiNgWu7
-	 dLL90IVcPWlj3sQnZW0mR3jmQMxOWdKCakaatnRxHXrKoFVtnZ39D/yD2M2VDYTZI5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796447072;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796447939;
+	b=chq9xf+TkmoT9q3s7sm+yOft17YbEjxeN/D0pjsFaymUpEdl5y7TiOx4OByoaC05ivFD
+	 u5wSSVBMZ9GNt9wMfFGLF3G9zLos1DcDzYcgVUdIoLmqgbIsziWIsi66/3vgTH2nVfGc2
+	 bhTBwSXpDx9I8UDO+jt69T/oFesGBqe+4aQv1E3JN4GWrXG0FvdOAZe/OWsQWE5Ftzo+u
+	 Ii4dTX/RDVrPt3LDDxzBS2/o7Ki6WwngajRfBSG2AU18uBgQHDLeH/Zy5AD/EiFIEsEH7
+	 TjiT5436dGat/oHZrF5+D4HLghWQ8aHQunXcu4NImjGX0zKEiBl6l/fmUundWsQBEGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796447939;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=g/3wtB7bDaZucSVcUt0LK+3APOVMWj4BLmD5bHlSZMo=;
-	b=tmtmkZZkN4vfRubba1rTTACpG3ZNYcjpgtwVMcCTuLaYornSNI0rcdqVKxbGJIuYl3K8
-	 uN4pgOsNLsWNHWkFs40L9ndgG5+NfTjpeOWMvsmSR5mAALamO1hHtNNFgjkutiIZC0nLb
-	 sK2GxbRgxOWGDAD6OwNV+tTwVNM7qyxmv7mmH7OZTQrQq/io+6Tn/XOym3OoRpJ3XTKBX
-	 iAzEv6Lr3+dUwwd2WkwiLknAlONiWHqg8xG6Js62qK7xLqzL9oWsVzrmBCrDgp0/l6hC8
-	 wHd5kCaFuSV5FIue5zr00yO19MY0NcaHG3rGrab0z72IoYKqZPWmPY4jaJ/qda2kRGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=x0Me8JZ8P6syWheHtPSbuuLxwgvbiy0VQHXlvPM24Tw=;
+	b=5VRZCw7JHPt1uF/FmdIsiQRzBWkJREWU7x0zDlADctc7OjxZEDkbbAgMQf03MTqDnNQZ
+	 SdhIpnAz0LWQlDWigmEZrkP/TTMHK7olGDGzI/a+9neTYf9q9NTaQI/3rbf0hlUzUftOH
+	 MAOisGH8KTrX9QN9/kwgMI6zDej27KOdSNXK+kIyE3ZCsHiLHFvro0m+DhGczQveSfdGt
+	 b7bUORs+9GLRu49nHt7BLQMtrFhKDVZRpt3q3D3OA4qunnOEtYE0Ly9EZtGgd4/DYnbCR
+	 BD+pcbwURiSRV8YdNox2R0N1A8WeVy98iWq1QV9AOKq71nq1nj0eEj5hG964uFT9TPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjNcLBAI;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1BiXdfd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA2D606A33A
-	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 05:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA2D606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A112606A322
+	for <linux-xfs@vger.kernel.org>; Sat,  5 Dec 2026 05:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A112606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sjNcLBAI
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso1078078a91.3
-        for <linux-xfs@vger.kernel.org>; Fri, 04 Dec 2026 21:04:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1BiXdfd
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c52748f6330so136809966b.1
+        for <linux-xfs@vger.kernel.org>; Fri, 04 Dec 2026 21:18:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796447938; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LuU4xfU8UWXpE4HynXYs6VtHg26t9oVFnuzm+2LPPi05QzzA1CE8qbuDM9KG0nTgci
+         Ex6PxpSshFHfefzMNH0DOCtcOfbymqKCbLxfORRaRLbttG3pMBXl8AVGfIHBwL/jMUXC
+         XcMURkf0q4dCT1JaCceqoz/qHwjdW8ugscNUUIpf6W1kHW1gvEM1YYHHySr5i3K1f7mm
+         SLxgYA2JvJPF3wZ5sHilI8srMiXak0Ij0aGo9usklLzEpO3pqVDF5aAqQ3v9PW6zWfFm
+         o1RdMKMIS6jZLKtHHPAhMHTCOwOTk7Nfk8RljK8gKBcjoERtZBYGBaOBay1HFV6xdKWx
+         BVcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=x0Me8JZ8P6syWheHtPSbuuLxwgvbiy0VQHXlvPM24Tw=;
+        fh=79yeQuPtEs/KRExPUIJX/+vvYvyH1sIA0FBJCoS7s7E=;
+        b=J3+O0lQVWh5Z3rivrpgzVHKiJnNpNN3rVcCUoSvSaXwKTZmJzHV3/imRMSbrsuKCm0
+         jTBqVL++5mtLeJS1aNi0UcuyiFZmkDxvVMRvEBaCFCNSkbL5uyJIei8+8Vz6ui4Pu3us
+         Tpjli8OK0Ki6AL15YQu0MbTv9hegnLU8SM44rK9ZvWTwrexPMoRbZIf93Y75h8+NpJ92
+         eZOR1GGq0qwa3gyh9nyAKULwJbdznX3Mb4+ea5Mon7b030Nfq7qtOGHWL6f9W9EBuEx5
+         hzUZ9pKtog/B3Pq2xYG75FxA2EnXkVNpuhAVzMu1AVAj0ZebGoeuJ5ME6R5oA4vo6wjv
+         JW0Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796447071; x=1797051871; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=g/3wtB7bDaZucSVcUt0LK+3APOVMWj4BLmD5bHlSZMo=;
-        b=sjNcLBAIP8efwgRy6zuJqHai7R1QRc6K4nBr5di7AhZAUQar5AF2KJbu3MJtPwpHBL
-         gP1JOLh3J0JUs9gehu/HZ4x/iL5ZHcO1JjA/T95UEu5H2jKxhdbdnJXoKH/SUCYNUKO/
-         t24vYdq2HtgwxU19mSb+ZPgExfYC9934j1fdGe4EiZQ6O9rttdHdOBykIsnuy0QbXQrI
-         J4sVdEKOf5CaNV117f0glxXAKnZJGRdO5taWE1CS6tnuubzBXNBQvOfKO2/9u4r1AhD3
-         UanMidfwNvBnauN2N4ZRHO+iECWNHKAonRx4N+0ZX+gT/x/DV+tSOMbIG/9zVxZuPsi7
-         QItA==
+        d=gmail.com; s=20260707; t=1796447938; x=1797052738; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x0Me8JZ8P6syWheHtPSbuuLxwgvbiy0VQHXlvPM24Tw=;
+        b=k1BiXdfdHwTNE98W0PwZfNjyGKzXnF3oBTPGs8mRcJNAZJNpBTVC5nnWD1YYxfv3ZW
+         YOyRzoKZ+Ho50aMWaFDLUH7qLcxHE3sfOtPmwX6XrNSolTPo5Mu+cTtYcAFbwnKJbYGp
+         RitmTQg/b7IIYN28xtssKpu1qrphfq28H0kjtLLrHzjKZAYKyGbXaFNEwPN2Gcyt3dx3
+         ZMn1Wh4uh2zOtwUrmZSd6TeFcM8eHB5ECQbmS11HBPSQqEgjKkHeZ3dM91QzS+JtWebm
+         Tlxlu0FBd1uT7So6LQXmusG+bsWYwJugJWgsVaWR7XR7xT+3apZZyGk+92axYkp6t/80
+         Fx/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796447071; x=1797051871;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g/3wtB7bDaZucSVcUt0LK+3APOVMWj4BLmD5bHlSZMo=;
-        b=ZO8FlGBCLN15Ak3b3r2br28d8TFoL5wbQuf7RrF+ls63J712EjgBkTTq4jPCgiCfzQ
-         8VYGLojGprEpekedy2a3cMpLtOr2ZmwM/GwH0gPw2ncM19shjZxs8Zo96JEUIfAub65P
-         T/epoYoPqGSyX2FMTsbnrasHrIk19lcyi+r4RhVzJpVntl256eG273nEwX+T7xdfmNJx
-         3CPpHzYmPQQbnVRNAQSoXmz0WcmgeVlIEQt0qi830QmiE0rSnq/YP6nFey/E0AD1OjIH
-         hVb0VxY8+pwoTGfD5U+BLsBozGhigg7jaa6VgzzmK4gVaoyxDUuLq77fbTKMrU5h4yBc
-         i/8w==
-X-Forwarded-Encrypted: i=1; AL+hErGm79Pi+nUd/tS5afKN9qb6+X6Gp4LumB/fFOK7lPEuf8Rs+22lzBVke+rY1y8YgLwVfY6ydCRxqOM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUpcvafb0lIB/z4zWZb/Ijw/AzEpG7+63HD6gbiXExmuqyVfSl
-	aMQuhswL/YjPv8Mw5JMBja7lqwrXRinX3P24G+Hn2iX+wRJTmhRTiJjvW8Ga/w==
-X-Gm-Gg: AZFdTZfxD76EAdlwSXTDRdrrrrwH4C77k7yqNfBE+GHhDoxDZDER5ooi9LhuNOlc7OC
-	nQFLg3uubwSyy81VmIUpZ6KdV9hRSUuntRp0SSvNUcFmPaCeYSQfJczrt4U+Lgl8okf2SctmIC5
-	0pRhMdPDztPVEmAMtAMXwcVsI7VZgFUJpsqUtIGSyL/e/kyxGi1DBYyJV2wSEzEKDLGMofz6P2S
-	HEOlzNt0Oc7mdoXwX/g2T9+7VFn1maCHLUPKxy54jg9wk9q01rW+UPRqVR25wXrTMjG5VyGxcSn
-	/4jKBaWEf7oWIDGL4kZdkjnOh4xhy8qzyBxCjklTtzV0liY9BTms0yaOpDO+GyCmDz92jBckqSs
-	4jOaWSkwVb7C9vFTGZiD9YJVzxbG0GHTR6w5YT7bst/elYj42YI3iBa5G2OVAzrlrlJIM1Zz0Dw
-	4EkkI5G4g7A7unoOPpzaQ4r74OBn58gsZqonR6v62B2ny7d06DTpKmni9HGiZdKt1UqQKFaijdz
-	Bv2uGVDaHogMLNsAHAnWFa5kJZAEonnbKHWEdXV6P5HM8sWF4XEh+dO3imwRfYyOwha3xBEvNF3
-	rfqaAfo430e8q0dleIEO074uzC1zCAcJAweHv7ZXg2V73jIFWz8yZMr79qRuPBn2kRYZl9bjzh4
-	z6Db19IcWag9HePr92iuut5XmlkcOKAekoQ==
-X-Received: by 2002:a17:90b:2e52:b0:3b5:c654:bd84 with SMTP id 98e67ed59e1d1-3b5e06bb7c4mr3704019a91.60.1796447070693;
-        Fri, 04 Dec 2026 21:04:30 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d486efsm12547772a91.9.2026.12.04.21.04.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 21:04:30 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 05:04:29 +0000
-Message-Id: <DNCJC6S59TD6.1BZ9YS02I339A@gmail.com>
-Subject: Re: [PATCH 0/6] xfs: BPF data placement policy for zoned file
- systems
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Christoph Hellwig" <hch@lst.de>
-Cc: "Naohiro Aota" <naohiro.aota@wdc.com>, <viro@zeniv.linux.org.uk>,
- <brauner@kernel.org>, <cem@kernel.org>, <djwong@kernel.org>,
- <dgc@kernel.org>, <jack@suse.cz>, <linux-xfs@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <dlemoal@kernel.org>, "Hans Holmberg"
- <hans.holmberg@wdc.com>, "Anuj Gupta" <anuj20.g@samsung.com>, "Kanchan
- Joshi" <joshi.k@samsung.com>
-In-Reply-To: <20261201091528.GA27736@lst.de>
-References: <20261201043452.3866039-1-naohiro.aota@wdc.com> <DN94O5A0VHG4.20DQ0YGD1VAAA@gmail.com> <20261201091528.GA27736@lst.de>
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796447938; x=1797052738;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=x0Me8JZ8P6syWheHtPSbuuLxwgvbiy0VQHXlvPM24Tw=;
+        b=TRimk0YZW1Gz/zHaykIk4dXn2nMJH6Bu/sVJ/XOP5G1HgnpFou5dBTNySvFFtP7ohR
+         XHj4P7VmnPTu5vqVG656w+/TYkog9xgPAa9sUrrlaQkygJi4pcDZ1KKK1tnLioPkbLPq
+         QfPSzKOKAxf/KUmUYwGsMV6eVoXcZEuKzIKmb4rGt7qVeRizSd21T0rdIYFD/MT9awDP
+         rp0Pz6Suz5GWKR1n6/9noNA086aNJ4pH7xddAXcYjxBSSd2JACiwZpig3OL0WJ8m2dZY
+         GvTPOo4XpxPuNNXQLnVfZuxev7KvGkZyUt2i/b2TEmXLIZZxYb158I3C/7PEA3HGJlAx
+         +QmA==
+X-Forwarded-Encrypted: i=1; AL+hErFLa40vmRgxgn3XsJ7iTp2M1EKw6BinN4qH9KiqNiYRhTJiFpCKCR6/lFRv9QbFvFP+WHqnPcwJwcw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UPqvWYLSrIA3V/cbHfiEhUnM/R+DIu/Y25ezRAcDcdWs6oc+r
+	lYFKPfURFsKhowbUc/2BvT5Ktm/BpfBShOS8bPJ+FZiR11GR/ReDYtlHJoN8JW2E9xxJrHFiivn
+	DCK+4QR7imk2xiUV8ajDU5MNi9cepiL0=
+X-Gm-Gg: AZFdTZc5ptOO+yGz479+G04C8YeD6qIa8Pv2OD9F20AKkO0cdZoIHLwFs5+KU65GjOf
+	de+omfqyMhIansWIrbh3j+Hpz3c6n1JmI6tgmqhzQZnUownJY09bw00JyEh91aU7OfoceYUeEbJ
+	CQFGt06uR/BnyrqoIbaOEmJwIpaDyZBfAA9lt0PrBhlnAd/+bEZuY+YDPMsTmFcgb16ucC+AEMl
+	qAhgyf9RzExbny5q9kjXiruxgTe+Ny8fkjEniYTOcUq/PqxhvKE8z3mBOrdI7ZQjta0zh1He+dM
+	tcYEEcRmkf9bFcLkaAXNPj3qYLmy3dhd5Su1xkCZVZEPQBckPV8XC2xOQReN1mmOOp0kg769WeM
+	BhZOsYv7+dmcmk03koi1FE8tGB2D0L/R36kLIAIc=
+X-Received: by 2002:a17:907:5c2:b0:c4c:d6a3:f4bb with SMTP id
+ a640c23a62f3a-c52621cb988mr282716766b.10.1796447937332; Fri, 04 Dec 2026
+ 21:18:57 -0800 (PST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -106,49 +101,180 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: Jiaming Zhang <r772577952@gmail.com>
+Date: Sat, 5 Dec 2026 13:18:21 +0800
+X-Gm-Features: Aa3M54rQZWAnixDUb48tQd3WLu5SLm7Z_ecACAA_BFCOor_ZcUOc6xnL6t6oSVE
+Message-ID: <CANypQFYgKv3Gs-sR1bO7W241rknGqx1byaP+sXQNiKMjQ6s=Sw@mail.gmail.com>
+Subject: [Linux Kernel Bug] INFO: task hung in lookup_open
+To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
+Cc: "Darrick J. Wong" <djwong@kernel.org>, Eric Sandeen <sandeen@redhat.com>, linux-kernel@vger.kernel.org, 
+	Jiaming Zhang <r772577952@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 01, 2026 at 01:15 AM Christoph Hellwig <hch@lst.de> wrote:
-> On Tue, Dec 01, 2026 at 04:56:50AM +0000, Alexei Starovoitov wrote:
->> Sorry, but the whole thing is an overkill if 'hint' is the only goal.
->> Here is a much simpler alternative:
->
-> I have no idea how you think this helps?
+Hi Linux kernel developers and maintainers,
 
-The problem that you're trying to solve is the case
-where app doesn't call fcntl(F_SET_RW_HINT).
-and it happens at open() time where bpf hook is there already.
-The only thing that is missing is lsm prog cannot write i_write_hint,
-and trivial kfunc solves that.
+We are writing to report a hung-task issue on the XFS subsystem,
+reproducible on the latest version of Linux (v7.4-rc5, commit
+fe6ff8d5d675).
 
->>   SEC("lsm/file_open")
->
-> Requiring LSM privileges for hints is not helpful.
+It is triggered by mounting a small-block XFS image whose journal is
+sized near the minimum log size (requiring CAP_SYS_ADMIN to mount) and
+calling setxattr() with a large extended attribute on a directory while
+concurrently opening a file inside it.  Below is the kernel report:
 
-What are you talking about?
-In this series one needs CAP_BPF + CAP_PERFMON to load
-and then CAP_SYS_ADMIN to attach,
-while bpf lsm only needs CAP_BPF + CAP_PERFMON for both.
+INFO: task repro.out:9432 blocked for more than 15 seconds.
+      Not tainted 7.4.0-rc5 #62
+Call Trace:
+ <TASK>
+ __schedule+0x17c5/0x5b30 kernel/sched/core.c:7437
+ schedule+0x165/0x2b0 kernel/sched/core.c:7529
+ schedule_preempt_disabled+0x13/0x30 kernel/sched/core.c:7586
+ rwsem_down_read_slowpath+0x708/0x9c0 kernel/locking/rwsem.c:1114
+ down_read+0x97/0x320 kernel/locking/rwsem.c:1576
+ inode_lock_shared include/linux/fs.h:1042 [inline]
+ lookup_open+0x201/0x1760 fs/namei.c:4466
+ path_openat+0x6cd/0x1f80 fs/namei.c:5013
+ do_file_open+0x203/0x440 fs/namei.c:5045
+ do_sys_openat2+0x107/0x1e0 fs/open.c:1443
+ __x64_sys_openat+0x138/0x170 fs/open.c:1460
+ do_syscall_64+0x17b/0x560 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ </TASK>
+INFO: task repro.out:9442 blocked for more than 15 seconds.
+      Not tainted 7.4.0-rc5 #62
+Call Trace:
+ <TASK>
+ __schedule+0x17c5/0x5b30 kernel/sched/core.c:7437
+ schedule+0x165/0x2b0 kernel/sched/core.c:7529
+ xlog_grant_head_wait+0x443/0xa10 fs/xfs/xfs_log.c:217
+ xlog_grant_head_check+0x289/0x420 fs/xfs/xfs_log.c:-1
+ xfs_log_reserve+0x2bc/0x780 fs/xfs/xfs_log.c:387
+ xfs_trans_reserve fs/xfs/xfs_trans.c:174 [inline]
+ xfs_trans_alloc+0x29c/0x980 fs/xfs/xfs_trans.c:260
+ xfs_trans_alloc_inode+0x13c/0x4a0 fs/xfs/xfs_trans.c:1088
+ xfs_attr_set+0x808/0x13a0 fs/xfs/libxfs/xfs_attr.c:1183
+ xfs_xattr_set+0x14d/0x250 fs/xfs/xfs_xattr.c:186
+ __vfs_setxattr+0x43c/0x480 fs/xattr.c:223
+ __vfs_setxattr_noperm+0x12d/0x660 fs/xattr.c:257
+ vfs_setxattr+0x155/0x370 fs/xattr.c:344
+ filename_setxattr+0x286/0x610 fs/xattr.c:690
+ path_setxattrat+0x367/0x3b0 fs/xattr.c:734
+ __x64_sys_setxattr+0xbc/0xe0 fs/xattr.c:764
+ do_syscall_64+0x17b/0x560 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ </TASK>
 
->>                   .dir = dentry->d_parent->d_inode->i_ino,
->
-> FYI, ->d_parent dereferences aren't stable.
+Showing all locks held in the system:
+locks held by repro.out/9432: 2, last CPU#0:
+ #0: ffff8880005c6478 (sb_writers#11){.+.+}-{0:0}, at:
+mnt_want_write+0x41/0x90 fs/namespace.c:531
+ #1: ffff88802994d2d0
+(&inode->i_sb->s_type->i_mutex_dir_key){++++}-{4:4}, at:
+lookup_open+0x201/0x1760 fs/namei.c:4466
+locks held by repro.out/9442: 3, last CPU#1:
+ #0: ffff8880005c6478 (sb_writers#11){.+.+}-{0:0}, at:
+mnt_want_write+0x41/0x90 fs/namespace.c:531
+ #1: ffff88802994d2d0
+(&inode->i_sb->s_type->i_mutex_dir_key){++++}-{4:4}, at:
+vfs_setxattr+0x12e/0x370 fs/xattr.c:343
+ #2: ffff8880005c6668 (sb_internal#2){.+.+}-{0:0}, at:
+xfs_trans_alloc+0xd7/0x980 fs/xfs/xfs_trans.c:258
 
-Yes, but bpf infra makes them safe to read as BPF_PROBE_MEM loads.
-Sure, it can race and read garbage, but this is a hint anyway.
-And 99.9% it will be accurate.
+Following is the root cause analysis for this issue.  Note that the
+analysis was performed with the assistance of an LLM, and we have tried
+our best to ensure its accuracy.
 
-> This assumes you want to set hints on specific and not relative
-> path, and encodes a really bad and mostly broken ABI in a userspace
-> ABI due to the shared maps.  But even with that you can't easily
-> match for cgroup ID and other bits in here.  And for anything we'd
-> want to deploy the concept of a shared map with an implicit ABI
-> is just a nightmare.
+The hung-task triggers because lookup_open() is waiting for a shared
+lock on the directory's i_rwsem while a concurrent setxattr() on the
+same directory holds that i_rwsem exclusively.  The setxattr() task
+sleeps forever in xlog_grant_head_wait() to wait for XFS journal space.
 
-map was just an example.
-It can be anything.
-There is bpf_get_current_cgroup_id() to tie it to a cgroup.
+That sleep never finishes because its runtime log reservation disagrees
+with the mount-time minimum journal size check.  In XFS, small extended
+attributes fit in a logged btree leaf block, whereas large values live
+in separate remote blocks written synchronously to disk without being
+logged (unless experimental log-assisted xattrs are enabled).
 
-security_file_open() runs in the context of the task,
-so uid, pid, comm are also available for bpf prog to use as a key.
+At mount time, xfs_log_calc_max_attrsetm_res() estimates the worst-case
+attribute log reservation based on the maximum local size and omits
+remote value blocks.  Meanwhile, at runtime, xfs_attr_calc_size() counts
+those remote blocks toward disk-space reservation, and
+xfs_attr_set_resv() reserves log space for every block in that total.
 
-So is there anything more than the hint?
+On a small-block filesystem whose journal was sized near the mount-time
+minimum, charging per-block journal space against unlogged remote value
+blocks pushes the log reservation above the size of the entire journal.
+
+Since the journal cannot provide more space than its total size, log
+flushes cannot satisfy the reservation and xlog_grant_head_wait() never
+wakes up.  The setxattr() task sleeps uninterruptibly while holding
+i_rwsem and filesystem freeze protection, preventing directory access,
+freeze, and unmount, and triggering a hung-task report.
+
+To fix this issue, we can subtract the unlogged remote attribute value
+blocks in xfs_attr_set_resv() when log-assisted xattrs are not active,
+which keeps the disk block reservation unchanged while matching the
+mount-time log reservation model:
+
+diff --git a/fs/xfs/libxfs/xfs_attr.c b/fs/xfs/libxfs/xfs_attr.c
+index c4bb59633ce8..ef51158a1948 100644
+--- a/fs/xfs/libxfs/xfs_attr.c
++++ b/fs/xfs/libxfs/xfs_attr.c
+@@ -332,12 +332,19 @@ xfs_attr_set_resv(
+  const struct xfs_da_args *args)
+ {
+  struct xfs_mount *mp = args->dp->i_mount;
++ unsigned int nblks = args->total;
+  struct xfs_trans_res ret = {
+- .tr_logres = M_RES(mp)->tr_attrsetm.tr_logres +
+-    M_RES(mp)->tr_attrsetrt.tr_logres * args->total,
+  .tr_logcount = XFS_ATTRSET_LOG_COUNT,
+  .tr_logflags = XFS_TRANS_PERM_LOG_RES,
+  };
++ int local;
++
++ xfs_attr_leaf_newentsize(args, &local);
++ if (!local && !(args->op_flags & XFS_DA_OP_LOGGED))
++ nblks -= xfs_attr3_rmt_blocks(mp, args->valuelen);
++
++ ret.tr_logres = M_RES(mp)->tr_attrsetm.tr_logres +
++ M_RES(mp)->tr_attrsetrt.tr_logres * nblks;
+
+  return ret;
+ }
+diff --git a/fs/xfs/libxfs/xfs_attr_leaf.c b/fs/xfs/libxfs/xfs_attr_leaf.c
+index 82932b5c02fd..a0ef5c557ef2 100644
+--- a/fs/xfs/libxfs/xfs_attr_leaf.c
++++ b/fs/xfs/libxfs/xfs_attr_leaf.c
+@@ -2920,8 +2920,8 @@ xfs_attr_leaf_entsize(xfs_attr_leafblock_t
+*leaf, int index)
+  */
+ int
+ xfs_attr_leaf_newentsize(
+- struct xfs_da_args *args,
+- int *local)
++ const struct xfs_da_args *args,
++ int *local)
+ {
+  int size;
+
+diff --git a/fs/xfs/libxfs/xfs_attr_leaf.h b/fs/xfs/libxfs/xfs_attr_leaf.h
+index 72639efe6ac3..b74fcf3a3041 100644
+--- a/fs/xfs/libxfs/xfs_attr_leaf.h
++++ b/fs/xfs/libxfs/xfs_attr_leaf.h
+@@ -100,7 +100,7 @@ void xfs_attr3_leaf_unbalance(struct xfs_da_state *state,
+ xfs_dahash_t xfs_attr_leaf_lasthash(struct xfs_buf *bp, int *count);
+ int xfs_attr_leaf_order(struct xfs_buf *leaf1_bp,
+    struct xfs_buf *leaf2_bp);
+-int xfs_attr_leaf_newentsize(struct xfs_da_args *args, int *local);
++int xfs_attr_leaf_newentsize(const struct xfs_da_args *args, int *local);
+ int xfs_attr3_leaf_read(struct xfs_trans *tp, struct xfs_inode *dp,
+  xfs_ino_t owner, xfs_dablk_t bno, struct xfs_buf **bpp);
+ void xfs_attr3_leaf_hdr_from_disk(struct xfs_da_geometry *geo,
+
+The kernel console output, kernel config, and C
+reproducer are available on Google Drive:
+https://drive.google.com/drive/folders/1nUNZj2FTnUvwAS8FkvgN8WdznOhC20S4?usp=sharing
+
+Best regards,
+Jiaming Zhang
