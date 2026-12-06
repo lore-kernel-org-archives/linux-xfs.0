@@ -1,86 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.35.52.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544144;
-	b=fUGCZPXyBSN6IjyyyEU0VS0lQegjWoGzbYTmQCniszLfHcX9O9WT9CAVJ67VRjzQKwyd
-	 OLbBpia2Ah0AZsUld64uDj2C0D/+/ATwLt/Nmm2qpU/HZQLGxbeQVMmS3YgXmc4b7wgEV
-	 2RcWG6gHEWe35eqdcP30todsqw52C8vMHe6BSHy68H0wV6mruzIJvxPMXxb0/prU91SBP
-	 VFgcY8h+wME362F26fPiSbevkWndOKn5DJfYYX4RFQubT18jus9md4gKlqn6oH6H4xnUV
-	 Yogw7c8oIvuuXhek3t6paDibqw4KUbwLkVQqHvxyOBqk8hsVQH0edjQTQDQ/qM+VbSw==
+	t=1796544450;
+	b=qAOVjfCASsJikaLQKadQRUSe3AbWN0oBcI1Ay0REGpMtrLG/7SZ/vv2gA0Eyv/7i0Nac
+	 GlpylUPTHrRMm/DUZtd7+KJZrg0Y+zEt8F1HzPQzSvvh/c6mg8DBfUyjq0wDfmqK06J41
+	 gBJSXiVoATwh3xgDK6WfStmCeVvSrS/uW7D3YZpQgIXDS4dKBiUYOLixC6M44hVgbMV/u
+	 zfq01WRLEnH/2a3lrnk7PG1h06hNCfTXWFB+RyZFmsnY0A5qNB+Ncwvjcn8RIRE77A2JM
+	 i7YKJcruoJL/nVhclC3aOy6/F3PsQY36igvvPaP0kdaEg+MMIHB3JPFjh7LcumSfkKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544144;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=d1viRn/3xiJozc6gq6TPC9w6CyASvlJb/E5OB9bd99E=;
-	b=l1z5d57qf0717cYnEOfBgP1sxEYZ/jcfyRgGdpYAepjE+NiFipN7UCWylTuVtgrGiUnx
-	 Z0CiONQZhcxdZA/l6jbcD3Vq+FhxVnGazzZP7o4v21GC4Lct0rH9ofxjC08EhfDFOfM/5
-	 dTH5oMdLkeLIgovHWC9OV02rvFJYzle34fTbbe2knRhSiRROpQDL70VbqyMZI+ZGp+9yo
-	 z26q0QlG183pvH/HUdZSbV45yScXnMGuMz6FI6MOvOMYpuPB3XVpn6jRFObS0R+Lc+LiB
-	 XxGOX71YsTMqcC8hrccNM4uouvbiA3MSysiYidALOBe8oV7Whea8V/n6+WLdm1u2GGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544450;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:X-Operating-System:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dVQ6RsWh6DxDNPotAvkGwbdg3KOJscl+8tbeTbjD/MU=;
+	b=p9z8q6QTU5ipwQmw3uQj7TO+2+9UQYM1y2mCtfcgEgHPqfwIEmxn7luEDwdzOrAxPOaX
+	 lP3FmwSbtIqKrh7WH6zQyB8KZdD+xa26/aSHpWh+NBH9CYd4pyy9sqB2elhwWQUT0To7r
+	 HWCEYpz5Z2rtckTLhG7KvBpkMJwbZe4SKShWWfqxCrsrGtuNEFXB4eo1OUt6WhWUSCsiL
+	 X9fgyhKycECpVk2U/uBZzDEIApKV+n7vVLkVdvakSiDUot1XxdJyg5wsYkjR5mPdS5b/T
+	 7CbljFJ0Ue7Ew5J9ZVEuidkX3PMlIPSO5nb74oTshOxkE7QrlL8MQ7k2rIpWwjf9NLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=exafXNor;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=dLZ3snHa;
-	arc=none smtp.remote-ip=125.209.209.46
-Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.46])
+	dmarc=none header.from=gunderson.no;
+	spf=pass smtp.mailfrom=gunderson.no;
+	dkim=pass header.d=gunderson.no header.i=@gunderson.no header.a=rsa-sha256 header.s=legacy header.b=rXWVj9U4;
+	arc=none smtp.remote-ip=193.35.52.50
+Received: from pannekake.samfundet.no (pannekake.samfundet.no [193.35.52.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FAC606A31F
-	for <linux-xfs@vger.kernel.org>; Sun,  6 Dec 2026 08:02:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4FAC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8EB606A31F;
+	Sun,  6 Dec 2026 08:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A8EB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gunderson.no
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gunderson.no
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=exafXNor;
-	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=dLZ3snHa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796544140;
-	bh=9ESXBH9uHGoIXps4Ojfgh8zYlMsacP+ZE8UtSm3NDug=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=exafXNor0T7I2GKqMJdAL/T7O98eNVi0MzDex1IKGinToYPzfwniVyb3uhEKdXceY
-	 wJD2V21ej8pOTrkXSICKCfcD8vtUZIYrMt4bz1VF1DbcbnEpwOJgXwB0bha2qJMgtg
-	 uyuadJ4ogPRnICSATwv6aa7gjBRD9GCepTt9U+HbW28fkj04gk84hi+otGFzpk0umo
-	 CbbZuX/JlYOb8dZc7hSnvYWCSAK1IqXxc15U6qH9dGXraf6gmLYw/5NlIdlnusWDpJ
-	 3zINfupaS8VtLHRNqMjy1ZK5odMS1NQMi75NoEjzQEz7XsK0WcTRXYPzzY82MJFjMA
-	 QsZJzfXv6A6Bw==
-Received: from kr1-hmac-real-6 ([10.174.201.129])
-  by cvsmtppost102.wmail.worksmobile.com with ESMTP id 7AA+ptvxT0iQjIf5MJXZvw
-  for <linux-xfs@vger.kernel.org>;
-  Sun, 06 Dec 2026 08:02:20 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796544140; bh=9ESXBH9uHGoIXps4Ojfgh8zYlMsacP+ZE8UtSm3NDug=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=dLZ3snHaLeOhvkvfVJTYlN2wAphUNSApIXG+GOa57JmgbDeMRUGfk1wfNn/hjZ844
-	 DruQSMTML24ZktCUmqEAfAkdoWMvlwcFMKUc2u3vw3alLycdGmefVf253efaSmQuzL
-	 ROhBEQE6Z57o+Vygwrxr7l/yXLbLtVA6J+eD6rge0OTOHZhkznsyGwqp9T+txvPmHN
-	 lqts2fLfWgJax2suDcUN5o87ou4xg7GnfQn9hett7q3hau8QTX7UcS/mHHJrGRZOB6
-	 epsh7C5VaQGclDesg3KS2g3SaY5V5r1J8V7GonkpPGkieTbyGApFuQYrxAs+NYtGKD
-	 GH5TYIHtzKKNg==
-X-Session-ID: ZOOLMBXWQOWqSzpFRL4Ibg
-X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: edKwFxMlFqJZ+HmlKqbw+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id ZOOLMBXWQOWqSzpFRL4Ibg
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sun, 06 Dec 2026 08:02:19 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: Dave Chinner <dchinner@redhat.com>,
-	Dave Chinner <dgc@kernel.org>,
-	Eric Sandeen <sandeen@redhat.com>,
-	Eric Sandeen <sandeen@sandeen.net>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Chandan Babu R <chandanbabu@kernel.org>,
-	linux-xfs@vger.kernel.org
-Subject: [PATCH v3] xfs: reject totally zeroed logs as corrupt
-Date: Sun,  6 Dec 2026 17:02:19 +0900
-Message-ID: <179653694340.214440.11811679133529038009@skku.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=gunderson.no header.i=@gunderson.no header.a=rsa-sha256 header.s=legacy header.b=rXWVj9U4
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gunderson.no; s=legacy; h=In-Reply-To:Content-Type:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=dVQ6RsWh6DxDNPotAvkGwbdg3KOJscl+8tbeTbjD/MU=; b=rXWVj9U4oaoMhJ5MVBzg9buL04
+	j5nc5ImrCXGZN2tDEsFypLWJa50Q6jUjANXb2IkT7zG6qCEUVZKn6fQhK8/DspPWKWNHSew5QFCtA
+	w3QMrhqsHT0tihy2M0bOhubNyrI3TMzR8NXIe/9V8dO3RWIMwPxn6X8AGiQC6uVef7gi8BjjAXVDn
+	zvZZmKuuHkKtYExLqQXXWJTX0Y+NaeUm35H3IS4k+mM8WvdSMMOlDn2ANjGa7SUk1IbAm0nc6nqhm
+	0qhULxXIDiPEXuHrIro9N/IDumdIqOzU81vp5gVxZUllp5j1h/959jXRwsTeJACASzOJD7w5qmkZP
+	RmOzA2pg==;
+Received: from sesse by pannekake.samfundet.no with local (Exim 4.98.2)
+	(envelope-from <steinar+bounces@gunderson.no>)
+	id 1xa7HA-00000005OBG-1Hks;
+	Sun, 06 Dec 2026 09:07:21 +0100
+Date: Sun, 6 Dec 2026 09:07:16 +0100
+From: "Steinar H. Gunderson" <steinar+kernel@gunderson.no>
+To: Dave Chinner <dgc@kernel.org>
+Cc: linux-xfs@vger.kernel.org, linux-raid@vger.kernel.org
+Subject: Re: Hung I/O
+Message-ID: <vmccwkkqdilxilhoy7akdexmlldpwpdyzrmt5vsgoxngf5w56u@cj4mruurim6q>
+X-Operating-System: Linux 7.3.6 on a x86_64
+References: <sh2gykmlybrlf77d6mp76pddecwl47pxoookx2sbo74y6ffme4@gcu2kqu7q4o2>
+ <awc-vvNFH3vfYLWv@dread>
+ <w7gmeo5scvyud6uzggjcdegitwh3r4jnj3bl4ozivdzfwcrxda@tfafi2wvvnmx>
+ <awiXpKJTg0RvIGE1@dread>
+ <xwmbrziug3hpwq25v2u5dfqevqjctjok2xcm5saz2oi3cdh7ak@qv7vlu36cvdo>
+ <zgkcnxmefetg4rkkk35zdumrxzbdkcd7tmon24crrxpj4ptkuu@i2yadg3iskrr>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -90,68 +71,52 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <zgkcnxmefetg4rkkk35zdumrxzbdkcd7tmon24crrxpj4ptkuu@i2yadg3iskrr>
 
-xlog_find_head() accepts a totally zeroed log and xlog_find_tail()
-returns without a valid record header to pass to xlog_set_state(). This
-leaves the in-core log state incomplete. Since grant heads started
-tracking byte counts, the stale AIL head can make returned log space
-underflow and cause later reservations to hang.
+On Wed, Dec 02, 2026 at 05:59:02PM +0100, Steinar H. Gunderson wrote:
+> To sum up: My system (kernel 7.3.6, but 7.4.0-rc4 was also affected)
+> has started getting processes stuck in D state on XFS-related operations.
+> It seems to be correlated with me mmap-ing a big file (~1TB) and reading
+> from it (it doesn't seem to require writes), although the actual working set
+> at most times (~120GB) is likely to be less than the amount of RAM (256GB).
+> It doesn't seem to be XFS-exclusive; I get the same thing if I make an ext4
+> filesystem instead.
 
-Linux mkfs.xfs writes an unmount record containing the filesystem UUID
-to every new log. A totally zeroed log is an ancient IRIX format, and
-there is no valid record header from which to reconstruct the current
-log state. Alert the user that the log is corrupt, recommend xfs_repair,
-and reject it with -EFSCORRUPTED.
+I'm still seeing this, so I took a look at some latency statistics. Here's a
+particularly bad snapshot:
 
-Fixes: c1220522ef40 ("xfs: grant heads track byte counts, not LSNs")
-Suggested-by: Dave Chinner <dgc@kernel.org>
-Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v3:
-- Use xfs_alert() for both messages and tell the user to unmount and run
-  xfs_repair, as requested by Eric Sandeen.
-- Retain the posted xfstests regression test and Carlos Maiolino's
-  Reviewed-by tag.
+    avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+               0,10    0,00    0,05   22,74    0,00   77,10
 
-Changes in v2:
-- Follow Dave Chinner's suggestion and reject a totally zeroed log as
-  corrupt instead of initializing the AIL head without a valid record.
-- Rebase onto the XFS for-next branch.
+    Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+    md0              0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+    md1             59,00  11140,00     0,00   0,00   63,32   188,81  402,00   1608,00     0,00   0,00 2242,71     4,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00  905,30 100,00
+    md2             45,00    204,00     0,00   0,00    3,64     4,53    3,00     60,00     0,00   0,00    5,33    20,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,18  17,60
+    md3              0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+    sda              8,00   1804,00     1,00  11,11   15,12   225,50    5,00      8,00     0,00   0,00   22,80     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00    6,00    0,26  14,00
+    sdb             10,00   1472,00     1,00   9,09    9,10   147,20    5,00      8,00     0,00   0,00    9,60     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00    0,60    0,14   8,40
+    sdc             23,00    108,00     0,00   0,00    6,65     4,70    5,00     56,00     0,00   0,00    3,80    11,20    0,00      0,00     0,00   0,00    0,00     0,00    3,00    1,33    0,17  16,40
+    sdd              0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+    sde            120,00   2676,00     0,00   0,00 1226,48    22,30    8,00      8,00     0,00   0,00  832,38     1,00    0,00      0,00     0,00   0,00    0,00     0,00    5,00  381,00  155,74 100,00
+    sdf              9,00   1116,00     1,00  10,00   11,11   124,00    5,00      8,00     0,00   0,00    0,80     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00    0,40    0,11   2,80
+    sdg             79,00    968,00     1,00   1,25 1308,78    12,25    7,00      4,00     0,00   0,00  905,43     0,57    0,00      0,00     0,00   0,00    0,00     0,00    4,00  709,25  112,57 100,00
+    sdh              5,00   2152,00     1,00  16,67   15,20   430,40    5,00      8,00     0,00   0,00   10,80     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00   10,60    0,18   9,60
+    sdi             22,00     96,00     0,00   0,00    0,50     4,36    4,00      4,00     0,00   0,00    0,75     1,00    0,00      0,00     0,00   0,00    0,00     0,00    3,00    0,67    0,01   1,60
+    sdj             10,00   2280,00     1,00   9,09   18,40   228,00    5,00      8,00     0,00   0,00    2,60     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00    2,20    0,21  10,80
+    sdk              2,00    972,00     0,00   0,00    9,50   486,00    5,00      8,00     0,00   0,00    3,20     1,60    0,00      0,00     0,00   0,00    0,00     0,00    5,00    3,00    0,05   2,80
 
-v1: https://lore.kernel.org/all/179621433268.2670992.10410960334637658373@skku.edu/
-v2: https://lore.kernel.org/all/179633801253.494204.1100990545060336375@skku.edu/
-Review reply: https://lore.kernel.org/all/179643157804.1720722.4849926977923821555@skku.edu/
-xfstests: https://lore.kernel.org/all/179633873703.536110.2864894262131983957@skku.edu/
+The interesting part is that sde and sdg are somehow slow (high w_await,
+aqu-sz, %util). Both are parts of md1, the RAID-6. They're the same model,
+which is _nearly_ the same as sdk (and different from the others).
+So this could explain some of the slowness, although it's funny that I've
+never seen this before (the disks are >5 years old).
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
+However: This still does not explain why md2, the RAID-0 on SSDs (sdi and
+sdc), is similarly slow? SSHing in can take minutes, against an XFS root
+volume that is on an LV that only maps to md2.
 
-A reproducer is available on request.
-
- fs/xfs/xfs_log_recover.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
-index 457617979668..b370346302da 100644
---- a/fs/xfs/xfs_log_recover.c
-+++ b/fs/xfs/xfs_log_recover.c
-@@ -518,11 +518,9 @@ xlog_find_head(
- 
- 		/* Is the whole lot zeroed? */
- 		if (!first_blk) {
--			/* Linux XFS shouldn't generate totally zeroed logs -
--			 * mkfs etc write a dummy unmount record to a fresh
--			 * log so we can store the uuid in there
--			 */
--			xfs_warn(log->l_mp, "totally zeroed log");
-+			xfs_alert(log->l_mp, "totally zeroed log is corrupt");
-+			xfs_alert(log->l_mp, "Unmount and run xfs_repair");
-+			return -EFSCORRUPTED;
- 		}
- 
- 		return 0;
+/* Steinar */
 -- 
-2.43.0
-
+Homepage: https://www.sesse.net/
