@@ -1,83 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569732;
-	b=FQvq6015pAgqyBo+wlal7MiIgsF978FzAq+MVe+CuXhS81vOp6UrpgxZ3kkbHsC0RXIr
-	 V9H7J5fxNxYw/fizMOtg18di/5vdFP4kAvGyIlwDaY29rMxmdLjyR8Qpu8QzNfIkP+2N7
-	 PJfXf92M6f286kjDubm9t60Km7hvqr1mpE6hg5y6N0q9Er/7tqpekmsqopBlF5L7baBmt
-	 R3uNB9pxuQbxPG1UHQP4xoN6UbJ4C31mGeiPGlInoTtEw3M3vw1duC3E0FTMM4QkSlTZA
-	 ebT376m7SGlOSG4UUmIchfIf/FkW0F6pCQa9bXLaRUNeW0TW+h3TggJOWGgwPrQMy7g==
+	t=1796571895;
+	b=M/kZ4BSH4IDaFgoyr32sRDh46+5KPyMwOKVFWceP3eGXSEfTBOrMf039nX0Q5+Vi6I7W
+	 htzW6mfaG3eikB8ZBZm5cN5Y1HCU26NYRkL0ygCdJzoZD4wddlU7tWVZbNK2WcABnjKj+
+	 puzz3cVdjiZkRR5TtKzu00x/EG+08o21+45h+wUblXdzbfF2zAWFNMNsFa+z087Yu1koh
+	 C4IN5XojUPsqaf++wqOoQhM44CGnh83nRPB+OjYdSvxela8nt5jV7HYK7K876z0PCrrZS
+	 B85Fixa+WPn53OMz5M/E/Qr9Vbmf1KIhRY33tMU+GBRj3vsxne+M7z8k+fuGfvJKVPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796571895;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=oRNyqRBgjbFgvBCzGCSr5jrK5mmSchOVT3vhPcmY3U8=;
-	b=K6RG2ALv4gLL3cGbIhMWeysW/y2EUx/RKuPL79yS+xYfI0cHTE0lsI/5hRm8l28itzgx
-	 BL1khXPC+4tbHf/BLv7WnXk7AjgJVBTt47+kX78t7/83JkTOEM+txtppvqasf/DGQAch1
-	 bxMpd03zzSDkT2Rx1NeT/Erhwv41m/rcLh8bkoca/6lcMREjbvPGvgFxY0q+mY0gzIr16
-	 ZCE0TCbAkI9dWzEcze2cEwz46WFe1quPGsJhcZvWhsIPDpFC55jL2qhOFQO0e7ZWfCFjY
-	 XfzeTVUoo7G1eJMzHTj/4rIujG+TgKx3LLQIODj8fUdAtvRMnP6457Kd9kEhFB7qs7w==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=feN2UFVGSQTumKGJ949dOuSclHTO4ozKY4AuK469N3I=;
+	b=i36mPzRNA7X7H9AZ60YYAvRQWbRhrIhws3K7bm+sHHRAsGM1I2JoFSzx8GJBusmScJX+
+	 2U74IIuZsHUbbuWM0hN9cDFLvW6EDzdr6tbBhabCbS23idW7cTbXtDVALJTPXSGokXPW2
+	 YTHZvhhb5I3TA3UjTMwhu0/jx2HSVU8EizP+nSbGVexhn4a1J+14UG5gfbjmzFqWzC2+i
+	 NGBOF+Sv6EJZ2I5IGTOuMnSevMdKjtU9cBz21z3NYpsXO6vq5DZTBA0tsprtAXV9fPmWM
+	 ipAssuodj4C2gmTSD28yWYRarC/d7v7leQoO8U489Tp6b2l/aYKwDrVOjVJ5KpsFDSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKhHHlcy;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=gFMnOqRB;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10703606A31F
-	for <linux-xfs@vger.kernel.org>; Sun,  6 Dec 2026 15:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10703606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AA9606A31F
+	for <linux-xfs@vger.kernel.org>; Sun,  6 Dec 2026 15:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96AA9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKhHHlcy
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so25861685e9.1
-        for <linux-xfs@vger.kernel.org>; Sun, 06 Dec 2026 07:08:50 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=gFMnOqRB
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3866a784546so3512405eec.0
+        for <linux-xfs@vger.kernel.org>; Sun, 06 Dec 2026 07:44:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796569729; x=1797174529; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=oRNyqRBgjbFgvBCzGCSr5jrK5mmSchOVT3vhPcmY3U8=;
-        b=DKhHHlcyPmPhPhVtbWKa8xaMZzZO6U8ujkf6EQmkTKADeus5aCQ6GbEh6bI7nxOhsU
-         3jgaTD3CiG505+gA4kw88nIuFEFHTcm2B7Btq9u0ZURVLGO/OdSmkNtIMHDPTERj7uLG
-         6ivq24LZXCVPsypXgltOm34UdFlCYh2r068oZJulyTReSKi69sMBhW2lHmN5eICPkpLZ
-         abJp+bYxOFT0Zde85HxF6Qez7whxPBgaf0MBWUGF1jgN+hr2OpvYSWngJTQcahtxbwXP
-         0k2788iupa3PhIkskkFQwctojOuPRBBmF4/l+zWCYTGI58DXRntcuKwSUam0FGp98pTi
-         4TgQ==
+        d=iiitd.ac.in; s=google; t=1796571894; x=1797176694; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=feN2UFVGSQTumKGJ949dOuSclHTO4ozKY4AuK469N3I=;
+        b=gFMnOqRBVBM61WDU9cSpxCJIXvwx31Wh6skBDg6FIWHyaxM8MMc0ejkt1O6YowiK4R
+         gZusc+ILf07XSYVzEbJb8WnFzQcWSnvBrWJ4lUZfctOM6GTq+nzMc+CY3+K5bBf6D3vk
+         giA2kerUyhpW8b5vgFJcypRN+S3e6BtM3Z4Ys=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796569729; x=1797174529;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oRNyqRBgjbFgvBCzGCSr5jrK5mmSchOVT3vhPcmY3U8=;
-        b=CQLoEZhpX2W1dQ71ZmmwBa8D4QY52exaHH0lkWYRXeMkXjw3s0c7vgOCcyGUQmalGh
-         OgaimNf65LmlDcSYe5q/00CsPU/4vHu/LaEhizvPRl6Hmoc3di1iAeghI9rbQZDkVbsO
-         YaygbUTC2xVPVnZICNq1XzCiavSCsLeUPG+hInMNLXc3vc38KPoQ9/Fhb93LWlY+6cza
-         Vttl9LRR6uY0A3GhnKSTcOh4S2WYKggx89TqES8fxyDTXNXNoCxrJVkGSrBNivY+UeCO
-         rs3tKCoXZd0juu9COFmhFW/HhQcu67z+OCsf5Q7Pk1l94B5AsSItWTw+0PwttmlJfvpF
-         ZeTA==
-X-Forwarded-Encrypted: i=1; AL+hErHhE1+TFypyxWspBWZmdaCl5Skujp5t7jaw1OaAMUwghijafFlOBMU4w1cfJ6uQMtMgPzBVYGlq2K0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+icWuFE7e5JGp/sOjOA4/ZSSDXMZtVbIcmzaekB9ATdncRr7Jt
-	SKnmYQ9BFuDM49qSQXdtsKoOZ8fjP3E+F2+6gqOvvXh1quIvxqhsmNvE
-X-Gm-Gg: AZFdTZc50nyPd/WO3wyPj9DAVyMEeMgOXnYdqiPeY7G3ePUJzDad9Klqm9Zb4opS5Qp
-	WBfYx+LZedFpG7VQCfUIzTkeQgWyxtdnB4a+5+C+9QpLlsy5ndJedpINEZgQZSjSOkMN2H8/aE2
-	+HEoeOL9OBxAXyTqvvKXJMoEjkf3mAkqY1W1V1pEhe4Mv/jruUhM7q7wfZLcEYY7Vd7zSydf+lI
-	oAhpT82Xuo+0ridmNjDz9BhVjz6LVgcVYxOIk3AkyWrEiZrIhoTBiJJO3/FeoPGI7Cplqdxo+uU
-	IHVT5kMM2FbjubssDvePTIib4cDQoX1i2t3+RSqVl5z9Mv1Yjdbe7Yk5tt25v8sw6qWijuABlbG
-	9p1t8CU/3m7WyFB6oG/FsG4F4a9GFIRjye83MEi2ykwVONQv0tgVV/mL9nQlaEjQmORcAqYMQQy
-	x6Ln5ti4Wft+huqSBqNXJjpHbCu8z4+yFYgJxUopqx3+05wQ6WurWk/J01AWdaFJ0KWdoJdNak/
-	jROpwVcm0FLffARMAfYtxs4JF9NtXISk9TZ3NzOuj0gSZe37C0P2eZCZkCuSlsqkUgcVlHUq5HY
-	/v5jNX1ULhYSE50Uq/hNo4x1Jw==
-X-Received: by 2002:a05:600c:3ac4:b0:4bb:e68d:786a with SMTP id 5b1f17b1804b1-4bbeb8bb2ebmr167590685e9.14.1796569729352;
-        Sun, 06 Dec 2026 07:08:49 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm18548504f8f.47.2026.12.06.07.08.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 07:08:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796571894; x=1797176694;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=feN2UFVGSQTumKGJ949dOuSclHTO4ozKY4AuK469N3I=;
+        b=bVHp1J09tmJnqGFXoaZKfyZYvcFLxeac/AWpSSioNXR6W7MPRACISGw6+NQZWM9KFL
+         QY8VcZqxNRo4dQWiyYV3SsGWLu++Hm6BAgkngQ7knALUojTC2MjiA4xaMEgJt5tE0OZb
+         KStX5tfF1nMe7tWTkWiJ0ptfl3gs/vQ9pIOt/os25D59bbz1IcCYEGok848hcW0FBIo6
+         2rZHeFk+baJPfnThjldZa5X2BV2eXlYQx69Cj3NQ1A2O07JfDWMgM8f6fivGKBajxkbm
+         s7ayEottKhuhDaOqDnZ/AeK6VHEsygZKKkryAQpR4cbrnkHMjCZQLjGi5KaiZqdEx317
+         gU0g==
+X-Forwarded-Encrypted: i=1; AL+hErGUOJcoAhrAGj3SMarGXKpHcVm5GG/Dq5izyQeQkcH9hBvAdoq5tggxc1ElP5t7Uh9pPOso6yS2eq8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVvBcf7jsL3J7R3tJO29ZF/2psb5HKfD95ee/cRd05Gpn2XY+h
+	fs/DPRZZYQihta1Z0LbiZrDyCYrnzchcEC64ynmaY4zkL0RVRWcH5SKWEkkeb3tmaNc=
+X-Gm-Gg: AZFdTZf/fGVfenPJG5rE+cwFXLAF37Px0BG8mMDhpFuEv+tlOcchKz//k5UVxqfqqJS
+	j+7t75tyIXVALW8D1R2yFGRnjFCaxpRHz5CGPBkR6dPwmQKMu/VVFG2TEHxixJtc94qZCUyA4x9
+	TJnqJfLqfjuJpCWZL8ucZ4imnFXJJOnwn735XP1bgfS6Eztf1RjTXxFD28fCEA7/mdfCFzw8ARU
+	yIPt2rcFHXQtdfRyAFdbuE0rkzv2Ic52awwLG/hIJf9DUtHV4lgbHDiEfWKNbZ8YAVd809Df8zP
+	jXVPq43eY4JQAVFQTYJdgc6suqQfIywK5KJLwT3L+4v8vGAdWcUrtI47EHyv69d+qAuviXBp+36
+	SCVo4UbLra01p8fUDQisE2cGHCmOBBNXHYV2FFmdTy6BP1j97APkeNPaZqFH/qTw6QRdNx13Ey+
+	R6rxuEwhouh28A0OZtRhQVN3y/9CE0qmv18NqWerj38rIa2/WcptbbJ8Nvc+miHtl/YA3gp/5zr
+	pthRk+i6WDYZaZd8b8Berc4kqcGsDke6O129Thk0XgacyxcIubGNVFjNzOnHMZT1tEBAtEs3wyW
+	+uBVBvZcckzQdXhuh0pqWdpF9QgZ7qFZkolV19FwuOQC52Jggh08n19Xki5YOIxUL3+sUcwuewD
+	9q7jU8luXJoQ08Qw2lCqdtphWA/XfQ7ShbCgkbMeOXCphxKIC2hdQflXy6P0anKsP
+X-Received: by 2002:a05:7300:cf0f:b0:387:4e5c:397d with SMTP id 5a478bee46e88-387520afa0emr7963451eec.11.1796571893687;
+        Sun, 06 Dec 2026 07:44:53 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm49670386eec.10.2026.12.06.07.44.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 07:44:53 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org
+Cc: "Darrick J . Wong" <djwong@kernel.org>,
+	Weiming Shi <bestswngs@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [BUG] xfs: log recovery reads the size field past a short first region of a log item
+Date: Sun,  6 Dec 2026 21:14:48 +0530
+Message-Id: <xfs-log-item-short-region.20261206@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -86,332 +94,173 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 06 Dec 2026 16:08:47 +0100
-Message-Id: <DNDQTER17V4M.2U3K414GUIMNV@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v5 06/12] fs: add UAPI implementation of xflags masks to
- fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261205142411.164484-1-koray.fra@gmail.com>
- <20261205142411.164484-7-koray.fra@gmail.com>
- <CAOQ4uxg00KrZjvDTOiA16treyPU2cqGVERD10+fOj8TJzcgFQA@mail.gmail.com>
-In-Reply-To: <CAOQ4uxg00KrZjvDTOiA16treyPU2cqGVERD10+fOj8TJzcgFQA@mail.gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Hi,
 
-On Sun Dec 6, 2026 at 2:40 PM CET, Amir Goldstein wrote:
-> On Sat, Dec 5, 2026 at 3:25=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
->>
->> Add fa_xflags_rw_mask and fa_xflags_ro_mask to struct file_attr, both
->> __u64 to match fa_xflags' size, and bump FILE_ATTR_SIZE_LATEST to
->> FILE_ATTR_SIZE_VER1.
->>
->> Add FSX_FILEATTR_MASK macro to define VER1+ xflags, even though we have
->> none yet, since it makes the code clearer.
->>
->> Add AT_FILEATTR_MASKS at_flags option that userspace needs to pass
->> (with usize >=3D FILE_ATTR_SIZE_VER1) in order to be able to use masks,
->> otherwise normal FS_IOC_FSSETXATTR semantics are used.
->>
->> Without AT_FILEATTR_MASKS:
->> - on GET: set fa_xflags_rw_mask and fa_xflags_ro_mask to 0 and strip new
->>   xflags added in or after VER1, so older programs doing RMW don't pass
->>   them back on SET;
->> - on SET: reject the operation with -EINVAL if fa_xflags_rw_mask or
->>   fa_xflags_ro_mask is non-zero; if they're zero, convert the input as
->>   necessary for masks filesystems or do normal RMW for non-masks
->>   filesystems.
->>
->> With AT_FILEATTR_MASKS:
->> - on GET: if the filesystem supports masks, they will be filled,
->>   otherwise they will be zero, either way return the full struct;
->> - on SET: convert the input as necessary for non-masks filesystems or
->>   pass the input directly to the filesystem if it supports masks; if the
->>   rw_mask is 0, reject it with -EINVAL; also reject with -EINVAL if a
->>   value xflag is in fa_xflags_rw_mask and it's cleared in fa_xflags, but
->>   the value field is non-zero.
->>
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> ---
->>  fs/file_attr.c             | 104 ++++++++++++++++++++++++++++++-------
->>  include/linux/fileattr.h   |   9 +++-
->>  include/uapi/linux/fcntl.h |   6 +++
->>  include/uapi/linux/fs.h    |  31 ++++++++++-
->>  4 files changed, 127 insertions(+), 23 deletions(-)
->>
->> diff --git a/fs/file_attr.c b/fs/file_attr.c
->> index 2cc06b5117f8..8b9785447e72 100644
->> --- a/fs/file_attr.c
->> +++ b/fs/file_attr.c
->> @@ -116,10 +116,10 @@ int vfs_fileattr_get(struct dentry *dentry, struct=
- file_kattr *fa)
->>                 return error;
->>
->>         if (fa->has_masks) {
->> -               fa->fsx_xflags_rw_mask &=3D FSX_FSXATTR_MASK;
->> -               fa->fsx_xflags_ro_mask &=3D FSX_FSXATTR_MASK;
->> +               fa->fsx_xflags_rw_mask &=3D FSX_FILEATTR_MASK;
->> +               fa->fsx_xflags_ro_mask &=3D FSX_FILEATTR_MASK;
->>         }
->> -       fa->fsx_xflags &=3D FSX_FSXATTR_MASK;
->> +       fa->fsx_xflags &=3D FSX_FILEATTR_MASK;
->>
->>         return 0;
->>  }
->> @@ -128,10 +128,13 @@ EXPORT_SYMBOL(vfs_fileattr_get);
->>  static void fileattr_to_file_attr(const struct file_kattr *fa,
->>                                   struct file_attr *fattr)
->>  {
->> -       __u32 mask =3D FSX_FSXATTR_MASK;
->> -
->>         memset(fattr, 0, sizeof(struct file_attr));
->> -       fattr->fa_xflags =3D fa->fsx_xflags & mask;
->> +       /* Pass the masks to userspace if underlying fs uses them. */
->> +       if (fa->has_masks) {
->> +               fattr->fa_xflags_rw_mask =3D fa->fsx_xflags_rw_mask;
->> +               fattr->fa_xflags_ro_mask =3D fa->fsx_xflags_ro_mask;
->> +       }
->> +       fattr->fa_xflags =3D fa->fsx_xflags;
->>         fattr->fa_extsize =3D fa->fsx_extsize;
->>         fattr->fa_nextents =3D fa->fsx_nextents;
->>         fattr->fa_projid =3D fa->fsx_projid;
->> @@ -167,15 +170,50 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
->>  static int file_attr_to_fileattr(const struct file_attr *fattr,
->>                                  struct file_kattr *fa)
->>  {
->> -       __u64 mask =3D FSX_FSXATTR_MASK;
->> +       bool use_masks =3D fa->use_masks && fa->has_masks;
->> +       u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
->> +       u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
->>
->>         if (fattr->fa_xflags & ~mask)
->>                 return -EINVAL;
->>
->> -       fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
->> -       fa->fsx_extsize =3D fattr->fa_extsize;
->> -       fa->fsx_projid =3D fattr->fa_projid;
->> -       fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +       if (!use_masks) {
->> +               fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_=
-MASK);
->> +               fa->fsx_extsize =3D fattr->fa_extsize;
->> +               fa->fsx_projid =3D fattr->fa_projid;
->> +               fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +               return 0;
->> +       }
->> +
->> +       if (rw_user_mask & ~FSX_FILEATTR_MASK)
->> +               return -EINVAL;
->> +
->> +       /*
->> +        * Pass xflags clamped to the rw_mask, so the rest of the code c=
-an
->> +        * assume that if a flag is not in fsx_xflags, it isn't being ch=
-anged.
->> +        */
->> +       fileattr_fill_xflags(fa, fattr->fa_xflags & rw_user_mask);
->> +       fa->fsx_xflags_rw_mask =3D rw_user_mask;
->> +
->> +       /*
->> +        * For value attributes, clearing the xflag bit in fa_xflags whi=
-le
->> +        * selecting it in rw_mask requires the field value to be 0, to =
-prevent
->> +        * accidental resets.
->> +        */
->> +       if (fa->fsx_xflags & FSX_EXTSIZE_MASK)
->> +               fa->fsx_extsize =3D fattr->fa_extsize;
->> +       else if ((rw_user_mask & FSX_EXTSIZE_MASK) &&
->> +                fattr->fa_extsize)
->
-> nit: this line break seems unneeded and break the flow
-> FS_XFLAG_COWEXTSIZE doesn't do it
->
->> +               return -EINVAL;
->> +       else
->> +               fa->fsx_extsize =3D 0;
->> +
->> +       if (fa->fsx_xflags & FS_XFLAG_COWEXTSIZE)
->> +               fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +       else if ((rw_user_mask & FS_XFLAG_COWEXTSIZE) && fattr->fa_cowex=
-tsize)
->> +               return -EINVAL;
->> +       else
->> +               fa->fsx_cowextsize =3D 0;
->>
->>         return 0;
->>  }
->> @@ -377,7 +415,7 @@ static int fileattr_set_prepare(struct inode *inode,
->>                               struct file_kattr *fa)
->>  {
->>         u32 rw_user_mask =3D fa->has_masks ?
->> -                          fa->fsx_xflags_rw_mask : FSX_FSXATTR_MASK;
->> +                          fa->fsx_xflags_rw_mask : FSX_FILEATTR_MASK;
->>         u32 changed =3D 0;
->>         int err;
->>
->> @@ -593,7 +631,8 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char _=
-_user *, filename,
->>         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
->>         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST=
-);
->>
->> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
->> +       if ((at_flags &
->> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS))=
- !=3D 0)
->>                 return -EINVAL;
->>
->>         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
->> @@ -602,7 +641,10 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char =
-__user *, filename,
->>         if (usize > PAGE_SIZE)
->>                 return -E2BIG;
->>
->> -       if (usize < FILE_ATTR_SIZE_VER0)
->> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER=
-1)
->> +               return -EINVAL;
->> +
->> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER=
-1)
->>                 return -EINVAL;
->>
->>         CLASS(filename_maybe_null, name)(filename, at_flags);
->> @@ -627,6 +669,17 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char =
-__user *, filename,
->>                 return error;
->>
->>         fileattr_to_file_attr(&fa, &fattr);
->> +       /*
->> +        * Caller doesn't know about masks, so it also doesn't know abou=
-t
->> +        * xflags added in or after VER1.
->> +        * Zero out the masks and strip VER1+ xflags.
->> +        */
->> +       if (!(at_flags & AT_FILEATTR_MASKS)) {
->> +               fattr.fa_xflags &=3D FSX_FSXATTR_MASK;
->> +               fattr.fa_xflags_rw_mask =3D 0;
->> +               fattr.fa_xflags_ro_mask =3D 0;
->> +       }
->> +
->>         error =3D copy_struct_to_user(ufattr, usize, &fattr,
->>                                     sizeof(struct file_attr), NULL);
->>
->> @@ -646,7 +699,8 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
-_user *, filename,
->>         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
->>         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST=
-);
->>
->> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
->> +       if ((at_flags &
->> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS))=
- !=3D 0)
->>                 return -EINVAL;
->>
->>         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
->> @@ -655,7 +709,10 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char =
-__user *, filename,
->>         if (usize > PAGE_SIZE)
->>                 return -E2BIG;
->>
->> -       if (usize < FILE_ATTR_SIZE_VER0)
->> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER=
-1)
->> +               return -EINVAL;
->> +
->> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER=
-1)
->>                 return -EINVAL;
->>
->>         error =3D copy_struct_from_user(&fattr, sizeof(struct file_attr)=
-, ufattr,
->> @@ -663,9 +720,9 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
-_user *, filename,
->>         if (error)
->>                 return error;
->>
->> -       error =3D file_attr_to_fileattr(&fattr, &fa);
->> -       if (error)
->> -               return error;
->> +       if (!(at_flags & AT_FILEATTR_MASKS) &&
->> +           (fattr.fa_xflags_rw_mask || fattr.fa_xflags_ro_mask))
->> +               return -EINVAL;
->>
->>         CLASS(filename_maybe_null, name)(filename, at_flags);
->>         if (!name && dfd >=3D 0) {
->> @@ -682,6 +739,15 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char =
-__user *, filename,
->>                         return error;
->>         }
->>
->> +       if (at_flags & AT_FILEATTR_MASKS) {
->> +               fa.has_masks =3D true;
->> +               fa.use_masks =3D true;
->> +       }
->> +
->> +       error =3D file_attr_to_fileattr(&fattr, &fa);
->> +       if (error)
->> +               return error;
->> +
->
-> What is the reason to move this call after the path lookup?
-> It changes the user visible error for invalid input, e.g. invalid
-> fa_xflags on a non-existing path now returns ENOENT instead of EINVAL.
->
-> I see no reason to do it and it is inconsistent with the get syscall.
+Mounting an XFS image whose log is dirty adds each logged region to
+its transaction, and xlog_recover_add_to_trans() reads the size field
+(bytes 2-3) of the first region of every log item without checking
+that the region is that long.  Our fuzzer found an out-of-bounds read
+this way, inside mount(2).  The code is identical in 7.4-rc5, mainline
+and xfs/for-next, and the line numbers below hold for all three.
 
-Right, it was leftover from before adding AT_FILEATTR_MASKS, removed.
+This is one of the two reads that our report on buffer log item
+regions, <xfs-log-buf-regions.20261206@iiitd.ac.in>, listed as not
+covered by its patch ("xlog_recover_add_to_trans() reads the size
+field of a first region that may be 1 to 3 bytes long"), and the
+patch that follows this mail is the one we offered there for it.
 
-> With those monir comments fixed you may add
->
-> Reviewed-by: Amir Goldstein <amir73il@gmail.com>
->
+  fs/xfs/xfs_log_recover.c:2209
+	ptr = xlog_kvmalloc(len);
+	memcpy(ptr, dp, len);
+	in_f = (struct xfs_inode_log_format *)ptr;
+	...
+	if (item->ri_total == 0) {		/* first region to be added */
+		if (in_f->ilf_size == 0 ||
+		    in_f->ilf_size > XLOG_MAX_REGIONS_IN_ITEM) {
+	...
+		item->ri_total = in_f->ilf_size;
 
-Thanks,
-koraynilay
+len is the op header's length, bounded only by the record.  The
+comment above the function says that the type and size fields of
+every log item format are its first 32 bits and that, regions being
+32-bit aligned, a region has both fields or neither; nothing checks
+that for a region read from the disk.  e8fa6b483fee ("xfs: prevent
+kernel crash due to corrupted inode log format") bounded the count
+read here, not the region it is read from.
 
-> Thanks,
-> Amir.
+The image below is one filesystem whose dirty log has its newest large
+record rewritten to hold one transaction - a start op, the transaction
+header, an ATTRI item whose first region (struct xfs_attri_log_format,
+40 bytes) is cut to 2 bytes, its name and value regions and a commit
+op - and the record's CRC recomputed:
 
+  BUG: KASAN: slab-out-of-bounds in xlog_recover_add_to_trans+0xd6/0x570
+  Read of size 2 at addr ffff88801efef042 by task poc/9450
+   xlog_recover_add_to_trans (fs/xfs/xfs_log_recover.c:2225)
+   xlog_recovery_process_trans (fs/xfs/xfs_log_recover.c:2313)
+   xlog_recover_process_ophdr (fs/xfs/xfs_log_recover.c:2465)
+   xlog_recover_process_data (fs/xfs/xfs_log_recover.c:2510)
+   ...
+   xlog_recover (fs/xfs/xfs_log_recover.c:3506)
+   xfs_log_mount (fs/xfs/xfs_log.c:621)
+   xfs_mountfs (fs/xfs/xfs_mount.c:1051)
+  The buggy address is located 0 bytes to the right of
+   allocated 2-byte region (kmalloc-8: the region,
+   xlog_kvmalloc(len) at xfs_log_recover.c:2209)
+  XFS (loop0): bad number of regions (0) in inode log format
+  XFS (loop0): log mount/recovery failed: error -117
 
+With a 1-byte region the field is read 1 byte past the region; with a
+3-byte region its second byte is.  The same transaction with the
+region at its logged 40 bytes is replayed and the image mounts, with
+and without the patch.
 
---0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71
-Content-Type: application/pgp-signature; name="signature.asc"
+ITEM_TYPE() reads the type field, bytes 0-1, from the same region when
+the transaction commits (xlog_find_item_ops(), :1837), and so does the
+item tracepoint at the end of xlog_recover_add_to_trans() (:2253) when
+it is enabled: past a 1-byte region.  2094dab19d45 ("xfs: fail
+recovery on a committed log item with no regions") covers that read
+for an item with no region, not for a region shorter than the field.
+We did not reach it (in our runs recovery stopped at :2225 first, see
+below); this is by the source.
 
------BEGIN PGP SIGNATURE-----
+Impact - who can trigger it
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxV6fwAKCRDmj22qf5IG
-XLMgAQDPpZ8nMcQ5qeaRJh0vXCuxxIYPq8uKy+N5mTzEOaSEzQD/TvarKkKbx3Eh
-NnW5mgzbieLJCqUYgmRyhAaTdsg7XgM=
-=WHlt
------END PGP SIGNATURE-----
+  - A crafted XFS image with a dirty log has to be mounted; all of the
+    above happens inside mount(2), before the filesystem can be used.
+    XFS is not FS_USERNS_MOUNT, so mount(2) needs CAP_SYS_ADMIN in the
+    initial user namespace: root, or a service that mounts on a user's
+    behalf.  We have not tested whether desktop auto-mounting of
+    removable media mounts such an image.  Recovery runs at every mount
+    of a dirty log but -o norecovery (which has to be read-only).  The
+    image chooses its own geometry and contents.
 
---0552832e1eea6947a996620fb3eccb27f65eba3151b921afcf33920d6b71--
+  - What is read: the 16-bit size field at offset 2 of an allocation
+    of 1 to 3 bytes, wholly past its end for 1 and 2 bytes, half for
+    3.  The allocation is a kmalloc-8 object here, and xlog_kvmalloc()
+    falls back to vmalloc(), so the read stays inside the object or
+    page and cannot fault (by the source).  The value becomes the
+    item's region count: it is checked against 0 and
+    XLOG_MAX_REGIONS_IN_ITEM (257), sizes ri_buf[] and decides how many
+    of the following regions the item takes.  An out-of-range value is
+    printed in the "bad number of regions" warning.
+
+  - Measured, with init_on_alloc (our config): the bytes past the
+    region were 0.  With 1 and 2 bytes the count read was 0 and
+    recovery failed at once, as above; with 3 bytes it was 3 (the
+    region's own third byte), the item took its three regions, and the
+    ATTRI handler then rejected it for its length
+    (xfs_attr_item.c:1020).  Every mount failed with EUCLEAN, in our
+    runs and the fuzzer's.
+
+  - Measured, booted with init_on_alloc=0 (one boot, six mounts): the
+    bytes past the region were the upper bytes of a kernel address,
+    each time bits 16-31 (with 3 bytes, bits 24-31) of the region's own
+    address, and the warning printed them, e.g. "bad number of regions
+    (17891)" for a region at 0xffff888045e350e0.  That fits a SLUB free
+    pointer left in the object (CONFIG_SLAB_FREELIST_HARDENED is off
+    here); we did not look further.  The mount failed with EUCLEAN in
+    all six.  We did not get a count inside 1..257 this way.
+
+Seen on 7.4.0-rc5 (six times, two for each region length) and
+REPRODUCED ON UPSTREAM: on ksmbd-for-next (d70570cf8003, 2026-12-04),
+our upstream base, whose fs/xfs is identical to mainline master
+(9437ee8b6cf6), with KASAN.  fs/xfs/xfs_log_recover.c is also
+unchanged in mainline c3500c5ef648 (2026-12-04) and in xfs-linux
+for-next (ab1a77ab136c), where the patch applies as is.
+
+Same config and image before and after, the patch the only change;
+the fuzzer's own programs included:
+
+  without the patch, one boot per run                   KASAN report
+    the fuzzer's programs, first region 2, 1, 3 bytes  3 of 3
+    poc, first region 2 bytes                          2 of 2
+    poc, first region 1 byte                           1 of 1
+    poc, first region 3 bytes                          1 of 1
+
+  with the patch, kasan_multi_shot on: no report in two boots that
+  each ran all six of those programs.  Each mount fails with EUCLEAN
+  after an XFS_IS_CORRUPT() report and
+
+    xlog_recover_add_to_trans: log item format too short (2 bytes)
+
+  a 4-byte first region: no report on either kernel; it passes the
+  new check, and the ATTRI handler rejects the item for its length.
+
+  controls, the region at its logged 40 bytes: both kernels replay
+  the item (getxattr returns the logged value) and mount.
+
+Not covered by the patch: format fields beyond the first 32 bits that
+are read before the item's handler checks the length of its format
+region - the buffer format's blf_flags in xlog_recover_buf_reorder()
+(before xfs_buf_log_check_iovec() in pass 1), ICREATE's 28 bytes,
+QUOTAOFF's qf_flags and the dquot format's 24 bytes, all named in our
+earlier reports.  Each needs its own item type's size, so the check
+belongs with that type, not here.  A transaction like ours reaches
+the first and the third: on a kernel with this patch, a 4-byte first
+region typed XFS_LI_BUF has blf_flags read 0 bytes past it
+(xfs_buf_item_recover.c:164, KASAN) and the mount fails at the pass 1
+length check; typed XFS_LI_QUOTAOFF, qf_flags is read 0 bytes past it
+(xfs_dquot_item_recover.c:201, KASAN) and the mount succeeds.  The
+ICREATE and dquot ones are by the source, not run.  We can send
+patches for those.
+
+A patch follows in reply to this mail.  In xlog_recover_add_to_trans()
+it rejects a first region shorter than the type and size fields
+(4 bytes) before reading them, with a corruption report; the mount
+then fails with EUCLEAN.  The kernel writes every region in whole
+32-bit words (xlog_calc_iovec_len()) and xlog_write_partial() does not
+split one before its first word, so a log the kernel wrote has no such
+region; and a log that has one cannot be recovered correctly today
+either, since the item's region count comes from past the region.
+
+This was found by AI-driven fuzzing built on top of syzkaller; its
+analysis was then checked by hand against the code, and every access
+above was reproduced.  The reproducer is one program that carries its
+filesystem image, and we are happy to send it on request.
+
+Kapil Vaswani
+Piyus Kedia
