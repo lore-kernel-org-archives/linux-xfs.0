@@ -1,77 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649014;
-	b=0E+c6HtBn25B0bROMz5iRxvA/q1edCYcRyFJ+03XcHWNVRsS4QzkVfVWmw51H1UJ5WWh
-	 W7rXvH7NNxQ4y6Kwh6WK1D2yZ1NOJ30MQobrWelhyrVRJgXZtogwn3DLYkDJ/J4SXHmqo
-	 Qf278AS9YZfo+rZ7hYnXptefmgW+EfUMYbBVTr097/5C8zzRMWxg1xpMCm070j8GfVboQ
-	 +Ik2nvLpBKT3Xtpsz9ED87jK/2CdmXW1kz1wNERgZXnEFCSvhFMXfZXCXOluXayfBXRzi
-	 3q9fK1cN5F/n3je8ah2bKTR3PhMR68JvOj+uUn7Jn0y6JxLwaqEb7nJICRTrqRa0uuQ==
+	t=1796656290;
+	b=kTjw2/uKb6VkjmuRjjLbEpzQG7LiP8ONmC1o2L6qW6lmmouvCxZhhltKxpgWWqiTnLbj
+	 2ABBtHhm7cUIGEhLr1bfkrd5no3q5g+KYjlk1Wrd36ujNPk4CZL9Jr2CX/2SL7HBgOj8v
+	 8L2UtXpUp1uqC7u7Lciyb4Y8EfuDrEV5VbO97aByw9IMz9DATDBFNhZ9nBJyl2RVzJcH8
+	 2sRg+6q649w9O/rRNleknP7UVGsxHfcPnSncgf90Y6BeqrteXoelMKuMT/wSuNrFluXP8
+	 J1wd36N348NuHMBic5WCMl6OhXjlxSw+6/yqkt7DkGdsdjWKiYr2xcmrYBKWM9kig+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649014;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=dWl/Fgo3ZA58T8Ip6D3aS0UiNUzSlSee0h9uv2kJsKc=;
-	b=vUAOia9PS0B6KiklQ2lKH963HCxgdflXwW8ZlB+i52nKBXMXnN6eRiAwIDzIgjunv/cC
-	 +yEKaKMtP4BLxNmnqUCyafkstW1mI7TWbRtjfSSRf1l/PQBYShk2OdKdf/BdUmlrfpYL0
-	 UWxpLAN3ZnFQK6jtS7QF0ByUyhSWQF52YBFnzy6sqrsaTBKGcIIDNOvGnynmiaZdF2brb
-	 +Scm15kHGJ6BfIf6gVv01zuCcYur3Zjt/3pGM/QsLov+gTHKS3MGzViF/AhWbE0d704j9
-	 vaQR+HKQkKYlnBG2d8Okx3DE90JnZhDyKdVDRrSsoJem58tHKbCy1oZyjM3hA3JnzgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656290;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=V2MOAwkQbjWXKzsiiqSD6DeQRaZU0D6Ufyx8JmXXoY4=;
+	b=RziRzhJU8GuT6GuyEDyzZMrCLjcqvIIpRiPrd5qpyUpdPt9hnbbt4yYXvBkVY3qNFUEf
+	 FUDBFm0zKA62GL/NO6Zq6qJ7upwFLgUKTcvwf1Fz4Txa4v2lpQg40H3DWI+XiqDmsJt0b
+	 012lqnLa6iZzZ/tFaSbnWbQePEzjvmzg66R8rjHfCtaBXxxfB6lpTjanp5tLKK0gfmVHY
+	 /nVwB1i6NCfFlR+G14uOeHZk0ARNeftCHq/WsePiBA99gnEyYCOuQ6vHD850QfU9Tcfp+
+	 14YB3VaO554asorlbsoz2mpPxrNKMxtMNPytRX78XqAdM2ycgomnP+twn4jnGTF222Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="WR/LEuWa";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exdIg7Fb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7A9606A31F
-	for <linux-xfs@vger.kernel.org>; Mon,  7 Dec 2026 13:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E7A9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F84C606A69A;
+	Mon,  7 Dec 2026 15:11:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WR/LEuWa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796649012;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dWl/Fgo3ZA58T8Ip6D3aS0UiNUzSlSee0h9uv2kJsKc=;
-	b=WR/LEuWaaAhnfvJ0wqQBwyI8cEXepooIzEqcpkMw5Woq+OJfwAnU7j0E8NzjAj3fSIwsda
-	Px0bt4hNUyWj/hftvZhx3hl7XTgRq1EbHioX3GT5MK+9Cc/AvJgY8jBeFnOnrhgP32gaOu
-	DxXqISTQHm5SaXxZdNqlsm/XQkPgWtY=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-584-OSF_7TzdPQGO8ChlPUpSmA-1; Mon,
- 7 Dec 2026 13:10:07 +0000
-X-MC-Unique: OSF_7TzdPQGO8ChlPUpSmA-1
-X-Mimecast-MFC-AGG-ID: OSF_7TzdPQGO8ChlPUpSmA_1796649005
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A4CF0195C27E;
-	Mon,  7 Dec 2026 13:10:05 +0000 (UTC)
-Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 254E018011F6;
-	Mon,  7 Dec 2026 13:10:04 +0000 (UTC)
-Date: Mon, 7 Dec 2026 08:10:01 -0500
-From: Brian Foster <bfoster@redhat.com>
-To: MingTao Huang <1037827920@qq.com>
-Cc: Dave Chinner <dgc@kernel.org>, Carlos Maiolino <cem@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Chandan Babu R <chandanbabu@kernel.org>,
-	MingTao Huang <mintaohuang@tencent.com>, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xfs: fix skipped flushing items not counted in
- xfsaild_push()
-Message-ID: <axawKTDbpCCh0tY1@bfoster>
-References: <aseNtqNcruhTeOEd@bfoster>
- <tencent_9F59CB1636FF5EDB5B6013123A52B613A509@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exdIg7Fb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0BBA1F00A11;
+	Mon,  7 Dec 2026 15:11:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796656290;
+	bh=V2MOAwkQbjWXKzsiiqSD6DeQRaZU0D6Ufyx8JmXXoY4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=exdIg7FbbXeVtZ99rw0CqGb8K9EGOoCdYK5EEv1z5mfEbTx01PRvkjd3tlF2RGrCH
+	 XKHZlBK2GxXOXjl1XtAeJmpYERvFedD996iPJsFOb3yfJNxYSkqYZRulZdj1zz7kCx
+	 KRM3PdlmjCTV/kxPGRjnFQ+oY4EoSqqX3T4qweYjHNri8IgUpEElii/0hZ2keUHpYu
+	 Oyia0IdqgKp3QqseNRF2BujIvJtOn94Kn0Qc6RDun74Ne0v+Y4F5EQJzF5JFTKKkqy
+	 sjnNnSlcGmnZgrQolOMRBUNPy9VOcRSfs6Jz20Ct3cmChz+xntv3bPvItjM19HrqCB
+	 ZMbUHbnmlfjow==
+Date: Mon, 7 Dec 2026 23:11:16 +0800
+From: Zorro Lang <zlang@kernel.org>
+To: Anand Jain <asj@kernel.org>
+Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net
+Subject: Re: [PATCH v2 02/20] fstests: introduce _create_cloned_loop_devs()
+ helper
+Message-ID: <axbFsfAAcCQ2Dvk-@zlang-mailbox>
+Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net
+References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
+ <20261130-f_fsid-v2-2-c11fd1a5eaeb@kernel.org>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -83,73 +65,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_9F59CB1636FF5EDB5B6013123A52B613A509@qq.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+In-Reply-To: <20261130-f_fsid-v2-2-c11fd1a5eaeb@kernel.org>
 
-On Wed, Dec 02, 2026 at 12:47:23PM +0800, MingTao Huang wrote:
-> Hi Dave and Brian,
+On Mon, Nov 30, 2026 at 07:03:04PM +0800, Anand Jain wrote:
+> Introduce _create_cloned_loop_devs() and _destroy_cloned_loop_devs to mkfs an
+> image file and clone it to another image file, and attach a loop device to
+> them. And its destroy part.
 > 
-> Sorry for the long delay in following up. I've been tied up with
-> other work for the past two months and only recently had time to
-> get back to this.
-> 
-> I revisited the vmcore from the original xfsaild soft lockup and
-> found that xfsaild and a stress-ng lockbus worker were running on
-> the two SMT threads of the same physical core at dump time.
-> 
-> The lockbus stressor is part of the mixed workload in our stability
-> suite. It exercises locked atomic operations that cross cache-line
-> boundaries. These split locks can stall memory accesses on other
-> CPUs, and the SMT sibling suffers the most. In our comparison tests,
-> xfsaild used roughly 3-4x as much CPU time per counted AIL push
-> decision when the lockbus worker ran on its SMT sibling as when it
-> ran on a separate physical core.
-> 
-> I reproduced the soft lockup by generating a large batch of
-> metadata with a burst of directory creation and pinning xfsaild
-> and a lockbus worker to the same physical core.
-> 
+> Signed-off-by: Anand Jain <asj@kernel.org>
+> ---
 
-Thanks for following up and analyzing. Could you post a link or
-reference to the tool you're referring to here, plus whatever general
-commands you used to reproduce?
+This version is good to me,
 
-> The original vmcore showed many AIL items sharing one LSN. As Dave
-> pointed out, the batch cutoff currently requires both count > 1000
-> and an LSN change, so xfsaild can queue a large delwri batch within
-> a single LSN group. In the original vmcore, count reached 5485 in
-> that push. The AIL scan and delwri submission loops have no explicit
-> reschedule points. With our PREEMPT_NONE default, xfsaild can run
-> through both phases without a context switch.
+Reviewed-by: Zorro Lang <zlang@kernel.org>
+
+>  common/rc | 66 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 66 insertions(+)
 > 
-> My current read is that the same-core lockbus load stretched an
-> already large push enough to keep the watchdog task from being
-> scheduled before the timeout.
+> diff --git a/common/rc b/common/rc
+> index e6d2acf84dc6..02d9a3562c3d 100644
+> --- a/common/rc
+> +++ b/common/rc
+> @@ -1534,6 +1534,72 @@ _scratch_resvblks()
+>  	esac
+>  }
+>  
+> +# Create a small loop image, run an optional tuning function ($2) on it,
+> +# clone it, and attach both to loop devices, returned in ($1).
+> +# Args:
+> +#   $1: Nameref to return the array of allocated loop devices [base, clone].
+> +#   $2: Optional callback function to tune the base filesystem before cloning.
+> +_create_cloned_loop_devs()
+> +{
+> +	local -n _ret=$1
+> +	local pre_clone_tune_func="$2"
+> +	local img_file="$TEST_DIR/${seq}/orig.img"
+> +	local img_file_clone="$TEST_DIR/${seq}/clone.img"
+> +	local size=$(_small_fs_size_mb 128) # Smallest possible
+> +	local temp_dev
+> +	local loop_devs=()
+> +
+> +	# All current callers mount the original and the clone simultaneously.
+> +	_require_clone_mount
+> +
+> +	# Since we copy the block device image, we keep its size small.
+> +	_require_fs_space $TEST_DIR $((size * 1024 * 2))
+> +
+> +	_create_file_sized $((size * 1024 * 1024)) $img_file ||
+> +				_fail "Failed: Create $img_file $size"
+> +
+> +	temp_dev="$(_create_loop_device_like_bdev $img_file ${TEST_DEV})"
+> +	_mkfs_dev "${temp_dev}"
+> +
+> +	# Only execute if the function argument is not empty
+> +	if [ -n "$pre_clone_tune_func" ]; then
+> +		$pre_clone_tune_func "${temp_dev}"
+> +	fi
+> +
+> +	# We are about to copy the loop device's backing file
+> +	# Flush loop device's buffer cache
+> +	blockdev --flushbufs "${temp_dev}"
+> +	# Sync system's dirty pages including backing file's
+> +	sync
+> +	_destroy_loop_device "${temp_dev}"
+> +
+> +	cp $img_file $img_file_clone || _fail "Failed to copy cloned image"
+> +
+> +	loop_devs=("$(_create_loop_device_like_bdev $img_file ${TEST_DEV})")
+> +	loop_devs+=("$(_create_loop_device_like_bdev $img_file_clone ${TEST_DEV})")
+> +
+> +	# Help debug
+> +	losetup --list "${loop_devs[0]}" >> $seqres.full
+> +	losetup --list "${loop_devs[1]}" >> $seqres.full
+> +
+> +	_ret=("${loop_devs[@]}")
+> +}
+> +
+> +# Teardown loop devices and delete their underlying backing image files.
+> +# Accepts a list of loop device paths (e.g., /dev/loop0 /dev/loop1).
+> +_destroy_cloned_loop_devs()
+> +{
+> +	for d in "$@"; do
+> +		# Retrieve the path of the backing file
+> +		local f=$(losetup --noheadings --output BACK-FILE $d)
+> +
+> +		# Detach the loop device from the backing file
+> +		_destroy_loop_device "$d"
+> +
+> +		# Clean up the backing disk image file
+> +		[ -n "$f" ] && rm -f "$f"
+> +	done
+> +}
+>  
+>  # Repair scratch filesystem.  Returns 0 if the FS is good to go (either no
+>  # errors found or errors were fixed) and nonzero otherwise; also spits out
 > 
-> I'm not sure whether running the lockbus stressor alongside
-> filesystem stress is a meaningful part of Linux stability testing,
-> or whether it mostly creates a pathological load that real systems
-> would not see. Would it make sense to drop it from our mixed
-> stability workload?
-> 
-
-This is just my .02 but it sounds to me that it's perhaps a little of
-both. ISTM this has uncovered a (perhaps minor) flaw in the current
-logic by doing something kind of pathological with the fs. This might
-explain why I was able to reproducer minor-ish stalls, but nothing
-really near the level to produce a soft lockup warning.
-
-It's probably something we should look into and improve, but similarly
-probably not something we need to revert or consider a major functional
-bug, at least until somebody hits this with a production workload. If
-that does happen or once somebody has the time to investigate further,
-it would be very helpful to have a standalone reproducer. If the
-reproducer isn't hugely involved or long running it might even be useful
-as an fstest..
-
-Brian
-
-> Thanks,
-> MingTao
-> 
-
+> -- 
+> 2.43.0
