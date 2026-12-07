@@ -1,102 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644526;
-	b=zbcLXyX0qjvQ/G1iOF9e9FHNqjaI37fQGx5UiPf8HtK+Ne4/Z6h1hQiU8I8VaDsmuOLZ
-	 uPXZfvWNn/Gmn6t5/yeqvVu/TjxHcnc8xsxo3DVVnLLr8OBF6CJhXzVyppFUXZYUkVKkf
-	 lmbOxk1NcMsYADmzhcNU5id3qaumDLrjwN2+zQxOnYSoh/GYfOhDRLFvb9UpkVKDNT2Gc
-	 t3qvq3GKUWbkNUsCfT3xs8oXaWK9AmJ5V7Cj72QbaQlIVeWM+1lGQ/Ow/ANbB3P9i5X0J
-	 G/f4f4abKzRjIapQVqrxHo6F8k3L28bTeP7eiN20XJpUliQkLuC0+HgN2Jrx1WRQuow==
+	t=1796649014;
+	b=0E+c6HtBn25B0bROMz5iRxvA/q1edCYcRyFJ+03XcHWNVRsS4QzkVfVWmw51H1UJ5WWh
+	 W7rXvH7NNxQ4y6Kwh6WK1D2yZ1NOJ30MQobrWelhyrVRJgXZtogwn3DLYkDJ/J4SXHmqo
+	 Qf278AS9YZfo+rZ7hYnXptefmgW+EfUMYbBVTr097/5C8zzRMWxg1xpMCm070j8GfVboQ
+	 +Ik2nvLpBKT3Xtpsz9ED87jK/2CdmXW1kz1wNERgZXnEFCSvhFMXfZXCXOluXayfBXRzi
+	 3q9fK1cN5F/n3je8ah2bKTR3PhMR68JvOj+uUn7Jn0y6JxLwaqEb7nJICRTrqRa0uuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644526;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:Date:Message-ID;
-	bh=e5kWsMISPypO9fQjLjVU4ScBBTx7E8PyIusqL1f65XQ=;
-	b=SzFub2+E+s2Tp7uw1BoQKKnmnUEALY6yzlMD1QmfLzUhMn7heglH+R4x/vWgi7/sPHtW
-	 JbwxGFf2au4XR3sUy2j5BmXWunoH6cS3REVu9d0TviJyv8+VxiXoL5za56VHlaEVUemc6
-	 IAWn5i9j+hmk6e2an21bZb/NIEIc1YGcYfLz95MVCVHmdqNODlyny41YBZjTUH44H2d36
-	 qxF0IK0i5ajJ8iwjkB18zS84vLKVjUU2SATap3VawstRen+V04/5DMWDeS4BrjQq1FJoG
-	 IJ1sYXVs6v1Wxj8wEtB/jfIJ/+h89/B1VggNkf2X9CCkgM0CEpC4ik4Q01po1cw8Kjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649014;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=dWl/Fgo3ZA58T8Ip6D3aS0UiNUzSlSee0h9uv2kJsKc=;
+	b=vUAOia9PS0B6KiklQ2lKH963HCxgdflXwW8ZlB+i52nKBXMXnN6eRiAwIDzIgjunv/cC
+	 +yEKaKMtP4BLxNmnqUCyafkstW1mI7TWbRtjfSSRf1l/PQBYShk2OdKdf/BdUmlrfpYL0
+	 UWxpLAN3ZnFQK6jtS7QF0ByUyhSWQF52YBFnzy6sqrsaTBKGcIIDNOvGnynmiaZdF2brb
+	 +Scm15kHGJ6BfIf6gVv01zuCcYur3Zjt/3pGM/QsLov+gTHKS3MGzViF/AhWbE0d704j9
+	 vaQR+HKQkKYlnBG2d8Okx3DE90JnZhDyKdVDRrSsoJem58tHKbCy1oZyjM3hA3JnzgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZCjJULU;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="WR/LEuWa";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8113F606A324
-	for <linux-xfs@vger.kernel.org>; Mon,  7 Dec 2026 11:55:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8113F606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7A9606A31F
+	for <linux-xfs@vger.kernel.org>; Mon,  7 Dec 2026 13:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E7A9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZCjJULU
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f06ff94acfso21241925ad.0
-        for <linux-xfs@vger.kernel.org>; Mon, 07 Dec 2026 03:55:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796644526; x=1797249326; darn=vger.kernel.org;
-        h=message-id:date:mime-version:content-transfer-encoding:content-type
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e5kWsMISPypO9fQjLjVU4ScBBTx7E8PyIusqL1f65XQ=;
-        b=DZCjJULUJDugU0mZCe0WSOv5o81NddlyUdk3uonWUWzrEBGQiYLmtGYXYxdwaGwYty
-         uxYD39ha0zuSyhnL/xwokV/9bmmTBTBXEGldvbTap92Z/u3htSZfpD6K0ge1VzVwVsvs
-         QEufuVHe9EPaEDF/ZkRIyjeuqWIC8un8JGQmBj8QMuYbUSjrKHbCJIf72DZoT2ZM/wP9
-         hN2Sr1tKXmUL/NGz2/malohnrnRubu0Osq2prXKL0Kq4NhPj+EPJH+Tz8287I46Ezj2b
-         zsWUPrjP7PkiUjAFKtnFvvGJKwP+DTKHYfDh08gTaKU6y8rDiAN5s4TOlFmQl/aewiXQ
-         O/Gw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644526; x=1797249326;
-        h=message-id:date:mime-version:content-transfer-encoding:content-type
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e5kWsMISPypO9fQjLjVU4ScBBTx7E8PyIusqL1f65XQ=;
-        b=u6pP3mnDgtTASDFTEHmZb7XUgPs6kuZoaT/ZFjnvV1M4Ej/UXbqwcvuAK+6s2F6Knk
-         t2o9sxd01tpWmIoRq4zjTPb4NGzpFXi9i/wAq/TXqXlIp6/Sdz89YTJY7IQASDO1l56L
-         GWOYPV9Ws2zZSPhdIUG3I8O5p7/I8Hg94knPSikIS+c9K7SQZeALMnjNks2fSUweIwze
-         uG2voIfJSEjBxKqp5jz5OFQDQq/X6zj7UrLrEI3Heq+GlLFY+YfS3rlecaK6rxPISx2b
-         PVxDxoqnWYOLwaSbmhGH1N2GGIDPItRRt9lj6M9eISZ1cZdFJPOsA4ZV95JfEy/jwrDQ
-         hNwA==
-X-Forwarded-Encrypted: i=1; AL+hErGPmL67fncxkCc49uKFWoDlJ4W+jIztoB48FptrnuYWS8WaGI2w4LN+tjAFPq+hcp5xDN1mT+W+IAY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLU+nb4Bct11pihbvLpREyjHECCHjxC0zJh2DzdNpH9MIRO11h
-	2s3wa3xo1I16An9bdCCBom+rAqtxLICZpWkbAb7MRYPvjIc88doXjOKY
-X-Gm-Gg: AZFdTZfU2SbjR3NMrJqHyTaFwCFwyCNel9F563Z+ih2OlGqDO8NBQR0impN6038l2Ku
-	ZeXz8KogRJu9PGk845bbeuO72QnG6nd5Ml9FLNf936zkM11ZOP3+tl50RHRbZlwZFs5KkhzOduc
-	vB6goWEU4IcalAgEYIO9rB5iuf7lHPaNblpL2IAjT0t1wv7gmGP3yWhX1E4QpDdr8WG7yS4dEva
-	prrwUk2RKx9SYFmZEHpR7zk4S+e7ojdd7+TzO1uUPO/w2iMHCgAWWF5NfcVD/5NJ1axUVM0auxs
-	DINy0Dp9BcUREPyIb/l36OoYVRtml1qs6y2FHsutVTKsUyxiC23B0Q66Ey58ldTRFEzXWAZtdNX
-	zwt5H4m7FGHRx1unJwEf+3HHhEUaUJbHuUPEkW/zTWVo2liWK/IpEdV0JwlezsdxCFXVtxiZWWB
-	BkFxRfx+Tj/Oj4YACPc9XLQxsQjiZYBlmeowuxOLB8ZkJP3fgKIpvMHZODbIFZ+W/Hv+DkK082c
-	+GiVW48yJIxlV8O4jaP3V9MCJ0bg+zdl3uSmeQIqLhGB62qpcpt4Z8A00RttwZuIVCkwcmZqDuc
-	XUcsID9RK/hFA6wC+G0Jq90OKE/GTl3KtiCXAYtl6jLIZSLPMAjs8r0acXzBnCtJ
-X-Received: by 2002:a17:903:46cd:b0:2e9:9a19:c43 with SMTP id d9443c01a7336-2f1ba16ba0fmr91828335ad.15.1796644525566;
-        Mon, 07 Dec 2026 03:55:25 -0800 (PST)
-Received: from DaejunLaptop.localdomain ([98.98.232.245])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa33sm48934385ad.13.2026.12.07.03.55.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:55:25 -0800 (PST)
-From: Daejun Park <pdaejun@gmail.com>
-To: Christoph Hellwig <hch@lst.de>
-Cc: daejun7.park@samsung.com, Chuck Lever <cel@kernel.org>,
- Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>, Carlos Maiolino <cem@kernel.org>,
- Amir Goldstein <amir73il@gmail.com>, "Darrick J. Wong" <djwong@kernel.org>,
- Dave Chinner <dgc@kernel.org>, Sergey Bashirov <sergeybashirov@gmail.com>,
- Christian Brauner <brauner@kernel.org>, linux-nfs@vger.kernel.org,
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] exportfs, xfs, nfsd: map a whole pNFS block layout
- in one ->map_blocks call
-In-Reply-To: <20261201082114.GC26856@lst.de>
-References: <20261126-xfs-nfsd-map-blocks-v2-0-6d85b1388739@samsung.com>
- <20261201082114.GC26856@lst.de>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WR/LEuWa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796649012;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dWl/Fgo3ZA58T8Ip6D3aS0UiNUzSlSee0h9uv2kJsKc=;
+	b=WR/LEuWaaAhnfvJ0wqQBwyI8cEXepooIzEqcpkMw5Woq+OJfwAnU7j0E8NzjAj3fSIwsda
+	Px0bt4hNUyWj/hftvZhx3hl7XTgRq1EbHioX3GT5MK+9Cc/AvJgY8jBeFnOnrhgP32gaOu
+	DxXqISTQHm5SaXxZdNqlsm/XQkPgWtY=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-584-OSF_7TzdPQGO8ChlPUpSmA-1; Mon,
+ 7 Dec 2026 13:10:07 +0000
+X-MC-Unique: OSF_7TzdPQGO8ChlPUpSmA-1
+X-Mimecast-MFC-AGG-ID: OSF_7TzdPQGO8ChlPUpSmA_1796649005
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A4CF0195C27E;
+	Mon,  7 Dec 2026 13:10:05 +0000 (UTC)
+Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 254E018011F6;
+	Mon,  7 Dec 2026 13:10:04 +0000 (UTC)
+Date: Mon, 7 Dec 2026 08:10:01 -0500
+From: Brian Foster <bfoster@redhat.com>
+To: MingTao Huang <1037827920@qq.com>
+Cc: Dave Chinner <dgc@kernel.org>, Carlos Maiolino <cem@kernel.org>,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Chandan Babu R <chandanbabu@kernel.org>,
+	MingTao Huang <mintaohuang@tencent.com>, linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xfs: fix skipped flushing items not counted in
+ xfsaild_push()
+Message-ID: <axawKTDbpCCh0tY1@bfoster>
+References: <aseNtqNcruhTeOEd@bfoster>
+ <tencent_9F59CB1636FF5EDB5B6013123A52B613A509@qq.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -106,26 +81,75 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 20:55:16 +0900
-Message-ID: <179664451664.3.13114189307625651250@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_9F59CB1636FF5EDB5B6013123A52B613A509@qq.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On Tue, Dec 01, 2026 at 09:21:14AM +0100, Christoph Hellwig wrote:
-> On Thu, Nov 26, 2026 at 10:52:24AM +0900, Daejun Park via B4 Relay wrote:
-[...]
-> Can you supply a git tree with all the base patches applied?  Right now
-> I have a bit of a hard time getting everything together..
+On Wed, Dec 02, 2026 at 12:47:23PM +0800, MingTao Huang wrote:
+> Hi Dave and Brian,
+> 
+> Sorry for the long delay in following up. I've been tied up with
+> other work for the past two months and only recently had time to
+> get back to this.
+> 
+> I revisited the vmcore from the original xfsaild soft lockup and
+> found that xfsaild and a stress-ng lockbus worker were running on
+> the two SMT threads of the same physical core at dump time.
+> 
+> The lockbus stressor is part of the mixed workload in our stability
+> suite. It exercises locked atomic operations that cross cache-line
+> boundaries. These split locks can stall memory accesses on other
+> CPUs, and the SMT sibling suffers the most. In our comparison tests,
+> xfsaild used roughly 3-4x as much CPU time per counted AIL push
+> decision when the lockbus worker ran on its SMT sibling as when it
+> ran on a separate physical core.
+> 
+> I reproduced the soft lockup by generating a large batch of
+> metadata with a burst of directory creation and pinning xfsaild
+> and a lockbus worker to the same physical core.
+> 
 
-Sure, here it is:
+Thanks for following up and analyzing. Could you post a link or
+reference to the tool you're referring to here, plus whatever general
+commands you used to reproduce?
 
-  https://github.com/Daejun7Park/linux.git xfs-nfsd-map-blocks-v2
+> The original vmcore showed many AIL items sharing one LSN. As Dave
+> pointed out, the batch cutoff currently requires both count > 1000
+> and an LSN change, so xfsaild can queue a large delwri batch within
+> a single LSN group. In the original vmcore, count reached 5485 in
+> that push. The AIL scan and delwri submission loops have no explicit
+> reschedule points. With our PREEMPT_NONE default, xfsaild can run
+> through both phases without a context switch.
+> 
+> My current read is that the same-core lockbus load stretched an
+> already large push enough to keep the watchdog task from being
+> scheduled before the timeout.
+> 
+> I'm not sure whether running the lockbus stressor alongside
+> filesystem stress is a meaningful part of Linux stability testing,
+> or whether it mostly creates a pathological load that real systems
+> would not see. Would it make sense to drop it from our mixed
+> stability workload?
+> 
 
-The tip is db9554c06019. It is nfsd-testing at 6f174a0eca19 with four
-patches on top: the two fixes posted separately (nfsd max file size,
-xfs delalloc past EOF) and v2 1/2 and 2/2. The other two fixes are
-already in that nfsd-testing.
+This is just my .02 but it sounds to me that it's perhaps a little of
+both. ISTM this has uncovered a (perhaps minor) flaw in the current
+logic by doing something kind of pathological with the fs. This might
+explain why I was able to reproducer minor-ish stalls, but nothing
+really near the level to produce a soft lockup warning.
 
-The xfs fix in this tree is the posted v1, without the changes you asked
-for. I will answer your comments on 1/2 and 2/2 separately.
+It's probably something we should look into and improve, but similarly
+probably not something we need to revert or consider a major functional
+bug, at least until somebody hits this with a production workload. If
+that does happen or once somebody has the time to investigate further,
+it would be very helpful to have a standalone reproducer. If the
+reproducer isn't hugely involved or long running it might even be useful
+as an fstest..
 
-Best regards,
-Daejun
+Brian
+
+> Thanks,
+> MingTao
+> 
+
