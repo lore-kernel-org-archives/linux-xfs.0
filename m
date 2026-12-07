@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660723;
-	b=S2Mk6+drFOI96d+oWh0LXhUcdA8Av8PM6cZm6VMy893aLJ4M2UqWNH1OY+eCKffpAwq9
-	 +gVscHCTra+kqIdnQMUCcX53BGJlyjMLKe8puFtaWMIdcN0O0IFCwl1sGmVA380PkT2SW
-	 SUyXhwz0coH0bA/fDPCEKRkCgmekwJgbAVntGJLagRfhv1A6dB79wPzPUUnVPT16v7Zr7
-	 SJQ2NkAayLpY+hERUkO9yDWz1MCQ36eluww4wF2AR4rmKk6R/DQXpu3pwDjP1r+PohDQB
-	 SCB1uRFldor00+GxEAFoZMcU9wcs7EtEpMhdlb1Ar1pkPjq5yBylXXfjuA5mK/+am7w==
+	t=1796660850;
+	b=GalHGDuJioDCux+14ytHjItkbYZGK/opIc6irmjHilx32kfJkIwvSqoKpns/z1KffG99
+	 guosMp9Jgfc+ekJHPBbF1+tRyA7l/JcOpHgIM4fNXgImGubecExSCJl45R0/SQ+LbLcUe
+	 6LDiJwl993NCUqxtXqWBEmRFyPf3c6qu2hPck60lHIgPNrPKWkPGEwFcx6tOteoaFy2Nx
+	 pjijxgyS29nhWc1AA6pGJ0BAjWbkxnkG48/3rxs5kPEk4llzTFeIUPDA7U6nT7guRE5aP
+	 JM7qTUybB7u7Dt8eab+Gbq6ZPiyOO+9GaRiBrqgxivklOsc96bTTH5z7LH1+gFmkjNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660850;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 Mail-Followup-To:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=A8QBGY9e0WfEnc1d8VDYwYbBoZmwb2UhJe/dvNQqCfU=;
-	b=O63xUuJQBVq5D2jqu3CL4ZyxirP1TsmQbWHFgtOqq78Rtix5DxCSYKe9xjWuzwygRu+y
-	 HcoydNu5VvSJyxjHpW4kDLbNti8YDQWYEYR9lEoHtadmFw5J8TpSurasZYqZWPu68HSQm
-	 c0yRHE1EvW2cfO1gMkVcBs7XvOfdTk9lCwbt0WTytaDtiwcpSHdCW6oCqVq8ChH/OI1gg
-	 aRREGTvZIxEFIJArDYHPqFlXl+FddqwooUXk2HVsn2RNrzPuSq5NKl45FrjaKX40Zqiqv
-	 dTj81AnpnAP5pUy+mqpjcDI2bvOB4zTbseR8vFkdJIqiX+tQxQOLy+ip7ZgeAOTZJdw==
+	bh=s5MCo71bb4n05WpMbG8o9DsVi2nPwaBSbimSP27FIEk=;
+	b=FC3Bfp9DKFzY0gUGaOw4l0vvhf9ZG/I9pts7Y5kgwoUJ+uIA1GfFb5jAEZqTe3f/DSSN
+	 VTO3o0OoYOOaiY/v3dWlkiGEOp4GCiJEZTPquqKBNQAjGBQuAmsNtyHnzDLO1Q6Xl98uA
+	 MAUFOZNVzk4Wa8keaauJwgSk3OYmWmjIHUfwhrMV1TH3DMyVgR6mcQK4M19zRniVvSJfh
+	 ARtu+ECJd9B3g/zHAxh7qUPleDTch3sB/BbguFVTRT/Xt6YcgXCR0KD+WGyfzvzk99b8D
+	 dGt/fthUmIxw2YXdU3dgn0ZEMfb/7cw+WQ9/AEgmU4WsjCb3UyTRGIrriMG7mdUURhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXBixet9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tork9ya+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17DA606A33D;
-	Mon,  7 Dec 2026 16:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FAC606A336;
+	Mon,  7 Dec 2026 16:27:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXBixet9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08A651F00A12;
-	Mon,  7 Dec 2026 16:25:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tork9ya+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247A41F00936;
+	Mon,  7 Dec 2026 16:27:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660722;
-	bh=A8QBGY9e0WfEnc1d8VDYwYbBoZmwb2UhJe/dvNQqCfU=;
+	s=k20260515; t=1796660849;
+	bh=s5MCo71bb4n05WpMbG8o9DsVi2nPwaBSbimSP27FIEk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kXBixet9ZtO/9gpp8GdNzfUiduFBE+44nYjtBZtYNNim3+7gZyxQgWP7t+4Wq6dsU
-	 MwtZcJDTP9Hp0U9Y8qcoafTfZDSmeLdQK+9VyJPOk1L9+VwIB6vUywndfs+Nv3G2GI
-	 phWqiQlIcIru7X+uXDSTHy0YWHhKi9ekZgfK3jGQheY8P2i5OikW8ClglzqlfvNasq
-	 V3Yb3DA9Uc+/Sd02Oko4Glz8BDc1MTLY6R7mKpOKv4CBWbqEYwJ5orja1vnNyKtCLs
-	 s8LaAjddj60mL/cmUMy1/u62wb5I3F9aZFIcLtyrP0yJTe9ryfvT66+Sf8V3S7TAnL
-	 S3g/s3MxYCIGg==
-Date: Tue, 8 Dec 2026 00:25:08 +0800
+	b=Tork9ya+aXWEM9nlUGlJms2jTX0cz8cd6WVBnB0dd18iaBQunx2ImBEa9NFLtSxp7
+	 3qpgMypqjh3ow6sCkI4z9AEoKd6EgkT/g66d69EX4m9PyeYWUI4hXKU8A8AjnVymS2
+	 4ShZXX537qlvWtc4g9Mgbn7ebvGI5UQXPbkcaSFgDxTCWJqRJOjXTyvr32zmFlAaYm
+	 O1djD7CytMFS7mlskEyuUWUAdJZK+4RZhh+qwfAM0ElocI10RQ/hENmm4YM1vk3qrL
+	 KI60In/cT6ijI3dIMB9hkASNBr+9L51stOSa7PYzUlURaH7d9z17pbGj9fKlWlmwhc
+	 68ZGXP8zQ6BsA==
+Date: Tue, 8 Dec 2026 00:27:17 +0800
 From: Zorro Lang <zlang@kernel.org>
 To: Anand Jain <asj@kernel.org>
 Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
 	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
 	linux-f2fs-devel@lists.sourceforge.net
-Subject: Re: [PATCH v2 05/20] fstests: add _require_fanotify
-Message-ID: <axbM16fiAy7QN4Co@zlang-mailbox>
+Subject: Re: [PATCH v2 12/20] fstests: verify libblkid resolution of
+ duplicate UUIDs
+Message-ID: <axbeTXL-HzZifSxv@zlang-mailbox>
 Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
 	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
 	linux-f2fs-devel@lists.sourceforge.net
 References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
- <20261130-f_fsid-v2-5-c11fd1a5eaeb@kernel.org>
+ <20261130-f_fsid-v2-12-c11fd1a5eaeb@kernel.org>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -64,175 +65,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130-f_fsid-v2-5-c11fd1a5eaeb@kernel.org>
+In-Reply-To: <20261130-f_fsid-v2-12-c11fd1a5eaeb@kernel.org>
 
-On Mon, Nov 30, 2026 at 07:03:07PM +0800, Anand Jain wrote:
-> fanotify support may not be compiled into the kernel. Add
-> _require_fanotify to skip tests when fanotify is disabled.
+On Mon, Nov 30, 2026 at 07:03:14PM +0800, Anand Jain wrote:
+> Verify how findmnt, df (libblkid) resolve device paths when multiple
+> block devices share the same FSUUID.
 > 
 > Signed-off-by: Anand Jain <asj@kernel.org>
 > ---
->  common/rc     | 16 ++++++++++++++++
->  src/Makefile  |  1 +
->  src/feature.c | 42 +++++++++++++++++++++++++++++++++++++++---
->  3 files changed, 56 insertions(+), 3 deletions(-)
+
+Good to me,
+Reviewed-by: Zorro Lang <zlang@kernel.org>
+
+>  tests/generic/903     | 71 +++++++++++++++++++++++++++++++++++++++++++++++++++
+>  tests/generic/903.out |  6 +++++
+>  2 files changed, 77 insertions(+)
 > 
-> diff --git a/common/rc b/common/rc
-> index 83a371fd7f48..47079bc0c60e 100644
-> --- a/common/rc
-> +++ b/common/rc
-> @@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
->  	esac
->  }
->  
-> +# this test requires that the kernel supports fanotify
-> +_require_fanotify()
+> diff --git a/tests/generic/903 b/tests/generic/903
+> new file mode 100644
+> index 000000000000..915a0a07f476
+> --- /dev/null
+> +++ b/tests/generic/903
+> @@ -0,0 +1,71 @@
+> +#! /bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
+> +#
+> +# FS QA Test No. 903
+> +# Check if the mountinfo based findmnt would resolve to the common uuid
+> +# as per the blkid (libblkid based).
+> +
+> +. ./common/preamble
+> +. ./common/filter
+> +
+> +_begin_fstest auto quick mount tempfsid
+> +
+> +_require_test
+> +_require_loop
+> +
+> +_cleanup()
 > +{
-> +	$here/src/feature -F
-> +	case $? in
-> +	0)
-> +		;;
-> +	1)
-> +		_notrun "kernel does not support fanotify"
-
-When HAVE_FANOTIFY_FID is not defined at build time, feature -F also returns 1,
-so "kernel does not support fanotify" is a bit misleading here. Maybe simply
-"fanotify not supported" (or "fanotify FID not supported")?
-
-> +		;;
-> +	*)
-> +		_fail "unexpected error testing for fanotify support"
-> +		;;
-> +	esac
+> +	cd /
+> +	rm -r -f $tmp.*
+> +	_unmount $mnt1 $mnt2 2>/dev/null
+> +	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
 > +}
 > +
->  _require_fanotify_ioerrors()
->  {
->  	local x
-> diff --git a/src/Makefile b/src/Makefile
-> index a1fc38d88b8a..a6cfafd57878 100644
-> --- a/src/Makefile
-> +++ b/src/Makefile
-> @@ -108,6 +108,7 @@ endif
->  
->  ifeq ($(HAVE_FANOTIFY_FID),yes)
->       LINUX_TARGETS += fs-monitor
-> +     LCFLAGS += -DHAVE_FANOTIFY_FID
->  endif
->  
->  ifeq ($(HAVE_LIBBTRFSUTIL), true)
-> diff --git a/src/feature.c b/src/feature.c
-> index 7df36acf4caf..8f73499bc799 100644
-> --- a/src/feature.c
-> +++ b/src/feature.c
-> @@ -19,6 +19,7 @@
->   *
->   * Test for machine features
->   *   -A  test whether AIO syscalls are available
-> + *   -F  test whether fanotify syscalls are available
->   *   -r  test whether mount_setattr syscall is supported
->   *   -R  test whether IO_URING syscalls are available
->   *   -o  report a number of online cpus
-> @@ -46,6 +47,10 @@
->  #include <liburing.h>
->  #endif
->  
-> +#ifdef HAVE_FANOTIFY_FID
-> +#include <sys/fanotify.h>
-> +#endif
-> +
->  #include "vfs/missing.h"
->  
->  #ifndef USRQUOTA
-> @@ -68,7 +73,7 @@ usage(void)
->  	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
->  	fprintf(stderr, "       feature [-v] -c <file>\n");
->  	fprintf(stderr, "       feature [-v] -t <file>\n");
-> -	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
-> +	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
->  	exit(1);
->  }
->  
-> @@ -224,6 +229,30 @@ check_aio_support(void)
->  #endif
->  }
->  
-> +static int
-> +check_fanotify_support(void)
+> +# Normalize pool devices and mount points names
+> +filter_pool()
 > +{
-> +#ifdef HAVE_FANOTIFY_FID
-> +	int fd;
-> +
-> +	fd = fanotify_init(FAN_CLASS_NOTIF, O_RDONLY);
-
-You're guarding this with HAVE_FANOTIFY_FID, which checks for FAN_REPORT_FID,
-yet here you only test FAN_CLASS_NOTIF. Since your later test cases actually
-require FAN_REPORT_FID, isn't this a bit inconsistent? Do you need fanotify or
-fanotify FID?
-
-> +	if (fd >= 0) {
-> +		close(fd);
-> +		return 0;
-> +	}
-> +
-> +	if (errno == ENOSYS) /* CONFIG_FANOTIFY=n */
-> +		return 1;
-> +
-> +	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
-> +		strerror(errno));
-> +	return 2;
-> +#else
-> +	/* fanotify support was unavailable at build time */
-> +	return 1;
-> +#endif
+> +	sed -e "s|${devs[0]}|DEV1|g" -e "s|${mnt1}|MNT1|g" \
+> +	    -e "s|${devs[1]}|DEV2|g" -e "s|${mnt2}|MNT2|g" | _filter_spaces
 > +}
 > +
->  static int
->  check_uring_support(void)
->  {
-> @@ -279,6 +308,7 @@ main(int argc, char **argv)
->  {
->  	int	c;
->  	int	Aflag = 0;
-> +	int	Fflag = 0;
->  	int	cflag = 0;
->  	int	tflag = 0;
->  	int	gflag = 0;
-> @@ -295,11 +325,14 @@ main(int argc, char **argv)
->  	int	oflag = 0;
->  	char	*fs = NULL;
->  
-> -	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
-> +	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
->  		switch (c) {
->  		case 'A':
->  			Aflag++;
->  			break;
-> +		case 'F':
-> +			Fflag++;
-> +			break;
->  		case 'c':
->  			cflag++;
->  			break;
-> @@ -355,7 +388,7 @@ main(int argc, char **argv)
->  		if (optind != argc-1)	/* need a device */
->  			usage();
->  		fs = argv[argc-1];
-> -	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
-> +	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
->  		if (optind != argc)
->  			usage();
->  	} else
-> @@ -383,6 +416,9 @@ main(int argc, char **argv)
->  	if (Aflag)
->  		return(check_aio_support());
->  
-> +	if (Fflag)
-> +		return(check_fanotify_support());
+> +rm -rf $TEST_DIR/$seq 2>/dev/null
+> +mkdir -p $TEST_DIR/$seq
+> +# Setup base loop device and its clone
+> +devs=()
+> +_create_cloned_loop_devs devs
+> +mnt1=$TEST_DIR/$seq/mnt1
+> +mnt2=$TEST_DIR/$seq/mnt2
+> +mkdir -p $mnt1
+> +mkdir -p $mnt2
 > +
->  	if (rflag)
->  		return(check_mount_setattr_support());
->  
+> +# Get the uuid from the source device
+> +fsuuid=$(blkid -s UUID -o value ${devs[0]})
+> +
+> +# Mount both identical UUID filesystems simultaneously
+> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
+> +						_fail "Failed to mount dev1"
+> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
+> +						_fail "Failed to mount dev2"
+> +
+> +findmnt --noheadings -o SOURCE,TARGET,UUID "${devs[0]}" | \
+> +				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
+> +findmnt --noheadings -o SOURCE,TARGET,UUID "${devs[1]}" | \
+> +				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
+> +
+> +# Btrfs assigned a random uuid for the clone fs before the fix.
+> +# Cycle mounts and reverse the initialization (source and clone fs) order.
+> +echo "**** mount cycle ****"
+> +_unmount $mnt1
+> +_unmount $mnt2
+> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
+> +						_fail "Failed to mount dev2"
+> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
+> +						_fail "Failed to mount dev1"
+> +
+> +findmnt --noheadings -o SOURCE,TARGET,UUID "${devs[0]}" | \
+> +				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
+> +findmnt --noheadings -o SOURCE,TARGET,UUID "${devs[1]}" | \
+> +				sed -e "s/${fsuuid}/FSUUID/g" | filter_pool
+> +
+> +_exit 0
+> diff --git a/tests/generic/903.out b/tests/generic/903.out
+> new file mode 100644
+> index 000000000000..7683506e1c94
+> --- /dev/null
+> +++ b/tests/generic/903.out
+> @@ -0,0 +1,6 @@
+> +QA output created by 903
+> +DEV1 MNT1 FSUUID
+> +DEV2 MNT2 FSUUID
+> +**** mount cycle ****
+> +DEV1 MNT1 FSUUID
+> +DEV2 MNT2 FSUUID
 > 
 > -- 
 > 2.43.0
