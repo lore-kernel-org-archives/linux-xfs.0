@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725869;
-	b=Ysv84mETghF6mNqOzpJ1c5e3/7nvSWicfTueFixFy2uZg9CiMf1ZFM8GGc1DLemNCKps
-	 /QbHV7Y5sjUnQv+OMpXI8mzMSv8PwW0kmZYVdH6WCCAWyHByF+0/UeEGYA7czfwpckRlo
-	 UzdaKUaPDrQatCCn0UC2GrbtTCE7P35YvilOXpYu+N4cFjfbv01pdQEfmQKREvsV3lYwm
-	 lQM43WCm4+gf0eq/MlfWxtA6YQWxcWNrGaIxyeQ6H36lFDl/5mZw1AKyhTr7cnTV9fltg
-	 4faYfXpr77NmwnT4Netz6O7Qm/Jm/9P+Tt666Suog7h2aTYZzu6tGo2qJp0fMiwkH5w==
+	t=1796726934;
+	b=soiIMOztIjYeM6M/FglvC4XgoEWQWSnTVKlAaKxkTftRQ5DlA5/yCazhk1EyakBlxcZn
+	 UyCPHGqU2sw2V/+0nGHOvnrDXzg+K7haofpvTASoPyzHw5bpyEk2jHcuTn8qtZAhocVNa
+	 elw8aru8JtSOzkYBIxezzIuBcfC6s+Dd3418vt4DvJ+immEhpXYaPoG04sVFCEtDwbLvW
+	 4j7+BN1fOiC9LO/dvLJAcvubDskCxw3ZsKxiRjMypbtQeQbIGakFpz6GV+s0jS2PXgCr0
+	 wDcNTSaUhWOY7bheInhFUZjS8uRy/mwiveQN0nByUeeJ4RKSOvXUlR9KoPTc+UjGGaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725869;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=daE0Vq3qvZs4hLwy+07oTBIN8V/qe/M/ll/4An31zNcMIVPPirPM2vx22INp8bYgXQ7M
-	 GOVOFVDN342GdXxZvkd5uwoDdntPJgeHxNiY1ZiVVQ2Aab6Uf+8x3L0x1mUIlXxxr/Ics
-	 lOvai+0k3qXQpNJlqerpgxDhykLiVpwrLdbWli1D8JNxEjX06CFAM64ZylTyM/P77Dgti
-	 i60PgXEDLBtiHNfVZ602a3/se293Fe6Vo6kSukibSPKcikyC76TpQf92E3BnxQ9EfmTck
-	 PDIIh3/1OyqmDssGnJnPXHjj7RI/21SeroitG8K9ycgxiI+Nzg1V+PJfEmVrk7HV26A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726934;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gr4Yw7DgQT3PFAmidf7FnI6oEorq+/38RrilDLnNdIM=;
+	b=p75DBeLiUlG4PiLFxAJvyWEhFLLRaorFUKeyAc0oKCTy29Zrc3Ibv7fhkM5UrHfsx7i9
+	 E/ukkguuy7NCYs7ss6531ZhodNKtFNaLT1i2WOlP9BYPU/VRjiw4bP9W9aFMYWLGrz+qV
+	 I1I4jWIYry5sYVxVcdPqYPd9w0Jfh2MqAb9DojAoiOgBb5XEy1p57U0Mu9g4uqhn9S1hV
+	 xzIGkXs4TlGcf5x82TMNtG8osTi0yO4oDgMdKhogF3WKTrK1iaMfeVo+v6qNIjnkAu8lg
+	 vf1LtceuDXJbneWeeveU2288K2FxM2sBlHuSiwEaJVuqLpgIKsmKcnygqNf44s1S5oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CotQ9+SP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93BF606A32D;
-	Tue,  8 Dec 2026 10:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A93BF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id C7B6E68D09; Tue,  8 Dec 2026 11:31:03 +0100 (CET)
-Date: Tue, 8 Dec 2026 11:31:03 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: ernest.borowski.git@proton.me
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
-	Baolin Liu <liubaolin12138@163.com>,
-	Christian Brauner <brauner@kernel.org>,
-	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v6 02/16] iomap: add a helper to mark a range of a
- folio dirty
-Message-ID: <20261208103103.GC3525@lst.de>
-References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me> <20261208-b4-ntfs-delalloc-fixes-v6-2-90dd30989711@proton.me>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D507606A31D
+	for <linux-xfs@vger.kernel.org>; Tue,  8 Dec 2026 10:48:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CotQ9+SP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8EB71F00936;
+	Tue,  8 Dec 2026 10:48:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796726934;
+	bh=gr4Yw7DgQT3PFAmidf7FnI6oEorq+/38RrilDLnNdIM=;
+	h=From:To:Cc:Subject:Date;
+	b=CotQ9+SPGtZXOdH7DzvOy1tRvXIVBinBJJQktLmHj+jhOcsAQm0tC47WY+YBEkcXF
+	 t5XdsPKEs593SWa4YahV8WpkmXw1HMy5GxxoU5wNV8xc1bdzMfQpt2LkzzKM2mkg6/
+	 vaErnVMnB2eizuxI6UvmouihI9SefeP2osL3ncCswieWHYJTLmIK/+xX6RiHBXgKN3
+	 T5oXDztnXysblN+lomHSj6iJVAKJMb1wroY+95nwIDVzW+LifrdVbheJnVpSr+NJa4
+	 /Lkd6DGF9fkneAiRU7gBLc/d9Oyf5ARIAZDJXVa7XWAVqQO6/vRGvH7Pt17Zg6r3l9
+	 9S/aF7Ewgg2QQ==
+From: cem@kernel.org
+To: linux-xfs@vger.kernel.org
+Cc: hch@lst.de
+Subject: [PATCH] xfs: define a xfs_gc_chunk_event_class
+Date: Tue,  8 Dec 2026 11:48:36 +0100
+Message-ID: <20261208104843.247752-1-cem@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -54,12 +55,84 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v6-2-90dd30989711@proton.me>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
 
-Looks good:
+From: Carlos Maiolino <cem@kernel.org>
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+With this class we can create tracepoints to trace different periods in
+the lifetime of xfs_gc_bio chunks during garbage collection processing.
+
+Start by adding a start_chunk event triggered right before
+submitting a chunk for reading.
+
+Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
+---
+ fs/xfs/xfs_trace.h   | 35 +++++++++++++++++++++++++++++++++++
+ fs/xfs/xfs_zone_gc.c |  5 +++++
+ 2 files changed, 40 insertions(+)
+
+diff --git a/fs/xfs/xfs_trace.h b/fs/xfs/xfs_trace.h
+index 28d49f158b22..75fd75baeb80 100644
+--- a/fs/xfs/xfs_trace.h
++++ b/fs/xfs/xfs_trace.h
+@@ -507,6 +507,41 @@ TRACE_EVENT(xfs_zones_mount,
+ 		__entry->blocks,
+ 		__entry->max_open_zones)
+ );
++
++DECLARE_EVENT_CLASS(xfs_zone_gc_chunk_class,
++	TP_PROTO(struct xfs_inode *ip, loff_t offset, unsigned int len,
++		 xfs_fsblock_t old_startblock, xfs_daddr_t new_daddr,
++		 struct xfs_rtgroup *rtg),
++	TP_ARGS(ip, offset, len, old_startblock, new_daddr, rtg),
++	TP_STRUCT__entry(
++		__field(xfs_ino_t, ino)
++		__field(loff_t, offset)
++		__field(unsigned int, length)
++		__field(xfs_fsblock_t, old_startblock)
++		__field(xfs_daddr_t, new_daddr)
++		__field(uint32_t, rgno)
++	),
++	TP_fast_assign(
++		__entry->ino = I_INO(ip);
++		__entry->offset = offset;
++		__entry->length = len;
++		__entry->old_startblock = old_startblock;
++		__entry->new_daddr = new_daddr;
++		__entry->rgno = rtg_rgno(rtg);
++	),
++	TP_printk("ip: 0x%llx off: %llu len: %u oldb: %llu daddr: %lld, rtg: %u",
++		  __entry->ino, __entry->offset, __entry->length,
++		  __entry->old_startblock, __entry->new_daddr, __entry->rgno)
++);
++
++#define DEFINE_ZONE_CHUNK_EVENT(name)				\
++DEFINE_EVENT(xfs_zone_gc_chunk_class, name,			\
++	TP_PROTO(struct xfs_inode *ip, loff_t offset, unsigned int len,	\
++		 xfs_fsblock_t old_startblock, xfs_daddr_t new_daddr,	\
++		 struct xfs_rtgroup *rtg),			\
++	TP_ARGS(ip, offset, len, old_startblock, new_daddr, rtg))
++DEFINE_ZONE_CHUNK_EVENT(xfs_zone_gc_start_chunk);
++
+ #endif /* CONFIG_XFS_RT */
+ 
+ TRACE_EVENT(xfs_inodegc_worker,
+diff --git a/fs/xfs/xfs_zone_gc.c b/fs/xfs/xfs_zone_gc.c
+index 00644d997963..193a2326b34c 100644
+--- a/fs/xfs/xfs_zone_gc.c
++++ b/fs/xfs/xfs_zone_gc.c
+@@ -761,6 +761,11 @@ xfs_zone_gc_start_chunk(
+ 
+ 	WRITE_ONCE(chunk->state, XFS_GC_BIO_NEW);
+ 	list_add_tail(&chunk->entry, &data->reading);
++
++	trace_xfs_zone_gc_start_chunk(chunk->ip, chunk->offset, chunk->len,
++				      chunk->old_startblock, chunk->new_daddr,
++				      chunk->victim_rtg);
++
+ 	xfs_zone_gc_iter_advance(iter, irec.rm_blockcount);
+ 
+ 	submit_bio(bio);
+-- 
+2.56.1
 
