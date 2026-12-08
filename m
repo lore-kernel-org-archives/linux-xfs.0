@@ -1,79 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796692961;
-	b=O+UVoT/lzbsSjT5QlzxvSgtET3DDoBjmrZrKQUGuYAlmZKtePRZkf+qiWV0iSPvBqX0Z
-	 JOATUY4UXCGIKhkdayQJco1x4GYF/xsDzoE7ILE0CR9jKgWBrPXP//oFoOHAILU6WR+97
-	 tRi25wslqi0Z4GmwkY93q2arwoscH7k6MwMyB9CLaxpqtvUUKFhOUY9WL3vyN0NcpQOCn
-	 /Aepgkso7MMPe5ZAePRzeg7HmOUGbTIo3DBMBvKd4o1Y614Nmh2zBWyjcd+wkHdUeJsGc
-	 uUO9vvQnmoTN5Q0zm8gKnJvU2Jeqbizo/IKHL2LN5fZ4w5jqtOO0VQm997OEseLIz8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692961;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=juUn88TQ+Zgo4+axGwQijD0jn6NckxuZoh9tJHvbEFo=;
-	b=G1hj7Q0qFtqwLu3z1U72qxz5McLQ2NeKmjbVPPvJoYVXEEKRBuz0i88nGvG+lttbjZgi
-	 HxVurzwI1VOEPgaEKbhkx3Ym+t+iL2dre1SsugkNAZ3j0BmnzITgQStffuWtkDdZKrB21
-	 9yQAjxs01/qlWo6mZRkZlWwWBDsfAdQzBps4TgSzpm5oOaiB+CO4OHS+/3TqPMdLQ+5xV
-	 aHLiyxzBgCqdamZx7dkGgJkpDaH6wGP2aiapULAbSIMNOiS6LqCZjDzUVYp4FziIsYWJJ
-	 IFcerQtsxjfhEBqyyPPLmnrIE2poO4AYimVug2qRB2kt5lMa0t7A5xjZL7CuUDkeStw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qd0ZbV0g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796693584;
+	b=F64VWI8GJ9xH8HdZlIGCnWjhzQq7DUMmLu0Sv6ZBQDWyTo8cKDWl1NWaiWwvFtAo+mgW
+	 2zeWUqAPIcXRueMVfSBRCSo3DWQiWSqQuVPk3hZaNio2Q2GUauCpUg4GRnS0oLFMD6nvY
+	 caT5U4JQ/SkYflskjFDOqjeD2RccHG+hPmo5UdeNB0ebQkITYe38VXSc+8+KvbRnK7PC4
+	 QXgWna0EK7iMpwzgXLZV/rgf392FK7E8DrUZ1pjmvPxTvafoCvplWuIp8TpLdY0vLaX3r
+	 nv5nTbAndlrrT+Tc5i6MHODtvrsLKyhqMoHnJGI9BPyW5BL+ix9hJOvCQG6oE6tItug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693584;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=f8CLFwaCUvZHHvjwQLrTGCsm8e5+cWH2TUWBTzz8Xnw=;
+	b=jYUrmndz6aDrVwiS8G2HNkrUJxRaf6lr4zEidjp5/GbDhoxdL5NAIq7OyNR+r1ULvZqc
+	 Cz58nDsH5gUrSOVcjRawdElaIODKfumOuMTnOTwM5WQ7P8J8nfgh3MPa3iWsw0N4XmOp/
+	 q/I+auoJT8sqecdJ44YQwPB5BrtL0+6kIPKMaFVU99RkecX5lfMSny6XMOCbur85dEQe8
+	 UhgPAEarlR1DrBAO2K8QAoQDILPrJsH4PKMWZ3QgcgxTwoszjbjvhMls1HWOEA/O5Et+N
+	 vXchuj3jE/ekr9CbS+RLjGAbrOt5Gnri/J++2Mf1/SVAO0vnO3TS/YaNYyhxXB/0Jaw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vki3wVAb;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6D0606A688;
-	Tue,  8 Dec 2026 01:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA790606A31D
+	for <linux-xfs@vger.kernel.org>; Tue,  8 Dec 2026 01:33:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qd0ZbV0g
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796692961;
-	b=dJY34NaLsT4RXFzzA7Gls2+uBVgkZJHJkdBe7llMdppjCqNAXO2EqNRjSFZTJk2E4T1H
-	 vWbf6+FyTck+8OJzFac0OkPj2AbmwJ4KRW5hBluNfPFXuWacvFQod3JZR860cxNEOW4Af
-	 ya0IcyCmiA6I9MBybeURVt3oHNlvig69sT9xxOjirt/8BgIrrHMeeNYmpwoP/Qb2LS48I
-	 HcdSbpw1aUc1RmtX1FmyO3k4MzvrEvMNm8HEmrZm0AqEoYB9FaFva4jwIEtVAc24XnzzO
-	 8w6ht+txk7fU8FfaYlZmFmeTIDwTKBMqTelHE1o3zRDIoKWVV7PAS5+TrZUvADN36UQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796692961;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=juUn88TQ+Zgo4+axGwQijD0jn6NckxuZoh9tJHvbEFo=;
-	b=YsprIeMRjEo24gY2WwkDdyfeSOELysyZ8WWZUd/1L6e7p0tZb/6xJJCA5/1vmWQ88BF1
-	 ymYXWkZssJ/U/nwVnbdlyRKqDVP/NmVy6fNaS93xv3InLWEwjmjGHzYOQdSh11hD50nbp
-	 1ht/T6SJBkaR9jdQ67VhS+ecR9gs+OH28jzhzyI2MEZZpmIZfr2BtAGRIACOh9izn1kTP
-	 WJMpBilueFGtrprVKf7/eYJu6p1oPFh75b9/WbN9egT+jAucUtPsgIEduwb2vf1BC9/ax
-	 /cwpdvEpaff8hrPuqRvpYpb5Wg5DPIqtZlvJdBp8ZaFW+u151TRYJOcDzhJb/mb6wOA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EA2991F00A04;
-	Tue,  8 Dec 2026 01:22:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vki3wVAb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A91291F0092B;
+	Tue,  8 Dec 2026 01:33:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796692961;
-	bh=juUn88TQ+Zgo4+axGwQijD0jn6NckxuZoh9tJHvbEFo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Qd0ZbV0g3O/YvqLITVXtKTP5xJzC3yZKCL3/snubpIZhzbRpX8ippeU7sPDcr6kU9
-	 3XBJyO5AgTksqVIpSyGBC1yj23TDsqhvl9VToRTZq94J2MeBgfEVWHdiobjAh61uGf
-	 6F6xdze0Q62md/4EwIcZclX8JEzCaY3W1/CpwtD0pnCX1240+Z1szWFXgwz24JSkNJ
-	 sP37MUoUwYQpEK9G/mNMFA9EWLg7u0XNtg7h9FtzhB2imkcngeQZZ+OyIGiFAZL3yj
-	 8wxaLtBtjdYGuUBYAbHCq7bxvE+wPBBh5JtORlQ0ftlirdnA+6YfW6sDZDIZq96uSf
-	 qG2KTDAW4dalA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7522451014;
-	Tue,  8 Dec 2026 01:22:39 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 08 Dec 2026 02:22:36 +0100
-Subject: [PATCH v6 02/16] iomap: add a helper to mark a range of a folio
- dirty
+	s=k20260515; t=1796693584;
+	bh=f8CLFwaCUvZHHvjwQLrTGCsm8e5+cWH2TUWBTzz8Xnw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Vki3wVAbJhaiVlJK94G+o+DGrJQUrFv9zxTvZUiCzryK3boVICX8tUjv3UqUhufVz
+	 HH4PM/W5ehUKyDhhBeUkHb3GAS0FqXUdgnCBLbJszPCrmS5vswPt+nb6KemVXXdlZX
+	 Sauzg476Ua9NrvL1rsk0qdM1xAYIFNqakgDLiTlWgUo90tTKQAxMm1v/LlsK55jks6
+	 b/+WEsz3p/TlYXTr3ALE/mo+w88qBps/Qsik7RhFhsIUYdIythlBwBOdtCPf2IHxvs
+	 /fCN3t4WglVdEeUdXaIdYjTXleoZBtwnFSQixwlpKEqH8uHNqkepagNcOPje2HPhyT
+	 5zTfZcpnfz25Q==
+Date: Tue, 8 Dec 2026 12:32:56 +1100
+From: Dave Chinner <dgc@kernel.org>
+To: Anthony Iliopoulos <ailiop@suse.com>
+Cc: Andrey Albershteyn <aalbersh@kernel.org>, linux-xfs@vger.kernel.org
+Subject: Re: [PATCH] mkfs: don't use multidisk AG calculation when sunit
+ equals swidth
+Message-ID: <axdeSPRLuFPVjVpC@dread>
+References: <20261204135516.20289-1-ailiop@suse.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -83,122 +56,51 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-b4-ntfs-delalloc-fixes-v6-2-90dd30989711@proton.me>
-References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me>
-In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3737;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=rjS7c0GtBrQEnHLh1lNzXSTzF1cAG5DdqMoYs8D0Afs=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzx6Nstxh8kyxbci23bNPnTM8ujHUeift937BS6/Tohr
- 2CG2yLRjlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAExkywlGhg9V+UKG72S/fv/L
- GNV/V8ZLKDbA/C7LHvmnc30CvW6mGDH8033McSt5+v4ERunJYXyidgEKd1d1NFVt4HrR8WP6NV9
- FLgA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204135516.20289-1-ailiop@suse.com>
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+On Fri, Dec 04, 2026 at 02:55:15PM +0100, Anthony Iliopoulos wrote:
+> Currently mkfs.xfs treats any non-zero data stripe unit as an indication
+> of a multidisk array and scales the AG count accordingly.
+> 
+> Some nvme drives report the same minimum and optimal IO value (via NPWG
+> and NOWS fields) as their preferred write granularity. For example, a
+> single device reporting 128k for both is treated as a multidisk device,
+> causing the geometry calculation to scale up the AG count.
 
-A filesystem that allocates in units larger than a block may need
-writeback to write blocks that a buffered write did not copy into.  ntfs
-reserves whole clusters for delayed allocation, and after a short copy
-into a cluster that was a hole, writeback must also write the rest of
-that cluster, or the cluster shows its old contents on the disk there.
-folio_mark_dirty() marks every block of the folio dirty, so the delalloc
-release that follows no longer finds the clean blocks of the clusters
-the write did not reach and keeps them reserved: with 1 KiB and 2 KiB
-clusters, writeback then allocates a cluster that holds no data.
+In the past I have encountered hardware RAID devices with this same
+behaviour, and in that case we do actually want the filesystem to be
+considered a multidisk device because we want everything aligned to
+the stripe unit.
 
-Add iomap_dirty_folio_range(), which marks the folio and only the blocks
-covering a byte range dirty.  It and iomap_dirty_folio() share one
-internal helper; iomap_dirty_folio() keeps passing the mapping it is
-given, as ->dirty_folio may be called without the folio lock.
+Indeed, when you NVME SSD has a hardware page size of 128KB and
+hence gives 128kB as min/opt sizes, we still really want to align
+the filesystem and runtime allocation to that 128kB stripe unit to
+minimise partial hardware page writes and overwrites....
 
-"ntfs: zero the rest of a new cluster after a short buffered write"
-later in this series needs this, so it goes to stable with it.
+> This prevents maximizing per-AG block capacity and can eventually lead
+> to an excessive number of AGs for filesystems that are frequently being
+> expanded.
 
-Cc: stable@vger.kernel.org
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/iomap/buffered-io.c | 32 ++++++++++++++++++++++++++------
- include/linux/iomap.h  |  1 +
- 2 files changed, 27 insertions(+), 6 deletions(-)
+IMO, if you explicitly need maximised AG capacity, then you should
+be specifying that on the CLI, not leaving it up to the defaults to
+do what you want.
 
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index 2b9bcff7ce4..d505668360d 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -847,15 +847,35 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
- }
- EXPORT_SYMBOL_GPL(iomap_invalidate_folio);
- 
--bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio)
-+static bool __iomap_dirty_folio_range(struct address_space *mapping,
-+		struct folio *folio, size_t off, size_t len)
- {
--	struct inode *inode = mapping->host;
--	size_t len = folio_size(folio);
--
--	ifs_alloc(inode, folio, 0);
--	iomap_set_range_dirty(folio, 0, len);
-+	ifs_alloc(mapping->host, folio, 0);
-+	iomap_set_range_dirty(folio, off, len);
- 	return filemap_dirty_folio(mapping, folio);
- }
-+
-+/**
-+ * iomap_dirty_folio_range - mark a range of a folio dirty
-+ * @folio: the locked, uptodate folio
-+ * @off: byte offset of the range in @folio
-+ * @len: length of the range in bytes
-+ *
-+ * Mark the blocks that cover [@off, @off + @len) and @folio dirty, but none
-+ * of the other blocks of @folio, so that writeback writes only those blocks.
-+ *
-+ * Return: true if @folio was clean before, as filemap_dirty_folio() does.
-+ */
-+bool iomap_dirty_folio_range(struct folio *folio, size_t off, size_t len)
-+{
-+	return __iomap_dirty_folio_range(folio->mapping, folio, off, len);
-+}
-+EXPORT_SYMBOL_GPL(iomap_dirty_folio_range);
-+
-+bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio)
-+{
-+	return __iomap_dirty_folio_range(mapping, folio, 0, folio_size(folio));
-+}
- EXPORT_SYMBOL_GPL(iomap_dirty_folio);
- 
- static void
-diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-index 78a1b7603a4..f80da4d8ff9 100644
---- a/include/linux/iomap.h
-+++ b/include/linux/iomap.h
-@@ -445,6 +445,7 @@ struct folio *iomap_get_folio(struct iomap_iter *iter, loff_t pos, size_t len);
- bool iomap_release_folio(struct folio *folio, gfp_t gfp_flags);
- void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len);
- bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio);
-+bool iomap_dirty_folio_range(struct folio *folio, size_t off, size_t len);
- void iomap_folio_mark_uptodate(struct folio *folio);
- int iomap_file_unshare(struct inode *inode, loff_t pos, loff_t len,
- 		iomap_iter_next_fn next,
+> Fix this by assuming that when the stripe unit equals the stripe width,
+> there is only a single disk member per stripe. In this case, multidisk
+> calculation for topology is skipped to avoid unnecessary extra AGs,
+> while alignment is preserved. Explicit stripe unit or width options
+> passed on the command line can still override this behavior.
+
+Because this is a 'personal preference' choice, I think the existing
+default behaviour takes precedent as there are likely people out
+there that expect this behaviour to occur...
+
+Cheers,
+
+Dave.
 
 -- 
-2.56.1
-
-
+Dave Chinner
+dgc@kernel.org
