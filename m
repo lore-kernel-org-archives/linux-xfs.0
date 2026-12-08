@@ -1,108 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738428;
-	b=GfV/znC0tPdosrtY/mKaH7ED1OV5QtktcpCsY/kfVxE6csNaMXGSjfcHqhNAgcH9JXIm
-	 xaR5XFz2EjHJKTqR9/zSSR5OauOP1p9eucASoJuQJgJ1RS7L7XnS2MKAw/PNa/DeJWtOS
-	 3YhYAtLy3bMYL40+G+mrkz0JCoE5IbdRZIAjYSC5LUE2lBOdiXUtfE0ESn0l8L1FFdZuh
-	 wwKB+0zWEo6RUJrVEvNTu1gUdrQc+OlVLZRiKlAROuh6Vs57NjqgqQLDlg9i3bxZ7tvC6
-	 dm6QF/beqG8XLCUPJrYCPENlFs/MqCxXwGN/4hwmKZb0FcFVg+K+h9g/MBtFSj5UGOg==
+	t=1796738933;
+	b=Yt68qzKuEP4QszisCfTF27T6BjHVIGsFNrfKNoTh3nsh8eyUeynusdxc4LsFhes6S3eH
+	 d+xdOowFxfTr06883bvl3Ih0PR6UTvg5wQ8TzpcLXI557y1VEV8VahGVdUnLljCsJaUgn
+	 GUEzRKC/krpHEBoBQkX3yjeiFF+nfF+R8IQVki7DDDzlpy8HuKtARCwww9BLD7U4RRQM+
+	 wsJmhALZRGln3Sv7LFgtDdMS/n7upZyb/3HHRWUjplBJYWbeN5LZ0QbpzCr3+yp6wV8Ro
+	 ANh+XAVerN4RvfD0fcnZMu2Oc88YZVzpRMfK905S3zq2tAux6SiBUMNHavTAzewx53A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738428;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=Vfebpg2sjIxfGd9TmhtGryPj0xsJfbWKMV2PIRtTTSU=;
-	b=MPQUKm5YxkZCkbpbpPfOOh2C8BPGa7+Oy6LkWv6fzUBgI6//PZwQbK2tSM4XXJS1szvf
-	 KrbtFeuKMWQR3GGzwgkKChXgGs5OogBzyBKaeTnd+Wq0bVLUXS0whW+WVUAc6/MBhfa08
-	 GeJ4Gz8VWXe/fm99XjWidB49s/yMX/sI2DHfWpGvMHQb/keNm5pI/Vgw463E7K3C9fGTl
-	 lxwIQpJwRY6AAw3ypryGUhioFqctvqCCP5Zl946d0fgfF/ZMX3v7fGGErieORv4s7gTom
-	 J1PnctSOem0jg0RVb19W8ZpaCoK3QzjIRUX4caBxIpjkZu5stNofjBqumN2Ng5FMEQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738933;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=32eZ7cPI4xM7sPGiuPVtIcOrT5QVfUY2fECfDCEo1SE=;
+	b=QJNrVj/J3vjWOVfjGxiwt0MZjZjc/xTiw/c8fhYx9it4+rvEiL9RheegTiyEiGzwoNxi
+	 bH9v37kiFDPl3BX3w0WvpNYIHYUM6ozIciuk/ukJFxUK+ls6DxP6MmTb2rlrpM/l71cQi
+	 bmfn491x2LqdjIfvLTdi2TlUdNR/fS9iT+ory93b6CaZUzthZIOYGdRlqzT1PU0E0JcrT
+	 fUAXqmpaqG89cwqOQrFcv0RLBnfD9UhOM7y005XzdtaUaeoQ5VvNTtozpoQcxu9EAokLB
+	 3AW+JMxBwuRf8ao5pcQF/ypJ7ez0XPrfJ3oKAzd5j0aCNLjJL0Oy2apHUs/SebjIV4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Mv0M6lUy;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ituwUuHC;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Mv0M6lUy;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ituwUuHC;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="UTx/rovI";
+	arc=none smtp.remote-ip=95.215.58.50
+Received: from mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8924A606A31D;
-	Tue,  8 Dec 2026 14:00:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8924A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4D6606A695
+	for <linux-xfs@vger.kernel.org>; Tue,  8 Dec 2026 14:08:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B4D6606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Mv0M6lUy;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ituwUuHC;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Mv0M6lUy;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ituwUuHC
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id AAED81FF11;
-	Tue,  8 Dec 2026 14:00:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796738424; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vfebpg2sjIxfGd9TmhtGryPj0xsJfbWKMV2PIRtTTSU=;
-	b=Mv0M6lUy2Qvl2NICh0jeh7JFqsy9hTOXy7BAGgpxQmN39bDKg6pS08Bg5hvghLSsHLCNLU
-	3ah1nb2BLvgV6b3qxVwkmAjrL0WGzZLBjDfmq/cTvEtgDxfM/c0qCwyP2imK+cJuuKxzF4
-	r70Vlp9qdU08sbSZOMMmGMijKWGACVI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796738424;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vfebpg2sjIxfGd9TmhtGryPj0xsJfbWKMV2PIRtTTSU=;
-	b=ituwUuHCmSooqkqf16DOca8GVJLdc2zt2EKckD6FDtEAshYo5WHl3O3M2ZP2AoTcVNb2wq
-	a0/0bWYkAnvqwmDg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796738424; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vfebpg2sjIxfGd9TmhtGryPj0xsJfbWKMV2PIRtTTSU=;
-	b=Mv0M6lUy2Qvl2NICh0jeh7JFqsy9hTOXy7BAGgpxQmN39bDKg6pS08Bg5hvghLSsHLCNLU
-	3ah1nb2BLvgV6b3qxVwkmAjrL0WGzZLBjDfmq/cTvEtgDxfM/c0qCwyP2imK+cJuuKxzF4
-	r70Vlp9qdU08sbSZOMMmGMijKWGACVI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796738424;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vfebpg2sjIxfGd9TmhtGryPj0xsJfbWKMV2PIRtTTSU=;
-	b=ituwUuHCmSooqkqf16DOca8GVJLdc2zt2EKckD6FDtEAshYo5WHl3O3M2ZP2AoTcVNb2wq
-	a0/0bWYkAnvqwmDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7F947134C6;
-	Tue,  8 Dec 2026 14:00:24 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id xqYwF3gNGGuVBQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 08 Dec 2026 14:00:24 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id EFF4AC9E0A; Tue, 08 Dec 2026 15:00:19 +0100 (CET)
-Date: Tue, 8 Dec 2026 15:00:19 +0100
-From: Jan Kara <jack@suse.cz>
-To: Zizhi Wo <wozizhi@huaweicloud.com>
-Cc: brauner@kernel.org, cem@kernel.org, dgc@kernel.org, jack@suse.com, 
-	djwong@kernel.org, hch@lst.de, linux-xfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, yangerkun@huawei.com, 
-	chengzhihao1@huawei.com, houtao1@huawei.com, yi.zhang@huawei.com, wozizhi@huawei.com
-Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
-Message-ID: <kw2kuugvdhutoepbdkewlzksrnu2jncv5l55sp3ao55lzbjg7j@cgvj3kbva425>
-References: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
- <20261205011151.3117141-2-wozizhi@huaweicloud.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UTx/rovI
+X-Envelope-To: linux-xfs@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=lbPugNAYCJeg79e3SgZuEBgIQTJUK1Q8uxIvHg5j8rg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796738931; v=1; x=1797343731;
+ b=UTx/rovIjLlxsXiJQqBFKEM5kaEC6O74ilDIH+mDO9WJuxiY+He4P3MbxRag3T6RZaCwYjF0
+ DWHu/hSV/ZiEQIU2IaZ1zP8I+LysyRF17WMaka5N4EM9TReAdYpOfqc6p4SGa2bvwZauLD7EFls
+ qOdr3fT2u2QwHTSxsf+04xdM=
+X-Envelope-To: linux-xfs@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id d3e63616636e8e1e;
+	Tue, 08 Dec 2026 14:08:51 +0000
+X-Mizu-Trace-ID: d3e63616636e8e1e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <89b558c8-2159-421a-a1a0-1a64c1e1cf67@linux.dev>
+Date: Tue, 8 Dec 2026 14:08:46 +0000
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -112,114 +58,51 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205011151.3117141-2-wozizhi@huaweicloud.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[15];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email,huawei.com:email,suse.cz:email]
-X-Spam-Score: -12.80
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] xfs: check the disk address for hardware atomic writes
+To: pdaejun@gmail.com
+Cc: daejun7.park@samsung.com, Carlos Maiolino <cem@kernel.org>,
+ linux-xfs@vger.kernel.org,
+ Pankaj Raghav Partha Sarathy <p.raghav@samsung.com>,
+ Pankaj Raghav <pankaj.raghav@linux.dev>, "Darrick J. Wong"
+ <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ Dave Chinner <david@fromorbit.com>, linux-kernel@vger.kernel.org
+References: <20261112-xfs-hw-atomic-align-v2-1-c90394805e7b@samsung.com>
+ <b1fba95d-97c8-44ae-a5be-6d2fba7e7e78@linux.dev>
+ <b34aac03-0d43-4ed1-9561-cb6e0e9c582f@linux.dev>
+ <20261113025544epcms2p575490538b97c26387515f8b5fc90c321@epcms2p5>
+ <20261116073903epcms2p13ca5bac24c591ae487f0b30dc45b87f8@epcms2p1>
+ <96330e94-d3c0-447c-aef0-7c56b24e122b@linux.dev>
+ <fa86388b-0b47-4454-a7e9-82437d17c43c@linux.dev>
+ <179660664425.4484.6406670266454183624@gmail.com>
+ <cdc337c8-c9d2-4a58-a8bd-641d3ba3c4a9@linux.dev>
+ <CAGMCw4w8E23k91P1yT1n6j2NS4WGeDfe57AtuTVRe80WHJphYQ@mail.gmail.com>
+Content-Language: en-US
+From: John Garry <john.garry@linux.dev>
+In-Reply-To: <CAGMCw4w8E23k91P1yT1n6j2NS4WGeDfe57AtuTVRe80WHJphYQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sat 05-12-26 09:11:51, Zizhi Wo wrote:
-> From: Zizhi Wo <wozizhi@huawei.com>
+On 12/7/26 09:19, pdaejun@gmail.com wrote:
+> On Mon, Dec 07, 2026 at 07:54:49AM +0000, John Garry wrote:
+>> So would that be for atomic writes whose length exceed the max
+>> power-of-2 of the the AG size and also less or equal to HW atomic write
+>> unit max?
+> Yes, only those. In my test that factor was 8 KiB (262142-block AGs)
+> and the HW max was 64 KiB. A 64 KiB write in AG 0 went to HW with v2
+> and would go to COW with the limit.
 > 
-> __iomap_dio_rw() only rejects reads that start at or past EOF. A read
-> that crosses EOF keeps its full length, so the bytes past i_size are
-> still processed, and a hole among them is zero-filled into the caller's
-> buffer with iov_iter_zero(). Those bytes are reverted after the loop and
-> never returned.
-> 
-> The extra work also costs performance for every iterator. For a
-> user-backed iterator it can also fail: if the pages past i_size are not
-> writable, the read returns -EFAULT instead of the bytes it did read.
-> 
-> Cap iomi.len at round_up(dio->i_size, i_blocksize(inode)) - iomi.pos.
-> iomap_length() bounds every extent operation by iomi.len, so nothing
-> past the last block is read or zero-filled.
-> 
-> i_size = 8K, block size = 4K, read at offset 4K with length 8K:
-> 
->              0           4K           8K          12K
->              |            |            |            |
->   file:      [============|============]
->   request:                [============|============]
->   returned:               [============]
->   old:                    [= 4K data ==|= 4K zero ==]   <- extra zero-fill
->   new:                    [= 4K data ==]
-> 
-> Use i_blocksize() and not the device logical block size. With
-> IOMAP_DIO_FSBLOCK_ALIGNED, i_blocksize() is the unit iomap checks.
-> Without it the unit is the bdev logical block size, which is only
-> known inside iomap_begin and can differ between mappings (xfs rtdev,
-> btrfs multi-device). Rounding up to i_blocksize() is still correct:
-> those filesystems reject a block size smaller than the device logical
-> block size, and both are powers of two, so the rounded length is a
-> multiple of it.
-> 
-> Truncating the caller's iterator would give the same bound but is not
-> safe: btrfs and gfs2 reuse it after a partial read and i_size may grow
-> between attempts, so the part beyond i_size must stay in it. Capping
-> iomi.len leaves the iterator untouched.
-> 
-> Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
+> mkfs.xfs 6.16 and later align the AG size to the atomic write max, so
+> these writes don't exist there.
 
-Looks good to me. Feel free to add:
+ok, I see.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+With the check in this patch, we ensure that the write is aligned to the 
+disk block to use HW atomics. That deals with atomic write boundaries, right
 
-								Honza
+I think so, as if the write is aligned wrt the fdisk block and we only 
+support boundaries which are a power-of-2, then we should never issue a 
+HW atomic write which straddles an atomic HW boundary.
 
-> ---
->  fs/iomap/direct-io.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> index f00b0841fdd0..b1a6583b57fb 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -738,10 +738,20 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
->  
->  	if (iov_iter_rw(iter) == READ) {
->  		if (iomi.pos >= dio->i_size)
->  			goto out_free_dio;
->  
-> +		/*
-> +		 * Reading or zero-filling past the last block of the file is
-> +		 * pointless, and the zero-fill can fail with -EFAULT on an
-> +		 * otherwise valid short read. Cap this call at the end of
-> +		 * that block.
-> +		 */
-> +		iomi.len = min_t(u64, iomi.len,
-> +				 round_up(dio->i_size, i_blocksize(inode)) -
-> +				 iomi.pos);
-> +
->  		if (user_backed_iter(iter))
->  			dio->flags |= IOMAP_DIO_USER_BACKED;
->  
->  		ret = kiocb_write_and_wait(iocb, iomi.len);
->  		if (ret)
-> -- 
-> 2.52.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Thanks,
+John
