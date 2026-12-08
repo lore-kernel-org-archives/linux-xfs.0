@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715488;
-	b=SnvjdaPWxXssYl8ry1eIBgFGp0cg7fmJhuxQOphyrbAY7zf2gVLSUfNQ8xqm8P4KTjKg
-	 MC3N06reBOOd8evBEH7RV+sYUFD/bslDlozCBevgKGNL7vfA4yWig2j4JwxIGO1uR2Et/
-	 DMaj5loUecgs8A94dHZo0CUDXWxsI64/jvtdArnGOxoTF2GggOO0Im2mqU2DiaI67zQw6
-	 JaO5LCURBL0oJHwygAPROhWTqRU5uIwwjQY50cAsdIZ2DWteHfdm8NCta0oJSOj2r4fLS
-	 CK8w8yima7KzaX0rmOLeIkNZJpag1wN2NQ3OwXh4Ok6+iZedRBPPhC72qK95PXVxikg==
+	t=1796715918;
+	b=0GYw29ZHsvgBFbKc7Nr1oj+iOXBZH8x6BU3PCu2hQQRB73TBz+lLQADBLHdZIqPR/wUv
+	 ImXYMTtPHunne8clGdFLvnaWJCqEJJd4ivvg0ys7w6EBHsV4AHm6Wr29GcM0F+uawquuW
+	 Wa8Fx0Aw8wf3TSvfiH0gpq0H19z+QZ37+txkFxPkMM+I7qeI5Dvgymrh3XKjDOo133Znw
+	 KiFzGHg+Ap6dTRapuu0XaT9mK+qYjNM9MqIQ7QY4FBIsfAKcYF5H7n5ltX+CkXFdm44GV
+	 HtvBxySEts8kj0lQgR9C7oZ2h0QbdZH3l79Y7jR5iXArgyJcJK+3gO8AJwR3ynYkjpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715918;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
 	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=KuR0xto6kfAr2UM3okAIWUODFgOeYUt6K1Qj64cShOQoXjsTYwJeOGChF7QyX7tIV2oH
-	 aXPP9GUl0nbgPiyV61nQZLnnsTBc4cec2RY4RSSYDatbjuYqU5hCnrJCB0Zw553vn7IM2
-	 INunV5SRKf2VRACcUe2CrzyyVsRy1jagvIxPAT6vnkssN5WbctAIny4NK2zyIShQ/E8zX
-	 JvppMvd9i9/qxCWvF9BehhW5Fh3yQqiLcvf7XA1YZWhpPQxQQuCJ+hyBdf220uR3FdJ8K
-	 tFP7SnruIpXGhwz4Rx+a05SWV1U65/AuczdM4tN7wI4kRFHVz2abA/GVs5NQPo/XsWw==
+	b=uoh2LMO02ay3wH5GBbfiTROM38VBmZ2K1Qpsf1/CWfWSctFDbPWrBx76IVkufB63sjEc
+	 aZv65AYTzO/mWArSY4STQknYYKAic/Xp8frOBxC10nPDA61cBggkbdVaqMFYCt2C8OJ3p
+	 iA3gvQXnwm5j4Z5s+AL1+Akpi8HoGZ0xqlStmWS+KjFhE0hKUfGWI/Lqmkx26lhunaFs2
+	 c9s863Wp2X0EvPou6f0rb9DXR3m2uLPMji8xUIMNcMrQtXuDieNQ5xdkthMm/t/bqDecr
+	 WuriSav3kmVj8SqvoRFSprRRG9VGahQxt1YNLuYESv0mRpEHFqRE0XnkdtVWLL2BNvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lst.de;
 	spf=pass smtp.mailfrom=lst.de;
@@ -23,14 +23,14 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2503A606A32F;
-	Tue,  8 Dec 2026 07:38:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2503A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDA9606A31D;
+	Tue,  8 Dec 2026 07:45:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDA9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id D5F7468CFE; Tue,  8 Dec 2026 08:38:04 +0100 (CET)
-Date: Tue, 8 Dec 2026 08:38:04 +0100
+	id 9A1FC68CFE; Tue,  8 Dec 2026 08:45:14 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:45:13 +0100
 From: Christoph Hellwig <hch@lst.de>
 To: Andrey Albershteyn <aalbersh@kernel.org>
 Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
@@ -42,10 +42,10 @@ Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
 	fsverity <fsverity@lists.linux.dev>,
 	linux-xfs <linux-xfs@vger.kernel.org>,
 	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
-Subject: Re: [PATCH v21 14/23] xfs: add XFS_BMAPI_UNWRITTEN to unmap
- unwritten extents in __xfs_bunmapi()
-Message-ID: <20261208073804.GD29399@lst.de>
-References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-15-aalbersh@kernel.org>
+Subject: Re: [PATCH v21 17/23] xfs: reject reflinks that would modify
+ fsverity inodes
+Message-ID: <20261208074513.GF29399@lst.de>
+References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-18-aalbersh@kernel.org>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207171031.147822-15-aalbersh@kernel.org>
+In-Reply-To: <20261207171031.147822-18-aalbersh@kernel.org>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 
 Looks good:
