@@ -1,60 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756620;
-	b=Hf+VpToWF+PnFo7eoFhKnsc6527GCA9CnYtLk5PoiXI9Sfh33uwAO3NFuGDQ/qqN7S7L
-	 9psgy5X+0Cv8bHIQ1SbyRAL5s5ErFioUlMXSWhuQbvTj1Iu/olRyDAmT69IXK2UIbPv3K
-	 4S9JUsoUf/X2TrZEqg5T0xIygOhQyJ7LkoOC8jwziaTCGc0nKHxS4LhMkZlbgep0rBsOt
-	 Ky2CWpBpFt+YdF96MC+f6r7MBpdLjNZ9roE2OwEupvsy1Fc2Pr1fpxidyUf6nixVG9pNa
-	 1dLELMqL04yUF43geV8XT5eg8nBSx1ChC5IYSSoH/aRz/tDIFZsKAoqV1axb/iP9Mow==
+	t=1796759647;
+	b=ER6/NoUjfNR3qoLQkDSiGmPsqqwFsrI4+yx2CzXpBg90u3aw8SX/9Y37R2jUgqQtlTrD
+	 w5cf6cOVzBEioW6xTuPk3hzjSp4lJJWeR3JtgKKm26407zefujyWppKNUEXokAu/QutbJ
+	 OALcduZ7FKjoTQ7JLU1EeDq0S8ifKdZK2sizcVjkW4K5NEX1J8c559Eg0aJTZ+Ru3LqBI
+	 jBcwhzLXVZe4sBSfXwUZ1f4itYPqC2cXaUFC11UteutkkxZpDfZkHdIJxEl9ZR/2wAqsz
+	 4Hj730nOYZnHhjUVUMphy2NTmt0XnkXtf23fcldO1jHTsTp7MCrfhtIhDcr13LFL5YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756620;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QeP7DGBsYkYxftETuFrwwi30z9FMKoCGurrL7n27Blg=;
-	b=13qaD6caSfd//wEjl7GEA6qU8Z/xx+vnHj9tvyVVQzwN5fcme9vWB8EgfxyRwtvBFQNj
-	 nQW5jY0ZrIeLn/0mAgZ7Zh+oFTcwAadfoasUZhNldb5FvfAXiEnQYVOPDzTypNBqTwzeE
-	 sm0HGdo0qiLBG8wd06uAjhZThIeM0US0f/riOzR3hHL9TiiD2tr/UPoXT6P7eg8BTWbrY
-	 KKwE42fIR+3OuPHuXzhiAb+DGojc15vE+4kvcUlwZoIpsWI+nwmPmvu4yO+hXdDI3FDvB
-	 ayBrAN6K4Rc9S0Czg/7WzR8Utb2cahDWLpyd/pZ0Rv5a4dfChMz9PS9ykCQlbHBHJYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759647;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
+	b=ohjk0BbnPkNMonqUwe9cBdB7uh7Hlz7IrhnCVCIEyKc6uuu+rhUxe38vEiQCvMz3eMGP
+	 SBgkYsLk9/EjQRv7rfM4knPhsekFxrmh1ZnMjDID+gHBPEWNQB3HGHSqaW7RaiNuJVpch
+	 M6rV/2VAOoshWfuHlhwxWSNQugkDJ6vv4606ekeE0l6vHIWqMnwzG7hI5moXlFGtBLs5g
+	 BDWk4XU67p23fEqOMU2aPTUQgo/QYR/mLBqvjDPiKfaV0KXVTND0hnbVP/zGacwfNRy0R
+	 mNhVo2lcYpMshwYQ/vIOxEoD+rqThu/VSe3hkx/WgeJawhT6pd/CUFWeBNlbXUsgNJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Z0bVaHan;
-	arc=none smtp.remote-ip=109.224.244.27
-Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaPRil0N;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAC8606A32F
-	for <linux-xfs@vger.kernel.org>; Tue,  8 Dec 2026 19:03:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FAC8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77735606A335
+	for <linux-xfs@vger.kernel.org>; Tue,  8 Dec 2026 19:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77735606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Z0bVaHan
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796756607; x=1797015807;
-	bh=QeP7DGBsYkYxftETuFrwwi30z9FMKoCGurrL7n27Blg=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Z0bVaHanYuokkq5PjiZZT6V21PhewPNwbr7cJE9w5v4KdLRN1X2WcqpD+GSDstXuS
-	 8eDYufqb9Y8GjzZPuenORnoNZ1wWEG57nVBS+Lj0nMyeuDU2P1RnEoYYEmk1lSrg12
-	 w7/XtHnWd3maWzxKFll0O6qJ63V47aDnhUq8FvbXfsokHUXVsgMT1IiBt8cJbxVPIa
-	 YGif1jtNGMuAjJDVgeqVwSQZ5196vA4GjEsbIF8tk0Nza1g/JZIP9X2gGZjloneG0w
-	 Td4/YQIV8Rumz9LTOHtorOQYw2BGbeY7X2D6LKT4tqD7WDyWzPqLPx/TsDsJABAHoa
-	 v99p5a01AwUPQ==
-Date: Tue, 08 Dec 2026 19:03:22 +0000
-To: Christoph Hellwig <hch@lst.de>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v6 01/16] iomap: punch out a run of clean blocks in one call
-Message-ID: <179675659037.3224893.17829924763624289399.b4-reply@b4>
-In-Reply-To: <20261208102849.GB3525@lst.de>
-References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me> <20261208-b4-ntfs-delalloc-fixes-v6-1-90dd30989711@proton.me> <20261208102849.GB3525@lst.de>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: c3b6b2faef1981d67cea3b3d47c16e6a4de2a7cd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaPRil0N
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso1299685e9.0
+        for <linux-xfs@vger.kernel.org>; Tue, 08 Dec 2026 11:54:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796759646; x=1797364446; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
+        b=IaPRil0Ng/YAEvyYllfqek+eCSU70MLzzjPX9fyX556RVRKCQjVmtoYrYDyVEyHjsn
+         BVZ4qtryL8xpJn9sGc0EFIwvk5WuGiT0IqeE/+e/bI2IHBDpt9jmDEiRIMa6SFYX4Wql
+         Hst6kn/hgouOVo4mPXunW1lLMUC8a+dw/ZeU/UfurHZJpSgWvbesLhlLlV5WfDSgbZpt
+         H784DmMvRIPGKJNmeSfqaNec2LFMgpfq987mJLg4JdWyq9W2XdokmkBjFeAZIEkKQ3pm
+         CsvR9sWgvW+Q6OZSTZkdYE/pGVyJ2Y4chDu6IVAQHbB87J5+r7Wyj82Cq1pPoO0jm4xV
+         fPYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796759646; x=1797364446;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=60Jtr6nVvsFQNpAYD+GdZh1Xcru7cfSDwxnpcfAoyY4=;
+        b=HvF4J+RfxgvkZUlEbWf1hCiXnOKRwS6fiK5OTrblJ7rDC0w/0Jw/0G1KZ5uF1wE7l9
+         6EXmPC60jMg3NiYLIScXe1/97ScqEZlDEuaTVRPRPFZnVF3suTCTWoEZ1Gou5e6fp+YH
+         sZyVKoBVHbQxeDmDhm7gZ5y4YxdFh28ON93LArzC+Xvjx7CrVy57a+N1bZW5KolatUpO
+         3P7l2eURjsA1Qo+h+jvUONSbGpmUJY1AHNiZtXfEdzZRcosIe8u5MnD7l9w6oTy55I0G
+         h+bTvjx/Om4Jrmt44I1q7j3xhPeFfeEd1Mx4M2I4rKq8EioKtIz8RgSk5+u7oDCyGEnt
+         R7Gw==
+X-Forwarded-Encrypted: i=1; AL+hErF0QZynZ9P9uoWvj5TqRak707bWOL1mtCg8efIAUTMwzUOEN/6I3C9o+tgy9LkyFmwkG4xUvdjxKas=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9D2F94In7tQishMyYDF9N81WoncmtTcRRune1QH68tv5IclxTG
+	0TjoNV3NcualNYvdXTuZ2+iHLvRcWPGVHjp/KA5zM27axCURN8Q0BPxZ
+X-Gm-Gg: AZFdTZe003Iaw3mXZ7l64zfKIMLW5ywr5yKsp0AI+34cJCFCkLVSGWPVmjAWHt6/OSX
+	GhFPDlFEG234IEfs0m0l1s+qtLLFSrfNY0Kt5wPP+zL0y0Um+yFcj/d45qu3L3FYinUi3y+QsO9
+	rcgS/sT1QuoXn9TVwvlxTw8jGWDuJUQkVWWXfYTJaXif1BZ/JKLJQ+lqgCLX7iiGCMp1jOuNwR7
+	fLTXiN21LHtgWq4sD1M73Z4ncaEh3kG3c8gWdiGyXDChYeUm1yGgnmVa3rBSLbWsaaPQa0lD1uY
+	PZ7GacpL8Y/AJJsOXY5688FlJourd5XQAdlLH4Nalm3AyDH3pamj+Mn3PHjPlJDrGpnDODxGpcS
+	joUxFdu2c/oKIZoCyADV5jqu+MSRDpUqC7QkhWFz/Uai9zbAdQ1uoPNaIEfCJgxVc8Guwk24gkO
+	fwf3cH4gXkdzhKoWEUvMq4Vu2OFZTCR/id8Y0ltzATd8Kt5s0JqhD5H2G9iwGwipFkXJzJ3KfBf
+	mA3XGkM8gKalUL4IqoBBLYLyISVv16pAnNAHKmoDBbu126Uvqz1Mfjp73x5MXV9X08hCtewcpCQ
+	WrHF2YxvfgNwuybePAyJt3d7QQ==
+X-Received: by 2002:a05:600c:3489:b0:4bb:6ac0:6dc1 with SMTP id 5b1f17b1804b1-4bc0ecc5628mr7053525e9.2.1796759645540;
+        Tue, 08 Dec 2026 11:54:05 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be63ddsm870728f8f.19.2026.12.08.11.54.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 11:54:04 -0800 (PST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -63,17 +86,77 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Tue, 08 Dec 2026 20:54:01 +0100
+Message-Id: <DNFM4W2RM276.UN05XYTP6XMG@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Theodore Y .
+ Ts'o" <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Alexander Viro"
+ <viro@zeniv.linux.org.uk>, "Christian Brauner" <brauner@kernel.org>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan
+ Kara" <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J
+ . Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
+ <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, "Lauri
+ Gates" <lauri.gates@gmail.com>, "Christoph Hellwig" <hch@infradead.org>,
+ "Dave Chinner" <dgc@kernel.org>, <linux-btrfs@vger.kernel.org>,
+ <linux-xfs@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, <ntfs@lists.linux.dev>,
+ <linux-nfs@vger.kernel.org>, <linux-api@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
+ FS_COMPR_FL/FS_ENCRYPT_FL
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Eric Biggers" <ebiggers@kernel.org>, "koraynilay" <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+ <20261129024233.2361718-4-koray.fra@gmail.com>
+ <20261207213003.GF1010416@google.com>
+In-Reply-To: <20261207213003.GF1010416@google.com>
+
+--2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Hi Christoph,
+On Mon Dec 7, 2026 at 10:30 PM CET, Eric Biggers wrote:
+> On Sun, Nov 29, 2026 at 03:42:31AM +0100, koraynilay wrote:
+>> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
+>> _masks API upgrade for fs/ntfs ([1] and newer versions).
+>
+> Do we really need yet another way to request the same information?  To
+> check whether a file is encrypted we already have FS_IOC_GETFLAGS,
+> statx(), and FS_IOC_GET_ENCRYPTION_POLICY_EX.
+>
+> Also, the proposed documentation for FS_XFLAG_ENCRYPT also says it is
+> for fscrypt,
 
-v7 uses your version of iomap_write_delalloc_ifs_punch() unchanged.
-It also drops the sentence about the later patch from the commit
-messages of this patch and patch 2. The cover letter now says which ntfs
-patches need these two patches in stable.
+Yes, sorry, I missed that detail in the flag table, I'll fix it in v8.
 
 Thanks,
-Ernest
+koraynilay
 
+> yet this patchset makes ntfs return it for NTFS encrypted
+> files (which are unrelated to fscrypt).  If it is intended to have a
+> filesystem-specific meaning then the documentation should say so.
+
+
+> - Eric
+
+
+
+--2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxhgWQAKCRDmj22qf5IG
+XObXAQC1EML+WkIwRSIwpunYTDXuZGtP61IEuCtVSlgtWrUdRAEAr0ykZyqSbM9m
+yXV2fYhSqXGPCMdejOai0l1IFTTvzw0=
+=WXzj
+-----END PGP SIGNATURE-----
+
+--2ea4b8d13b4ce70997e9547ed147f43c423abc97959476626c2fea22d5c1--
