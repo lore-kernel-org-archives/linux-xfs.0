@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796756534;
-	b=pd9t4cwMHg38rBZtqOvPDh+gwdWBzeXU6laz0Mn1S38nR8bmyeYu8mqrVZal8jIHGDLD
-	 fW1RsSMtcIzsdfj3q8baqMndHxv60x4wmbeMNWSTim4YlpF8JZquTgEgzH/5Xpxs3c6t/
-	 lR6+iYE9txy+m3Up7K7tmGb7qTI7Fc0T2CRepYZQb11w5SjBYa1cmnx2g74KBmDtg+b27
-	 ePaCbRs+x5/jYD9GkazIUcNucx4ngrO7lWqPo+Z08IXZSWZYSPD8KhYhlBYBz6Eld5Ajt
-	 rJ6IUGyItH0XE3l2irRtayzhMJYLHstphinBxAscteiGNSnUBECrgEPewwuuvBhuuqw==
+	b=pUgb8o1lyqABXTacoZHOCfn7jBRicVOH8a5QdqgZDHJ2kIjW0vmRLRoe8bdakWWT0FDd
+	 +6tCJiakA3o1bMF94s0PQJ8CB3g/1M3xDdeS1K26ZkesTQxB1p1tFYs/lYTbQEXNP9I2k
+	 xHRpUHqy5j7YcmFOLhbmt71HDSQgF9mUBoZV1tK1KBEOQwai1/h8vpGpAPPwdt2S9K9Ck
+	 +Nw9geM/fZnE+x4dp1JbXY4Y+Fd4ogjYkLfzpnbIsz0vEyt/ZLw94vlPHdoejTyxo54qZ
+	 XA+cBfhtmAqKDYqNfiHASfZzIJbUb9yB4IT995Lk3Mjm4EAC3qllmquaDG+d9AUXepQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796756534;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=opfWYvgdj8NaBkmTDowq80S8tchX+iQgF15zyBGjLms=;
-	b=WA+u3OuoOHSwjFRnbuLcMZ8nm4djBZO8lKIZwSrCfeyqitt3lPPYssSqE+BQrkmBzlBu
-	 Th0423fCfVeLLGp4Dll6btgx20P3LfjqFhzg347rTE/6VGeyZmhravK6QeW2if5yMvYHP
-	 yRlNkcILVKTajv3AyxQRdFATpANxvK7BLZx7q1thlnfd5RhM4sL3/A9/tOJ6xPoQIX52w
-	 xWhabxrOSlGr/H87+e/RldvxZXxUWRQoo5rI1Jk1eeVz043ygGm/LMTct/bPWI0zrGzbh
-	 jSQaJiywQdOHtvkXQNseewA7/hyHqlrF69R5FBYtnZscTICIz+oCd12oyJw68a6rCog==
+	bh=pOxLuCbBQd/WGX/BDbUlqEgyzosMXLoDlK7LRffql2I=;
+	b=PP3Bgh+5rs9jDmbAOX1gswXby6ZlQW7iznS5K/YOM2eolJH2S3CSji6qX2v2E08C0Lp5
+	 HFUM552v0Z4Ld5OagzQAfO78p4eOr4xeM/6zPM1G3W/eyd4hnbEq0K6CNbZc9/LqvV6dW
+	 MSbzj+LHo4rmf6yZ4QD1UKrglvphsiX5ESzS/n4UZj43NGBNSXKr9BbkbG8g8E3tg8ZI/
+	 fvXfDS9yTRfPbVawbi2TsNYERa9Cds92uYCyn0+zosTcK0HXMcdGM17JJPym6blL8BdUq
+	 uyFzlwoWL/G3MuXM9rEbBI5jppO3gG4/5QJ+DvIgaSbA5M4MylhBgXcYFK7/8mbfshw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChVoKUWL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzKFlM1n;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE6860A382D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A6860A382F;
 	Tue,  8 Dec 2026 19:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChVoKUWL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzKFlM1n
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796756534;
-	b=AgeFFxF0DsHJS33Ewu6wJejcHvBfY6EPPqA7biLygy7/nqtqCGc1t+tIih1bDgJ0Fzxe
-	 7aageQ5Mq8dqGdp8Lqo+2XaQi1fmDX0Zt1IoOoL2egLuSAUoMx77Fv+WRjt2ThZmzxFdw
-	 PaSqgKdHoM/5921yY6TQoLQKKL0Xc0sBceRJDTkgyka0SFYEX4VTPh1q9hc2oLp6V/hDc
-	 KCeQpoS+EJFg90FEDETGJggTgX3/HSt8P9nwbHs3qcAKEu8/swwnTdJYoPk/AEhEvMg8c
-	 MoNabMrK6hIzSQN0W3p/y6fxqQZxS8QnsIJIpIXZDHlTS/8b0dosqDhzSl7c1xSrMsA==
+	b=jNz/s6bo/MfoD266RG0Sf+q9JlskUBVS7IDN6SZ9JHA1jebN+X3nrtPKslZ8njKHPRWJ
+	 qHk3TwNOAIJOXDKHkC6YTiEYhCQN5FHRxiPWGx80GrGGDkAmZiA/rkQR88Q+9LyopHKD3
+	 wpuSpSs2WokokeeplkQE5ady6/s0etYWMrc0H7gdKRBudFa8JtNl3BB1TsYxrAfemFR5J
+	 x7C8zgSaXTxze1PbTJv9hXtx8WKh40iJh7rEBYZM4yRLGZLRMkFUoEHxMNfK0i2s7ts5N
+	 7AcD5BcGR5ffM4GWBLE03vXIGbLvbAFBUG3FlpsHaVorbzx8+PPpYrNku7bXSo5vDAg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796756534;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=opfWYvgdj8NaBkmTDowq80S8tchX+iQgF15zyBGjLms=;
-	b=Q7PJEtbOTOd+MbcxZq+mpysN9rSezyvDDyOlYsOEbYxKTJ9fkF91M8CeXhcd7FtXedjd
-	 j0Se1b1KIHNPM+qujpk6iXFPR2C24uWD3ZTxYV6fWqssXP48Ipx6shn6jB6gT/eJ8ENSM
-	 tJFR+au6hwTBbrdr0J/HfrKguXeW8UKebGhR7tZ4g9FITdx4jxJ59yFMY/Ej3lffwgqOE
-	 pHwa5+HmYEBDrIGzVOwk1Hb0dH0ttkTbkRflQv77Z+JUDQHP8z6cq34x4wdlYJdaGMTgl
-	 acme7u+vXtg9B2UKw43SIjni6+UiPnIhKY7HwDsMHS7vx/7yYvtpzQBKroWvGmAz9UA==
+	bh=pOxLuCbBQd/WGX/BDbUlqEgyzosMXLoDlK7LRffql2I=;
+	b=VoEiTQj8HMH4BrnRg+vxPNZ/D5+Ep1YBbCbiITM5NlyTB7Pii6nxfXckzd7dTfHyLGLd
+	 fn5Oq9ViPoGTNu9c/gMVmN240dqmetcG6b6P2F7Z0ajgn3ug4uFfvHf2AnjakX6K8c9ts
+	 OSm7F7UvxJ9MSRIi2WvMWYm++PhWRqKRJ8A8sySZaFY3+87ha1a4u7zkcBJRAA6YE0WG9
+	 mbTUKUBS82ZistkOk4vIoemEId1zrKc6R1ppn0G2QLHjyluxNyv82UvoiGr+oWJV91x4i
+	 Miott6k1kogz9ruAX73JR4sAEb6g+u4qPYK/L97NYj4MUHIC6529psw3UYsONJtCsuQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 991B61F00A1F;
+	by smtp.kernel.org (Postfix) with ESMTPS id 781D21F00A1B;
 	Tue,  8 Dec 2026 19:02:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796756534;
-	bh=opfWYvgdj8NaBkmTDowq80S8tchX+iQgF15zyBGjLms=;
+	bh=pOxLuCbBQd/WGX/BDbUlqEgyzosMXLoDlK7LRffql2I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ChVoKUWLxnCYbu47jQh834uTXyKBv5gqS/K+9CLRGBJfhygHBQV8e4lhD8wAT5BCl
-	 0v51KX/YOWM2z0PiXJEF1kG0lRTtAYHvHaKs0IjuAoAylq3W+HJsitShPuKAyie7Kj
-	 B2C79z1N+Gpj3to/+XgUKzqJF4SVX2+0JM1wQgDhqZgzvoSeaDReTWCHCjzaFyITgg
-	 54MoIsoVBSjAqq9vLxNFnTDvpnfVgbpl0enQcYV8drWaV09k+q6hM88pVZaJW7xr/B
-	 CQNDwlxUbba9smAaljyx+EIoAByZ+1bxiB/lkhsUSZLnjJjDVf0T5UB8eFSgHaz7pI
-	 fdH4/hZyTyLoA==
+	b=XzKFlM1nx25euJqSsk+5vv4Eufmnaihgjcr1QnP3vVyCGfY/L1vi+YDabFsmDHWBR
+	 WpNIQcdppt8fDtdeigzLavt26gNUNPFzYcuau3L6l1e5/2qDsRhmyVAzmTmspNYW1i
+	 H6yIM4/yqM951fXHPWAwjYbrlXrYkG/gD3rayLOpI90ArJunKtTtPgs1NmVZtlpmtR
+	 bHuMtrAqCGEdF51S8x7YfVVLAES1XPHhiH0XKt2A/fmselJukbynW1UyiXr5kRnOSU
+	 iNNL+YAbldjx0rhvGKIvGyFIYVNF+wiBuqauE70dEC0ugxwL+BzjsGPDONRLXNc23j
+	 Yfl5oER9Zwqzg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 20D8D514EF;
-	Tue,  8 Dec 2026 19:02:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DEAF3514EC;
+	Tue,  8 Dec 2026 19:02:09 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 08 Dec 2026 20:02:18 +0100
-Subject: [PATCH v7 16/17] ntfs: write through the page cache when direct
- I/O hits a hole
+Date: Tue, 08 Dec 2026 20:02:17 +0100
+Subject: [PATCH v7 15/17] ntfs: keep the allocation of a named stream on
+ the stream inode
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-b4-ntfs-delalloc-fixes-v7-16-10746df5a0fa@proton.me>
+Message-Id: <20261208-b4-ntfs-delalloc-fixes-v7-15-10746df5a0fa@proton.me>
 References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
 In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
@@ -95,13 +95,13 @@ Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
  linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
  stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7197;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4129;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=nh2R34uIzGAQh/yipEAuv3MIfFnsTwmwDeSiV37Ckgg=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyJEN2syDmux+O/H7nOcttHtHnmduXk2V7X2vwu583Wk
- bkSuGFxRykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACZybQkjw2LWytTLH5dLvw9k
- TmFjUnj4/xt3sbyk/eFXrk0C4u7z5jIy/Ik5G8Zg16lg47qA7fCdz2EveWqmaV5nKU77cKnfROg
- GAwA=
+ bh=M8/Sf2CLzXGPnMy5O/pxQjqpzZ5+MQV9DbRjV30A9Sg=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyJEN38wJ73LzaLfHC9371lna9UzQ7lneXPJcMSYl6yM
+ Agpep3uKGVhEONikBVTZOn4fyPEJ+Tbp2VxWn0wc1iZQIYwcHEKwETC9BkZWp3OaUx/72sS8U3L
+ V6vu7dsSVRf7wMYXn6RUujcuZNBbzciw5LuveSlft0XWdPbwlSW3p89b4PBkXZ1pm+8Oxg+XT/B
+ zAwA=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -112,182 +112,103 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-A direct I/O write into a hole allocates the clusters
-in ntfs_write_da_iomap_begin_non_resident(): ntfs_attr_map_cluster()
-puts the new cluster numbers into the runlist, and the data reaches them
-only when the bios complete. Buffered reads that do not take the inode
-lock (page faults, splice()), and any read once an asynchronous write
-has dropped it, map the new clusters in that window and read what they
-held before, data of deleted files. The partial clusters at the start
-and the end of the write are zeroed on disk only after the runlist shows
-them, which opens the same window for the parts the write does
-not cover; a reader can leave the old data in the page cache there.
-initialized_size covers the write before it is issued, so appending
-writes are affected as well.
+A named stream has an inode of its own, and
+ntfs_read_locked_attr_inode() sets its i_blocks from the stream's
+allocated (or compressed) size, while the base inode's i_blocks
+describes the unnamed data stream. Once the stream's runlist changes,
+though, ntfs_attr_update_meta(), ntfs_non_resident_attr_shrink() and
+the rollback in ntfs_non_resident_attr_expand() store the stream's size
+in the i_blocks of the base inode. st_blocks of the stream then stays
+at what it was when the inode was read, and st_blocks of the file shows
+the size of its stream, until the inodes are read again.
 
-Reproducer: fill the free space of a volume with a marker pattern and
-delete it, create a sparse file, and fill its holes with O_DIRECT writes
-while other processes read the clusters being written through new
-mappings and splice() after dropping the page cache. The marker shows
-up within the first two writes, with 4 KiB and with 64 KiB clusters.
+Reproducer: write 1 MiB into the named stream of an empty file and
+fsync it. stat of the stream reports 0 blocks and stat of the file 2048,
+and the other way round after a remount.
 
-NTFS has no unwritten extents to hide the clusters until the data
-is there, so do what ext2 and gfs2 do: ->iomap_begin() returns -ENOTBLK
-for a hole instead of allocating, and ntfs_dio_write_iter() writes
-the rest of the request through the page cache with delayed allocation.
-That fallback was not reached before, and it had two bugs: it wrote back
-the wrong range, and when the buffered write failed it lost the bytes
-direct I/O had written. Use direct_write_fallback() for this fallback,
-and write back the parts of the edge clusters that the buffered write
-zeroed in the page cache. A NOWAIT write gets -EAGAIN at a hole, since
--ENOTBLK makes iomap wait for the bios it has already submitted.
-Overwrites of allocated clusters stay direct. The only clusters direct
-I/O still allocates are those of a delalloc run whose folios are gone
-(writeback failed to allocate it); zero them on disk before the runlist
-shows them, like a write fault does, instead of zeroing only the partial
-clusters at the edges after they are mapped.
+Set i_blocks on the stream inode for named streams. The other attribute
+inodes keep reporting on the base inode, so a directory still shows
+the size of its index allocation.
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/file.c  | 36 ++++++++++++++++++------------------
- fs/ntfs/iomap.c | 41 ++++++++++++++++++-----------------------
- 2 files changed, 36 insertions(+), 41 deletions(-)
+ fs/ntfs/attrib.c | 39 +++++++++++++++++++++++----------------
+ 1 file changed, 23 insertions(+), 16 deletions(-)
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 8454acef4cd..c67a66eec82 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -779,9 +779,11 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 		goto out;
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 48bf12b24e6..6af2934ad56 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -3757,6 +3757,22 @@ int ntfs_attr_record_move_away(struct ntfs_attr_search_ctx *ctx, int extra)
+ 	return err;
+ }
  
- 	if (iov_iter_count(from)) {
--		loff_t offset, end;
-+		struct address_space *mapping = iocb->ki_filp->f_mapping;
-+		u32 cs = NTFS_I(file_inode(iocb->ki_filp))->vol->cluster_size;
-+		loff_t pos = iocb->ki_pos;
- 		ssize_t written;
--		int ret2;
-+		int err;
- 
- 		if (iocb->ki_flags & IOCB_NOWAIT) {
- 			if (!ret)
-@@ -789,7 +791,6 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 			goto out;
- 		}
- 
--		offset = iocb->ki_pos;
- 		iocb->ki_flags &= ~IOCB_DIRECT;
- 
- 		/*
-@@ -801,22 +802,21 @@ static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 		written = iomap_file_buffered_write(iocb, from,
- 				ntfs_write_iomap_next, &ntfs_iomap_copy_ops,
- 				NULL);
--		if (written < 0) {
--			ret = written;
--			goto out;
--		}
--
--		ret += written;
--		end = iocb->ki_pos + written - 1;
--		ret2 = filemap_write_and_wait_range(iocb->ki_filp->f_mapping,
--				offset, end);
--		if (ret2) {
--			ret = ret2;
--			goto out;
-+		/*
-+		 * The write zeroed the parts of its edge clusters that it does
-+		 * not cover in the page cache: write them back with the data.
-+		 */
-+		if (written > 0) {
-+			loff_t start = round_down(pos, cs);
-+			loff_t end = round_up(iocb->ki_pos, cs) - 1;
++/*
++ * Set i_blocks from the allocation of the attribute @ni.  A named stream
++ * reports its own allocation, like ntfs_read_locked_attr_inode() sets it;
++ * other attribute inodes (the directory index) report on @base_ni.
++ */
++static void ntfs_attr_update_i_blocks(struct ntfs_inode *ni,
++				      struct ntfs_inode *base_ni)
++{
++	struct inode *vi = VFS_I(ntfs_inode_is_named_stream(ni) ? ni : base_ni);
 +
-+			err = filemap_write_and_wait_range(mapping, start, end);
-+			if (err) {
-+				iocb->ki_pos -= written;
-+				written = err;
-+			}
- 		}
--		invalidate_mapping_pages(iocb->ki_filp->f_mapping,
--					 offset >> PAGE_SHIFT,
--					 end >> PAGE_SHIFT);
-+		ret = direct_write_fallback(iocb, from, ret, written);
++	if (NInoSparse(ni) || NInoCompressed(ni))
++		vi->i_blocks = ni->itype.compressed.size >> 9;
++	else
++		vi->i_blocks = ni->allocated_size >> 9;
++}
++
+ /*
+  * If we are in the first extent, then set/clean sparse bit,
+  * update allocated and compressed size.
+@@ -3875,10 +3891,7 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
+ 		a->data.non_resident.compressed_size = cpu_to_le64(new_compr_size);
  	}
  
- out:
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 4b49ea43288..a43cb1b315c 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -742,6 +742,16 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 	zero_new = (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
- 		    (offset | length) & vol->cluster_size_mask) ||
- 		   ntfs_iomap_flags & NTFS_IOMAP_FLAGS_ZERO_NEW;
-+	/*
-+	 * Direct I/O does not fill holes: the new clusters would be in the
-+	 * runlist, readable by buffered reads, page faults and splice(),
-+	 * before the data reaches them.  ntfs_dio_write_iter() writes the
-+	 * rest of the request through the page cache instead.  It can still
-+	 * allocate a delalloc run whose folios are gone (writeback failed to
-+	 * allocate it), so zero what it allocates before the runlist shows it.
-+	 */
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO)
-+		zero_new = true;
- 	down_write(&ni->runlist.lock);
+-	if (NInoSparse(ni) || NInoCompressed(ni))
+-		VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
+-	else
+-		VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
++	ntfs_attr_update_i_blocks(ni, base_ni);
  	/*
- 	 * ntfs_writeback_range() checked the uncopied range under an earlier
-@@ -757,11 +767,18 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
+ 	 * Set FILE_NAME dirty flag, to update sparse bit and
+ 	 * allocated size in the index.
+@@ -4646,14 +4659,10 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
+ 		/* Prepare to mapping pairs update. */
+ 		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
+ 
+-		if (NInoSparse(ni) || NInoCompressed(ni)) {
+-			if (nr_freed_clusters) {
+-				ni->itype.compressed.size -=
+-					ntfs_cluster_to_bytes(vol, nr_freed_clusters);
+-				VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
+-			}
+-		} else
+-			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
++		if ((NInoSparse(ni) || NInoCompressed(ni)) && nr_freed_clusters)
++			ni->itype.compressed.size -=
++				ntfs_cluster_to_bytes(vol, nr_freed_clusters);
++		ntfs_attr_update_i_blocks(ni, base_ni);
+ 
+ 		/* Write mapping pairs for new runlist. */
+ 		err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+@@ -5050,11 +5059,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
+ 		if (__ntfs_attr_update_mapping_pairs(ni, 0, ni, true))
+ 			ntfs_error(sb, "Failed to restore old mapping pairs");
+ 
+-		if (NInoSparse(ni) || NInoCompressed(ni)) {
++		if (NInoSparse(ni) || NInoCompressed(ni))
+ 			ni->itype.compressed.size =  org_compressed_size;
+-			VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
+-		} else
+-			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
++		ntfs_attr_update_i_blocks(ni, base_ni);
  	}
- 	err = ntfs_attr_map_cluster(ni, vcn, &start_lcn, &lcn_count,
- 			max_clu_count, &balloc, update_mp,
--			ntfs_iomap_flags & NTFS_IOMAP_FLAGS_WRITEBACK, zero_new);
-+			ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_WRITEBACK |
-+					    NTFS_IOMAP_FLAGS_DIO), zero_new);
- 	up_write(&ni->runlist.lock);
- 	mutex_unlock(&mrec_ni->mrec_lock);
- 	if (err)
- 		return err;
-+	/*
-+	 * -ENOTBLK makes iomap wait for the bios already submitted before
-+	 * ntfs_dio_write_iter() falls back, which a NOWAIT write must not do.
-+	 */
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_DIO && start_lcn == LCN_HOLE)
-+		return flags & IOMAP_NOWAIT ? -EAGAIN : -ENOTBLK;
- 
- 	iomap->bdev = inode->i_sb->s_bdev;
- 	iomap->offset = offset;
-@@ -781,28 +798,6 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 
- 	iomap->addr = ntfs_cluster_to_bytes(vol, start_lcn) + vcn_ofs;
- 
--	if (balloc == true) {
--		if (flags & IOMAP_DIRECT) {
--			loff_t end = offset + length;
--
--			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
--					end < ni->initialized_size))
--				err = ntfs_dio_zero_range(inode,
--							  start_lcn <<
--							  vol->cluster_size_bits,
--							  vol->cluster_size);
--			if (!err && lcn_count > 1 &&
--			    (iomap->length & vol->cluster_size_mask &&
--			     end < ni->initialized_size))
--				err = ntfs_dio_zero_range(inode,
--							  (start_lcn + lcn_count - 1) <<
--							  vol->cluster_size_bits,
--							  vol->cluster_size);
--		}
--		if (err < 0)
--			return err;
--	}
--
- 	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
- 	    iomap->offset + iomap->length > ni->initialized_size) {
- 		err = ntfs_attr_set_initialized_size(ni,
+ 	if (!runlist_locked)
+ 		up_write(&ni->runlist.lock);
 
 -- 
 2.56.1
