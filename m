@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768407;
-	b=rAv0aUX2MbS2IJyQRq4ZGCCi50Ye8cHqU0JLoW27xIFd2hb5UMlfwUa4CmiGcvHuVDPJ
-	 mu6AhambLT9FyQHzT2+U/0LoyJVk2aB6RX8HutUdIogJPXQdsdn/3naUsUExQGNTqJdET
-	 kI0sNSwCH6MdWReGyfIWpFRl/A1M0MLezgOTWX3nUc5AUCDr23CfQVdRmLasxg7gPUzef
-	 JZGRaujSOA4SLRuTzdVFxnpfCH34kVtohrqIdlJrRkROzDnvAnCR4hUJ4sYpEtIN99IEW
-	 R8rLqGMnRtQ3PVcdyly9MbPUDbDHFtxW48G57wHg0vqnK3Oe79LvPT7fVjeS0Ol6ROg==
+	t=1796768410;
+	b=iKDbqnQEwLPWiUivSvnNoI0LCQBD0MD764LGhwBEFqV8v+FpEX5vF47LU5oN1WVAf7yN
+	 HGZYdUXavOg7pLqSSwYdZbAn6HOrH84+0rF4IoWGWnTdWROU6jeVDTTttaa4Eiwy1mpdG
+	 wmtg7o2cSifNlQOBLjGOEWz6G7aeJnLgAUdyDlTZPu/bFxE5HHc5zpj3wHd9YkoMDQXRm
+	 eX8DzZFnULMparfz5zX/8sWUxt1o2HWk1/VlK1psmQo0pR2FiL3CBXWmkPxsIDCC4Sv+K
+	 5kZUHDFLTRTKm+DMh9lPSRRH2EidY8Z0nj7Qpcvg+GbOtU4suq203n2HgTp9GHRukLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768410;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spamd-Result:X-Spam-Score;
-	bh=GgNHei4liOmMtQbIinHiOp0tKP0Eej6omaoVb2whqCo=;
-	b=QwGkvq+FNPa7FgsHvu8UvRb55wzdIAUl+zcEQgfp81mShWOVnr4Dex4gcuP95sd+l7dK
-	 +eAkC5ucWQHeD9tsbCgY4VDd6vuMmRtmvDZ0DiDVaY3CsbEp9y0+NQIj1OfcwIjXisO4O
-	 mcXdbTjlTLQcUDzYHE/GhDyHzxpVCRledX37o7FDj10c/m+Fsl01YJumUVJrxLswGduUb
-	 hayd/oztH3JGrfgn1laJxEKYDldyX2i+JC/yvGBDnKg57J5ByX+w4+5yiGNyIWAD/5hAf
-	 Hnbn6vCYp1slv7Yu79yUqduMLvcNZ+WuFO5GuBy6HfnycVnVy7D54MXngyXimdtAokg==
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
+	 X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=WW04gbFlEi2hFET7vfaDBqotfHUwNpiZ4JppnFKniOQ=;
+	b=P74x72tfnXd1PEwb6vz95+C1CGNvFBRLzTFY4rhm6jVrwYqrqvbTmycNfJl5vjAz9VDs
+	 ihdsizeQm7bfvcncYx6psoi4Q5mDSTLkAjIqIS52BT+x34SchDYfs2ArQZpUPWMhmYviV
+	 HIqreCOQV7cjUhP+uvIQPi9EFgllNWsm9m3GJatcromZu4GyWT6idVe72L5PyyamE2BLK
+	 WCqv0NUao4FjR3FS80f9Fd1f7QDp2xq30QrZfHbfLnC7riySZxdNBJiTEutZLsxssKfkF
+	 6wvQMO2f9mHCOJMPw8esAdimKZ13AHw/YFDpUltNAMhB7UYJt78xn74EaYcL4CooGYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=as6ewYaZ;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=as6ewYaZ;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="V/Z5HRaY";
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="V/Z5HRaY";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248D6606A338;
-	Tue,  8 Dec 2026 22:20:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 248D6606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9BD606A32D;
+	Tue,  8 Dec 2026 22:20:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F9BD606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=as6ewYaZ;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=as6ewYaZ
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=V/Z5HRaY;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=V/Z5HRaY
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 4FB57203B1;
-	Tue,  8 Dec 2026 22:20:05 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 39A7F336E6;
+	Tue,  8 Dec 2026 22:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796768405; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1796768408; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=GgNHei4liOmMtQbIinHiOp0tKP0Eej6omaoVb2whqCo=;
-	b=as6ewYaZ/K0Toqh8GmKrUoilTQt3hGsYfhusIgG10eRD8twPnMHYkQ8kGkKQrTEp/jVJdn
-	PN5kWUwdoV/+h4zZY0Hxt5j4BB9qilGmy5G6D+rzRH2joECsQSDR/Vq9EmvSQReMRPaEwg
-	xpyIveqegU2BH19EIivWBtB+E2jY6H4=
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=as6ewYaZ
+	bh=WW04gbFlEi2hFET7vfaDBqotfHUwNpiZ4JppnFKniOQ=;
+	b=V/Z5HRaYlh/VvHFkorknuecafyl3s+R3BDxHk6rgE8m4Kh0kt+SFBQi+681YCpNnY6czTG
+	FzMDZqNRC6tX54OvMV67V6KkG1SY2QzPqdxvOt5+ga2iVC3aL69o3n1b4jXa6XtGlZy1qM
+	fCXiUZrji59VnZ4xPfxEN0lhUAri2Zo=
+Authentication-Results: smtp-out1.suse.de;
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796768405; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	t=1796768408; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
 	 mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=GgNHei4liOmMtQbIinHiOp0tKP0Eej6omaoVb2whqCo=;
-	b=as6ewYaZ/K0Toqh8GmKrUoilTQt3hGsYfhusIgG10eRD8twPnMHYkQ8kGkKQrTEp/jVJdn
-	PN5kWUwdoV/+h4zZY0Hxt5j4BB9qilGmy5G6D+rzRH2joECsQSDR/Vq9EmvSQReMRPaEwg
-	xpyIveqegU2BH19EIivWBtB+E2jY6H4=
+	bh=WW04gbFlEi2hFET7vfaDBqotfHUwNpiZ4JppnFKniOQ=;
+	b=V/Z5HRaYlh/VvHFkorknuecafyl3s+R3BDxHk6rgE8m4Kh0kt+SFBQi+681YCpNnY6czTG
+	FzMDZqNRC6tX54OvMV67V6KkG1SY2QzPqdxvOt5+ga2iVC3aL69o3n1b4jXa6XtGlZy1qM
+	fCXiUZrji59VnZ4xPfxEN0lhUAri2Zo=
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3C30F136A9;
-	Tue,  8 Dec 2026 22:20:02 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 01FAA134C6;
+	Tue,  8 Dec 2026 22:20:05 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id mBw/KI+CGGstOQAAD6G6ig:T2
-	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 22:20:02 +0000
+	id mBw/KI+CGGstOQAAD6G6ig:T3
+	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 22:20:05 +0000
 From: Qu Wenruo <wqu@suse.com>
 To: linux-btrfs@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-xfs@vger.kernel.org
-Subject: [PATCH v2 1/2] iomap: don't rely on bi_vcnt when copying back bounced reads
-Date: Wed,  9 Dec 2026 08:49:40 +1030
-Message-ID: <45854fd8dd8058373ff1ec22e2167a0e4456c5c6.1796766946.git.wqu@suse.com>
+Subject: [PATCH v2 2/2] btrfs: always bounce direct reads for inodes with data checksum
+Date: Wed,  9 Dec 2026 08:49:41 +1030
+Message-ID: <f6ee4c839b499a55b74425ab554b775b3386e4fc.1796766946.git.wqu@suse.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796766946.git.wqu@suse.com>
 References: <cover.1796766946.git.wqu@suse.com>
@@ -93,147 +92,245 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4FB57203B1
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
 X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.01 / 50.00];
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
 	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
 	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-0.996];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	ARC_NA(0.00)[];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:dkim,suse.com:email,sashiko.dev:url];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_THREE(0.00)[3];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
 	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_TWO(0.00)[2];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
+	URIBL_BLOCKED(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo];
 	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
-	DKIM_TRACE(0.00)[suse.com:+];
+	RCPT_COUNT_THREE(0.00)[3];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	TO_DN_NONE(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,sashiko.dev:url,suse.com:dkim,suse.com:email]
-X-Spam-Score: -12.01
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
 
-After commit 641864314866 ("block: don't initialize bi_vcnt for cloned
-bio in bio_iov_bvec_set()"), we can have a bio with bi_vcnt as 0, if a
-bvec iov_iter is passed in for dio read:
+Currently btrfs direct reads go directly into the user pages. If user
+space modifies the buffer while the read is in flight (e.g. a Windows VM
+with cache=none), the data checksum verification may fail even though
+the on-disk data is fine.
 
- iomap_dio_bio_iter_one()
- |-bio_iov_vecs_to_alloc()
- | Returns 0 for a bvec iov_iter
- |
- \-bio_iov_iter_get_pages()
-   \-bio_iov_iter_set()
-     Only points bi_io_vec to iter->bvec, bi_vcnt is still 0.
+A false csum mismatch does not only output warnings, but also increases
+the device read error counter, which is persistent thus should be avoided.
+The write side is already handled by IOMAP_DIO_BOUNCE.
 
-Then we need to bounce the read (e.g. real data csum mismatch).
+Avoid such false alerts by:
 
-If the bounced read is split into multiple parts, e.g. the original
-read is 128K, but split into two 64K ioends due to memory allocation
-pressure and bvec size limits.
+- Always bounce direct reads for inodes with data csum
+  Unlike the XFS lazy bounce, we can not afford a false alert to
+  persistently increase the error counter.
 
-Now we are ending the second 64K ioend, which is backed by 16 bvecs,
-each contains only a single page (caused by memory pressure where we can
-not allocate large enough folios):
+  Reuse the iomap_bounce_read() helpers.  Their bounce bios are not
+  btrfs_bio, so the submit_ioend callback clones the bounce bio into a
+  btrfs_bio (sharing the same bio_vecs and folios) and submits it, which
+  keeps the csum verification and repair in the regular btrfs bio path.
 
- iomap_bounce_read_end_io()
- \-iomap_ioend_unbounce()
-   |-iov_iter_bvec()
-   | nr_segs = bi_vcnt = 0
-   |
-   |-iov_iter_advance(size = 64K)
-   | \- iov_iter_bvec_advance(size = 64K)
-   |    Never go beyond nr_segs bvecs, so it never leaves bi_io_vec[0].
-   | Now iov_offset is 64K, but bv_len is 4K.
-   |
-   \-copy_to_iter()
-     \-_copy_to_iter()
-       \-iterate_bvec()
-         |-p = bi_io_vec[0]
-         | p->bv_len is only 4K
-         |
-         |-offset = p->bv_offset + skip
-         | Now @offset is 64K
-         |
-         \-kmap_local_page(p->bv_page + offset / PAGE_SIZE)
-           Now we are mapping the a page that is 16 pages after
-	   the bv_page, out of the bvec boundary.
+Some extra changes to support the bounce of direct reads:
 
-Fix it by walking the original bio with a bvec_iter built from the
-ioend (BVEC_ITER_IOEND()), which does not depend on bi_vcnt, and copy
-into each single-page bvec with memcpy_to_bvec().
+- Reject NOWAIT direct read which needs bounce
+  The same as bounce write path, as the bounce buffer allocation can
+  block.  Reads which do not submit any bio (holes and preallocated
+  extents) are not affected.
 
-This is exposed by Sashiko when reviewing a btrfs patch, where I was
-implementing something similar to iomap_ioend_unbounce(), with exactly
-the same iteration code.
+- Skip the bounce if data csum is not used
+  Inodes with NODATASUM, or fs mounted with ignoredatacsums, have nothing
+  to verify.
 
-Link: https://sashiko.dev/#/map/288515
+This will bring a small performance drop, around 7%.
+Which is definitely observable on modern NVME SSDs, but the overhead is
+still much smaller compared to data checksum:
+
+ Fio command line:
+
+ # fio --name=randread --filename $mnt/foobar --ioengine=libaio --size=4G \
+    --rw=randread --bs=64k --iodepth=64 --runtime=60 --time_based --direct=1
+
+ The VM setup:
+
+ 10 vCPUs (host-passthrough), 8G RAM, target storage has cache=none
+ option, is backed by a cheap DRAM-less 1T mainstream PCIe4 SSD.
+
+                                 | Bandwidth (MiB/s) |   Diff
+ --------------------------------+-------------------+-----------
+ Nodatasum, zero-copy (Baseline) | 988               |     0
+ Datasum, zero-copy (unpatched)  | 853               | -13.7%
+ Datasum, bounce (patched)       | 794               | -19.6%
+
+The difference between data csum bounce and zero-copy is only 7%, which
+is much more acceptable than falling back to buffered IO.
+
+Meanwhile just enabling data checksum, even for the fastest CRC32C, the
+read performance drops around 13.7%.
+
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 ---
- fs/iomap/ioend.c | 30 ++++++++++++++++++++----------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+ fs/btrfs/bio.c       | 17 ++++++++++
+ fs/btrfs/bio.h       |  3 ++
+ fs/btrfs/direct-io.c | 78 +++++++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 97 insertions(+), 1 deletion(-)
 
-diff --git a/fs/iomap/ioend.c b/fs/iomap/ioend.c
-index 4da248ff99f8..b75c2f0718dc 100644
---- a/fs/iomap/ioend.c
-+++ b/fs/iomap/ioend.c
-@@ -529,23 +529,33 @@ static void iomap_ioend_unbounce(struct iomap_ioend *orig_ioend,
- 		struct iomap_ioend *ioend)
- {
- 	struct bio *orig_bio = &orig_ioend->io_bio;
--	struct iov_iter to;
-+	struct bvec_iter iter = BVEC_ITER_IOEND(orig_ioend);
- 	struct bio_vec *bv;
- 	int i;
- 
--	iov_iter_bvec(&to, ITER_DEST, orig_bio->bi_io_vec, orig_bio->bi_vcnt,
--			orig_ioend->io_size);
--	to.iov_offset = orig_ioend->io_bvec_offset;
--
- 	if (ioend->io_offset != orig_ioend->io_offset) {
- 		WARN_ON_ONCE(ioend->io_offset < orig_ioend->io_offset);
--		iov_iter_advance(&to, ioend->io_offset - orig_ioend->io_offset);
-+		bio_advance_iter(orig_bio, &iter,
-+				 ioend->io_offset - orig_ioend->io_offset);
- 	}
- 
--	/* copying to pinned pages should always work */
--	bio_for_each_bvec_all(bv, &ioend->io_bio, i)
--		WARN_ON_ONCE(copy_to_iter(bvec_virt(bv), bv->bv_len, &to) !=
--				bv->bv_len);
-+	/*
-+	 * Walk the original bio with a bvec_iter instead of relying on bi_vcnt,
-+	 * which is not set for bio_vecs borrowed from a bvec iov_iter.
-+	 */
-+	bio_for_each_bvec_all(bv, &ioend->io_bio, i) {
-+		u32 copied = 0;
-+
-+		while (copied < bv->bv_len) {
-+			struct bio_vec dst = bio_iter_iovec(orig_bio, iter);
-+			u32 len = min(bv->bv_len - copied, dst.bv_len);
-+
-+			dst.bv_len = len;
-+			memcpy_to_bvec(&dst, bvec_virt(bv) + copied);
-+			bio_advance_iter_single(orig_bio, &iter, len);
-+			copied += len;
-+		}
-+	}
+diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+index afff5811c8fc..7ae53f29ed90 100644
+--- a/fs/btrfs/bio.c
++++ b/fs/btrfs/bio.c
+@@ -70,6 +70,23 @@ struct btrfs_bio *btrfs_bio_alloc(unsigned int nr_vecs, blk_opf_t opf,
+ 	return bbio;
  }
  
- void iomap_bounce_read_end_io(struct iomap_ioend *ioend, struct bio *orig_bio,
++/*
++ * Allocate a btrfs_bio which shares the bio_vecs of @src, the caller must keep
++ * the bio_vecs alive until the new bbio is freed.
++ */
++struct btrfs_bio *btrfs_bio_alloc_clone(struct bio *src, struct btrfs_inode *inode,
++					u64 file_offset, btrfs_bio_end_io_t end_io,
++					void *private)
++{
++	struct btrfs_bio *bbio;
++	struct bio *bio;
++
++	bio = bio_alloc_clone(NULL, src, GFP_NOFS, &btrfs_bioset);
++	bbio = btrfs_bio(bio);
++	btrfs_bio_init(bbio, inode, file_offset, end_io, private);
++	return bbio;
++}
++
+ static struct btrfs_bio *btrfs_split_bio(struct btrfs_fs_info *fs_info,
+ 					 struct btrfs_bio *orig_bbio,
+ 					 u64 map_length)
+diff --git a/fs/btrfs/bio.h b/fs/btrfs/bio.h
+index bbf362b8668b..f3dc97863828 100644
+--- a/fs/btrfs/bio.h
++++ b/fs/btrfs/bio.h
+@@ -115,6 +115,9 @@ void btrfs_bio_init(struct btrfs_bio *bbio, struct btrfs_inode *inode, u64 file_
+ struct btrfs_bio *btrfs_bio_alloc(unsigned int nr_vecs, blk_opf_t opf,
+ 				  struct btrfs_inode *inode, u64 file_offset,
+ 				  btrfs_bio_end_io_t end_io, void *private);
++struct btrfs_bio *btrfs_bio_alloc_clone(struct bio *src, struct btrfs_inode *inode,
++					u64 file_offset, btrfs_bio_end_io_t end_io,
++					void *private);
+ void btrfs_bio_end_io(struct btrfs_bio *bbio, blk_status_t status);
+ 
+ /* Submit using blkcg_punt_bio_submit. */
+diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
+index ca0311e352a5..565283cf42f8 100644
+--- a/fs/btrfs/direct-io.c
++++ b/fs/btrfs/direct-io.c
+@@ -371,6 +371,12 @@ static int btrfs_get_blocks_direct_write(struct extent_map **map,
+ 	return ret;
+ }
+ 
++static bool need_read_bounce(const struct btrfs_inode *inode)
++{
++	return !(inode->flags & BTRFS_INODE_NODATASUM) &&
++	       !test_bit(BTRFS_FS_STATE_NO_DATA_CSUMS, &inode->root->fs_info->fs_state);
++}
++
+ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
+ 		loff_t length, unsigned int flags, struct iomap *iomap,
+ 		struct iomap *srcmap)
+@@ -541,6 +547,14 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
+ 		goto unlock_err;
+ 	}
+ 
++	/* Bounce buffer allocation can block, only needed if we really read from disk. */
++	if (!write && (flags & IOMAP_NOWAIT) && need_read_bounce(BTRFS_I(inode)) &&
++	    em->disk_bytenr != EXTENT_MAP_HOLE && !(em->flags & EXTENT_FLAG_PREALLOC)) {
++		btrfs_free_extent_map(em);
++		ret = -EAGAIN;
++		goto unlock_err;
++	}
++
+ 	if (write) {
+ 		ret = btrfs_get_blocks_direct_write(&em, inode, dio_data,
+ 						    start, &len, flags);
+@@ -821,12 +835,74 @@ static const struct iomap_dio_ops btrfs_dio_ops = {
+ 	.bio_set		= &btrfs_dio_bioset,
+ };
+ 
++static void btrfs_bounce_end_io(struct btrfs_bio *bbio)
++{
++	struct iomap_ioend *ioend = bbio->private;
++	struct bio *orig_bio = ioend->io_bio.bi_private;
++	const int error = blk_status_to_errno(bbio->bio.bi_status);
++
++	bio_put(&bbio->bio);
++	iomap_bounce_read_end_io(ioend, orig_bio, error);
++}
++
++/*
++ * The bounce bio from iomap is not a btrfs_bio, so submit a btrfs_bio sharing
++ * the same folios for the csum verification and repair.
++ */
++static void btrfs_bounce_submit_ioend(struct iomap_ioend *ioend)
++{
++	struct btrfs_bio *bbio;
++
++	bbio = btrfs_bio_alloc_clone(&ioend->io_bio, BTRFS_I(ioend->io_inode),
++				     ioend->io_offset, btrfs_bounce_end_io, ioend);
++	btrfs_submit_bbio(bbio, 0);
++}
++
++static void btrfs_dio_read_bounce_end_io(struct bio *bio)
++{
++	struct iomap_ioend *ioend = iomap_ioend_from_bio(bio);
++	struct btrfs_inode *inode = BTRFS_I(ioend->io_inode);
++
++	if (bio->bi_status) {
++		btrfs_warn(inode->root->fs_info,
++		"direct IO failed ino %llu op 0x%0x offset %#llx len %zu err no %d",
++			   btrfs_ino(inode), bio->bi_opf, ioend->io_offset,
++			   ioend->io_size, bio->bi_status);
++	}
++	btrfs_unlock_dio_extent(&inode->io_tree, ioend->io_offset,
++				ioend->io_offset + ioend->io_size - 1, NULL);
++	iomap_dio_bio_end_io(bio);
++}
++
++static void btrfs_dio_read_bounce_submit_io(const struct iomap_iter *iter, struct bio *bio,
++					    loff_t file_offset)
++{
++	struct iomap_ioend *ioend = iomap_init_ioend(iter->inode, bio, file_offset,
++						     IOMAP_IOEND_DIRECT);
++	unsigned int nofs_flag;
++
++	bio->bi_end_io = btrfs_dio_read_bounce_end_io;
++	nofs_flag = memalloc_nofs_save();
++	iomap_bounce_read(ioend, inode_to_fs_info(iter->inode)->sectorsize,
++			  btrfs_bounce_submit_ioend);
++	memalloc_nofs_restore(nofs_flag);
++}
++
++static const struct iomap_dio_ops btrfs_dio_read_bounce_ops = {
++	.submit_io		= btrfs_dio_read_bounce_submit_io,
++	.bio_set		= &iomap_ioend_bioset,
++};
++
+ static ssize_t btrfs_dio_read(struct kiocb *iocb, struct iov_iter *iter,
+ 			      size_t done_before)
+ {
+ 	struct btrfs_dio_data data = { 0 };
++	const struct iomap_dio_ops *dops = &btrfs_dio_ops;
+ 
+-	return iomap_dio_rw(iocb, iter, btrfs_dio_iomap_next, &btrfs_dio_ops,
++	if (need_read_bounce(BTRFS_I(file_inode(iocb->ki_filp))))
++		dops = &btrfs_dio_read_bounce_ops;
++
++	return iomap_dio_rw(iocb, iter, btrfs_dio_iomap_next, dops,
+ 			    IOMAP_DIO_PARTIAL | IOMAP_DIO_FSBLOCK_ALIGNED, &data, done_before);
+ }
+ 
 -- 
 2.56.1
 
