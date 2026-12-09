@@ -1,81 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772736;
-	b=Aq2fYHTj6LXF2OZn9mqaiTMTznjcaMwewLg5JnYsA0XM9F0sh4z1QA8avL4Jz982VDR8
-	 B7RZJaO937juTuU7m9sPs9rip05ZkEqUprXDYev0Lj49RD+8h95hwTgi0PfeWcm5wm0HX
-	 Elo6qavMtqXX2mQyRyYaf2xphwhFUlVik52eS2Nzlm+NlpMuodwZRByzIXkMNq4OEp6Uu
-	 cSOb1TLWh0HTQ9i9ieyL35AVezVLvaLciX7zsrDxVNSmT5ZNI39WVirh459MpYo0rDFNE
-	 0F5hFCdPtZBtCwI7YvxIcZgFLtPTTnwWVbvjFym/INvqfiXCM3Mvx9yEEOgJmOBM8Yw==
+	t=1796775260;
+	b=KBViSgFqiatzr+e6W5aAp9FSzjqmiT3Blhz/KCuRKUr8eIDBiw0vEWRyzbH2R6NTG7+p
+	 XSjqJ65w8eHIhD/horq+snytAW00K9ONtbVm4z7+SvI7Gl3YtbzTolL9nO0Q61ch4spvj
+	 id9ZIps9ifuEVOe0BrLZ5nLBJtR3YPIIcsoRwLuvWAwyJrebz2FHuSPFfHqFAHDllMPmz
+	 +y7v1V49p4Z6wzLHzpDD9PgsHBOmgHGLQrqaUwDR9VoSVPxxzldW5JMWMRADFcjTWZPrn
+	 hyynSNMzwyp105QARZcqB2sYvqSvS6TBYTDnDP2pqHWwVGWMsCRGDax7eggzm922JIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772736;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Flag;
-	bh=V3XnPo+tb4Ww6857eGDkTTpaCl1D6g3YKHsEmsVx+fE=;
-	b=jL1c36QU255OqI12QPqeZJh0P9gZclrzL0vGjQWHs1jTGah/vuqDUTLmqqyu8LyTi7LN
-	 guqDV9ivLMUoszhvnU8nzhsC6YqVnKTcEDJEdRfznmeY/HP8DWhJLT26h00iRiHTim3gg
-	 eDfgRG3eRrgRi9LmVyBlNWqIUb5imAzSWfHGbn5ZEFuJZanXZ5sn1aMqVeFz57Ihtf6Wj
-	 dt1qRO/3Gfpk9zbUmOZfVP107vUXi8lTKixQBnEnlQUmC9m4R+aborjLL3Fbnerj9wB7h
-	 UsTmOcLyJaecozorzgeSIaSgg+EOdvlZjKS9Jd2WQrgj9FCc0U+0ZvSf1doKJMZEMBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796775260;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=MbnanL7e7e638WO66F9gnpwLOVPOFZNd4pCgGK6uZGA=;
+	b=axQAqbR8q1rQmP0bPuvuXTz7h8lZvx3xYOm1UovneXIJ8iVVA1EuQv+sTGrONHkNR2VH
+	 fN2/58H2hcE2poKpRRgJrjAqdZiwLaxdOdObBKb7pap3Egx3KkSNVKSkI4G0HZXdXDITS
+	 Ahue8xft/kIc5NmuRwQAdkXXaysI/p/25RZ9knehPHPSXpXkITm/mkIfMHlZ5V8mM7LMj
+	 jcJsEC5cajwLrq10gJPOYl/qfMh6vMZkyzABY4y2rs5bi5Gfo9M/R3TH3jnnPlFUpbpu4
+	 ynMfDmHP0wczs4wvbXv24zjbmTU15o91XkvwXXjC+ImZPACz0dT98+kAV1xFFhfsNJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=dXuQdDWe;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=dXuQdDWe;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ciz3xD/K";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61DB2606A31D;
-	Tue,  8 Dec 2026 23:32:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61DB2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B079606A31D
+	for <linux-xfs@vger.kernel.org>; Wed,  9 Dec 2026 00:14:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=dXuQdDWe;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=dXuQdDWe
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 72C161FED8;
-	Tue,  8 Dec 2026 23:32:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796772733; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=V3XnPo+tb4Ww6857eGDkTTpaCl1D6g3YKHsEmsVx+fE=;
-	b=dXuQdDWe8cujnI/iOyhY/gKBW+AoPhF+5SALbVslE5zk+vhIfsJd8vry0bWwZ17fdFUb/i
-	BiAwR9w4+/YdiWONuHPPglbZxV1D8tN2RyIY0nc3zyRau70HT378/o0mvmV3dUm7/MUTiw
-	T/uISKVS0l045DoRpJ2gir4BFHTjS8s=
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796772733; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=V3XnPo+tb4Ww6857eGDkTTpaCl1D6g3YKHsEmsVx+fE=;
-	b=dXuQdDWe8cujnI/iOyhY/gKBW+AoPhF+5SALbVslE5zk+vhIfsJd8vry0bWwZ17fdFUb/i
-	BiAwR9w4+/YdiWONuHPPglbZxV1D8tN2RyIY0nc3zyRau70HT378/o0mvmV3dUm7/MUTiw
-	T/uISKVS0l045DoRpJ2gir4BFHTjS8s=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A9BA51339F;
-	Tue,  8 Dec 2026 23:32:11 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 8vE+AnuTGGvrfwAAD6G6ig
-	(envelope-from <wqu@suse.com>); Tue, 08 Dec 2026 23:32:11 +0000
-From: Qu Wenruo <wqu@suse.com>
-To: linux-btrfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-xfs@vger.kernel.org
-Subject: [PATCH v3 0/2] btrfs: always bounce direct reads for inodes with data checksum
-Date: Wed,  9 Dec 2026 10:01:51 +1030
-Message-ID: <cover.1796772463.git.wqu@suse.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ciz3xD/K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFDBE1F00936;
+	Wed,  9 Dec 2026 00:14:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796775259;
+	bh=MbnanL7e7e638WO66F9gnpwLOVPOFZNd4pCgGK6uZGA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ciz3xD/KRslSdSiw7oqW0JeWb8xDPzBNCOzUUzWsC2g8a4kWhPNpgbbk+F5uUDiUI
+	 CfBHpfAe5zuGaUgudFtqyNVoPTW8slbVOTm6gpdfmTsMvse+7k3Rfcd8khpgZu4nA3
+	 ZryXLqEeoB2DKM3GfBpUgk+iaCEWzvImU4Jl2+8jYUa0bKjrTRyuG+Xza4pz5lEgTo
+	 huLll7zTXUUj5SXcJVM9FF5Q2+tIPNQs3kaTyw4gVBjoeF2hBpc+acyRwWRNjZV2D1
+	 +mCV1q7JX9OFUWfcBDSdgtAo9GTR9lsnYtzoSLXdMRS61sg7qeYMKVs1jgkKpQFsmu
+	 Oj5kW1OJ8obTA==
+Date: Wed, 9 Dec 2026 11:14:11 +1100
+From: Dave Chinner <dgc@kernel.org>
+To: Ravi Singh <ravising@redhat.com>
+Cc: linux-xfs@vger.kernel.org, cem@kernel.org
+Subject: Re: [V2 PATCH 00/59] Validate journal log items during log recovery.
+Message-ID: <axidU0FcXcFPpPnb@dread>
+References: <20261116231707.3625263-1-dgc@kernel.org>
+ <CAF-d4Os3K7aHBUhjBAV=D2MFVjNDWrtVDnJ=DZZ1VT2N5RFojA@mail.gmail.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -85,85 +57,162 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-0.995];
-	MIME_GOOD(-0.10)[text/plain];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_THREE(0.00)[3];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Score: -11.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+In-Reply-To: <CAF-d4Os3K7aHBUhjBAV=D2MFVjNDWrtVDnJ=DZZ1VT2N5RFojA@mail.gmail.com>
 
-[CHANGELOG]
-v3:
-- Hardening iomap_ioend_unbounce() to handle error cases
-  Now iomap_ioend_unbounce() can return error, and mark the original bio
-  as error.
+On Tue, Dec 08, 2026 at 01:38:50PM +0530, Ravi Singh wrote:
+> On Tue, Nov 17, 2026 at 4:47 AM Dave Chinner <dgc@kernel.org> wrote:
+> >
+> > Log recovery reads log items straight from the journal and acts on
+> > them with very little checking. Validation of each item type is
+> > scattered and much of it runs only as the item is being applied to
+> > the filesystem. Corrupt or malicious log contents can therefore be
+> > partially acted on before anything notices they are wrong, and the
+> > checks that do exist are inconsistent from one item type to the
+> > next.
+> 
+> Hi Dave,
+> 
+> While soak testing this series
 
-  This is to address a Sashiko review, which is focusing on cases which
-  is impossible for now.
-  But still, hardening that function doesn't hurt, so I go with extra
-  error handling for the previously WARN_ON_ONCE() branches.
+Great!
 
-  But overall, Sashiko recently has a much higher false alert rate, and
-  are marking existing bugs as new.
+> I hit a case where the new decode-time
+> buffer bounds validation turns the growfs geometry problem (known
+> issue in the cover letter) into a hard log mount failure after a
+> crash during growfs.
 
-- Add a fixes: tag for the iomap patch
-  
-v2:
-- Fix an out-of-boundary bug in iomap_ioend_unbounce()
-  This is exposed by Sashiko, where previously I just implemented a
-  btrfs internal version of iomap_ioend_unbounce(), using the same
-  iteration code, and Sashiko reported the out-of-boundary bug.
+Yes, growfs+shutdown will result in journal verification failures
+with this version of the series.
 
-- Use iomap helpers instead of implementing everything inside btrfs
-  Now we only need to clone the bounced read bio into a btrfs_bio to
-  submit.
-  No more need to use internal functions like bio_free_folios() and 
-  bio_alloc_bounce_folios()
+> For context: I am still getting familiar with the log recovery code,
+> so I may have misunderstood something here - please correct me if
+> that is the case.
+> 
+> Test environment
+> ----------------
+> 
+> - Series: log-verification-2 branch (v2, 59 patches) on 7.4-rc2
+> - aarch64, CONFIG_XFS_DEBUG=y, CONFIG_XFS_ASSERT_FATAL not set
+> - xfstests from git (d07dca7, 2026-10-12)
+> - xfs/609 run in a loop:
+>   growfs under fsstress, crash via shutdown, cycle mount to replay
+> 
+> Observation
+> -----------
+> 
+> During the crash/recovery cycles of xfs/609, log recovery
+> fails and the mount is refused:
+> 
+>   XFS (loop1): Starting recovery (logdev: internal)
+>   XFS (loop1): BUF: bad buffer block 0x3e801 length 1 recovered.
+>   00000000: 3c 12 02 00 00 28 01 00 01 e8 03 00 00 00 00 00  <....(..........
+>   00000010: 01 00 00 00 01 00 00 00                          ........
 
-- Reject NOWAIT reads only for non-hole/prealloc reads
+It's a single sector buffer, the address indicates it is likely
+an AGF buffer, so it will be the first allocation from a new AGF
+that the growfs created.
 
-- Also check BTRFS_FS_STATE_NO_DATA_CSUMS
+> Analysis
+> --------
+> 
+> The rejection comes from the device bounds check in
+> xlog_recover_buf_validate_item():
+> 
+>         if (blf->blf_blkno < 0 ||
+>             blf->blf_blkno >= eofs ||
 
-Unlike XFS lazy bounce, a failed checksum verification in btrfs will not
-only output a wanring, but also increase the error counters of the device.
+Yep, the buffer will be beyond the old end of filesystem that was
+read from the superblock before recovery started.
 
-This means a false alert can have long-lasting effects, and in the real
-world it's not hard to trigger either.
-Just a simple Windows VM, with cache=none libvirt option, then regular
-usage will trigger the warnings.
+>             blf->blf_blkno + blf->blf_len < blf->blf_blkno ||
+>             blf->blf_blkno + blf->blf_len > eofs) {
+>                 xfs_warn(log->l_mp,
+>                         "BUF: bad buffer block 0x%llx length %u recovered.",
+>                         blf->blf_blkno, blf->blf_len);
+>                 return -EFSCORRUPTED;
+>         }
+> 
+> where eofs is log->l_mp->m_ddev_targp->bt_nr_sectors, i.e. the
+> geometry in effect at region decode time, before the logged
+> superblock update has been replayed.
+> 
+> The numbers line up exactly with the grow boundary:
+> 
+> - xfs/609 mkfs's the scratch fs with -dsize=125m: 125 MiB is
+>   256000 sectors (0x3e800)
+> - the rejected buffer is blf_blkno = 0x3e801, blf_len = 1: the
+>   first sector past the initial EOF, i.e. the start of the region
+>   added by the grow that was in flight when the crash hit
 
-Between the slightly dropped dio read performance (~7%), and increased
-error counters, I think we can accept the performance drop.
+Yup, that's an example of the "known issue" I described.
 
+> Impact and question
+> -------------------
+> 
+> The user-visible impact: a crash that occurs while a growfs is in
+> flight leaves the filesystem unmountable. Recovery aborts with
+> EFSCORRUPTED on a journal that previous kernels replay cleanly, and
+> the only recovery path is xfs_repair. IOWs, the new
+> validation converts a routine crash during growfs into a filesystem
+> that cannot be mounted.
+> 
+> My understanding is that this problem is already mentioned in the
+> design doc as an "open problem", under "Geometry changes during
+> recovery" in xfs-log-recovery-validation-design.rst,
+> which notes that recovery of a geometry change "can therefore fail
+> validation on items that are valid". The rt btree fork root
+> validation avoids this with a conservative bound; the BUF device
+> bounds check has no equivalent relaxation, and that is the check this
+> reproducer hits.
+> 
+> So my question here: is this failure mode acceptable for the
+> current state of the series, given
 
-Qu Wenruo (2):
-  iomap: don't rely on bi_vcnt when copying back bounced reads
-  btrfs: always bounce direct reads for inodes with data checksum
+Yes, because ...
 
- fs/btrfs/bio.c       | 17 ++++++++++
- fs/btrfs/bio.h       |  3 ++
- fs/btrfs/direct-io.c | 78 +++++++++++++++++++++++++++++++++++++++++++-
- fs/iomap/ioend.c     | 44 +++++++++++++++++--------
- 4 files changed, 127 insertions(+), 15 deletions(-)
+> it is a documented open problem?
+
+... that needs to be addressed before this code can be considered
+for merging....
+
+> Or should the geometry-dependent checks (BUF block bounds check)
+> be deferred to replay time or given conservative
+> bounds until the general geometry problem is solved? The concern is
+> that xfs/609-style growfs workloads crashing mid-grow would leave
+> filesystems unmountable in the field.
+
+... and I've just finished all the changes needed to allow geometry
+related fields to be validated correctly w.r.t. grow and shrink
+operations during recovery.
+
+Fixing it was not straight forward - it's another ~20 patches on top
+of v2, that I now need to fold back into the original patches.
+
+> FWIW, the rest of the validation held up well under
+> the same soak: thousands of crash/recovery cycles of generic/475 and
+> generic/648 on this kernel(with x86 and arm64) produced no false
+> positives, no asserts,
+> and no failed recoveries outside the growfs case above.
+
+Yes, that matches up with what I've seen, but we don't really have
+any journal fuzzing infrastructure or tests that would truly
+exercise the new validation code.
+
+> I am still reviewing the patches and testing the changes. I will
+> follow up if anything else comes up, and if there are configs you
+> would like me to try, please let me know.
+
+Just keep hammering on it. I should have a new version out in the
+next few days that handles growfs correctly, and then it's mainly
+a process of doing all the work to get it reviewed and merged....
+
+Cheers,
+
+Dave.
 
 -- 
-2.56.1
-
+Dave Chinner
+dgc@kernel.org
