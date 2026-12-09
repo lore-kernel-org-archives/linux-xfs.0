@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.34.181.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796788376;
-	b=dRIgYKO7j1fVBhZ5ZWmdnNrvzKRDFLrbAByQAAwoRLd1hA9iAR8mLkjL8zIzkf4wIdZt
-	 ZrvAwf9GYqh8PQyRkwwLD43C5v+9O8T793dCSyB9slygfPuWiWpn+xHQ+90OTnemn+qan
-	 tIHh8H98h6P3nHWpV40Fwxs3XBPxQZkd5+9sythg1S42bO3g3u6YVQCkEvEHSIqR4O9fS
-	 /HCLJvG0uc1xT1eCZWWEUHEdTqCPJ4t7xR/R2mXIp+DTZ6SjHWBzrRMRZzztVMAB4rXms
-	 3vNP40xnd508/nLGChtpZ4nx+JBoRKhDsagrWtKWtjCJ2OqgQUWV3utwc8YVPAOsHZw==
+	b=qju7KbQyNhtt8Ej8S3K27RdIx3Ocwg7a766DfK+vkVj6PtAd7SrXlwrzs2Dhg5ZN9oLn
+	 pMRNWrYHv+Rrnts87jlNxAA82CxMnvjW4SWMIxeKIbbItqLA7npiRL2PgGoMpRDrEYUj4
+	 4aJGBlIR7+3YulKw8pKC0e24EjITcUad9sse2OatQofiWYdtm2fHRJGFHxEi/RZGVD0b3
+	 hwaqEDKZx4mQrnqAY2KXoV+Fa5MT8p5yW36RVYddeQ3/K3UCBAKtQqDFce8KpBGY32YlC
+	 m93mr6F3tpz96jFabYf4CafEVQiILEdkdp0UbdT5zC2lj4bC34GKZ6Ov8AX5KBNaVAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796788376;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=L1oJFTE4Ahb5QvgPrmMsmz/C5h1kvqOUD2LDn87EDb4=;
-	b=LDYfEZwih6jRTiFlhCBRJGmUJfUCoTI0F+heHYuUb2buMpprgZVPxCbx1f3mQzIGOdXW
-	 TTdq+w/BWqe2YecxNnjKX+UkqG3uVLm+pMmZaJW8dFm/6LKUwEG1ROY2hH8S2OxHCGbfg
-	 X94ftDCOnIieFSsxazey7w83HQRplN5SFzDzmnPwRexdH8CBgvcXrseORUBeS+OzefHBq
-	 QQQHTGqX7unXP1DAt7pQ+3ZKN4uJYMgLztHbPfhf5BmRXV+AxYPPnka8A4IBdC370fjtx
-	 b6L+AS3JI9vuiuVh2KlQ/x4jUx8XKjy2ESCkGReQ4pJ1AEJeLy9E95T5fTE/UUXxXiQ==
+	bh=b0LOGs3M81uWEotbozCIAruxp4eHkth5I+jz86LgWn0=;
+	b=BZEuiwsHkPnXRwwj/CKNcAxNGZ6Gp8mfc9W5+esRQRGS10AVUXzpgUvoUwd6rApDRh9h
+	 tWqt+07IqcS7MX/4mWF6m3wybF56Ru7dyRNLb0DfcSOWdiaWX12kj55qUKqVgxa86TQMN
+	 tw4XG1zoR0JxbaSJ1B/FM/lJLCkV46/aq+NQQI6kJUgteNqV2C68w762+Dg4DT/G1Lin0
+	 dwHZzPjaJPpzsSWvu/CBUadCVu333RTepTv4NvkuwoAAx/1Uj969C/ZV3nlWJmSj/onjE
+	 hdYmWlxwuxTRmtwQW5hRqgp/t5k1S5RZ9IGKkcfeoOGMkwhRP+aEdU+rSNCEYzQ64IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UI0qHkct;
-	arc=none smtp.remote-ip=35.83.148.184
-Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=RNtnF4AY;
+	arc=none smtp.remote-ip=52.34.181.151
+Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.34.181.151])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B27606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6D0606A320
 	for <linux-xfs@vger.kernel.org>; Wed,  9 Dec 2026 03:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76B27606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B6D0606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UI0qHkct
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=RNtnF4AY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
   t=1796788376; x=1828324376;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=L1oJFTE4Ahb5QvgPrmMsmz/C5h1kvqOUD2LDn87EDb4=;
-  b=UI0qHkctE/JKOeMz6Vlx0i9pOs7j88UFJFbf1TSmfQz917B7FWN4LI1U
-   7rq0BdbyTM3g2OViP5kfm7rcJG2YwmVFfriY6klXCif9XwB7VMAYPiVLD
-   3krLSTYXloKS5pEPmaxRgASyDr20rSB8MAxL++sBlAoylhUPhYbQxAu48
-   imu6XQXOkUVyJAdgAnQJ/eP7kkOcqGhgVMa/lj7T+nSvmNHpPtn/UYyUt
-   CMA9ouyTIlgUx/wlzcO87sarnUG2Df52X3ZAk44/bmOhUQ/T214PMsxv2
-   H7HrxlvodDpole4kF3iKHPBQsxAod5W8HeygeCO0x2cIB2R5mWrzLDDOJ
-   A==;
-X-CSE-ConnectionGUID: KQLLxZMkQtKQ0zyUN1GEGw==
-X-CSE-MsgGUID: 5F5oqlP9QRm4SDuMBS3C2w==
+  bh=b0LOGs3M81uWEotbozCIAruxp4eHkth5I+jz86LgWn0=;
+  b=RNtnF4AYTW7noDo4p4D/bD2HuZWys0VqaBtPhIFI4ilA9zUfHxS9xzLd
+   J93cSRrI8MSqJ9qQfgXmkuC7BblALCMTyiI+JdgE9TzJiq29Qt71DRZ9k
+   8++71nrnzVzH9O1zgbMtnXan1CSD81syRCGeunwQyp7JHz1D5ZbbDR4d7
+   wkfx3BehAfp1vejzPvmrGq6Q+1s9ircIOCiqFqKJhvgw4RjSFkuhgzNYc
+   +Ef3AnV+4YZ1kYO1vaNTnOJHG5L3OILHOZ2MvfpyEKH+6aB86ycABgiKh
+   iScEB2lDkph1GP2szVxK6WFDelRAmvYjQTkp7xmpIgX4FFe+HqzDiR3tP
+   w==;
+X-CSE-ConnectionGUID: Ld9Nb2OfS6WDTd4k9+TWJw==
+X-CSE-MsgGUID: kDjnPDNeRzGP1Vtu31xWRg==
 X-IronPort-AV: E=Sophos;i="6.29,87,1794873600"; 
-   d="scan'208";a="36176687"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:52:56 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:19502]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
- id 9741dda0-7696-4808-962d-8b6d703f303c; Wed, 9 Dec 2026 03:52:55 +0000 (UTC)
-X-Farcaster-Flow-ID: 9741dda0-7696-4808-962d-8b6d703f303c
+   d="scan'208";a="36374574"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:52:56 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:12180]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
+ id 82b210a2-bbe0-4292-9b86-495f18f88934; Wed, 9 Dec 2026 03:52:56 +0000 (UTC)
+X-Farcaster-Flow-ID: 82b210a2-bbe0-4292-9b86-495f18f88934
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
  Wed, 9 Dec 2026 03:52:55 +0000
 Received: from dev-dsk-trawets-2b-38e413ed.us-west-2.amazon.com
@@ -70,9 +70,9 @@ From: Stewart Smith <trawets@amazon.com>
 To: <linux-xfs@vger.kernel.org>
 CC: <cem@kernel.org>, <djwong@kernel.org>, <dgc@kernel.org>,
 	<trawets@amazon.com>
-Subject: [RFC PATCH 2/5] xfs: add helpers to grow the data fork into unused attr fork space
-Date: Wed, 9 Dec 2026 03:52:38 +0000
-Message-ID: <20261209035241.272946-3-trawets@amazon.com>
+Subject: [RFC PATCH 3/5] xfs: grow shortform directories into unused attr fork space
+Date: Wed, 9 Dec 2026 03:52:39 +0000
+Message-ID: <20261209035241.272946-4-trawets@amazon.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261209035241.272946-1-trawets@amazon.com>
 References: <20261209035241.272946-1-trawets@amazon.com>
@@ -90,219 +90,87 @@ Content-Type: text/plain
 X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Since commit e6a688c33238 ("xfs: initialise attr fork on inode create"),
-an inode that will get xattrs at create time gets its attr fork at the
-default fork offset, which leaves the data fork 192 bytes at every inode
-size from 512 bytes up.  With parent pointers that is every new linkable
-inode.  The attr fork then holds a label and a parent pointer, typically
-24 to 90 bytes, while the data fork has to leave the inode once it needs
-more than 192 bytes, even in a 1024 or 2048 byte inode.
+A shortform directory converts to block form as soon as it needs more than
+the data fork has, which is 192 bytes on any inode with a create-time attr
+fork, so a larger inode size gives directories nothing.  Before converting,
+check whether the directory fits after moving the fork offset toward the
+attr fork, and if it does, move it and stay in shortform.  Do the same when
+the ".." or another entry is replaced by an inode number that needs the
+8-byte format.
 
-xfs_attr_shortform_bytesfit() moves the fork offset toward the data fork
-when an attr needs room, but nothing moves it back when the data fork
-does.  Add helpers that do that:
+When the attrs later need the space, xfs_attr_shortform_bytesfit() moves
+the fork offset back as far as the directory's actual size allows.  If the
+directory has used the space, the attr fork goes to a leaf block, as any
+attr that no longer fits in the inode does; an existing attr fork never
+converts the directory to make room.  The move leaves a local attr fork
+32 bytes of slack and an empty one only its minimum size, so an attr that
+grows past that can leave the inode where it would have stayed inline
+before.
 
- - xfs_inode_data_fork_maxsize() returns the largest data fork size the
-   inode can have while the attr fork keeps its current contents plus 32
-   bytes of slack, and no less than the attr fork that
-   xfs_inode_max_forkoff() leaves.  It only allows a move when the attr
-   fork is in local format, or in extents format with no extents, and the
-   data fork is in local or extents format, and only on V5 filesystems.
-   Otherwise it returns the current data fork size.
-
- - xfs_inode_data_fork_fits() says whether a data fork of a given size
-   fits, now or after moving the fork offset.
-
- - xfs_inode_grow_data_fork() moves the fork offset as far as
-   xfs_inode_data_fork_maxsize() allows and logs the inode core and the
-   attr fork, whose place in the inode changes.
-
-The slack is what an attr fork keeps for growth once the data fork has
-used all the space it was given: an attr that grows further takes back
-whatever the data fork is not using, through the existing bytesfit logic,
-and only goes to a leaf block if the data fork has really filled the
-space.  32 bytes covers renaming a directory to a name up to 32 bytes
-longer, which is a parent pointer replace, and a typical label change.
-
-Nothing calls the helpers yet.
+The fork offset stays within the limits the inode verifiers, log recovery,
+online and offline repair already accept, and kernels before 5.13 created
+directories with this layout whenever the first attr was smaller than the
+default attr fork, so there is no on-disk format change.
 
 Signed-off-by: Stewart Smith <trawets@amazon.com>
 ---
- fs/xfs/libxfs/xfs_inode_fork.c | 101 +++++++++++++++++++++++++++++++++
- fs/xfs/libxfs/xfs_inode_fork.h |   4 ++
- fs/xfs/xfs_trace.h             |  35 ++++++++++++
- 3 files changed, 140 insertions(+)
+ fs/xfs/libxfs/xfs_dir2_sf.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/fs/xfs/libxfs/xfs_inode_fork.c b/fs/xfs/libxfs/xfs_inode_fork.c
-index fae0e7061cec..842aef9bdaf8 100644
---- a/fs/xfs/libxfs/xfs_inode_fork.c
-+++ b/fs/xfs/libxfs/xfs_inode_fork.c
-@@ -788,3 +788,104 @@ xfs_inode_max_forkoff(
- 	return XFS_B_TO_FORKOFFT(XFS_LITINO(mp) -
- 			xfs_bmdr_space_calc(MINABTPTRS));
+diff --git a/fs/xfs/libxfs/xfs_dir2_sf.c b/fs/xfs/libxfs/xfs_dir2_sf.c
+index a8675a0d574e..377a936f9793 100644
+--- a/fs/xfs/libxfs/xfs_dir2_sf.c
++++ b/fs/xfs/libxfs/xfs_dir2_sf.c
+@@ -401,10 +401,11 @@ xfs_dir2_sf_addname(
+ 
+ 	new_isize = (int)dp->i_disk_size + incr_isize;
+ 	/*
+-	 * Won't fit as shortform any more (due to size),
+-	 * or the pick routine says it won't (due to offset values).
++	 * Won't fit as shortform any more (due to size, even after taking
++	 * unused attr fork space), or the pick routine says it won't (due to
++	 * offset values).
+ 	 */
+-	if (new_isize > xfs_inode_data_fork_size(dp) ||
++	if (!xfs_inode_data_fork_fits(dp, new_isize) ||
+ 	    (pick =
+ 	     xfs_dir2_sf_addname_pick(args, objchange, &sfep, &offset)) == 0) {
+ 		/*
+@@ -425,6 +426,12 @@ xfs_dir2_sf_addname(
+ 	 */
+ 	if (args->op_flags & XFS_DA_OP_JUSTCHECK)
+ 		return 0;
++	/*
++	 * Move the fork offset if the new size needs the space.  This does not
++	 * reallocate the fork, so the entry pointer from the pick routine is
++	 * still good.
++	 */
++	xfs_inode_grow_data_fork(args->trans, dp, new_isize);
+ 	/*
+ 	 * Do it the easy way - just add it at the end.
+ 	 */
+@@ -1007,7 +1014,7 @@ xfs_dir2_sf_replace_needblock(
+ 	newsize = dp->i_df.if_bytes + (sfp->count + 1) * XFS_INO64_DIFF;
+ 
+ 	return inum > XFS_DIR2_MAX_SHORT_INUM &&
+-	       sfp->i8count == 0 && newsize > xfs_inode_data_fork_size(dp);
++	       sfp->i8count == 0 && !xfs_inode_data_fork_fits(dp, newsize);
  }
-+
-+/*
-+ * Bytes of slack that an attr fork keeps when the data fork grows into the
-+ * literal area.  An attr that grows by more than its fork can hold takes the
-+ * space back from whatever the data fork is not using (see
-+ * xfs_attr_shortform_bytesfit()); this slack is what stays available when the
-+ * data fork has used all of its space.  It covers renaming a directory to a
-+ * name up to 32 bytes longer (a parent pointer replace) or a typical change of
-+ * security label without moving the attrs out to a block.
-+ */
-+#define XFS_ATTR_FORK_SLACK	32
-+
-+/*
-+ * Return the largest data fork size an inode can have without moving its
-+ * attrs out of the inode.  This is the current data fork size unless the
-+ * inode has an attr fork in local format, or in extents format with no
-+ * extents, and the data fork is in local or extents format.  The attr fork
-+ * then keeps its current contents plus XFS_ATTR_FORK_SLACK bytes, and never
-+ * less than the attr fork that xfs_inode_max_forkoff() leaves.
-+ *
-+ * Only V5 filesystems move the fork offset for the data fork.
-+ */
-+unsigned int
-+xfs_inode_data_fork_maxsize(
-+	struct xfs_inode	*ip)
-+{
-+	struct xfs_mount	*mp = ip->i_mount;
-+	unsigned int		cur = xfs_inode_data_fork_size(ip);
-+	int			reserve;
-+	int			avail;
-+
-+	if (!xfs_has_crc(mp) || !xfs_inode_has_attr_fork(ip))
-+		return cur;
-+
-+	switch (ip->i_df.if_format) {
-+	case XFS_DINODE_FMT_LOCAL:
-+	case XFS_DINODE_FMT_EXTENTS:
-+		break;
-+	default:
-+		return cur;
-+	}
-+
-+	switch (ip->i_af.if_format) {
-+	case XFS_DINODE_FMT_LOCAL:
-+		reserve = round_up(ip->i_af.if_bytes, 8) + XFS_ATTR_FORK_SLACK;
-+		break;
-+	case XFS_DINODE_FMT_EXTENTS:
-+		if (ip->i_af.if_nextents)
-+			return cur;
-+		reserve = 0;
-+		break;
-+	default:
-+		return cur;
-+	}
-+
-+	avail = XFS_FORKOFF_TO_B(xfs_inode_max_forkoff(mp));
-+	avail = min_t(int, avail, (int)XFS_LITINO(mp) - reserve);
-+	if (avail <= (int)cur)
-+		return cur;
-+	return avail;
-+}
-+
-+/* Can the data fork hold @bytes, now or after moving the fork offset? */
-+bool
-+xfs_inode_data_fork_fits(
-+	struct xfs_inode	*ip,
-+	unsigned int		bytes)
-+{
-+	return bytes <= xfs_inode_data_fork_maxsize(ip);
-+}
-+
-+/*
-+ * Make the data fork big enough for @bytes by moving the fork offset as far
-+ * toward the attr fork as xfs_inode_data_fork_maxsize() allows.  The caller
-+ * must have checked xfs_inode_data_fork_fits() and must log the data fork in
-+ * the same transaction.  The attr fork contents do not change, but their place
-+ * in the inode does, so log them here.
-+ */
-+void
-+xfs_inode_grow_data_fork(
-+	struct xfs_trans	*tp,
-+	struct xfs_inode	*ip,
-+	unsigned int		bytes)
-+{
-+	unsigned int		maxsize = xfs_inode_data_fork_maxsize(ip);
-+	unsigned int		old_forkoff = ip->i_forkoff;
-+	int			logflags = XFS_ILOG_CORE;
-+
-+	xfs_assert_ilocked(ip, XFS_ILOCK_EXCL);
-+	ASSERT(bytes <= maxsize);
-+
-+	if (bytes <= xfs_inode_data_fork_size(ip))
-+		return;
-+
-+	ip->i_forkoff = XFS_B_TO_FORKOFFT(maxsize);
-+	ASSERT(ip->i_af.if_bytes <= xfs_inode_attr_fork_size(ip));
-+	if (ip->i_af.if_format == XFS_DINODE_FMT_LOCAL)
-+		logflags |= XFS_ILOG_ADATA;
-+	xfs_trans_log_inode(tp, ip, logflags);
-+	trace_xfs_inode_grow_data_fork(ip, old_forkoff, bytes);
-+}
-diff --git a/fs/xfs/libxfs/xfs_inode_fork.h b/fs/xfs/libxfs/xfs_inode_fork.h
-index 73ca6fb11257..ac948cf3614f 100644
---- a/fs/xfs/libxfs/xfs_inode_fork.h
-+++ b/fs/xfs/libxfs/xfs_inode_fork.h
-@@ -264,6 +264,10 @@ int xfs_iext_count_extend(struct xfs_trans *tp, struct xfs_inode *ip,
- 		int whichfork, uint nr_to_add);
- bool xfs_ifork_is_realtime(struct xfs_inode *ip, int whichfork);
- unsigned int xfs_inode_max_forkoff(struct xfs_mount *mp);
-+unsigned int xfs_inode_data_fork_maxsize(struct xfs_inode *ip);
-+bool xfs_inode_data_fork_fits(struct xfs_inode *ip, unsigned int bytes);
-+void xfs_inode_grow_data_fork(struct xfs_trans *tp, struct xfs_inode *ip,
-+		unsigned int bytes);
  
- /* returns true if the fork has extents but they are not read in yet. */
- static inline bool xfs_need_iread_extents(const struct xfs_ifork *ifp)
-diff --git a/fs/xfs/xfs_trace.h b/fs/xfs/xfs_trace.h
-index 28d49f158b22..1d2968e236c5 100644
---- a/fs/xfs/xfs_trace.h
-+++ b/fs/xfs/xfs_trace.h
-@@ -4542,6 +4542,41 @@ TRACE_EVENT(xfs_iunlink_reload_next,
- 		  __entry->next_agino)
- );
- 
-+DECLARE_EVENT_CLASS(xfs_inode_forkoff_class,
-+	TP_PROTO(struct xfs_inode *ip, unsigned int old_forkoff,
-+		 unsigned int bytes),
-+	TP_ARGS(ip, old_forkoff, bytes),
-+	TP_STRUCT__entry(
-+		__field(dev_t, dev)
-+		__field(xfs_ino_t, ino)
-+		__field(unsigned int, old_forkoff)
-+		__field(unsigned int, new_forkoff)
-+		__field(unsigned int, bytes)
-+		__field(int, attr_bytes)
-+	),
-+	TP_fast_assign(
-+		__entry->dev = ip->i_mount->m_super->s_dev;
-+		__entry->ino = I_INO(ip);
-+		__entry->old_forkoff = old_forkoff;
-+		__entry->new_forkoff = ip->i_forkoff;
-+		__entry->bytes = bytes;
-+		__entry->attr_bytes = ip->i_af.if_bytes;
-+	),
-+	TP_printk("dev %d:%d ino 0x%llx forkoff %u -> %u data_bytes %u attr_bytes %d",
-+		  MAJOR(__entry->dev), MINOR(__entry->dev),
-+		  __entry->ino,
-+		  __entry->old_forkoff,
-+		  __entry->new_forkoff,
-+		  __entry->bytes,
-+		  __entry->attr_bytes)
-+);
-+#define DEFINE_INODE_FORKOFF_EVENT(name) \
-+DEFINE_EVENT(xfs_inode_forkoff_class, name, \
-+	TP_PROTO(struct xfs_inode *ip, unsigned int old_forkoff, \
-+		 unsigned int bytes), \
-+	TP_ARGS(ip, old_forkoff, bytes))
-+DEFINE_INODE_FORKOFF_EVENT(xfs_inode_grow_data_fork);
-+
- TRACE_EVENT(xfs_inode_reload_unlinked_bucket,
- 	TP_PROTO(struct xfs_inode *ip),
- 	TP_ARGS(ip),
+ /*
+@@ -1049,8 +1056,11 @@ xfs_dir2_sf_replace(
+ 			return xfs_dir2_block_replace(args);
+ 		}
+ 		/*
+-		 * Still fits, convert to 8-byte now.
++		 * Still fits, possibly after moving the fork offset, so
++		 * convert to 8-byte now.
+ 		 */
++		xfs_inode_grow_data_fork(args->trans, dp, dp->i_df.if_bytes +
++				(sfp->count + 1) * XFS_INO64_DIFF);
+ 		xfs_dir2_sf_toino8(args);
+ 		i8elevated = 1;
+ 		sfp = dp->i_df.if_data;
 -- 
 2.50.1
 
