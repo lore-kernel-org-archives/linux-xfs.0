@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.34.181.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796788376;
-	b=qju7KbQyNhtt8Ej8S3K27RdIx3Ocwg7a766DfK+vkVj6PtAd7SrXlwrzs2Dhg5ZN9oLn
-	 pMRNWrYHv+Rrnts87jlNxAA82CxMnvjW4SWMIxeKIbbItqLA7npiRL2PgGoMpRDrEYUj4
-	 4aJGBlIR7+3YulKw8pKC0e24EjITcUad9sse2OatQofiWYdtm2fHRJGFHxEi/RZGVD0b3
-	 hwaqEDKZx4mQrnqAY2KXoV+Fa5MT8p5yW36RVYddeQ3/K3UCBAKtQqDFce8KpBGY32YlC
-	 m93mr6F3tpz96jFabYf4CafEVQiILEdkdp0UbdT5zC2lj4bC34GKZ6Ov8AX5KBNaVAA==
+	t=1796788377;
+	b=At+cE0ugXnmAnuBMU/zIe6+WSkI8ag6jvTjSLe96k78QE/7h52qWpjkbZpU7/Luq2MCA
+	 0DsFHOnh3IQaIK4EkDgL5hV9gm7GjSA+Qbs/bTeYQfPS7ct9E5YwG8ohMQlcsE6P0x/N6
+	 H4q3wZN8wnwPgTEJlue3WZeuj5KxkZ6ut+91cWa9PTh/p9WFc4VAHsSvcKB8dufHzSydB
+	 tYfaPW1+yZF5By8aEWTqPZFjveHxw/meN1JUAYsmsI8b0isc5P/XWdsChGK4FTCreckSh
+	 PoCk9QAYw28koU4ivYDk1EmpNJaqjg+LsPZj9KmIV7VWXHIFRmupL/9/SsV0v9NpqDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788377;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=b0LOGs3M81uWEotbozCIAruxp4eHkth5I+jz86LgWn0=;
-	b=BZEuiwsHkPnXRwwj/CKNcAxNGZ6Gp8mfc9W5+esRQRGS10AVUXzpgUvoUwd6rApDRh9h
-	 tWqt+07IqcS7MX/4mWF6m3wybF56Ru7dyRNLb0DfcSOWdiaWX12kj55qUKqVgxa86TQMN
-	 tw4XG1zoR0JxbaSJ1B/FM/lJLCkV46/aq+NQQI6kJUgteNqV2C68w762+Dg4DT/G1Lin0
-	 dwHZzPjaJPpzsSWvu/CBUadCVu333RTepTv4NvkuwoAAx/1Uj969C/ZV3nlWJmSj/onjE
-	 hdYmWlxwuxTRmtwQW5hRqgp/t5k1S5RZ9IGKkcfeoOGMkwhRP+aEdU+rSNCEYzQ64IA==
+	bh=MgfyWXygDWiRx6tNa/Xv3eYTFAimeKgmphJ2JWpyeFo=;
+	b=HWP2eKVWxDTC/Oh3sEIXXTaMPzXLKoQQHGtaMja7GG/lJ8LUzCJ/b5W1MHrxSGUIaPjN
+	 NteMAY9Ra8MkALpswu3PlOKADgrTVQBlTKybsqRnNr1lHHJHpoe5Xp3Ecf2nOPjbXeUMD
+	 IK7uLGPlUJpzwi2Dw1AvMiGx/Cyzd/dntiqJNT/c5vOVYwjIRevX1NfMXP2UEunfVEf5f
+	 1xiQanAAlXLrD7Nua96F8IorqfMhGsNKhlAgZ9wVu/4D+1pXNWBi5nmjrtFINMOv7jm/h
+	 l98PjhhExDZE8rmmT8vRV4ta71z9BlgcARS52Wad2O7viUc0M9wfv9uTB1G1b/N12iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=RNtnF4AY;
-	arc=none smtp.remote-ip=52.34.181.151
-Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.34.181.151])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ORPSaT2f;
+	arc=none smtp.remote-ip=44.245.243.92
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6D0606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F508606A334
 	for <linux-xfs@vger.kernel.org>; Wed,  9 Dec 2026 03:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B6D0606A320
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F508606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=RNtnF4AY
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ORPSaT2f
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796788376; x=1828324376;
+  t=1796788377; x=1828324377;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=b0LOGs3M81uWEotbozCIAruxp4eHkth5I+jz86LgWn0=;
-  b=RNtnF4AYTW7noDo4p4D/bD2HuZWys0VqaBtPhIFI4ilA9zUfHxS9xzLd
-   J93cSRrI8MSqJ9qQfgXmkuC7BblALCMTyiI+JdgE9TzJiq29Qt71DRZ9k
-   8++71nrnzVzH9O1zgbMtnXan1CSD81syRCGeunwQyp7JHz1D5ZbbDR4d7
-   wkfx3BehAfp1vejzPvmrGq6Q+1s9ircIOCiqFqKJhvgw4RjSFkuhgzNYc
-   +Ef3AnV+4YZ1kYO1vaNTnOJHG5L3OILHOZ2MvfpyEKH+6aB86ycABgiKh
-   iScEB2lDkph1GP2szVxK6WFDelRAmvYjQTkp7xmpIgX4FFe+HqzDiR3tP
-   w==;
-X-CSE-ConnectionGUID: Ld9Nb2OfS6WDTd4k9+TWJw==
-X-CSE-MsgGUID: kDjnPDNeRzGP1Vtu31xWRg==
+  bh=MgfyWXygDWiRx6tNa/Xv3eYTFAimeKgmphJ2JWpyeFo=;
+  b=ORPSaT2fmXFjM3F4E1/EHIPjnuQL5AqOmZBo842yO+dH7gkSZNhNmFNh
+   Vv0FY/hfkkkg5782RCh8HWODL1O/+l320UxXDj7ZZ1h+L4InItta/pWgR
+   yFfS8D1uy1YygzfokeYft1vUgKR0g5SjFJvVt4igiy/sCmuqORFp65Nuc
+   9NXVpEdecjMi+VdL8mhSazvyuBJLTmnuUNevNkT9MIhP+NKKPbYPZfLdP
+   sx/Mg9JiFpFhMSVKV8rNISwd6NHUcSKFCiSyxJ/d0JFeNN3F4UU8QDjya
+   AKJUTA9L5yd9vBO+YdUz6Ky3lc2UGk1KPVpGVvrduC3P/Hyz1QRHZB6E6
+   Q==;
+X-CSE-ConnectionGUID: BM9kkqe1Ti2iVBtwcWfEiQ==
+X-CSE-MsgGUID: I2PN3UcmTEa0LeBuj9T5+g==
 X-IronPort-AV: E=Sophos;i="6.29,87,1794873600"; 
-   d="scan'208";a="36374574"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:52:56 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:12180]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id 82b210a2-bbe0-4292-9b86-495f18f88934; Wed, 9 Dec 2026 03:52:56 +0000 (UTC)
-X-Farcaster-Flow-ID: 82b210a2-bbe0-4292-9b86-495f18f88934
+   d="scan'208";a="35904306"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:52:56 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:19423]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
+ id c177b264-b5a0-4fd3-a6d7-81b645090885; Wed, 9 Dec 2026 03:52:56 +0000 (UTC)
+X-Farcaster-Flow-ID: c177b264-b5a0-4fd3-a6d7-81b645090885
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 9 Dec 2026 03:52:55 +0000
+ Wed, 9 Dec 2026 03:52:56 +0000
 Received: from dev-dsk-trawets-2b-38e413ed.us-west-2.amazon.com
  (172.22.175.206) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
@@ -70,9 +70,9 @@ From: Stewart Smith <trawets@amazon.com>
 To: <linux-xfs@vger.kernel.org>
 CC: <cem@kernel.org>, <djwong@kernel.org>, <dgc@kernel.org>,
 	<trawets@amazon.com>
-Subject: [RFC PATCH 3/5] xfs: grow shortform directories into unused attr fork space
-Date: Wed, 9 Dec 2026 03:52:39 +0000
-Message-ID: <20261209035241.272946-4-trawets@amazon.com>
+Subject: [RFC PATCH 4/5] xfs: convert block directories back to shortform at the grown size
+Date: Wed, 9 Dec 2026 03:52:40 +0000
+Message-ID: <20261209035241.272946-5-trawets@amazon.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261209035241.272946-1-trawets@amazon.com>
 References: <20261209035241.272946-1-trawets@amazon.com>
@@ -90,87 +90,105 @@ Content-Type: text/plain
 X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-A shortform directory converts to block form as soon as it needs more than
-the data fork has, which is 192 bytes on any inode with a create-time attr
-fork, so a larger inode size gives directories nothing.  Before converting,
-check whether the directory fits after moving the fork offset toward the
-attr fork, and if it does, move it and stay in shortform.  Do the same when
-the ".." or another entry is replaced by an inode number that needs the
-8-byte format.
-
-When the attrs later need the space, xfs_attr_shortform_bytesfit() moves
-the fork offset back as far as the directory's actual size allows.  If the
-directory has used the space, the attr fork goes to a leaf block, as any
-attr that no longer fits in the inode does; an existing attr fork never
-converts the directory to make room.  The move leaves a local attr fork
-32 bytes of slack and an empty one only its minimum size, so an attr that
-grows past that can leave the inode where it would have stayed inline
-before.
-
-The fork offset stays within the limits the inode verifiers, log recovery,
-online and offline repair already accept, and kernels before 5.13 created
-directories with this layout whenever the first attr was smaller than the
-default attr fork, so there is no on-disk format change.
+A directory that grew past the old data fork size and then shrank would
+otherwise stay in block form until it fit the old size again.  Use the
+same limit for the block to shortform conversion as for the shortform add
+path, and move the fork offset when the shortform directory needs it.
 
 Signed-off-by: Stewart Smith <trawets@amazon.com>
 ---
- fs/xfs/libxfs/xfs_dir2_sf.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ fs/xfs/libxfs/xfs_dir2_block.c |  4 ++--
+ fs/xfs/libxfs/xfs_dir2_sf.c    | 14 +++++++++-----
+ fs/xfs/libxfs/xfs_exchmaps.c   |  2 +-
+ 3 files changed, 12 insertions(+), 8 deletions(-)
 
+diff --git a/fs/xfs/libxfs/xfs_dir2_block.c b/fs/xfs/libxfs/xfs_dir2_block.c
+index 6d70e6b429e7..99a14ee548ac 100644
+--- a/fs/xfs/libxfs/xfs_dir2_block.c
++++ b/fs/xfs/libxfs/xfs_dir2_block.c
+@@ -849,7 +849,7 @@ xfs_dir2_block_removename(
+ 	 * See if the size as a shortform is good enough.
+ 	 */
+ 	size = xfs_dir2_block_sfsize(dp, hdr, &sfh);
+-	if (size > xfs_inode_data_fork_size(dp))
++	if (!xfs_inode_data_fork_fits(dp, size))
+ 		return 0;
+ 
+ 	/*
+@@ -1063,7 +1063,7 @@ xfs_dir2_leaf_to_block(
+ 	 * Now see if the resulting block can be shrunken to shortform.
+ 	 */
+ 	size = xfs_dir2_block_sfsize(dp, hdr, &sfh);
+-	if (size > xfs_inode_data_fork_size(dp))
++	if (!xfs_inode_data_fork_fits(dp, size))
+ 		return 0;
+ 
+ 	return xfs_dir2_block_to_sf(args, dbp, size, &sfh);
 diff --git a/fs/xfs/libxfs/xfs_dir2_sf.c b/fs/xfs/libxfs/xfs_dir2_sf.c
-index a8675a0d574e..377a936f9793 100644
+index 377a936f9793..bda60b349d36 100644
 --- a/fs/xfs/libxfs/xfs_dir2_sf.c
 +++ b/fs/xfs/libxfs/xfs_dir2_sf.c
-@@ -401,10 +401,11 @@ xfs_dir2_sf_addname(
- 
- 	new_isize = (int)dp->i_disk_size + incr_isize;
- 	/*
--	 * Won't fit as shortform any more (due to size),
--	 * or the pick routine says it won't (due to offset values).
-+	 * Won't fit as shortform any more (due to size, even after taking
-+	 * unused attr fork space), or the pick routine says it won't (due to
-+	 * offset values).
- 	 */
--	if (new_isize > xfs_inode_data_fork_size(dp) ||
-+	if (!xfs_inode_data_fork_fits(dp, new_isize) ||
- 	    (pick =
- 	     xfs_dir2_sf_addname_pick(args, objchange, &sfep, &offset)) == 0) {
- 		/*
-@@ -425,6 +426,12 @@ xfs_dir2_sf_addname(
- 	 */
- 	if (args->op_flags & XFS_DA_OP_JUSTCHECK)
- 		return 0;
-+	/*
-+	 * Move the fork offset if the new size needs the space.  This does not
-+	 * reallocate the fork, so the entry pointer from the pick routine is
-+	 * still good.
-+	 */
-+	xfs_inode_grow_data_fork(args->trans, dp, new_isize);
- 	/*
- 	 * Do it the easy way - just add it at the end.
- 	 */
-@@ -1007,7 +1014,7 @@ xfs_dir2_sf_replace_needblock(
- 	newsize = dp->i_df.if_bytes + (sfp->count + 1) * XFS_INO64_DIFF;
- 
- 	return inum > XFS_DIR2_MAX_SHORT_INUM &&
--	       sfp->i8count == 0 && newsize > xfs_inode_data_fork_size(dp);
-+	       sfp->i8count == 0 && !xfs_inode_data_fork_fits(dp, newsize);
- }
+@@ -159,9 +159,9 @@ xfs_dir2_sf_put_ftype(
  
  /*
-@@ -1049,8 +1056,11 @@ xfs_dir2_sf_replace(
- 			return xfs_dir2_block_replace(args);
- 		}
- 		/*
--		 * Still fits, convert to 8-byte now.
-+		 * Still fits, possibly after moving the fork offset, so
-+		 * convert to 8-byte now.
- 		 */
-+		xfs_inode_grow_data_fork(args->trans, dp, dp->i_df.if_bytes +
-+				(sfp->count + 1) * XFS_INO64_DIFF);
- 		xfs_dir2_sf_toino8(args);
- 		i8elevated = 1;
- 		sfp = dp->i_df.if_data;
+  * Given a block directory (dp/block), calculate its size as a shortform (sf)
+- * directory and a header for the sf directory, if it will fit it the
+- * space currently present in the inode.  If it won't fit, the output
+- * size is too big (but not accurate).
++ * directory and a header for the sf directory, if it will fit in the data
++ * fork, after moving the fork offset if need be.  If it won't fit, the
++ * output size is too big (but not accurate).
+  */
+ int						/* size for sf form */
+ xfs_dir2_block_sfsize(
+@@ -183,10 +183,12 @@ xfs_dir2_block_sfsize(
+ 	xfs_ino_t		parent = 0;	/* parent inode number */
+ 	int			size=0;		/* total computed size */
+ 	int			has_ftype;
++	unsigned int		maxsize;	/* largest sf size that fits */
+ 	struct xfs_da_geometry	*geo;
+ 
+ 	mp = dp->i_mount;
+ 	geo = mp->m_dir_geo;
++	maxsize = xfs_inode_data_fork_maxsize(dp);
+ 
+ 	/*
+ 	 * if there is a filetype field, add the extra byte to the namelen
+@@ -237,7 +239,7 @@ xfs_dir2_block_sfsize(
+ 		       (i8count ?			/* inumber */
+ 				count * XFS_INO64_SIZE :
+ 				count * XFS_INO32_SIZE);
+-		if (size > xfs_inode_data_fork_size(dp))
++		if (size > maxsize)
+ 			return size;		/* size value is a failure */
+ 	}
+ 	/*
+@@ -339,9 +341,11 @@ xfs_dir2_block_to_sf(
+ 	 * The buffer is now unconditionally gone, whether
+ 	 * xfs_dir2_shrink_inode worked or not.
+ 	 *
+-	 * Convert the inode to local format and copy the data in.
++	 * Convert the inode to local format and copy the data in, moving the
++	 * fork offset first if the directory needs unused attr fork space.
+ 	 */
+ 	ASSERT(dp->i_df.if_bytes == 0);
++	xfs_inode_grow_data_fork(args->trans, dp, size);
+ 	xfs_init_local_fork(dp, XFS_DATA_FORK, sfp, size);
+ 	dp->i_df.if_format = XFS_DINODE_FMT_LOCAL;
+ 	dp->i_disk_size = size;
+diff --git a/fs/xfs/libxfs/xfs_exchmaps.c b/fs/xfs/libxfs/xfs_exchmaps.c
+index c183b533685f..0b1735d26add 100644
+--- a/fs/xfs/libxfs/xfs_exchmaps.c
++++ b/fs/xfs/libxfs/xfs_exchmaps.c
+@@ -473,7 +473,7 @@ xfs_exchmaps_dir_to_sf(
+ 		return error;
+ 
+ 	size = xfs_dir2_block_sfsize(xmi->xmi_ip2, bp->b_addr, &sfh);
+-	if (size > xfs_inode_data_fork_size(xmi->xmi_ip2))
++	if (!xfs_inode_data_fork_fits(xmi->xmi_ip2, size))
+ 		return 0;
+ 
+ 	return xfs_dir2_block_to_sf(&args, bp, size, &sfh);
 -- 
 2.50.1
 
