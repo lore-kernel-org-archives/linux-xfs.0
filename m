@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919340;
-	b=huaH6SKfMHkMzwJsrs5ncl5Jylo6+tgGt0/wXPnvzWa1B+xGeo88MPKEXx8EN1EyO0iN
-	 AwUt8tWruFK4pw+4IKYxI0nw2iB0YezNmR17Tmetpo1HdqAulPn0beRl1Mhl+LlaVGJLG
-	 N37TipfAXTq5GXh0an2fh4USRfvuCg5HG9BzrbJEQ0LHtuzidzPXjEd5S0q5f/tQhTIqq
-	 +mxciDkWxRn2bLJj83F0p8DjMR9K6Xn7S6HQsK7Iy98DLEVKvA0AXJ3V7GgyN/gbWiVQ8
-	 bUxwyzogqf4ZZCCFqDNnv50y2toWtUOecMJu+OKRy3EXxcZrGMgh76XrTM/+YuF0pjg==
+	t=1796920221;
+	b=K0KMqwHwalMSunxqcMmR+820rTbjlxtyiYEVggrvWcYNubbquwjaLUdpEOi5H/7VWWb1
+	 zxDcTuOtimMEAGnffQRx4gdULnZUCQKBwKbzuTWon0JVOHhYzUFeNUCN05O/yp+iVEVlO
+	 Y30QfzfopJRlnhRaKKVrPZhkGOZxY1I/T6Q3CXVCHAFib6Z9nQ4OlJsFIHG0FJjb0Ai3p
+	 oG0Hc4JnpKCFpFEm5PT9NDGnUmtOYFuvoEdtGGluP2MPtmJ0neH5V8hoTMgkyu9op5HZ9
+	 Qqthwi+5ZDQRyi33BiWUAbAeS4fBa43e2mEcS27mITyMMBoV9DZXmxAV7oqsUY5cmCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919340;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=R0VqddX36tW3Z38NayVTQJVm1bAkNUvPQ+ghCqtDPBI=;
-	b=bBmxfihwbqAsp0C4A+fxmYcC7tM++xzAMKIZtkvvwNGq7x6yM4m4U+vDPwPE+ckWPA7u
-	 Q8q+tRrp538koKw01kV7AChkm43IuDwtggdgUKCfaBgWUAbleI8SY8bbr3ybKy1LU3c/0
-	 ciy9Bk2zsEzVD4zu8WD0tOhZIiwY2zHQ95NzSfeGVDs3vempaTf4Unr38g6jzyYJsGdFl
-	 sVoXBj4nWsfWpmEAph7VSP7F2KBXdlxpI8WZtWtoAExSydb1h7Ajq21I/fSGkmxPXFSuK
-	 S/4V83TXk5dY3m74xTv0jPq/Rq0Snhf4dHP/usH6Ht03GB+XGEPmci/5xVr9fXhTFGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920221;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-SRS-Rewrite;
+	bh=kuIDwhhFYI3N+BHAg1gzpK/qhjyMdikSkHuDEWe1rvs=;
+	b=wzE4lgPCy+9rxZDMXsw29qZyCVaczo04TTX6hvXiZBLsSuk1v/waD3sl2UfUYGa9WJKP
+	 YWukevH9rPicIgnsEDQ53BcpZQ9ACqH3VDpOZ0jesKosuBuMlz9hhGtrWphy8j7kJdg2t
+	 FYkiNAfCCq1tv9m6zMTEr1BTG0IxXwIIy952qDLDIGFwZDKBXmYrjVZUSR7c01ZGQd0Hy
+	 Jr8PcCw3Sc4o4fcrFdYltvj4dMixFjG8mEX1aP0DK8Jz1/1Ta4jjJIxUQmQazF5362XXW
+	 tpoSgNJqOnq3bqSBIihqxO4MNNJyE81tVp4sDUoSViJmE6AKJ4aQc48r1+JEuJbuG2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rcwfBPZ4;
-	arc=none smtp.remote-ip=95.215.58.185
-Received: from mta1.migadu.com (out-185.mta1.migadu.com [95.215.58.185])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=fail header.from=lst.de;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I20HI4s6;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82078606A325
-	for <linux-xfs@vger.kernel.org>; Thu, 10 Dec 2026 16:15:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82078606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423BA606A329;
+	Thu, 10 Dec 2026 16:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 423BA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rcwfBPZ4
-X-Envelope-To: linux-xfs@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=rPZJMcvGK/depT4V+hxZNmPSugb/pcLQAzwza/3xh24=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796919337; v=1; x=1797524137;
- b=rcwfBPZ4WyT1S0VtTVj8LnHEOEeWlNm3uocG/VBys7H1w5QFMKGujP44h8sgJFGB/4Pvy1wU
- OurReztvBGaNOfk904WaQ12Pd39gSVaoFo5msjAfeNUOalXTD8mA7DPU63HWz5SCC1reZs1Ri6G
- 5oPTfWUw6CNFFQ7bj+A8uvPU=
-X-Envelope-To: linux-xfs@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 13a50f52a9c08ec4;
-	Thu, 10 Dec 2026 16:15:36 +0000
-X-Mizu-Trace-ID: 13a50f52a9c08ec4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9d9cb421-68b0-4e8d-b438-39c504533b27@linux.dev>
-Date: Thu, 10 Dec 2026 16:15:35 +0000
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I20HI4s6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+	Content-ID:Content-Description:In-Reply-To:References;
+	bh=kuIDwhhFYI3N+BHAg1gzpK/qhjyMdikSkHuDEWe1rvs=; b=I20HI4s6pnlI/9yQmCll6c/2O6
+	Z6I7a2nr8BdklWBvlKCbvEcl0SuH4tiagOMavFUPjwZNlQGFFPUt07A/JHc0jAoN2qK+g9G869GUG
+	rhQTjICts5gIKz2pPd61SpokqcL+40mKO89rSyCkSM4VJtDhvUGq05wjCz7/VQZpqn+YWliccn3AQ
+	A3eIGAK4oCQR7uZBXpdAV0otPkdpOyMkPxNJyKdqlVE/U7q2PcdDlB4dyDzxIKFesb1PUUAQaJZtz
+	VRR799bA8Gs3Ptgp8Uo+VljjhnU30cxTpyh8d0RaPJS4aoQtorNF7ZpyHCcLEndFdTAop/1yxF1lD
+	xznNc5KQ==;
+Received: from 2a02-8389-2301-9f00-31e8-efb6-e973-61ca.cable.dynamic.v6.surfer.at ([2a02:8389:2301:9f00:31e8:efb6:e973:61ca] helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbh2B-0000000FylT-1r3K;
+	Thu, 10 Dec 2026 16:30:19 +0000
+From: Christoph Hellwig <hch@lst.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Carlos Maiolino <cem@kernel.org>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: always initialize ioends in the core iomap code v2
+Date: Thu, 10 Dec 2026 17:30:08 +0100
+Message-ID: <20261210163016.3875630-1-hch@lst.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -58,42 +66,30 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] xfs: check the disk address for hardware atomic writes
-To: Daejun Park <pdaejun@gmail.com>
-Cc: daejun7.park@samsung.com, Carlos Maiolino <cem@kernel.org>,
- linux-xfs@vger.kernel.org,
- Pankaj Raghav Partha Sarathy <p.raghav@samsung.com>,
- Pankaj Raghav <pankaj.raghav@linux.dev>, "Darrick J. Wong"
- <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
- Dave Chinner <david@fromorbit.com>, linux-kernel@vger.kernel.org
-References: <CAGMCw4w8E23k91P1yT1n6j2NS4WGeDfe57AtuTVRe80WHJphYQ@mail.gmail.com>
- <89b558c8-2159-421a-a1a0-1a64c1e1cf67@linux.dev>
- <20261209020250.7-1-pdaejun@gmail.com>
-Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <20261209020250.7-1-pdaejun@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On 12/9/26 02:02, Daejun Park wrote:
-> On Tue, Dec 08, 2026 at 02:08:46PM +0000, John Garry wrote:
->> I think so, as if the write is aligned wrt the fdisk block and we only
->> support boundaries which are a power-of-2, then we should never issue a
->> HW atomic write which straddles an atomic HW boundary.
-> Yes, that matches my understanding too. As far as I can see,
-> blk_validate_atomic_write_limits() also requires the boundary to be at
-> least the HW atomic write max,
+Hi all,
 
-Yes, it would never make sense to have a boundary smaller than awu max.
+this series moves initialization of optional ioends from file systems
+code (currently only XFS) into the core iomap code.  This prepares
+for supporting file data checksums in iomap which will be implemented
+in XFS soon, but I think it also generally improves the architecture
+by having a more clear layering.
 
-> so an aligned write should not cross it.
+Changes since v1:
+ - send out based on linux-next as both mainline and the vfs iomap-7.5
+   branch miss critical dependencies
 
-
-I am still not terribly excited about this change, as my idea was always 
-that we would align the max HW atomic to the AG size.
-
-Anyway, FWIW:
-
-Reviewed-by: John Garry <john.garry@linux.dev>
-
+Diffstat:
+ fs/iomap/bio.c         |    3 +--
+ fs/iomap/buffered-io.c |   19 +++++++++++++++----
+ fs/iomap/direct-io.c   |   13 ++++++++++---
+ fs/iomap/internal.h    |    5 +++++
+ fs/iomap/ioend.c       |    1 -
+ fs/xfs/xfs_aops.c      |    5 ++---
+ fs/xfs/xfs_file.c      |   10 ++++------
+ fs/xfs/xfs_ioend.c     |   14 +++++---------
+ fs/xfs/xfs_ioend.h     |    3 +--
+ include/linux/iomap.h  |   22 ++++++++++++++++++++--
+ 10 files changed, 63 insertions(+), 32 deletions(-)
