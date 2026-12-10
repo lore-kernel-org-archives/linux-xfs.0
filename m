@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917774;
-	b=BqIG6uhL1IjMLjFo7dWuDcfuXDY+u7fDPe926th812hpiHhhxB084cusahx8prD0Hldt
-	 ydMq3RXOFzbLjjp9qOTspNOpdyssNy4j4YZJTIQAirfuJXnyvsrYEf6VDeq3J9ELkSkwP
-	 y/FmrYfkM2ZDMWkNooCrlfzvI0yNuBr2x/Hgjs2xXIIE+2wWX9fsMLPUKn9ak8H103pak
-	 Z/cpImGg8NGwTI4/V3wk9fpBXo1Cg2PbsKSJSTdCH/n/AZwROte8vrIoSFHE9e3jmD8Nm
-	 CX6Ni59MaJaHYBiacz5IhmSCvtpE1vVUTjs70kPMMKfZjEhLdUwsO1j7nR0Io43P3/g==
+	t=1796917851;
+	b=iiec6sn4cCN04TXW/QIxBPzTpgAoIVbGznatg6J2VJ9MRfQ0p40ok5Jshivk84A5FQTp
+	 bB49L34rmQUzl8S+WBeYdE4ChfnFqBjeWT53I4+pEe85NhLD5rygvzbNVfx5mnxkJ5FYn
+	 i902Mdgz3BhxUah6bXEHDyTwxFs1nY01QT3uGM87iGJjTSD6433BJwxUESeu0Je7tlu67
+	 S/GGb2SuRjL+2IVfasn4pfydz+cdS+DdMbODgWpe3l1P0PEmtWvg2SoLL0KkuPnVUahEE
+	 HUd5DMyUL5QIhitS5h2/z4qJkLSYl4RumgcKGOLIUMThkVGAcXFkSkaFQBB9bN9iKbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917774;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-SRS-Rewrite;
-	bh=yO+Fv0yFlKuiS9WtRUJontVmypUEZAMDNHbQ5Z/yvN4=;
-	b=fJwCg5SaA9yzHKUT69eXyfoOY5tX8isInMpdJT5btYcBvkQHzikHjXZKJp7xJfiecY6J
-	 8Qm1lYRaiA3RZWzL4qgY4dwgBKfDs6Km96HWc/cAMyEN8qUKhBBt7d5/aE/TAJHy3ZgXo
-	 /LCuJPmRuelz59AkgWYUw5sZRkv/VjppVNWTDC7JKscpwGtnYtJAo7H5nVn7z9kJ36SGE
-	 NdfmVrVaTEt+Us/elwzRTR6qPQURxDhgKXXaKCnu7POOtFfSVfAY7kYr22zwlBb1RqMh8
-	 v/EQP63pNRnux/JdHX4C0pmkJX4NAlSiaxjMa2Q0pF8Ae8qBrr4DzBkXoCQRWmA+MYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917851;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zbkY0Xt9JRj9yBPKgETamXwfYURPs7U65jQQg8hh+vw=;
+	b=n0Dh9yhoZQg4YQZQk2rXRDryBWgeOQ5kVvfSDM7X87gVN0gijVUiAIEjFcAvgy/USUEL
+	 pQbn+MKm4PsDueI+QSXHtUdE01pxgsI8aiTwlJuMsasgvPtKeReD6F16OU97QC2gPNQjH
+	 kxuepivD82Em4/ePIdm4sgzDKCNlCa/V0ncX/SrpDvqw00wGEb43IGN5OcWrl2wnhcsh3
+	 /ZGr6b0uf3ZHugIES+JbOuZjqTFkHtxBG5eOjVQUgUdy89UVXBfj425J7Degvvc2TT4W0
+	 cRx/hKykui5qO1k2eqR3Q1lxuoE1ShT/4OVLee5jgqjvQt/jMon55rxitS+Um8zmwNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=lst.de;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wqbCPH52;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmzeU7WS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0021A606A327;
-	Thu, 10 Dec 2026 15:49:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0021A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338EE606A31A
+	for <linux-xfs@vger.kernel.org>; Thu, 10 Dec 2026 15:50:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wqbCPH52
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=yO+Fv0yFlKuiS9WtRUJontVmypUEZAMDNHbQ5Z/yvN4=; b=wqbCPH52AuDDGhaIJSW/w/HCus
-	9DkvjZX0p1Bc42nDO7BpkumlNPzQMTy3KNsCP1tcegN7gQ32S0koprwFA7bINJlS4ktcn8leUS/Bp
-	UKig6pE2A6mdwTTDcReWVccuAXsw+yV4fkwfaPqQQkEzVu0Ne2AqXjJ0/qg+IriUfZ0UwAkAXvdAm
-	tgmy44I5LNRuZ56nkTm8lhRMxUjtVp3spQchpa+ozGEKpjsB4VufFr6e3pzlHWZ8HsVtKIiz7Lr0V
-	VpUjDoqi7mPTeeoTAtPEFnk1+nsdoNMG3wVL/gFVKPxfuhqpoZIYRcLLJ0vrvPoNqOYD4iUblqxL0
-	nFWF1n1Q==;
-Received: from 2a02-8389-2301-9f00-31e8-efb6-e973-61ca.cable.dynamic.v6.surfer.at ([2a02:8389:2301:9f00:31e8:efb6:e973:61ca] helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbgOj-0000000FpQC-0jJR;
-	Thu, 10 Dec 2026 15:49:33 +0000
-From: Christoph Hellwig <hch@lst.de>
-To: Christian Brauner <brauner@kernel.org>
-Cc: "Theodore Ts'o" <tytso@mit.edu>,
-	Carlos Maiolino <cem@kernel.org>,
-	Fengnan Chang <changfengnan@bytedance.com>,
-	linux-ext4@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Carlos Maiolino <cmaiolino@redhat.com>
-Subject: [PATCH 1/2] iomap: don't call sb_init_dio_done_wq from the simple dio read path
-Date: Thu, 10 Dec 2026 16:49:18 +0100
-Message-ID: <20261210154924.3831950-2-hch@lst.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210154924.3831950-1-hch@lst.de>
-References: <20261210154924.3831950-1-hch@lst.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmzeU7WS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BACF1F0092B;
+	Thu, 10 Dec 2026 15:50:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796917851;
+	bh=zbkY0Xt9JRj9yBPKgETamXwfYURPs7U65jQQg8hh+vw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kmzeU7WS7s2H+VuJRl6nhoBgYG9uiypnvmXbIq7uY01lpAXxzHyeZmKe23nNETbPn
+	 wYLz/adoXhuVyJq1NSGrHbEgqVVzAPhtXWW6clTMmg3SsoQG2liZH90aqGT47/4gai
+	 nWrtfQW4A2Ne+TO2aIro6cTZ+5bWMtvt6oy5ydC9Xqgh4xnLDcsmnk0dDgp200vGzo
+	 nek1c9LJelWjWSxkzuaMMWJH/r3Y6ooaT7e53L2qRyUMjuOko016HHPFpC6ZWrCdVc
+	 zwl41Y+bOnjX+OrFD3ZxJZaZOoGDD8sF51P0JjADa0qYeu/xF5bq2qPOnf41XUSsbd
+	 2iZ6QMPYP0qqQ==
+Date: Thu, 10 Dec 2026 16:50:46 +0100
+From: Carlos Maiolino <cem@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: linux-xfs@vger.kernel.org
+Subject: Re: [PATCH 3/3] xfs: constify xfs_refcount_extent_class record
+ argument
+Message-ID: <axrKVmJv6UXYfy57@cronus.toxiclabs.cc>
+References: <20261209141256.327679-1-cem@kernel.org>
+ <20261209141256.327679-4-cem@kernel.org>
+ <20261210145752.GC6812@lst.de>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -71,38 +58,36 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210145752.GC6812@lst.de>
 
-Since commit bcb0d867a601 ("iomap: use bio_complete_in_task for
-buffered simple dio read failures"), the simple read path doesn't
-ever use the per-sb dio aio workqueue, so don't initialize it.
+On Thu, Dec 10, 2026 at 03:57:52PM +0100, Christoph Hellwig wrote:
+> On Wed, Dec 09, 2026 at 03:09:00PM +0100, cem@kernel.org wrote:
+> > From: Carlos Maiolino <cem@kernel.org>
+> > 
+> > The tracepoint won't change it and in places where we also have a const
+> > record pointer we'd need to cast it down to a writable pointer which
+> > gets ugly.
+> > Change the pointer to a const so we don't need to cast the parameter
+> > being passed to the tracepoint.
+> > 
+> > Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
+> > ---
+> > Note this has little use right now, it's just sitting my queue of prep
+> > patches related to other work which I think Christoph thought might be
+> > useful to send now together with the other tracepoint changes.
+> 
+> Looks good:
+> 
+> Reviewed-by: Christoph Hellwig <hch@lst.de>
+> 
+> In general it might make sense to look over the trace evens to see which
+> pointer arguments we can constify.  Tracepoints should never change
+> state, so const is the right thing conceptually everywhere.   In a few
+> case we might be calling helpers that require non-const arguments,
+> so we can't do that, though.
 
-Signed-off-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Fengnan Chang <changfengnan@bytedance.com>
-Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
----
- fs/iomap/direct-io.c | 7 -------
- 1 file changed, 7 deletions(-)
-
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index 1326cb0af0d3..6a839ec95013 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -1004,13 +1004,6 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
- 		goto out_dio_end;
- 	}
- 
--	if (unlikely(!iomi->inode->i_sb->s_dio_done_wq &&
--			!is_sync_kiocb(iocb))) {
--		ret = sb_init_dio_done_wq(iomi->inode->i_sb);
--		if (ret < 0)
--			goto out_dio_end;
--	}
--
- 	trace_iomap_dio_rw_begin(iocb, iter, 0, 0);
- 
- 	bio = bio_alloc_bioset(iomi->iomap.bdev,
--- 
-2.53.0
+Sounds good, that's a 'quick' change, I'll work on it on the next few
+days.
 
