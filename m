@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890166;
-	b=fno9VpAhp45NfOoOqCn7O1rn+FOWHRuAasEUVD6b7OGTEvJ0nmv3kxC3coFHZvrmB1wK
-	 MIsKCLW9l9WuYs5lBI90XbvKYJro/X8O1h9+ALbbK2yVd2848BjERCgMB7Kf09l6SYk30
-	 bMTVW6rcsFJjHl1X8ptcNQfuQ0uwje563oU1/O4xICDg2nxKN68HeNRqT1HpB2xYRatDy
-	 XEXWTibmk3ZCTCcNlVemhl6YAQDcNKlsOxP0Omu2kNmb4sNtk+8KlUClOtagdElUKKoAX
-	 2a1a7h8hxnkeTSo23VtL0lzpyKj/rtMLpQUNiHSR4fZKtdbq9KJ8pxrXVVcFVx8KWvw==
+	t=1796892509;
+	b=DS131YIRtJjQeColM+agHM43m3Ti6sSmpYgGNVc1+ZKYgAsjDesKHLgylJ7ZNng9XHYt
+	 9z/CuQkNSzrXZ/Q4BwVCSL+iBfOlJtXUIKjxIq2JNUG/YU+wgEn5W3pJ3njXWZYE4/RWM
+	 wSeqy5xRcH2CcJoZg66j6KGqbA1Q/ZhirD2LnQY+x4jmGWYElpa89MpkQtLz4WJlhhavl
+	 hrQTP7kliCnkBBn6vmkuZutdy+Ew3Tli2jCap26nh3YW6+p9RjfOfW8pVL5VLPHhv/ybz
+	 j5aGabhidEoCXmz+CGssY3za+VZJDWwB98tA8xYvjHm/J1VHMdaVn59kagOsyZucPmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892509;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7hkIujrRDlCzdsp1uWUstHkpUcLfJXfjl4r1xHTM+lM=;
-	b=EU19xnrRTxvIhg6huvmdkyJy41P0oTMW6x4ESnirnfG9USKGayUqngJnfk0JTY4noBz3
-	 E3miu93m8/W76F4+n4HI4LpyQgE2aQraTuKlHuE5ZXnakhL5g30hGgoXrcXWOc3Pc3jvX
-	 ofN3yCrWIdyVJJpMn+s3MRnNrSMp1x5DE9f/nhDWVQlr3oIT5UdLgJqvJr/eyT1WnYg6y
-	 xFFhMp3dEmpGF0ogvEjvMcTH6f/mKlxx0RJecVk7bf8ldhQt0zaEmAC/QAO3w9osU5j/R
-	 pSlRuPLFi0pERGbwe1TCHBZHeZM706vQ04QJ3iFYfeQ1gO3U86gr1pZh1l6kHOxp4sw==
+	bh=Zi4L8EdL+P96PS2X/vbzz0au6JR6GmrnYr1HnaJVGJE=;
+	b=UTXObwp+zzVr06naCh+Q0cvAfmumIfHiTH5NrSUgjWzzzHHuxNG0VhwhqAufp6hpw0+n
+	 9hFeNwh+N2wc0YRcNHWeEAwTJZAwiY2WX80zuO96YbTrvOjDIqpniAxij7it4WU2PK1K1
+	 XpJgn7y2Nacj2ZDYmEYTdJ5hh2JS2J2HwjfpJNKS8ZbnwvHpUbKFRXTlya1u1KhZiLjcr
+	 vgzoppAeQXyNlDjTebiDbtV4/iKqtOT2xWdtbiiEqDbKKARD/5gSAxRYv5F1GIr0aUc1s
+	 ES9Ipbxyz9rwkbsFDMFLaJCSOr591+N0fGHAt5pmSON6ZYVPzG8UL82THvqQxXK2V+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4pCZSj2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cxXXA/4C";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDEE606A31A;
-	Thu, 10 Dec 2026 08:09:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92869606A31A;
+	Thu, 10 Dec 2026 08:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4pCZSj2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C037A1F0092B;
-	Thu, 10 Dec 2026 08:09:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxXXA/4C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54C2D1F00A04;
+	Thu, 10 Dec 2026 08:48:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890166;
-	bh=7hkIujrRDlCzdsp1uWUstHkpUcLfJXfjl4r1xHTM+lM=;
+	s=k20260515; t=1796892509;
+	bh=Zi4L8EdL+P96PS2X/vbzz0au6JR6GmrnYr1HnaJVGJE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e4pCZSj229GUKDNXbBRh1xw5Yv+Nwtt2Z3udbw/jeG9m3fa87ime4VYrY++o8mQrF
-	 PiD3ZUMJgTk0dIwAztG9VyxxNgdXo0Kfi6R3fNMrnqw1wbs117ZW4U52zmCTN0lSct
-	 SG9s3M7W4HXEw9CpzU7itSRuHaJXfPKjvacZ9UINiYod8tBTcmRXYyHNypAFjSiRcE
-	 ES0RbDfAFr1RqCqIK4cndv0+JIJr39rxOqBCMe0g3wsf1/QJvynr845cLmPSTotdfG
-	 /YDL3toXSrAf9VNBPsCZMCEUQGoYH7AdZdoO1C+9fj/d6ChzpuXxX5FyU+5P/Pt3t8
-	 PoRbdVIYnr94g==
-Date: Thu, 10 Dec 2026 09:09:19 +0100
-From: Carlos Maiolino <cem@kernel.org>
-To: Zizhi Wo <wozizhi@huaweicloud.com>
-Cc: brauner@kernel.org, dgc@kernel.org, jack@suse.com, djwong@kernel.org,
-	hch@lst.de, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	yangerkun@huawei.com, chengzhihao1@huawei.com, houtao1@huawei.com,
-	yi.zhang@huawei.com, wozizhi@huawei.com
-Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
-Message-ID: <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
-References: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
+	b=cxXXA/4Cva31O+Sv6Buusm8xB1ayiSpzHpk8MfT/PhiMthajWrnGebqyTEYgrshj1
+	 2mVJMR5UF4IZPM1AYQNK1+JzUP7jorOB9JI7Ws6yVt2KWRdRaWRvHeKzKMA970N+YS
+	 mmR9EfjrKkk+2SP9HkWDAx+UQ3iSF9wCz0IDKFGrn4p7CPl8xCQseIYxyDkevPOdbS
+	 5E5hOv2qIlCUTgHkuA1eY1t6/p7W7RQsk7rbK7eJ4PQa391EDPeSwsCYctPa4Oq/C3
+	 nF5yZkm0KcphPqpvGoNf+C+bkoMxOslpTONbY7sajhwkI7xPWm+OdNdvHEfQpYU1ZU
+	 ev4MxctRijZAg==
+Date: Thu, 10 Dec 2026 09:48:24 +0100
+From: Andrey Albershteyn <aalbersh@kernel.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: fsverity@lists.linux.dev, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, stable@vger.kernel.org
+Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
+Message-ID: <axpkaHudiurPq2SM@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261209231745.53819-1-ebiggers@kernel.org>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -61,86 +59,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
+In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
 
-On Sat, Dec 05, 2026 at 09:11:50AM +0800, Zizhi Wo wrote:
-> From: Zizhi Wo <wozizhi@huawei.com>
+On 2026-12-09 15:17:45, Eric Biggers wrote:
+> FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
+> relying on deny_write_access() to keep the file from changing.
 > 
-> __iomap_dio_rw() only rejects reads that start at or past EOF. A read
-> that crosses EOF keeps its full length, so the bytes past i_size are
-> still processed, and a hole among them is zero-filled into the caller's
-> buffer with iov_iter_zero(). Those bytes are reverted after the loop and
-> never returned.
+> However, that doesn't exclude operations that take i_rwsem without
+> needing a writable fd.  Some of these are available to the file owner
+> (or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
+> file) and interfere with enabling verity:
 > 
-> The extra work also costs performance for every iterator. For a
-> user-backed iterator it can also fail: if the pages past i_size are not
-> writable, the read returns -EFAULT instead of the bytes it did read.
+> - On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
+>   indirect block mapping.  Yet, enabling verity still completes.  The
+>   next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
+>   remount the filesystem read-only or panic.
 > 
-> Cap iomi.len at round_up(dio->i_size, i_blocksize(inode)) - iomi.pos.
-> iomap_length() bounds every extent operation by iomi.len, so nothing
-> past the last block is read or zero-filled.
+> - On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
+>   that has no blocks allocated yet.  That flips its compression or
+>   pinning state while the Merkle tree is being written.
 > 
-> i_size = 8K, block size = 4K, read at offset 4K with length 8K:
+> Also, ext4 and f2fs write the Merkle tree using buffered writes to the
+> pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
+> EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
 > 
->              0           4K           8K          12K
->              |            |            |            |
->   file:      [============|============]
->   request:                [============|============]
->   returned:               [============]
->   old:                    [= 4K data ==|= 4K zero ==]   <- extra zero-fill
->   new:                    [= 4K data ==]
+> Fix this by holding i_rwsem from ->begin_enable_verity() through
+> ->end_enable_verity().
 > 
-> Use i_blocksize() and not the device logical block size. With
-> IOMAP_DIO_FSBLOCK_ALIGNED, i_blocksize() is the unit iomap checks.
-> Without it the unit is the bdev logical block size, which is only
-> known inside iomap_begin and can differ between mappings (xfs rtdev,
-> btrfs multi-device). Rounding up to i_blocksize() is still correct:
-> those filesystems reject a block size smaller than the device logical
-> block size, and both are powers of two, so the rounded length is a
-> multiple of it.
-> 
-> Truncating the caller's iterator would give the same bound but is not
-> safe: btrfs and gfs2 reuse it after a partial read and i_size may grow
-> between attempts, so the part beyond i_size must stay in it. Capping
-> iomi.len leaves the iterator untouched.
-> 
-> Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
+> Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
+> btrfs, read the file data using filemap_read() instead of
+> __kernel_read().  Note: a side effect is that these internal reads no
+> longer generate fsnotify access events or count towards I/O stats.
 
-This looks good, but I'm really interested on how this has been
-identified?!
+I solved this by using fsverity_is_building() (from my series) guard
+in direct IO read path (fall back to buffered IO in
+ext4_dio_read_iter(), similar for other fs).
 
-For the patch:
-Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
+> This reverses the original decision not to hold i_rwsem during the
+> build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
+> wait -- possibly long enough to trigger hung task warnings on very large
+> files.  That risk is accepted: correctness requires the lock, and
+> enabling verity is rare and normally done on files not otherwise in use.
+> 
+> A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
+> EBUSY, but rather waits on the lock (killably) then fails with EEXIST
+> (or continues on, if the first call failed).  This breaks xfstest
+> generic/572, which tests the EBUSY case and will need to be updated; it
+> isn't known to break any real users.  The now-unreachable EBUSY checks
+> in the filesystems will be removed by later commits.
 
-> ---
->  fs/iomap/direct-io.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
+The EBUSY could be done by fsverity_is_building() before taking the
+lock. This way only very unlucky concurrent enable will block and
+after obtaining the lock returns with EEXISTS.
+
 > 
-> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> index f00b0841fdd0..b1a6583b57fb 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -738,10 +738,20 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
->  
->  	if (iov_iter_rw(iter) == READ) {
->  		if (iomi.pos >= dio->i_size)
->  			goto out_free_dio;
->  
-> +		/*
-> +		 * Reading or zero-filling past the last block of the file is
-> +		 * pointless, and the zero-fill can fail with -EFAULT on an
-> +		 * otherwise valid short read. Cap this call at the end of
-> +		 * that block.
-> +		 */
-> +		iomi.len = min_t(u64, iomi.len,
-> +				 round_up(dio->i_size, i_blocksize(inode)) -
-> +				 iomi.pos);
-> +
->  		if (user_backed_iter(iter))
->  			dio->flags |= IOMAP_DIO_USER_BACKED;
->  
->  		ret = kiocb_write_and_wait(iocb, iomi.len);
->  		if (ret)
-> -- 
-> 2.52.0
-> 
+> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
+> Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+
+Looks good to me
+Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
+
+-- 
+- Andrey
