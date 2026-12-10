@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921862;
-	b=tDLz3WJM/FRmkOq4waKIDli2+C5qpr/Ehwd+bEaH+Zy//CMII0b8B0g4aQpO9sI2Muz7
-	 +5cYLLbmguFn3B0GEBqxE8zU6vbAdBgkQzCdSGARd4rOOH1pkJQc5/H8IorMQg+obz84M
-	 356uvY1ZcnTd2EnGWHgSgdPRn5diyLG+DCaCwVzP5j4e5jZonPiQqnrwzwuJdLSLPzShg
-	 CPrlJo2DYxrRMoEcjwfVRwqS/F6zpyUnuQY1271zBMKzzcx3UZbEN1GfuOyLtjiguEwBA
-	 23z/vbIYF1/WXjjeHOUcXuGc/Ofnv1Xd+yS5MIGOTz4fetvjWo/2vVuMhl8Md9u62BQ==
+	t=1796921881;
+	b=TM7pOhKUY4uSspqzSuYTQ9Y2GDtrt2qqXEkJXmLCLNO5LTdK0C6oi+1mSyVuRi9zX8Ll
+	 9raPlNKriBRqxDIMtpEzExE6CF6YZBo+EwPMhYzU2/GSJ13MPqK7Jsif4BtrwdlLIRDOa
+	 22XWk+3jYszibsvFxNOYTJDEUFSgwTR96Slr1puGr1EXBUxhQ7ymVFeH+wjYkDEnvB3Ek
+	 Un7druh8ynx5f3sy02sRxbM8bgj8oy22bE/xRMewrn4PN78w2miO7wEwquTtPHHBt5Jcc
+	 hupNLXHYC5CrJgnumN+HVp0U46+z3+onsvjxMRrBhKjQL23M/dZQ/S6lu8tMxA+1F/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921881;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=s7TkxZ19k7G0oYHItkrcCmW2u58P9SLSbb5pDkj9GIM=;
-	b=vnCJlOY9hzRviaxc4KfFZ+T13WMx9lQXupsBtaygnj2a1a4VPVWENsGipt8/+H1ItWxr
-	 UBIXkC0oOKVY/GlYfLBz3DhLiDwtdr7w1xoymoPSVIneGs0VgYf//cW4DR6GL6z0l/BZj
-	 oo1g4e+sTx5lJi0oxI7wDvfa15PwNbSyJpuIlwTvcYTsSPsZJm10/scCXVmY2RVnrGKCl
-	 efRntOBfkAkUYVMRzztcjhV+3a8NzmBaycfiucRp3211SCrWdE1U9jErccW/NfTDHodbh
-	 u7iB0S3IVu0nmGnZ2G6EapGw02iMg5HWSGdc2H3pTlD9O26tXodT1vX+2QggpOfo6/Q==
+	bh=KZq8xqcmgs4u2Cowz6ltdA6gw4sT4506z7ZruBIT+qs=;
+	b=HlvtzfhSTVqcjLz1imSs0mdUC2sNAQiLlBp1wyXiypI1Xkfx6C3uaktWyx+4X9snO4X1
+	 IfpwAWvpLc9wuARb8noJxqhXavKauAbC0YQvr7tQ/KQGDfoinFLNNqRWVSg0EizYPjtZk
+	 fbgi1wvJRDOabfdiBqKLTfPkTuvTfU6emQ6uu2sXJVrdOE3RUui57n2TgXL8Dj6eKyub3
+	 gKF+dUQKin4pKtFSiXoSzNF6kGYcdvSC5q/Ssk+d6wzLgY8YToYzSjRygjS47RP8reW5+
+	 eEIsIx4UwRNAAMk0b/D7Q07WBxTSQ4h59kd9dA/o/Jw1IJIlpRtK3d79ZuSot3EQbBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="S1Evuuk/";
-	arc=none smtp.remote-ip=35.162.73.231
-Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=OEn8rwzX;
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77449606A31A
-	for <linux-xfs@vger.kernel.org>; Thu, 10 Dec 2026 16:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77449606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DDD606A327
+	for <linux-xfs@vger.kernel.org>; Thu, 10 Dec 2026 16:58:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45DDD606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=S1Evuuk/
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=OEn8rwzX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796921862; x=1828457862;
+  t=1796921881; x=1828457881;
   h=from:to:subject:date:message-id:in-reply-to:references:
    mime-version:content-transfer-encoding;
-  bh=s7TkxZ19k7G0oYHItkrcCmW2u58P9SLSbb5pDkj9GIM=;
-  b=S1Evuuk/gJMSqBd/vNpNw5X7rsTmq9vlpzM2p8J7ezTf7/UYtRgtNymt
-   mGxcR4YDFvTTZUHGfweYmd5um8Mmg9a1SRldvWwdlZSDA/YLobWf+tt/J
-   tjJHyqp62iyxOpgmPrjH73Lcxu/xTJ+5ccae5qGAMW2RbwAJN/9W6fz8W
-   7HitgWpfo5z4BIbmDy8j/xjojHPQe80F01gWhctDhAs0gCRQfE6vvu5UM
-   HQ1doMny5Lt+p6xxiEdOP9k37nsvZJXsUygxoxZ8kwvFW+lZ+rrVJC+94
-   geoq+PYXbmX2qfBDAjWlOm+YfN8yt6NlB4RKJEH6yQV5v3Vg/zCK+yABX
-   A==;
-X-CSE-ConnectionGUID: Rh7RnrrqT1u7Xh/r8Hu9Iw==
-X-CSE-MsgGUID: QLkYTojORpGPOtQJXVzl+A==
+  bh=KZq8xqcmgs4u2Cowz6ltdA6gw4sT4506z7ZruBIT+qs=;
+  b=OEn8rwzXxsIC2+foiUL7Kf+bmsZ463rNonn+QoCTT1vWtOw86Ze5NeAt
+   TQlV4YrNey9SePHAQ6Zrjekmo02I9uHxPaX/HD88gWG0yvQRb+GIFW7pR
+   gqe+yguWNixIdpHQolEk9Pz63dYJy5B9M4YNsZKknmFlaqk/ILC8AN0Pg
+   9uNFP9qFBT5ARDw5r81WiAAZelPnm4MB7NwDEDzyYBxOEXiNqvcDnHMqZ
+   qczjnjX4R7mndq9nNlMSPCHcCbcpOx2ZvGFEpKP4a9loHdEvx1xlq7ZDC
+   kvG5Hsz/k+IG4uvef9TeQvNPmVBIkGpHeHOlDxfypoo8kYivU9E9IYLJf
+   Q==;
+X-CSE-ConnectionGUID: 8vMVWjoWSc+SUabjk0gcHg==
+X-CSE-MsgGUID: F22+/csZSL63D7SdcHzMCQ==
 X-IronPort-AV: E=Sophos;i="6.29,90,1794873600"; 
-   d="scan'208";a="36405249"
+   d="scan'208";a="36628085"
 Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 16:57:42 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:1116]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.0.229:2525] with esmtp (Farcaster)
- id b4c59f0e-5f21-45b2-b37b-77b813eb886b; Thu, 10 Dec 2026 16:57:41 +0000 (UTC)
-X-Farcaster-Flow-ID: b4c59f0e-5f21-45b2-b37b-77b813eb886b
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 16:58:01 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:4328]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
+ id 6c0aaa72-fe91-4be5-9964-d9c968e61219; Thu, 10 Dec 2026 16:58:00 +0000 (UTC)
+X-Farcaster-Flow-ID: 6c0aaa72-fe91-4be5-9964-d9c968e61219
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 10 Dec 2026 16:57:41 +0000
+ Thu, 10 Dec 2026 16:58:00 +0000
 Received: from dev-dsk-trawets-2b-38e413ed.us-west-2.amazon.com
  (172.22.175.206) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 10 Dec 2026
- 16:57:41 +0000
+ 16:58:00 +0000
 From: Stewart Smith <trawets@amazon.com>
 To: <linux-xfs@vger.kernel.org>
-Subject: [RFC PATCH fstests 06/11] xfs: test xattr growth on a directory that filled its grown data fork
-Date: Thu, 10 Dec 2026 16:57:05 +0000
-Message-ID: <20261210165711.1324250-2-trawets@amazon.com>
+Subject: [RFC PATCH fstests 07/11] xfs: test rename and link churn on grown shortform directories
+Date: Thu, 10 Dec 2026 16:57:06 +0000
+Message-ID: <20261210165711.1324250-3-trawets@amazon.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261210165711.1324250-1-trawets@amazon.com>
 References: <20261210165121.1283263-1-trawets@amazon.com>
@@ -86,55 +86,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-A shortform directory that has grown into the attr fork space leaves its
-attrs some slack.  Test that an xattr that fits in the slack stays in
-shortform, that one that does not moves the attrs to a leaf block without
-converting the directory, that a default ACL can be added after that, and
-that a directory that has not grown gives its unused space to the attrs.
-Everything must read back after the attrs are removed and the filesystem
-is cycled.
+Exercise the directory paths that change entry sizes in place on
+shortform directories that have grown into the attr fork space: renames
+to longer names that push a directory to block format and back,
+subdirectories moving between two grown directories (".." updates), a
+grown directory renamed to a long name (with parent pointers its own
+attrs grow), and hard links added and removed.  The entries must survive
+and xfs_repair -n must find nothing.
 
 Signed-off-by: Stewart Smith <trawets@amazon.com>
 ---
- tests/xfs/682     | 148 ++++++++++++++++++++++++++++++++++++++++++++++
- tests/xfs/682.out |  27 +++++++++
- 2 files changed, 175 insertions(+)
- create mode 100755 tests/xfs/682
- create mode 100644 tests/xfs/682.out
+ tests/xfs/683     | 150 ++++++++++++++++++++++++++++++++++++++++++++++
+ tests/xfs/683.out |  14 +++++
+ 2 files changed, 164 insertions(+)
+ create mode 100755 tests/xfs/683
+ create mode 100644 tests/xfs/683.out
 
-diff --git a/tests/xfs/682 b/tests/xfs/682
+diff --git a/tests/xfs/683 b/tests/xfs/683
 new file mode 100755
-index 00000000..b852ca89
+index 00000000..16f97318
 --- /dev/null
-+++ b/tests/xfs/682
-@@ -0,0 +1,148 @@
++++ b/tests/xfs/683
+@@ -0,0 +1,150 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved.
 +#
-+# FS QA Test No. 682
++# FS QA Test No. 683
 +#
-+# A shortform directory that has grown into the attr fork space leaves some
-+# slack for its attrs.  Check that an xattr which fits in that slack stays in
-+# shortform, that one which does not moves the attrs to a leaf block without
-+# touching the directory, and that a directory that has not grown gives its
-+# unused space to the attrs as before.  Everything must read back after the
-+# attrs are removed and the filesystem is cycled.
++# Rename and hard link churn on shortform directories that have grown into the
++# attr fork space: entries renamed to longer names push a directory to block
++# format and back, subdirectories move between two grown directories (".."
++# updates), a grown directory is renamed to a long name (with parent pointers
++# its own attrs grow), and hard links come and go.  The directories must keep
++# their entries and the filesystem must check clean.
 +#
 +. ./common/preamble
-+_begin_fstest auto quick dir attr acl
++_begin_fstest auto quick dir attr rename
 +
 +. ./common/filter
 +. ./common/attr
 +
 +_require_scratch
-+_require_attrs user
-+_require_acls
-+_require_command "$(type -P setfacl)" setfacl
-+_require_command "$(type -P getfacl)" getfacl
 +
 +_scratch_mkfs >> $seqres.full 2>&1
 +_scratch_mount
@@ -143,27 +139,16 @@ index 00000000..b852ca89
 +isize=$(_xfs_get_inode_size $SCRATCH_MNT)
 +litino=$(( isize - $(_xfs_get_inode_core_bytes $SCRATCH_MNT) ))
 +
-+roundup8() {
-+	echo $(( (($1 + 7) / 8) * 8 ))
-+}
-+
-+# Shortform size with n entries of 8-character names, 4-byte inode numbers and
-+# a file type byte: 6 bytes of header and 16 bytes per entry.
-+sf_size() {
-+	echo $(( 6 + 16 * $1 ))
-+}
-+
 +ino_field() {
 +	_scratch_xfs_get_metadata_field "$2" "inode $1" | \
 +		sed -e 's/^[0-9]* (\(.*\))$/\1/'
 +}
 +
-+# Print the data and attr fork formats of a directory.
-+forks() {
++fmt() {
 +	local ino=$(stat -c %i $1)
 +
 +	_scratch_unmount
-+	echo "dir $(ino_field $ino core.format) attr $(ino_field $ino core.aformat)"
++	ino_field $ino core.format
 +	_scratch_mount
 +}
 +
@@ -175,123 +160,127 @@ index 00000000..b852ca89
 +	fi
 +}
 +
-+add_entries() {
-+	local i
-+
-+	for ((i = 1; i <= $2; i++)); do
-+		touch $1/$(printf "%08d" $i)
-+	done
++name() {
++	printf "%08d" $1
 +}
 +
-+value() {
-+	printf '%*s' $1 | tr ' ' v
++longname() {
++	printf "%08d-%031d" $1 0
 +}
 +
-+full=$SCRATCH_MNT/full
-+half=$SCRATCH_MNT/half
-+mkdir_labelled $full
-+mkdir_labelled $half
++d1=$SCRATCH_MNT/d1
++d2=$SCRATCH_MNT/d2
++mkdir_labelled $d1
++mkdir_labelled $d2
 +
-+ino=$(stat -c %i $full)
++ino=$(stat -c %i $d1)
 +_scratch_unmount
 +forkoff=$(ino_field $ino core.forkoff)
 +aformat=$(ino_field $ino core.aformat)
 +attr0=0
 +test "$aformat" = "local" && attr0=$(ino_field $ino a.sfattr.hdr.totsize)
 +_scratch_mount
-+echo "isize $isize litino $litino forkoff $forkoff aformat $aformat attr $attr0" >> $seqres.full
 +test "$forkoff" -gt 0 || _notrun "directory has no attr fork at creation"
 +test "$aformat" = "local" || _notrun "directory attr fork is not in shortform"
 +
 +cur=$(( forkoff * 8 ))
-+reserve=$(( $(roundup8 $attr0) + 32 ))
++reserve=$(( ((attr0 + 7) / 8) * 8 + 32 ))
 +test "$reserve" -lt 40 && reserve=40
 +cap=$(( litino - reserve ))
-+test $(( cap - cur )) -ge 32 || _notrun "no attr fork space for the directory to grow into"
++test $(( cap - cur )) -ge 48 || _notrun "no attr fork space for the directories to grow into"
 +_require_xfs_scratch_dir_grows_into_attr_fork
++# 6 bytes of header and 16 bytes per entry with an 8-character name.
 +n_cap=$(( (cap - 6) / 16 ))
 +n_cur=$(( (cur - 6) / 16 ))
++echo "isize $isize forkoff $forkoff attr $attr0 cap $cap n_cap $n_cap n_cur $n_cur" >> $seqres.full
 +
-+# Room for attrs next to the full directory.  A shortform attr entry takes
-+# 3 bytes plus the name ("a", one byte, in the user namespace) and the value.
-+space=$(( litino - $(roundup8 $(sf_size $n_cap)) ))
-+small=20
-+big=$(( space - (attr0 + 4 + small) - 4 + 8 ))
-+echo "cap $cap n_cap $n_cap n_cur $n_cur space $space small $small big $big" >> $seqres.full
++# d1 is full to the grown limit and its first four entries are directories.
++# d2 has two entries fewer than d1, which is still past the default size, so
++# it has grown too and has room for two more.
++for ((i = 1; i <= n_cap; i++)); do
++	if [ $i -le 4 ]; then
++		mkdir $d1/$(name $i)
++	else
++		touch $d1/$(name $i)
++	fi
++done
++for ((i = 1; i <= n_cap - 2; i++)); do
++	touch $d2/$(name $((1000 + i)))
++done
++listing() {
++	(cd $SCRATCH_MNT && find d1 d2 | sort | md5sum)
++}
++before=$(listing)
++echo "d1 grown: $(fmt $d1)"
++echo "d2 grown: $(fmt $d2)"
 +
-+add_entries $full $n_cap
-+add_entries $half $n_cur
-+echo "full: $(forks $full)"
++# A name 32 bytes longer does not fit in d1's data fork.
++mv $d1/$(name 5) $d1/$(longname 5)
++mv $d1/$(name 6) $d1/$(longname 6)
++echo "d1 with long names: $(fmt $d1)"
++mv $d1/$(longname 5) $d1/$(name 5)
++mv $d1/$(longname 6) $d1/$(name 6)
++echo "d1 with short names: $(fmt $d1)"
 +
-+$SETFATTR_PROG -n user.a -v "$(value $small)" $full
-+echo "full, small xattr: $(forks $full)"
-+$SETFATTR_PROG -n user.b -v "$(value $big)" $full
-+echo "full, large xattr: $(forks $full)"
-+setfacl -d -m u::rwx,g::rx,o::rx $full
-+echo "full, default acl: $(forks $full)"
++# Move two subdirectories to d2 and back; each move rewrites "..".
++mv $d1/$(name 1) $d1/$(name 2) $d2/
++echo "d1 after moving out: $(fmt $d1)"
++echo "d2 after moving in: $(fmt $d2)"
++mv $d2/$(name 1) $d2/$(name 2) $d1/
++echo "d1 after moving back: $(fmt $d1)"
++echo "d2 after moving back: $(fmt $d2)"
 +
-+$SETFATTR_PROG -n user.a -v "$(value $small)" $half
-+$SETFATTR_PROG -n user.b -v "$(value $big)" $half
-+echo "half, both xattrs: $(forks $half)"
-+setfacl -d -m u::rwx,g::rx,o::rx $half
-+echo "half, default acl: $(forks $half | sed -e 's/ attr .*//')"
++# Rename d1 itself to a long name and back.  With parent pointers this grows
++# and shrinks d1's own attrs past the slack it was left.
++mv $d1 $SCRATCH_MNT/$(longname 1)
++echo "d1 renamed long: $(fmt $SCRATCH_MNT/$(longname 1))"
++mv $SCRATCH_MNT/$(longname 1) $d1
++echo "d1 renamed back: $(fmt $d1)"
++
++# Hard links from d2 to files in d1, with names long enough to push d2 to
++# block format, then removed again.
++for i in 7 8 9 10; do
++	ln $d1/$(name $i) $d2/$(longname $i)
++done
++echo "d2 with links: $(fmt $d2)"
++for i in 7 8 9 10; do
++	rm $d2/$(longname $i)
++done
++echo "d2 links removed: $(fmt $d2)"
 +
 +_scratch_cycle_mount
-+for d in $full $half; do
-+	_getfattr --absolute-names -d $d | _filter_scratch | md5sum >> $seqres.full
-+	test "$($GETFATTR_PROG --absolute-names --only-values -n user.b $d | wc -c)" -eq "$big" || \
-+		echo "$d: user.b has the wrong length"
-+	getfacl -p -d $d | _filter_scratch
++test "$(listing)" = "$before" && echo "entries unchanged"
++for i in 1 2 3 4; do
++	test "$(stat -c %i $d1/$(name $i)/..)" = "$(stat -c %i $d1)" || \
++		echo "$(name $i)/.. does not point at d1"
 +done
-+test "$(ls $full | wc -l)" -eq "$n_cap" && echo "full entries ok"
-+test "$(ls $half | wc -l)" -eq "$n_cur" && echo "half entries ok"
 +
-+for d in $full $half; do
-+	$SETFATTR_PROG -x user.b $d
-+	$SETFATTR_PROG -x user.a $d
-+	setfacl -k $d
-+done
-+echo "full, attrs removed: $(forks $full | sed -e 's/ attr .*//')"
-+echo "half, attrs removed: $(forks $half | sed -e 's/ attr .*//')"
-+_scratch_cycle_mount
-+test "$(ls $full | wc -l)" -eq "$n_cap" && echo "full entries ok"
-+test "$(ls $half | wc -l)" -eq "$n_cur" && echo "half entries ok"
++_scratch_unmount
++_scratch_xfs_repair -n >> $seqres.full 2>&1 || echo "xfs_repair -n found problems"
++_scratch_mount
 +
 +# success, all done
 +_exit 0
-diff --git a/tests/xfs/682.out b/tests/xfs/682.out
+diff --git a/tests/xfs/683.out b/tests/xfs/683.out
 new file mode 100644
-index 00000000..d05c6b8c
+index 00000000..a15e46ce
 --- /dev/null
-+++ b/tests/xfs/682.out
-@@ -0,0 +1,27 @@
-+QA output created by 682
-+full: dir local attr local
-+full, small xattr: dir local attr local
-+full, large xattr: dir local attr extents
-+full, default acl: dir local attr extents
-+half, both xattrs: dir local attr local
-+half, default acl: dir local
-+# file: SCRATCH_MNT/full
-+# owner: root
-+# group: root
-+user::rwx
-+group::r-x
-+other::r-x
-+
-+# file: SCRATCH_MNT/half
-+# owner: root
-+# group: root
-+user::rwx
-+group::r-x
-+other::r-x
-+
-+full entries ok
-+half entries ok
-+full, attrs removed: dir local
-+half, attrs removed: dir local
-+full entries ok
-+half entries ok
++++ b/tests/xfs/683.out
+@@ -0,0 +1,14 @@
++QA output created by 683
++d1 grown: local
++d2 grown: local
++d1 with long names: extents
++d1 with short names: local
++d1 after moving out: local
++d2 after moving in: local
++d1 after moving back: local
++d2 after moving back: local
++d1 renamed long: local
++d1 renamed back: local
++d2 with links: extents
++d2 links removed: local
++entries unchanged
 -- 
 2.50.1
 
