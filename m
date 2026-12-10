@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921919;
-	b=eHrWmwbguR53UNzpNWdyWLH5tTe+C43L+3hen0AqWAy3rOgvxifsGRgyLPalu0AayDZo
-	 uhq9ZcrWrVrMN81xyq+OoWSjryVqHds+LnwjVwSUOZw4zGS6I9ooJHrrCsZxpv+eSZOBZ
-	 jB6EYgm+C7wMtzDpWjYtcx2+R4PIdP0MIg/9wpIdjHC0cQiQmlBu1wlofGMhc1JloIPVi
-	 xHDh6uK2yxzbQcOncGXLQ4j8bJSKTc3A0ivE2AEnbCej/Sw+An8qGo9jvaSftgKL8ijiQ
-	 LBXPuoh3bEXAT9cjKsqCme244QnhEHwIiCVQjji14A0fHjKrZIsEiDct47Fp5SDnPTQ==
+	t=1796921937;
+	b=XBfBb8Huupzz8kgPD9b5+bK1gV0kX+7p3fH/pg0vVZrz2O8Yhyf1bjo6wEFpuJuMHqZ9
+	 hHpXXNq+TgBv3KHvJp45UPotzVuhAjHCe0P9bB4zcKq6hlxir3yItlsJPGKwaCNaqb1cN
+	 PiyVTk18OwPoikzdwgvBJ6Ublr3xuX87X37fY+vWimFeZnvTqyEPZX7Kt0f7zgOpg6oQs
+	 eGoucrtA5GvwqXaEVe8C7P8TKLuDjyzP1niXuBMyWMwrW0Iux/6Wk/0ZjVNXVF+bdmnh6
+	 YipFHrEEIUk4NgaMBSNkNi8ETW2Tq4w2Cs8wgns+VsrbFHCijOcro1hQvCvNfwoz4Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921937;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=RVcfdUAagkUGVqBDtvvxsXeyC5PEiln4s6zy+2LSNPY=;
-	b=oKR9C4Tu30IfEU+XySghsiP+Q/t1w7lp+f9vuka6MaNZZcmD/udKVUCX4TGt8vvNsaO0
-	 zpbbRAq4QQyyYxVEadacAaIHvx+si0vA6523v7sprMtT5KQVS/CrdLrzgrzsjmfdR9PNh
-	 n2pACrZCpHrrFRKPgGwTvgYHmMV5m1UcQU5+bWnfeAytLlCXUJsjVRm6lejL8O6k9b1M5
-	 rS1dRvNrLMndPqdmNueZ+13XPO/WODq/viTYE8T+OLm+ioFxYGQKmCCQG33DgXU6qiYqI
-	 Yt8/7rsG1piSM4D+vd+nBoaIWqp5fiKdaWqFAEPL16B0RDyX2ETARolno2Fvqw6UoRA==
+	bh=mn8qNh42/UxzrhVSx48x9vpUhwBeD+2+dFKdeFp2uvw=;
+	b=ZLUi4DZWut6dXtqO0URU/vVBZFu7HGNIU6ZAQuUDfHWbGR36OxGTHMKG2/oR++BMrL4O
+	 cCpAV3h/y+4QUVMoZqbtSnEGf/3+PrS58ZRZY9tkTIDXogoV4u1EvZbQyyu0jxwuWlDEy
+	 yhfLEoeiMlcDdWXd5ESFzlQ5hGfbQ7fkTD2PAAPLmiEOp5ye6JYUN2ZNnEshwgNRejzld
+	 rRVe00h11ZsheybWLoUa/+O7jqMa+uuoTEolS7c9dyiXUOuBFRLyodhF3Hkzt7mkh/kpJ
+	 Lf7z/UhLtfWHKxEDBWffLg8QApfDunH0W5mahFRGfwORuh9KZhOJxcNsopeI1IiX85A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qbGpqk80;
-	arc=none smtp.remote-ip=52.35.192.45
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Gpho2d6H;
+	arc=none smtp.remote-ip=44.245.243.92
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F458606A31A
-	for <linux-xfs@vger.kernel.org>; Thu, 10 Dec 2026 16:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F458606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C58606A31A
+	for <linux-xfs@vger.kernel.org>; Thu, 10 Dec 2026 16:58:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74C58606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qbGpqk80
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Gpho2d6H
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796921919; x=1828457919;
+  t=1796921937; x=1828457937;
   h=from:to:subject:date:message-id:in-reply-to:references:
    mime-version:content-transfer-encoding;
-  bh=RVcfdUAagkUGVqBDtvvxsXeyC5PEiln4s6zy+2LSNPY=;
-  b=qbGpqk80HDB7kG8IM2WeX02UZGlUscZOCsE43MOELiLsFlgrkTZLExW4
-   LC+OhPVAAMr+c4ydixef4qhlZT22mJmc2Pjy+N/zoaJFHHXkumvJ0keSd
-   Hs6lV38z4w91ShEKeFqIGNjg5oZ1nSvGI8omVwMdmJqFalbfjAb1yFPZ7
-   qgkgvyoTmmB1Ta7zLVQDknHbO6KXr5h54je3/Z+bFSBL4uRgzaGeXi12i
-   yObY5JfKXvAjlBmO97N+AFzNNqxa2ornLYr8ZizII9oKwaLIuRptdYZuf
-   O7r6JEbj7AJj6OAC8d0HtGNWUtIai7A1cPrf13jhbJWG0FSl4J0RGpuUI
-   Q==;
-X-CSE-ConnectionGUID: VuP+qWrmRQaPqXhDf6NGLg==
-X-CSE-MsgGUID: PZRi/hKMRpmCPGTQHDHS6w==
+  bh=mn8qNh42/UxzrhVSx48x9vpUhwBeD+2+dFKdeFp2uvw=;
+  b=Gpho2d6HjjbVM67xfXsRtPTjR/Qz8YLw3k3TBAadkfxWxuUrC2RdNQeN
+   ALlF4ljV03bmAy9sFLGJHT1mggzyy1nUOyx8CYJDajy2zR9C1Oy5MHs56
+   iOTERxqjr7oXFVEOgf3OSYdLJio7E+FzVzJmguSuImI6x1XgekdC5l9U6
+   UdNSGGOi7OMDzJh3lp7eOaDl22bdqIycQa22utKpxVs6R9oxOGD1NoDm3
+   9ItjC1N5D/pOAwTOpAs6IcD5l8fpPvgEO8TfxPZ2n8QQQmummRpKUUaJh
+   vaYEeSO7cjUpK/GUW6cjOyjMIeHInOXMTMeLgwLM2EqZhiPJ8MMwOYVeM
+   A==;
+X-CSE-ConnectionGUID: OOsIQuXPTnCLFNPJrbix1Q==
+X-CSE-MsgGUID: uIGZjRuUQxqruxRz5KPvfg==
 X-IronPort-AV: E=Sophos;i="6.29,90,1794873600"; 
-   d="scan'208";a="36290466"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 16:58:38 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:15337]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.0.229:2525] with esmtp (Farcaster)
- id 2a3068fc-11eb-451d-be36-d996c0420b56; Thu, 10 Dec 2026 16:58:38 +0000 (UTC)
-X-Farcaster-Flow-ID: 2a3068fc-11eb-451d-be36-d996c0420b56
+   d="scan'208";a="36087387"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 16:58:57 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:5938]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
+ id 9d18ffc0-a5df-4500-9fff-c7ee77162b10; Thu, 10 Dec 2026 16:58:56 +0000 (UTC)
+X-Farcaster-Flow-ID: 9d18ffc0-a5df-4500-9fff-c7ee77162b10
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 10 Dec 2026 16:58:38 +0000
+ Thu, 10 Dec 2026 16:58:56 +0000
 Received: from dev-dsk-trawets-2b-38e413ed.us-west-2.amazon.com
  (172.22.175.206) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 10 Dec 2026
- 16:58:38 +0000
+ 16:58:56 +0000
 From: Stewart Smith <trawets@amazon.com>
 To: <linux-xfs@vger.kernel.org>
-Subject: [RFC PATCH fstests 09/11] xfs: test crash recovery of directories growing into the attr fork
-Date: Thu, 10 Dec 2026 16:57:08 +0000
-Message-ID: <20261210165711.1324250-5-trawets@amazon.com>
+Subject: [RFC PATCH fstests 10/11] xfs: fuzz a large shortform directory
+Date: Thu, 10 Dec 2026 16:57:09 +0000
+Message-ID: <20261210165711.1324250-6-trawets@amazon.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261210165711.1324250-1-trawets@amazon.com>
 References: <20261210165121.1283263-1-trawets@amazon.com>
@@ -86,146 +86,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Record, with dm-log-writes, a workload that takes three labelled
-directories from empty past block format and back, with an xattr change
-and a rename on the way, then replay the log to every FUA write and check
-that the filesystem recovers and checks clean at each point.
+Fuzz the fork offset, the sizes, the header and the last entry of the
+S_IFDIR.FMT_LOCAL_LARGE directory that _scratch_xfs_populate makes, and
+check that xfs_repair fixes the damage.  Fuzzing every entry takes hours,
+and the last entry is the one that ends at the grown data fork size.
+Skip the test if the directory is not in shortform or has not grown past
+the default data fork.
 
 Signed-off-by: Stewart Smith <trawets@amazon.com>
 ---
- tests/xfs/685     | 110 ++++++++++++++++++++++++++++++++++++++++++++++
- tests/xfs/685.out |   2 +
- 2 files changed, 112 insertions(+)
- create mode 100755 tests/xfs/685
- create mode 100644 tests/xfs/685.out
+ tests/xfs/686     | 51 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/xfs/686.out |  5 +++++
+ 2 files changed, 56 insertions(+)
+ create mode 100755 tests/xfs/686
+ create mode 100644 tests/xfs/686.out
 
-diff --git a/tests/xfs/685 b/tests/xfs/685
+diff --git a/tests/xfs/686 b/tests/xfs/686
 new file mode 100755
-index 00000000..51cbd5d3
+index 00000000..cbea0401
 --- /dev/null
-+++ b/tests/xfs/685
-@@ -0,0 +1,110 @@
++++ b/tests/xfs/686
+@@ -0,0 +1,51 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved.
 +#
-+# FS QA Test No. 685
++# FS QA Test No. 686
 +#
-+# Crash recovery of shortform directories whose data fork grows into the attr
-+# fork space.  Record a workload that takes several labelled directories from
-+# empty past block format and back, with xattr changes and renames on the way,
-+# then replay the log to every FUA write and check that the filesystem mounts,
-+# recovers and checks clean at each point.
++# Populate a XFS filesystem and fuzz every field of a shortform directory that
++# is larger than the default data fork.  Use xfs_repair to fix the corruption.
 +#
 +. ./common/preamble
-+_begin_fstest auto metadata replay thin dir attr
++_begin_fstest dangerous_fuzzers repair fuzzers_repair
 +
-+_cleanup()
-+{
-+	cd /
-+	_log_writes_cleanup &> /dev/null
-+	_dmthin_cleanup
-+	rm -f $tmp.*
-+}
++_register_cleanup "_cleanup" BUS
 +
 +. ./common/filter
-+. ./common/attr
-+. ./common/dmthin
-+. ./common/dmlogwrites
++. ./common/populate
++. ./common/fuzzy
 +
-+_require_no_logdev
-+_require_scratch_nocheck
-+_require_log_writes
-+_require_dm_target thin-pool
-+_require_attrs user
++_require_scratch_xfs_fuzz_fields
 +
-+size=$(_small_fs_size_mb 200)
-+devsize=$((1024 * 1024 * size / 512))
-+csize=$((1024 * 64 / 512))
-+lowspace=$((1024 * 1024 / 512))
++echo "Format and populate"
++_scratch_populate_cached nofill > $seqres.full 2>&1
 +
-+_test_unmount
-+_dmthin_init $devsize $devsize $csize $lowspace
-+_log_writes_init $DMTHIN_VOL_DEV
-+_log_writes_mkfs >> $seqres.full 2>&1
-+_log_writes_mark mkfs
-+_log_writes_mount
++echo "Find large inline-format dir inode"
++_scratch_mount
++inum=$(stat -c '%i' $SCRATCH_MNT/S_IFDIR.FMT_LOCAL_LARGE 2>/dev/null)
++_scratch_unmount
++test -n "$inum" || _notrun "populate did not create a large inline-format dir"
++_scratch_xfs_db -c "inode $inum" -c "p core.format" | grep -q local || \
++	_notrun "large dir is not in inline format"
++forkoff=$(_scratch_xfs_get_metadata_field core.forkoff "inode $inum")
++size=$(_scratch_xfs_get_metadata_field core.size "inode $inum")
++test "$forkoff" -gt 0 -a "$size" -gt 192 || \
++	_notrun "large dir has not grown into the attr fork space"
 +
-+_xfs_has_feature $SCRATCH_MNT crc || _notrun "needs a V5 filesystem"
-+isize=$(_xfs_get_inode_size $SCRATCH_MNT)
-+litino=$(( isize - $(_xfs_get_inode_core_bytes $SCRATCH_MNT) ))
-+# Enough 8-character entries to pass any data fork size the literal area
-+# allows, so each directory goes to block format before it shrinks again.
-+max=$(( litino / 16 + 2 ))
-+echo "isize $isize litino $litino max $max" >> $seqres.full
++# Fuzzing every entry of a large directory takes hours; fuzz the fork
++# offset, the sizes, the header and the last entry, which ends at the
++# grown data fork size.
++last=$(( $(_scratch_xfs_get_metadata_field u3.sfdir3.hdr.count "inode $inum") - 1 ))
++e="u3.sfdir3.list[$last]"
++fields="core.forkoff,core.size,core.aformat,a.sfattr.hdr.totsize"
++fields="$fields,u3.sfdir3.hdr.count,u3.sfdir3.hdr.i8count,u3.sfdir3.hdr.parent.i4"
++fields="$fields,$e.namelen,$e.offset,$e.name,$e.inumber.i4,$e.filetype"
++export SCRATCH_XFS_LIST_METADATA_FIELDS="$fields"
 +
-+sync_dir() {
-+	$XFS_IO_PROG -c fsync $1
-+}
++echo "Fuzz large inline-format dir inode"
++_scratch_xfs_fuzz_metadata '' 'offline' "inode ${inum}" >> $seqres.full
++echo "Done fuzzing large inline-format dir inode"
 +
-+for d in 1 2 3; do
-+	dir=$SCRATCH_MNT/dir$d
-+	mkdir $dir
-+	if ! $GETFATTR_PROG -n security.selinux $dir >/dev/null 2>&1; then
-+		$SETFATTR_PROG -n security.selinux \
-+			-v "system_u:object_r:var_lib_t:s0" $dir 2>> $seqres.full
-+	fi
-+done
-+
-+for ((i = 1; i <= max; i++)); do
-+	for d in 1 2 3; do
-+		touch $SCRATCH_MNT/dir$d/$(printf "%08d" $i)
-+	done
-+	case $i in
-+	$((max / 2)))
-+		$SETFATTR_PROG -n user.a -v "$(printf '%24s' | tr ' ' a)" $SCRATCH_MNT/dir1
-+		;;
-+	$((max * 3 / 4)))
-+		mv $SCRATCH_MNT/dir2 $SCRATCH_MNT/dir2-renamed-to-a-much-longer-name
-+		sync_dir $SCRATCH_MNT/dir2-renamed-to-a-much-longer-name
-+		mv $SCRATCH_MNT/dir2-renamed-to-a-much-longer-name $SCRATCH_MNT/dir2
-+		;;
-+	esac
-+	test $((i % 3)) -eq 0 && sync_dir $SCRATCH_MNT/dir$(( (i / 3) % 3 + 1 ))
-+done
-+for ((i = max; i >= 1; i--)); do
-+	for d in 1 2 3; do
-+		rm $SCRATCH_MNT/dir$d/$(printf "%08d" $i)
-+	done
-+	test $i -eq $((max / 3)) && $SETFATTR_PROG -x user.a $SCRATCH_MNT/dir1
-+	test $((i % 3)) -eq 0 && sync_dir $SCRATCH_MNT/dir$(( (i / 3) % 3 + 1 ))
-+done
-+_log_writes_unmount
-+_log_writes_remove
-+
-+prev=$(_log_writes_mark_to_entry_number mkfs)
-+[ -z "$prev" ] && _fail "failed to locate entry mark 'mkfs'"
-+cur=$(_log_writes_find_next_fua $prev)
-+[ -z "$cur" ] && _notrun "could not locate any FUA write"
-+
-+nr=0
-+while [ -n "$cur" ]; do
-+	_log_writes_replay_log_range $cur $DMTHIN_VOL_DEV >> $seqres.full
-+	_dmthin_mount
-+	_dmthin_check_fs
-+	nr=$((nr + 1))
-+	cur=$(_log_writes_find_next_fua $((cur + 1)))
-+done
-+echo "checked $nr replay points" >> $seqres.full
-+
-+echo "Silence is golden"
++# success, all done
 +_exit 0
-diff --git a/tests/xfs/685.out b/tests/xfs/685.out
+diff --git a/tests/xfs/686.out b/tests/xfs/686.out
 new file mode 100644
-index 00000000..2f61641b
+index 00000000..34d1ab4e
 --- /dev/null
-+++ b/tests/xfs/685.out
-@@ -0,0 +1,2 @@
-+QA output created by 685
-+Silence is golden
++++ b/tests/xfs/686.out
+@@ -0,0 +1,5 @@
++QA output created by 686
++Format and populate
++Find large inline-format dir inode
++Fuzz large inline-format dir inode
++Done fuzzing large inline-format dir inode
 -- 
 2.50.1
 
