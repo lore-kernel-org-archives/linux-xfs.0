@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995639;
-	b=g9iE6WMmZ7Xldz+B98I5Xt2SCGN0+ZcgOD3G2lb0FqDI0vwvmLhz2+6t8zo5k4WGbYPd
-	 4BAmYqv9nhWUD9cYxXqYTXrhaeiGLKXQX7r4h7xXAnyGiRykFGEeksdNYILKZzPHlphGQ
-	 vs2bnHXJ/URdnp5akeOG1w7CeR5OnO8vxe2p0yK8ienUemKBA2DHrZ01KqA9AN1SD0ezI
-	 tlZgfDSXdNFeK6nR36eGyl41dUQCKMiAsq1axpwsdcmHSV0bfowNFkr4avj48s7z+vOF0
-	 ZqnbgnNr0QC+ykcd5WCnu/ssjqyBAqM8WrxTLj0LSkIsxPWni3t3MywTXP5BFcK5UfA==
+	t=1796995641;
+	b=VkQnhmyxprsURmq292dQH5RCweOZIEFMhsKnSBMfA1T7HUYQFalq3LnLV/NrOxX1f1vm
+	 Ib3RSE3QqgzRCAO76NGPy8gWn9c+sng1bpCmyHKBftL26O5hM6rcT7/YkiF8MtsUwifke
+	 98e/mW551OgW+3RMPTzILluZIOnQGIlZ5eukxEqAnmEv/YYII5P28SwcyOig4RgUn/PTG
+	 vx70eXyrFCsfas/WOj/YUkrQAh3DIknhS3QFh4PBCU7gjnbtKX26SBwL+Uy/arJQUP6JD
+	 R3JQCa9ZmkwDNKMNiKQTOdCM7wuxmYJUZBX9CjBSGsVE8L+wFp6lAZVnw7WM55PtIUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995641;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=l/PsZUudxu93fYKkVjlRu2pNANJEb1h6N5Pdod7XIJ4=;
-	b=vgCaiWrpbCZfo21C87Cjjv/J5d6AaEm8cIVwqMQo7XIkmr2mG+wI30c9ucLEwWRO+wqz
-	 usOiIg0WB8S5H4eZx0+5FUrzjlxdK1f4YLzf6BCfHIdf7uSbfGIUdGkMUh9NWe6AM20ZD
-	 o9VQyuH1chpJz6EizT+731GmAqnN5ERAZ6catVBTXxzngcgdFIuE65hj6O2ueoRYI0iQm
-	 V8308iXfJuReHRyFUPqhvHF3iIqXMUmPsPdvmF716t6P22OQqfyca9Fm5I0LQeUsngra1
-	 KN97kwdMuerbv2yOEwO1O0tTYvYnrOzDBr0cL3SGVC2P/X4GGj3m8/oEcc80o+7k63w==
+	bh=l1FR+1JixhJwpSLFHLHY0zV+gHpISxF+a/tbseE9KNE=;
+	b=HmLE0luAu5UmcdwzFOATIGH6BgsmKGTjv2Drs1LGMYA2bUYXrHhO27M8FxSQmbqf4FDX
+	 AtVNPKx9+7K8KdME6Ylp92nCuc8jAoTmdbCc4brq77uhUdj5tBTPkQSNkqoQ4DF4t74kT
+	 GjIXD326lx4dpSzivVWpOl6c9Qx4GhFzT2HGvf6t5efhtn/fHAdt0TAMx85K1G71AC9cp
+	 6fQliYeQZGKE5Q0OIZno6ElH5lLPKg5S68OY3Q5glFrWdxOHYIocRcPoufMc5+VTn1DWD
+	 bSt/HtMqjuGreX0GCdiwFBTkelFnEip9SY82grgjft9worooFP0ImJqqVB+auSy9t+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7nK7ITT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpyEEvO5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4E8606A682
-	for <linux-xfs@vger.kernel.org>; Fri, 11 Dec 2026 13:27:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EBFD606A335
+	for <linux-xfs@vger.kernel.org>; Fri, 11 Dec 2026 13:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7nK7ITT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C706E1F00A04;
-	Fri, 11 Dec 2026 13:27:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpyEEvO5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA1691F0092B;
+	Fri, 11 Dec 2026 13:27:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995639;
-	bh=l/PsZUudxu93fYKkVjlRu2pNANJEb1h6N5Pdod7XIJ4=;
+	s=k20260515; t=1796995641;
+	bh=l1FR+1JixhJwpSLFHLHY0zV+gHpISxF+a/tbseE9KNE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C7nK7ITT8adxF6h8Q61ygcTPNXO8hJXE5GMv6YBddn0OpXaj59ZX2TAFvuGr+eZSd
-	 ST1yHtbGvuH4zaXhBs0XOdDxTg+MGHe9judGngCOpLvak+t/ZJJKOaex30qjXKGkn6
-	 yCV2pHNigYHdiToW/FoS4hIBfNC934oUNwY5zAAVrXUi+fdF3Mq63oI+OkN8XYsq7o
-	 znMBWrNxuw0EmJvoZIIUahyLuz48V576TcO6Z4pNV6EZDDf9Cm8PCXnoWNpJVk7C2P
-	 yJaRZ82EKCHZkQ9mvBBpEhktf5yEI0ZSdxnsKi2ORPorovttAyaju+3qFr03X2sMzs
-	 0pE2EWs+RanRA==
+	b=NpyEEvO56M9Z2mSvXvlAv6PCRTbCIpRO3+16ZpjJWIm9slABVS3Y8PKElb0+Nbi2b
+	 /k8WFV4+8Rl74ZnYlydSBlAn696sYbF/rSH6ZuNKi76xW9T0nLj8d0pxYtB4QjB8Ww
+	 elvBmdZpxaofyRn6vKOaz9fAiNC5zef7EYhK7JKcSiYQh+CS1nCCGDn4iq965u9Rnk
+	 WCTC3a4MySX7UJL7UJDqXn1u5W4XenLyADpjWra6Dg8of70DlqhxHykSK/T2/+uhm7
+	 ZBWmJMfQlLhxIcJ1k9AAuUZRgnrUaB4r1T/BJEZve4qJC9fMS+c4F4a9XJ/fOZhUhv
+	 Wi3sGkj7Lbh1g==
 From: cem@kernel.org
 To: cem@kernel.org
 Cc: hch@lst.de,
 	hans.holmberg@wdc.com,
 	dlemoal@kernel.org,
 	linux-xfs@vger.kernel.org
-Subject: [PATCH v3 1/3] xfs: add a tracepoint to track records in a zoned GC victim
-Date: Fri, 11 Dec 2026 14:25:11 +0100
-Message-ID: <20261211132703.430929-2-cem@kernel.org>
+Subject: [PATCH v3 2/3] xfs: constify xfs_refcount_extent_class record argument
+Date: Fri, 11 Dec 2026 14:25:12 +0100
+Message-ID: <20261211132703.430929-3-cem@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211132703.430929-1-cem@kernel.org>
 References: <20261211132703.430929-1-cem@kernel.org>
@@ -64,44 +64,42 @@ Content-Transfer-Encoding: 8bit
 
 From: Carlos Maiolino <cem@kernel.org>
 
-During the zoned GC operation, it's useful to find out what records have
-been found in the current GC's victim RTG so we know what should be
-relocated before we can reset the zone.
+The tracepoint won't change it and in places where we also have a const
+record pointer we'd need to cast it down to a writable pointer which
+gets ugly.
+Change the pointer to a const so we don't need to cast the parameter
+being passed to the tracepoint.
 
 Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/xfs/xfs_trace.h   | 1 +
- fs/xfs/xfs_zone_gc.c | 4 ++++
- 2 files changed, 5 insertions(+)
+ fs/xfs/xfs_trace.h | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/fs/xfs/xfs_trace.h b/fs/xfs/xfs_trace.h
-index 28d49f158b22..33c0c9452a09 100644
+index 33c0c9452a09..b937dbbcea8c 100644
 --- a/fs/xfs/xfs_trace.h
 +++ b/fs/xfs/xfs_trace.h
-@@ -3429,6 +3429,7 @@ DEFINE_RMAPBT_EVENT(xfs_rmap_lookup_le_range);
- DEFINE_RMAPBT_EVENT(xfs_rmap_lookup_le_range_result);
- DEFINE_RMAPBT_EVENT(xfs_rmap_find_right_neighbor_result);
- DEFINE_RMAPBT_EVENT(xfs_rmap_find_left_neighbor_result);
-+DEFINE_RMAPBT_EVENT(xfs_rmap_zoned_gc_record);
+@@ -3638,7 +3638,8 @@ TRACE_EVENT(xfs_refcount_lookup,
  
- /* deferred bmbt updates */
- TRACE_DEFINE_ENUM(XFS_BMAP_MAP);
-diff --git a/fs/xfs/xfs_zone_gc.c b/fs/xfs/xfs_zone_gc.c
-index 00644d997963..e6d8ba701546 100644
---- a/fs/xfs/xfs_zone_gc.c
-+++ b/fs/xfs/xfs_zone_gc.c
-@@ -297,6 +297,10 @@ xfs_zone_gc_query_cb(
- 	ASSERT(!xfs_is_sb_inum(cur->bc_mp, irec->rm_owner));
- 	ASSERT(!(irec->rm_flags & (XFS_RMAP_ATTR_FORK | XFS_RMAP_BMBT_BLOCK)));
+ /* single-rcext tracepoint class */
+ DECLARE_EVENT_CLASS(xfs_refcount_extent_class,
+-	TP_PROTO(struct xfs_btree_cur *cur, struct xfs_refcount_irec *irec),
++	TP_PROTO(struct xfs_btree_cur *cur,
++		 const struct xfs_refcount_irec *irec),
+ 	TP_ARGS(cur, irec),
+ 	TP_STRUCT__entry(
+ 		__field(dev_t, dev)
+@@ -3670,7 +3671,8 @@ DECLARE_EVENT_CLASS(xfs_refcount_extent_class,
  
-+	trace_xfs_rmap_zoned_gc_record(cur, irec->rm_startblock,
-+				       irec->rm_blockcount, irec->rm_owner,
-+				       irec->rm_offset, irec->rm_flags);
-+
- 	iter->recs[iter->rec_count] = *irec;
- 	if (++iter->rec_count == XFS_ZONE_GC_RECS) {
- 		iter->next_startblock =
+ #define DEFINE_REFCOUNT_EXTENT_EVENT(name) \
+ DEFINE_EVENT(xfs_refcount_extent_class, name, \
+-	TP_PROTO(struct xfs_btree_cur *cur, struct xfs_refcount_irec *irec), \
++	TP_PROTO(struct xfs_btree_cur *cur, \
++		 const struct xfs_refcount_irec *irec), \
+ 	TP_ARGS(cur, irec))
+ 
+ /* single-rcext and an agbno tracepoint class */
 -- 
 2.56.1
 
