@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974864;
-	b=tsYL5nO2gBQl1CB57N8jvfopIsGzu+Kces/Zh71hRbcBxcUGFUhOs3Akc3unzPxKwFj5
-	 phrcyxHSDV/MlCniFC28DjJ49WfKGrI6Z9d4fbiJY7V53ZEW685qoW0Is6/bVzSZfLLeD
-	 2Uhp7iRMj2o5Cb4EaZgVHwH0DL2pcz1lv6AVmRNsZdsDJCR0VVAJvSMVibHB5k5kfQHyy
-	 wpmw8Mv6EQUEBakSYhBM9ZoMpKVy483BJLcXhJ16x0M6GkylVvX5den9AH0Z51SQjKzC4
-	 jQVEhwzOCmBfEI4DDW1r2F8EPtbrv317UHlEIa2u+rfOz9LWib/rsK4WwFLDuc85mdg==
+	t=1796975350;
+	b=FaXnxAPuOq2GE6RO36NYFPqwecV1xj7JIAQ0mzRGBdzpDTfQgRwZYi+raxh8r/wJ/yUm
+	 3DHpzTaACvKgijFS8Tedz88sk2mlAQ5Txj9wGHTQnguw0R6z5gEc/lPJYR4mZGjfbbwOJ
+	 f03hRocwId+iJJQeaxOqZJoA8nFyrOYcQqYHoryV8H5ReXpVJOTY7spZ6g3a6RX4z55Xv
+	 GNXXmuQQVEi/McHi4f67kULZkZU6x0uYAW/+akuBMETtNUvePrEUIWwRySo/iCAVGD310
+	 3LYnnLTxdV5Rj968r+FzHIzekLz8LeklywHi2PIiXYtbkJ1Hm4zLIvCyAPmTLUPfm8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974864;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=tG1+nEZF0cIKffXGADcNuHjF9cuWueAzNiNu/r4GfsA=;
-	b=Ku3Hl7BCSlYXV9BSSVlpK1OaA0bsA3mCZvVZb80M0CdK47OdPvCvr+NrUGQzf0z4dfyh
-	 h5s0uN9Tp321i/JuGjee/AASnZSbMToCQNrg/fnipozXZ8YWpcjAo2DyF/L7HWPfODBrb
-	 g+6xpdmZlAspBnLl01d0hRKC11fL2NPm193NgvBojdhuk67ahDHmx0PccSXwF1Az9IFT1
-	 gsph371n9HZAagsLGavlnHkgx4eYGUFsWHJjblX94Arws+oYfYjpYmsw95H0zABMl5E6b
-	 9lrTnmPN17QJWE+akJmENL57qIGzk/flwEymCNFkEa/yXWqgUIheVrGKjpemYqL9nJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975350;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GO7FP50x3FvzN9nBDgCTunhVedt1Ha/XeJjduM7zAZ4=;
+	b=bJ2cEMSTj66i8M2NZnkiwEbZrK0w7worrAR0kst1EPK154pv1rDGdkRtRUA56D3+cIML
+	 z80Kr5p4lTGNY26eKZkydJwtFY1/M0jcwVm/9LzyjmO+rbKH+ddbn/3oWrpyfXDSa00a6
+	 63L1FwagF+k0movLCRUTLX0susuhe0XIXln8vwImHHPLwzKp1Ni8biLB5HueM3E5+QDTT
+	 jHDdLSsljOQyxakqWicHJdoKLzpZnMYIb/Gi9bCfWn8DMq0cBeCFmSVKBWmkvqCJo4cD6
+	 3e5mxatOGxtgXhZqstih+60EvEvz4SICSyYKwOWx64vDD+xKTGObqwZ8wtwc4DY30yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QViUxTiv;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXISlM3u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB855606A695
-	for <linux-xfs@vger.kernel.org>; Fri, 11 Dec 2026 07:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB855606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18472606A33B
+	for <linux-xfs@vger.kernel.org>; Fri, 11 Dec 2026 07:49:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QViUxTiv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=tG1+nEZF0cIKffXGADcNuHjF9cuWueAzNiNu/r4GfsA=; b=QViUxTivnRbD/Aa+oRt+1RD12m
-	NreK6Oy8WPkhECZwg48HDiYIhmAUGBQMwdKYXtxivRiX/5ZLGO8FIetO3dpM38rwaSZScp0fpsyRB
-	WmEvfTw1jAGSH6TuNVhrtE09hDw5FIeDxialh4CvHy/5YFbL03TCAgnnapJd+uUlqxlEpe/librWZ
-	EdIJqjv1ZLU+u6ofmjlh5jm6g5r4Tr1k4oPliKMvWg7+nostJ6q2q0EPayrXLHBiQVbjLzq/w11Ry
-	E3LTnfTL3uu5MW4OsN9p8IcPcY3OtH9Jvj6n4mBoKWCAhbbAiwmajeVnXmR/D1CMQmzMCVZftN44e
-	eiN+Utrg==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvFX-0000000HZ8o-1JlB;
-	Fri, 11 Dec 2026 07:41:03 +0000
-Date: Thu, 10 Dec 2026 23:41:03 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Stewart Smith <trawets@amazon.com>
-Cc: linux-xfs@vger.kernel.org, cem@kernel.org, djwong@kernel.org,
-	dgc@kernel.org
-Subject: Re: [RFC PATCH 3/5] xfs: grow shortform directories into unused attr
- fork space
-Message-ID: <axupD1F5Eev_0Zr4@infradead.org>
-References: <20261209035241.272946-1-trawets@amazon.com>
- <20261209035241.272946-4-trawets@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXISlM3u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57D31F00A12;
+	Fri, 11 Dec 2026 07:49:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796975349;
+	bh=GO7FP50x3FvzN9nBDgCTunhVedt1Ha/XeJjduM7zAZ4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TXISlM3uuzcWEWXtAxMV5C6T7YgLiGbsorqbqYz0hFTEgDbh7gfArIUIeuAMgzfdV
+	 Ion/hZIZ9UQC3u9JefGl+0p41/qwIqmP01jKgdxKlFtNvgBhT/1ca2P6IpYGaAS4js
+	 ceFTPXhFE3gLk2Fvgiwd/ZvclwT22SKCsVe5b0y1Se4gmPqpyBLFW4lzpf2AGa6FNC
+	 kkKRMcvBbni3pxo2X8+qTnZXi5F1iKW3TCwhuKUy1vAi2UJ7VFw2UMVNUBZAip3r/J
+	 4SSJPe1K/sHuJm6Fpw99zykN2zNkuaibT3JmISYT69di7CjlGXscuftyO0GM2qI73F
+	 y8A8VMmiez8Gg==
+Date: Fri, 11 Dec 2026 08:49:05 +0100
+From: Carlos Maiolino <cem@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: linux-xfs@vger.kernel.org, hans.holmberg@wdc.com, dlemoal@kernel.org
+Subject: Re: [PATCH V2 2/3] xfs: define a new xfs_zone_gc_chunk_class
+Message-ID: <axuq8RDMXaM4Y7Du@cronus.toxiclabs.cc>
+References: <20261209141256.327679-1-cem@kernel.org>
+ <20261209141256.327679-3-cem@kernel.org>
+ <20261210145611.GB6812@lst.de>
+ <axrMzon7ERoPskpO@cronus.toxiclabs.cc>
+ <20261211070132.GA27360@lst.de>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -67,26 +61,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209035241.272946-4-trawets@amazon.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <20261211070132.GA27360@lst.de>
 
-> +	 * Won't fit as shortform any more (due to size, even after taking
-> +	 * unused attr fork space), or the pick routine says it won't (due to
-> +	 * offset values).
->  	 */
-> -	if (new_isize > xfs_inode_data_fork_size(dp) ||
-> +	if (!xfs_inode_data_fork_fits(dp, new_isize) ||
->  	    (pick =
->  	     xfs_dir2_sf_addname_pick(args, objchange, &sfep, &offset)) == 0) {
+On Fri, Dec 11, 2026 at 08:01:32AM +0100, Christoph Hellwig wrote:
+> On Thu, Dec 10, 2026 at 05:01:18PM +0100, Carlos Maiolino wrote:
+> > So, well, if I understood you correctly, this is more or less of what I
+> > want to achieve here with a new class.
+> 
+> Ok.
+> 
+> > Defining those 4 traces would add lot of code duplication that could be
+> > fixed by a new class.
+> 
+> Maybe just all of them now?
 
-Let's use the chance to unwind this already quite horrible code.
-
-Add a goto label for the block sf_to_block conversion code section,
-and the jump to it from clear conditionals:
-
-	if (!xfs_inode_data_fork_fits(dp, new_isize))
-		goto convert_to_block;
-	pick = xfs_dir2_sf_addname_pick(args, objchange, &sfep, &offset);
-	if (!pick)
-		goto convert_to_block;
-
+Yes, fair enough, I'll add it and re-send. Thanks for the reviews.
