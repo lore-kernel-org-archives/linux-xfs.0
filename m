@@ -1,43 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796972499;
-	b=mU4E/6v0xYW/AE7jBl5I5+zGzOKz23TZhF3SZ0YSekbXyyzxTcqPew9hhCNfo55kj34I
-	 T/Ug8F+KawX0lJdAotGgE482qgIhsQBsTKNBotlFB0Rc3+uY5pou0irRao74Bk8WxblF6
-	 KHkkSKthwdiX184vWgxGIHdec1Goov/hRzeV/+UWvRInrfMUy2yCr2JXASjwrAJMeFSxU
-	 DOK1CoyexmjccqayMMWguwidGXDTVp3d9Mak6PWs9qT2WagLwmMPKQIncb5mxK6+lqnry
-	 TPUzN40IsRxMPqHIk9JnBJsn+DLUbdB9HV/TmagvXidFD+9eUrdCDy+lGaWsdXFsaEA==
+	t=1796973986;
+	b=idiI9G3+UCBLzjK2fFhminDhp1PcuuQpMvaiG+wkfM0tNpZdfCy1MFWoWuYoqbW6iRFY
+	 CfWLFI1VJOr4Nzb+ArZnnaAUlbOhujBZIty+RqzpRvjMBElgQMAdBzhd2GPB1FaKI7ha5
+	 7oY0wLBOw99Xo62Q1UPdn1Ag+YAZp5cYc5WQ7Wm/h5mg9EUvEYVTlmp7gongLBf1lesaI
+	 elW0csrCZjICaIyOpBUuLx+RkbYFMHhKdgoUzHMd1OS54wzgDk7FklFgCscVWvt6CiV1Z
+	 fFudWkdSuS0M9ihOUfYlbC1MuSU+JTiL++HyQih3FrDJOExEtKORhfNEGP4vpBcEaGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972499;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=SRLTiXTX9O6qCzQ8YMeOdxgpAn8iL4VoIiLJHGxKr38=;
-	b=dSu8RzQoqPKsH6X4BdlQSwMHPhK8YWE5NaW/QjrNf4RZAuoDhIYiNei7A6Oce5vz8MJv
-	 ewHUKjfiC9tn29lAfyoA3WvqdX169kWL6qTo7wpekA5gH1I1o5ISUx+bQ9E2+u3uRg7JN
-	 SB9QON2S5NzvNU2oI6Su0w7H+ig9/DXkk+BurQZOf5nzHqtcTOCRlSd6Bghb7rRrLQPfK
-	 N3BKQ/J/epZTEvvmXb4P64xLRBWc8j2VL4EK6OGYh4ow8zxaqsiUNolvC6d4Bz6CRYK9u
-	 r0MV+XT6ArcM3YAOtrDddqqBrh/xSmPlF3Df0B6abvDd7+9ZEfqd2ky4sGQt3wLlThw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973986;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=LldXrq4LtKFq7u5JPZB8WUvHznlAPVe32wqtC1fWxuxN6yUVS4hP6I3i2XJLD55j81Cv
+	 8oOVPoOkY9iUYD7XwjQ6vPFAy4GlexdsfJp+Gjw082SSr5zU0cTRRHaL+1Ovbj42SAzzR
+	 jNCq81YPmLEMyqxPBf522XMsNmTcfFt0lKqcMd9u2FM+rxJY6RV8GxLzDH8ufsH+ioq9f
+	 94IDYVZSK9IrnyjdORqi5rBKA68vhacP+pBp3OBBZRn6ZDRF3apUZnQFfwRt6qDOQ6BtQ
+	 c91TjU1/mqsSJRZQJwTtV+f5GEuUtAsvqV+g3trzeW403LrwMArXGrPPgiVoEl1uomg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m1pRoAUl;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC9E606A31A
-	for <linux-xfs@vger.kernel.org>; Fri, 11 Dec 2026 07:01:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAC9E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id BFD7768D32; Fri, 11 Dec 2026 08:01:34 +0100 (CET)
-Date: Fri, 11 Dec 2026 08:01:32 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, linux-xfs@vger.kernel.org,
-	hans.holmberg@wdc.com, dlemoal@kernel.org
-Subject: Re: [PATCH V2 2/3] xfs: define a new xfs_zone_gc_chunk_class
-Message-ID: <20261211070132.GA27360@lst.de>
-References: <20261209141256.327679-1-cem@kernel.org> <20261209141256.327679-3-cem@kernel.org> <20261210145611.GB6812@lst.de> <axrMzon7ERoPskpO@cronus.toxiclabs.cc>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466EE606A31A
+	for <linux-xfs@vger.kernel.org>; Fri, 11 Dec 2026 07:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 466EE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m1pRoAUl
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=m1pRoAUl9aMZFEPK3/evJXJDPu
+	hSzTGxScD6yLn6zNOwsooUY5TTL2wjhDbq35MGTEg3ZJS3r577xiysNEo0MfKFR3hSkJSXLaTOYAW
+	nOqsEE9QBwO1XPMNTUMly97DYjb+WE9mBrcHdMaAUKcXKAahxwo9+N2KUCMd+a/bX+JTUCOJNr0vP
+	bbFc4y5OxktSU7FKQ9g7oF7mQbX/EzV/XOraEplx56tvICF0g2hIyyyn6+nf7nxZncbd5gVFexFEY
+	qY6NX4xuoR6Xcz2Rej0IfL64t6yADtWG0tzdr6QnkLLjO0R4afpnjgBtJlzMzhtCvXpNZnQNFuqmt
+	w/UMgAXw==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbv1N-0000000HXbE-3ns0;
+	Fri, 11 Dec 2026 07:26:25 +0000
+Date: Thu, 10 Dec 2026 23:26:25 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Stewart Smith <trawets@amazon.com>
+Cc: linux-xfs@vger.kernel.org, aalbersh@kernel.org, sandeen@redhat.com,
+	bodonnel@redhat.com, djwong@kernel.org
+Subject: Re: [PATCH] xfs_repair: count "." once after rebuilding a directory
+ into shortform
+Message-ID: <axulofSbIYJUVC-p@infradead.org>
+References: <20261209030942.3668388-1-trawets@amazon.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -49,17 +66,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axrMzon7ERoPskpO@cronus.toxiclabs.cc>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <20261209030942.3668388-1-trawets@amazon.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Thu, Dec 10, 2026 at 05:01:18PM +0100, Carlos Maiolino wrote:
-> So, well, if I understood you correctly, this is more or less of what I
-> want to achieve here with a new class.
+Looks good:
 
-Ok.
-
-> Defining those 4 traces would add lot of code duplication that could be
-> fixed by a new class.
-
-Maybe just all of them now?
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
