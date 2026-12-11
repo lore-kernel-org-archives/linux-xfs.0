@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032272;
-	b=x14B+Z9SwMIDxKzmOWoBQxn8i+Wg6hn08rO5XBYalSS1I39LXh0OYomOQO+pR9y55gv/
-	 bEp2VJiezKqZNqihDBBZDxxC1cPKy0J33Mp+pH4Z8MyMxDAMxQWNhFX18a86udwoctQqP
-	 c6SYknFbwRupU2JuphxlUhCJJP3mqbLGz2zxkgXvbs0TdIi5kZap43xb9biANXY7sXhr7
-	 8uQ266eESWFhtFOOf41rCEyoCixmtobs2ed8CsdyYr7eYBj+Agf8TocL3aN5UiOZ396MF
-	 qGes6dzpPZEiQi8ASuH7Vpf/pwXX+mm+/zS+Dj2sfjjyMvS+pUjgAx+5NQJtNAZ2oLQ==
+	t=1797032268;
+	b=zNviXay/R3BLw/jJbPvZ5nCX2GrZzhwtz5OtyYpxLpUF+tV4gcYpjL/LpLsQYEGDmSF3
+	 gFc41u+uN0t6jNSQYzOXB72iQxdS42HJL56Y/NqkmVzACgMTmZXptPhq4S2oE2in8h57i
+	 h8n2qlTh7P9d9IevwKHP4TzDtpl5L1ZwIdcqEWYeTsA2WGBg/+lY5CLKXWnbKeJWh/XYW
+	 YSfF/JYdfQKsEL7ktN5agM4b1ec75tldlhzNLAbf8PfMojQSIvsrvmTr0c9rqmWSh5+mP
+	 lSzInCqX4WXclucgfli0+r3hXYaMkzDAEFnQ+vziXHwrZt1MO7xAZ88WM1Ujy+QN1JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032268;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PJJKaE6iYB0R6EQ3+Ik+wHtXNFEGdfngbGbUlF1hQXk=;
-	b=YirOpKJZC3hHuIJ7i4AGLeA711x1tg/6upuz7RcsSOqME8Y5baw0BCANjTEUnGTJiV7W
-	 BTqRQc+J4rvDkQtzM/InGxnqMvt+/1O29E/L2eJUBLkZ1v6KGOe788eFF2fM42/KLXmwj
-	 G/tymwUDeACnrnDa6mjooJfpfBdZvBBU1SKrjmclQD29iHBQ5yCEtiY2noWiXQyCfX5O4
-	 s9rohuf6izCD5H9W6pTcDSUlfbu86E8GREFDS6+remwpxP9dt9V9GnUua05XsJySKWNt1
-	 siKTdLQEw+3u8qY2PXFmg7BYv+oEkYERV2xLpC0UkfC6Wh2eOBE5FCy60vEjqYtWKlw==
+	bh=n19FJYGKihcUE1j+YI5+2pMUyJG+kj+VA+8IezoUXX0=;
+	b=lnUddM8uHibaySxX6TrnJ/bW7s8aQvBh3btgJAYQ9hLc4wH7+rkkYbtnU0jZXDH+OJWt
+	 zPWSwFoGsXeR6sDWUL6g8ImHtZ1W+KRkcbMdSSUhSuxRepddwr12mztGCdjfNL9ZaCs8m
+	 /RbDdsyL+q+sljeBZjh8TXFzBLr/KFlr4VpmUi8E5hrQ7g0pjoaQAclXefyj/QMaY26Eg
+	 9/jrKKkWcH8s/xp6Nd3TtGu8JwtGMvNr15ul6So1wyAh8zIDvAgidoL/6kOSzqFyMOLIY
+	 /vfbTHQzcQaUBbuu7nV70NQzr81jLn25uHZ9ID93PBj9AeTLJiqurjD2Dqvieo7pkYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed0toVMZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Opi7MRHc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA0D606A32F;
-	Fri, 11 Dec 2026 23:37:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed0toVMZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00DE31F01569;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F35606A327;
 	Fri, 11 Dec 2026 23:37:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Opi7MRHc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA3D41F0156B;
+	Fri, 11 Dec 2026 23:37:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797032271;
-	bh=PJJKaE6iYB0R6EQ3+Ik+wHtXNFEGdfngbGbUlF1hQXk=;
+	s=k20260515; t=1797032268;
+	bh=n19FJYGKihcUE1j+YI5+2pMUyJG+kj+VA+8IezoUXX0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ed0toVMZRsotRNcg3DmTNEqAkj+MCMFSafJHh7HsraLll1Tfm5HRHILvK6pcik+ur
-	 5/R1YogoXgqzVzxZJo5N/Ztrfzgr0Dx39usi1r3ZEZJU6GRfUsfGlFsEiBGwyW9LKK
-	 X4SYzhMxVnE4jbCbzC74n59zjdFbqEbEFyCORgKvwpaX3rpPgVMBG7r05fop3KanM+
-	 r/MMlzTJj576au1aZNlV7q67uxdNCGXFVW5PmAmKMuaKXiTgWU9ZK/TKcI3NL7DkF2
-	 2fjVK0rfAKWlzX/RpZn2j4qY/GdVSRbu+JzR0FLgUXKNlMMf58bBtZaixQN1MUjUCk
-	 BhE95WL3XOCNw==
+	b=Opi7MRHckJgzrtdtueSNHlW2tnxJfkzd9PHt/Uicqw1iOjRUpQ1D+O4pDqsa6ncV5
+	 qSawOkph7NOgt23QjICcsijBIPGtKEbBbY49k79Q6QiIbrp8M/vlImXQthjBzZEXCq
+	 AccCdjYgw6KVS59Yku0BEMl3MBN8HlVjZQL2DRT7mpFg1vh6gWSHu+U+rj9iayxEfA
+	 9gD+lJ8VqZvd8DJodlNqFfEStWXRSo+WZiGjzKdvx1BkBSDwbBKUHWHKslZ54wOwDX
+	 nrLf/9aqxcqzlV1ezo5YKPEpWKdIRph+wCCuKkSZatOwsOKYKlu/SU5mfhYH+RRpkV
+	 itmmERtuc/Aow==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -52,9 +52,9 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com
-Subject: [PATCH v22 10/26] fsverity: hold shared invalidate_lock over metadata reading
-Date: Sat, 12 Dec 2026 00:32:16 +0100
-Message-ID: <20261211233232.76047-11-aalbersh@kernel.org>
+Subject: [PATCH v22 09/26] iomap: zero uninitialized region marked uptodate
+Date: Sat, 12 Dec 2026 00:32:15 +0100
+Message-ID: <20261211233232.76047-10-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211233232.76047-1-aalbersh@kernel.org>
 References: <20261211233232.76047-1-aalbersh@kernel.org>
@@ -69,73 +69,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The reading of fsverity metadata, such as fsverity descriptor and
-ioctls, should be done under invalidate lock held. The
-read_cache_folio() expects mapping->invalidate_lock to be held. Even
-though, fsverity inodes are read-only and should not be changed, future
-integration with XFS will have repair features which could strip
-fsverity metadata. This will require truncating the page cache under
-invalidate lock.
+The hole after fsverity descriptor indicates end of the fsverity
+metadata region. The hole could land in the same folio if filesystem
+block size is smaller than the PAGE_SIZE. The folios containing
+descriptor are not exposed to the userspace, only merkle tree could be
+copied with FS_VERITY_METADATA_TYPE_MERKLE_TREE ioctl().
 
-Let's hold the lock to serialize it with other inode users.
+However, these folios could be read by ioctl() to provide user with
+merkle tree and fsverity descriptor. Let's always zero this region in
+case it is accidentally exposed. It doesn't make much sense to mark
+uninitialized memory as uptodate anyway.
 
+Fixes: 1d140731753a ("iomap: teach iomap to read files with fsverity")
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/verity/pagecache.c     | 16 +++++++++++-----
- fs/verity/read_metadata.c |  2 ++
- 2 files changed, 13 insertions(+), 5 deletions(-)
+ fs/iomap/buffered-io.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/verity/pagecache.c b/fs/verity/pagecache.c
-index 85dac3840194..ed42562f984a 100644
---- a/fs/verity/pagecache.c
-+++ b/fs/verity/pagecache.c
-@@ -92,14 +92,19 @@ EXPORT_SYMBOL_GPL(fsverity_fill_zerohash);
- int fsverity_pagecache_read(struct inode *inode, void *buf, size_t count,
- 			  loff_t pos)
- {
-+	struct address_space *mapping = inode->i_mapping;
-+	int err = 0;
-+
-+	filemap_invalidate_lock_shared(mapping);
- 	while (count) {
- 		struct folio *folio;
- 		size_t n;
- 
--		folio = read_mapping_folio(inode->i_mapping, pos >> PAGE_SHIFT,
--					 NULL);
--		if (IS_ERR(folio))
--			return PTR_ERR(folio);
-+		folio = read_mapping_folio(mapping, pos >> PAGE_SHIFT, NULL);
-+		if (IS_ERR(folio)) {
-+			err = PTR_ERR(folio);
-+			break;
-+		}
- 
- 		n = memcpy_from_file_folio(buf, folio, pos, count);
- 		folio_put(folio);
-@@ -108,6 +113,7 @@ int fsverity_pagecache_read(struct inode *inode, void *buf, size_t count,
- 		pos += n;
- 		count -= n;
- 	}
--	return 0;
-+	filemap_invalidate_unlock_shared(mapping);
-+	return err;
- }
- EXPORT_SYMBOL_GPL(fsverity_pagecache_read);
-diff --git a/fs/verity/read_metadata.c b/fs/verity/read_metadata.c
-index 6694149f7b46..dbae8bf88854 100644
---- a/fs/verity/read_metadata.c
-+++ b/fs/verity/read_metadata.c
-@@ -54,7 +54,9 @@ static int fsverity_read_merkle_tree(struct inode *inode,
- 		struct page *page;
- 		const void *virt;
- 
-+		filemap_invalidate_lock_shared(inode->i_mapping);
- 		page = vops->read_merkle_tree_page(inode, index);
-+		filemap_invalidate_unlock_shared(inode->i_mapping);
- 		if (IS_ERR(page)) {
- 			err = PTR_ERR(page);
- 			fsverity_err(inode,
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 9fb75bb025e3..469f66bec1bd 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -606,6 +606,8 @@ static int iomap_read_folio_iter(struct iomap_iter *iter,
+ 			if (ctx->vi)
+ 				fsverity_fill_zerohash(folio, poff, plen,
+ 						       ctx->vi);
++			else
++				folio_zero_range(folio, poff, plen);
+ 			iomap_set_range_uptodate(folio, poff, plen);
+ 		} else if (iomap_block_needs_zeroing(iter, pos)) {
+ 			/* zero post-eof blocks as the page may be mapped */
 -- 
 2.54.0
 
