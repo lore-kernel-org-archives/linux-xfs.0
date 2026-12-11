@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975350;
-	b=FaXnxAPuOq2GE6RO36NYFPqwecV1xj7JIAQ0mzRGBdzpDTfQgRwZYi+raxh8r/wJ/yUm
-	 3DHpzTaACvKgijFS8Tedz88sk2mlAQ5Txj9wGHTQnguw0R6z5gEc/lPJYR4mZGjfbbwOJ
-	 f03hRocwId+iJJQeaxOqZJoA8nFyrOYcQqYHoryV8H5ReXpVJOTY7spZ6g3a6RX4z55Xv
-	 GNXXmuQQVEi/McHi4f67kULZkZU6x0uYAW/+akuBMETtNUvePrEUIWwRySo/iCAVGD310
-	 3LYnnLTxdV5Rj968r+FzHIzekLz8LeklywHi2PIiXYtbkJ1Hm4zLIvCyAPmTLUPfm8g==
+	t=1796975450;
+	b=1mBc4Nu9nI+Uy2pcTTYGb/i7E+kqikkPGbRUH7G/1WicxFOPeMfkXV2U2cmI//5W9uZN
+	 BOXgBH01cwFrbUNXHJsEGG079C/GfUwd9SMCFDmBAkI2n9MKH44YKdXZF785ytS0KpSb/
+	 Mz2NjUi/dpQAk50xEH18dXHb5ddzgIUcs5QkkajXqbgPWk9mWLQ+j5jYwwYFqmXa8F07t
+	 mAaQBd2w+orDoewXwLtKBV8QuADYTXkqj9jwy7QaSV8gG5U0pYPapv7Ucv2zT+aVyFcPe
+	 7hv70q3rkr2xUGCzBIwEMZzo4hyVsDEbzHvydelyyiQTJ6YP0VSX3Wi1pDbZCWT3kKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975350;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GO7FP50x3FvzN9nBDgCTunhVedt1Ha/XeJjduM7zAZ4=;
-	b=bJ2cEMSTj66i8M2NZnkiwEbZrK0w7worrAR0kst1EPK154pv1rDGdkRtRUA56D3+cIML
-	 z80Kr5p4lTGNY26eKZkydJwtFY1/M0jcwVm/9LzyjmO+rbKH+ddbn/3oWrpyfXDSa00a6
-	 63L1FwagF+k0movLCRUTLX0susuhe0XIXln8vwImHHPLwzKp1Ni8biLB5HueM3E5+QDTT
-	 jHDdLSsljOQyxakqWicHJdoKLzpZnMYIb/Gi9bCfWn8DMq0cBeCFmSVKBWmkvqCJo4cD6
-	 3e5mxatOGxtgXhZqstih+60EvEvz4SICSyYKwOWx64vDD+xKTGObqwZ8wtwc4DY30yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975450;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-SRS-Rewrite;
+	bh=JyVqu0AvSzj8iNd09Tx0qxF/GDVYtlKhn3moO7XR/TY=;
+	b=0sm0EfEN3QqMcKxjdZE2f538av99qYSaxWKMXNNDVRRe7gW8cVt+gns4OSIlOMaAIKhS
+	 KC8WZ1lozzpVMix5FaqgiJ5OW4vofIuzCO2o8zQ1CcN49DB8YyZUtbYBQ3H9O1/4Wx9Gl
+	 H9zd6ehUHLCGh7Qmpwg6qiu572EOSVHLKywQ+qMExjQ8L51X0cK13PFNKH4v2ZT/QtMjM
+	 aLuPgZwP4j0PRNOO66fUZK+p0kZqC6sPPc7IYUE6E7xChP4RyS4M/ZOlIBl5J5D20qYUH
+	 OjmZczybyBwlmOo0+a26ox5gdkT2u2RcGJyIIdw93DPDI43s2ZVxzvuB+noLjIpkdMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXISlM3u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=lst.de;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FT0TTNjl;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18472606A33B
-	for <linux-xfs@vger.kernel.org>; Fri, 11 Dec 2026 07:49:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7960606A31A;
+	Fri, 11 Dec 2026 07:50:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7960606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXISlM3u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57D31F00A12;
-	Fri, 11 Dec 2026 07:49:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796975349;
-	bh=GO7FP50x3FvzN9nBDgCTunhVedt1Ha/XeJjduM7zAZ4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TXISlM3uuzcWEWXtAxMV5C6T7YgLiGbsorqbqYz0hFTEgDbh7gfArIUIeuAMgzfdV
-	 Ion/hZIZ9UQC3u9JefGl+0p41/qwIqmP01jKgdxKlFtNvgBhT/1ca2P6IpYGaAS4js
-	 ceFTPXhFE3gLk2Fvgiwd/ZvclwT22SKCsVe5b0y1Se4gmPqpyBLFW4lzpf2AGa6FNC
-	 kkKRMcvBbni3pxo2X8+qTnZXi5F1iKW3TCwhuKUy1vAi2UJ7VFw2UMVNUBZAip3r/J
-	 4SSJPe1K/sHuJm6Fpw99zykN2zNkuaibT3JmISYT69di7CjlGXscuftyO0GM2qI73F
-	 y8A8VMmiez8Gg==
-Date: Fri, 11 Dec 2026 08:49:05 +0100
-From: Carlos Maiolino <cem@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: linux-xfs@vger.kernel.org, hans.holmberg@wdc.com, dlemoal@kernel.org
-Subject: Re: [PATCH V2 2/3] xfs: define a new xfs_zone_gc_chunk_class
-Message-ID: <axuq8RDMXaM4Y7Du@cronus.toxiclabs.cc>
-References: <20261209141256.327679-1-cem@kernel.org>
- <20261209141256.327679-3-cem@kernel.org>
- <20261210145611.GB6812@lst.de>
- <axrMzon7ERoPskpO@cronus.toxiclabs.cc>
- <20261211070132.GA27360@lst.de>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FT0TTNjl
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+	Content-ID:Content-Description:In-Reply-To:References;
+	bh=JyVqu0AvSzj8iNd09Tx0qxF/GDVYtlKhn3moO7XR/TY=; b=FT0TTNjl7G9hdJccPcU0Ik+uKw
+	Tavy745FLF9d+NK9kn6fWoJ5xU1HapEQr7bV58JyrbrChhy8pGZXZ8PEA15HYg5bjC7JSYT4MZKVH
+	njckh9gLVHRXCtqY32x8uTGKMGrgO3d5vM3ekg9MxHaQ/C5d75V5zmXuQPpNPEb3979U2NUUjqKNz
+	QWx1q51qKvI0wWjX5/t036iKeFyftjjer0T206DQF3KiWZSfBXKmj5vQTxSwnXioUQz+JCqt7Yc6n
+	ql/ml1O+aMpdXc3PElEL/vF9Forykx5P0V2/YpXa92u4z4DAFvRj/fDXQvehtcQUwn2IRS5C3T7pt
+	Nibs3pfQ==;
+Received: from 2a02-8389-2301-9f00-31e8-efb6-e973-61ca.cable.dynamic.v6.surfer.at ([2a02:8389:2301:9f00:31e8:efb6:e973:61ca] helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbvOy-0000000HZyS-3gBx;
+	Fri, 11 Dec 2026 07:50:49 +0000
+From: Christoph Hellwig <hch@lst.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: "Theodore Ts'o" <tytso@mit.edu>,
+	Carlos Maiolino <cem@kernel.org>,
+	Fengnan Chang <changfengnan@bytedance.com>,
+	Jan Kara <jack@suse.cz>,
+	linux-ext4@vger.kernel.org,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: speed up 4k dio reads by up to 12% v4
+Date: Fri, 11 Dec 2026 08:50:33 +0100
+Message-ID: <20261211075044.4000714-1-hch@lst.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,20 +69,39 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211070132.GA27360@lst.de>
+Content-Transfer-Encoding: 8bit
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Fri, Dec 11, 2026 at 08:01:32AM +0100, Christoph Hellwig wrote:
-> On Thu, Dec 10, 2026 at 05:01:18PM +0100, Carlos Maiolino wrote:
-> > So, well, if I understood you correctly, this is more or less of what I
-> > want to achieve here with a new class.
-> 
-> Ok.
-> 
-> > Defining those 4 traces would add lot of code duplication that could be
-> > fixed by a new class.
-> 
-> Maybe just all of them now?
+Hi all,
 
-Yes, fair enough, I'll add it and re-send. Thanks for the reviews.
+this series remove a bit of dead code and then optimizes the iomap
+simple dio read path.
+
+Changes since v3:
+ - use a sensational subject to get more reviewer interest
+ - rebased to vfs-7.5.iomap now that is has all the requirenents
+ - fix an overflow added to the ext4 simple map helper in the last
+   version
+
+Changes since v2:
+ - don't mark ext4_iomap_begin static due to the new kunit tests
+ - remove pointless asserts
+ - return -EAGAIN when noblocking reads need to read the extent list
+ - update the comment to indicate that iomap is not pre-zeroed
+ - optimize the argument passing a bit more
+ - send out based on linux-next as both mainline and the vfs iomap-7.5
+   branch miss critical dependencies
+
+Changes since v1:
+ - combine the two previously sent patches into a series
+ - improve the commit log of the second patch
+
+Diffstat:
+ fs/ext4/file.c        |   35 ++++++++++++++++++++++++++++++++++-
+ fs/ext4/inode.c       |    1 -
+ fs/iomap/direct-io.c  |   33 ++++++++++++++-------------------
+ fs/xfs/xfs_file.c     |   47 ++++++++++++++++++++++++++++++++++++++++++++++-
+ fs/xfs/xfs_iomap.c    |    2 +-
+ fs/xfs/xfs_iomap.h    |    4 ----
+ include/linux/iomap.h |   41 ++++++++++++++++++-----------------------
+ 7 files changed, 113 insertions(+), 50 deletions(-)
