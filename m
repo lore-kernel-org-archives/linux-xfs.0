@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975450;
-	b=1mBc4Nu9nI+Uy2pcTTYGb/i7E+kqikkPGbRUH7G/1WicxFOPeMfkXV2U2cmI//5W9uZN
-	 BOXgBH01cwFrbUNXHJsEGG079C/GfUwd9SMCFDmBAkI2n9MKH44YKdXZF785ytS0KpSb/
-	 Mz2NjUi/dpQAk50xEH18dXHb5ddzgIUcs5QkkajXqbgPWk9mWLQ+j5jYwwYFqmXa8F07t
-	 mAaQBd2w+orDoewXwLtKBV8QuADYTXkqj9jwy7QaSV8gG5U0pYPapv7Ucv2zT+aVyFcPe
-	 7hv70q3rkr2xUGCzBIwEMZzo4hyVsDEbzHvydelyyiQTJ6YP0VSX3Wi1pDbZCWT3kKg==
+	t=1796975454;
+	b=ofwrKEqRr6Ke2oDf8FrWlQ+pT1V7ACEoeVAnMlGYjUi1qXAokeoVIHtw1jU+dnORk7RL
+	 0H1sFu6k7Ejb9JtPPTObl3K+rPNwE98qxVS7Z8q9Ijh5JmHkpy5I5rdlot5HtmqPqCB5f
+	 XX7FAUtWhyGpvRWhDofwWspSOFve1cZcHwdkqog/5MBSc68Pe5JWUKq4wENRi5GEoJVnm
+	 db9mlExvcJoeqYk/qnNSVw3E9tavlZDh+9w+h08sjThCJndX60zGIZORMxhTlXpfbii3m
+	 1rnl5YBNoSFj3ak/bNyV5NhTSs89CW33fEVpoKystqFQGeTGCFlUxaG2sYqq9sdrrXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975454;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-SRS-Rewrite;
-	bh=JyVqu0AvSzj8iNd09Tx0qxF/GDVYtlKhn3moO7XR/TY=;
-	b=0sm0EfEN3QqMcKxjdZE2f538av99qYSaxWKMXNNDVRRe7gW8cVt+gns4OSIlOMaAIKhS
-	 KC8WZ1lozzpVMix5FaqgiJ5OW4vofIuzCO2o8zQ1CcN49DB8YyZUtbYBQ3H9O1/4Wx9Gl
-	 H9zd6ehUHLCGh7Qmpwg6qiu572EOSVHLKywQ+qMExjQ8L51X0cK13PFNKH4v2ZT/QtMjM
-	 aLuPgZwP4j0PRNOO66fUZK+p0kZqC6sPPc7IYUE6E7xChP4RyS4M/ZOlIBl5J5D20qYUH
-	 OjmZczybyBwlmOo0+a26ox5gdkT2u2RcGJyIIdw93DPDI43s2ZVxzvuB+noLjIpkdMA==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-SRS-Rewrite;
+	bh=WwnVtQjutPbBsDAi5fyUBd33RAxt/3mT5rBWUGTS5+0=;
+	b=ULNunRo2jXN+tVwEnwWjgLjjHMTQtUh4VtxxdljUIBzfOoyzgWHfuF5DSvZZqqvKlcdH
+	 zY9piXK+8K4TR7CB7gYlzXfxmQpsT2b4GGiiSqR3MyJ47hgHO1/G6U4jw4Rfld8LrH/sq
+	 W3RRno9HdM3UhAALFsYVLdWzVvgOim4rLROdTsm6gv55cVGXGmDNKMi1x1LkW7EW/VB6O
+	 2Pewf4QuK+M5RF6yuTuP9MXB2G48i8yCSBs0lEzJh6lM8suAhxEQufRe9waElq3PBUyyb
+	 wujGlQSj4Tv1tdbE/z/sGA/+wR7D+vkb/vW6Y9dlW1vuOLl/WcnjpQppd7F32ge7QxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=lst.de;
 	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FT0TTNjl;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fg+5zJ7w;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7960606A31A;
-	Fri, 11 Dec 2026 07:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7960606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF399606A329;
+	Fri, 11 Dec 2026 07:50:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF399606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FT0TTNjl
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fg+5zJ7w
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
-	Content-ID:Content-Description:In-Reply-To:References;
-	bh=JyVqu0AvSzj8iNd09Tx0qxF/GDVYtlKhn3moO7XR/TY=; b=FT0TTNjl7G9hdJccPcU0Ik+uKw
-	Tavy745FLF9d+NK9kn6fWoJ5xU1HapEQr7bV58JyrbrChhy8pGZXZ8PEA15HYg5bjC7JSYT4MZKVH
-	njckh9gLVHRXCtqY32x8uTGKMGrgO3d5vM3ekg9MxHaQ/C5d75V5zmXuQPpNPEb3979U2NUUjqKNz
-	QWx1q51qKvI0wWjX5/t036iKeFyftjjer0T206DQF3KiWZSfBXKmj5vQTxSwnXioUQz+JCqt7Yc6n
-	ql/ml1O+aMpdXc3PElEL/vF9Forykx5P0V2/YpXa92u4z4DAFvRj/fDXQvehtcQUwn2IRS5C3T7pt
-	Nibs3pfQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=WwnVtQjutPbBsDAi5fyUBd33RAxt/3mT5rBWUGTS5+0=; b=Fg+5zJ7wsdu8ax6Q2UVnjrkLz5
+	MyZuZrzkDYLriKEwMhg4bMD8PI+afnaM2P4R+aqV9isCuR0BbYOBXMOJ+ezRtT8tsmIjenal0Qa/I
+	y10mDEYZjRFDI4Kz6Vx/yKq5ZDvuKxSYYQ+L/XRKm7trJ1QEuj+Vk5LFsgmHg1J+vdEeCjw9Yy27k
+	qCarWzUu+P4OcCz8H5nAp4fjPMnLpvFD2gPDglHIk8wKHg+RoO3sXK/TfyVt2/EYddCK+D8ighDq3
+	b1Lx0QOUuAff4o0ewNy13YJakW65/jXPqtUZ55Z5IMuOnlMPchhIJuDHfU8ctKY0x6u78HaAN0Jhs
+	guNY9GPw==;
 Received: from 2a02-8389-2301-9f00-31e8-efb6-e973-61ca.cable.dynamic.v6.surfer.at ([2a02:8389:2301:9f00:31e8:efb6:e973:61ca] helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvOy-0000000HZyS-3gBx;
-	Fri, 11 Dec 2026 07:50:49 +0000
+	id 1xbvP3-0000000HZyd-07qj;
+	Fri, 11 Dec 2026 07:50:53 +0000
 From: Christoph Hellwig <hch@lst.de>
 To: Christian Brauner <brauner@kernel.org>
 Cc: "Theodore Ts'o" <tytso@mit.edu>,
@@ -55,11 +55,14 @@ Cc: "Theodore Ts'o" <tytso@mit.edu>,
 	Jan Kara <jack@suse.cz>,
 	linux-ext4@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: speed up 4k dio reads by up to 12% v4
-Date: Fri, 11 Dec 2026 08:50:33 +0100
-Message-ID: <20261211075044.4000714-1-hch@lst.de>
+	linux-fsdevel@vger.kernel.org,
+	Carlos Maiolino <cmaiolino@redhat.com>
+Subject: [PATCH 1/2] iomap: don't call sb_init_dio_done_wq from the simple dio read path
+Date: Fri, 11 Dec 2026 08:50:34 +0100
+Message-ID: <20261211075044.4000714-2-hch@lst.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211075044.4000714-1-hch@lst.de>
+References: <20261211075044.4000714-1-hch@lst.de>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -72,36 +75,35 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Hi all,
+Since commit bcb0d867a601 ("iomap: use bio_complete_in_task for
+buffered simple dio read failures"), the simple read path doesn't
+ever use the per-sb dio aio workqueue, so don't initialize it.
 
-this series remove a bit of dead code and then optimizes the iomap
-simple dio read path.
+Signed-off-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Fengnan Chang <changfengnan@bytedance.com>
+Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
+---
+ fs/iomap/direct-io.c | 7 -------
+ 1 file changed, 7 deletions(-)
 
-Changes since v3:
- - use a sensational subject to get more reviewer interest
- - rebased to vfs-7.5.iomap now that is has all the requirenents
- - fix an overflow added to the ext4 simple map helper in the last
-   version
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index f00b0841fdd0..0d6ce1a30b2c 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -1001,13 +1001,6 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
+ 		goto out_dio_end;
+ 	}
+ 
+-	if (unlikely(!iomi->inode->i_sb->s_dio_done_wq &&
+-			!is_sync_kiocb(iocb))) {
+-		ret = sb_init_dio_done_wq(iomi->inode->i_sb);
+-		if (ret < 0)
+-			goto out_dio_end;
+-	}
+-
+ 	trace_iomap_dio_rw_begin(iocb, iter, 0, 0);
+ 
+ 	bio = bio_alloc_bioset(iomi->iomap.bdev,
+-- 
+2.53.0
 
-Changes since v2:
- - don't mark ext4_iomap_begin static due to the new kunit tests
- - remove pointless asserts
- - return -EAGAIN when noblocking reads need to read the extent list
- - update the comment to indicate that iomap is not pre-zeroed
- - optimize the argument passing a bit more
- - send out based on linux-next as both mainline and the vfs iomap-7.5
-   branch miss critical dependencies
-
-Changes since v1:
- - combine the two previously sent patches into a series
- - improve the commit log of the second patch
-
-Diffstat:
- fs/ext4/file.c        |   35 ++++++++++++++++++++++++++++++++++-
- fs/ext4/inode.c       |    1 -
- fs/iomap/direct-io.c  |   33 ++++++++++++++-------------------
- fs/xfs/xfs_file.c     |   47 ++++++++++++++++++++++++++++++++++++++++++++++-
- fs/xfs/xfs_iomap.c    |    2 +-
- fs/xfs/xfs_iomap.h    |    4 ----
- include/linux/iomap.h |   41 ++++++++++++++++++-----------------------
- 7 files changed, 113 insertions(+), 50 deletions(-)
