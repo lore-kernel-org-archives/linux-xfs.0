@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032291;
-	b=rT1kCzyOfPYZuYfqpvNuuLfQzNrLpqXrlKj/3jCexJVTNOYLxpb1o7Ie1Xz6FrWqDWHc
-	 ESCh1kKzVnOpCrGiXdeMqQKNYRuSynBBb/2dYC3p7cjoBsr5niHh32ooCJ1IkIn293YTw
-	 jYDsLlOjI0U2OzLakJvGdL4IhQ5tf4nc7vrLdTvMMIQROd4TYXVppJ+vUKkmw/UV8+XC9
-	 pM7ewMs6gcrKIt2X56Ee8d65+KzHOcCacGDwlbAf6v6Gra/GJfCEGoT6FHvFm66EKVgik
-	 uYLGOz9ZlHXtvbYQwAJP+WshqRU4WoT91FedaxKyjPnMkSo8ws/3bXf+EIUKcPrbXzQ==
+	t=1797032294;
+	b=Gp+JbmsAoeBJNhhM9um364oaDpTp0yQCOmVpaCy2tx/0tY+dSOaAZkLQYg2/onWvsE28
+	 j0vYGKR+iVJv6uM6yWjs9feLfLmkhzEOo/T83/Q75Bwk8zM+WulTZGvnRCw7TTzmCLmNA
+	 PJHfillglA+PeQ41cl7j6PtRpoKT804Kc0xFrG8ikc0OcxVRw+Txe/SCgfQ+YgJ++CRWt
+	 4tYjf/CH9T+Oy0Kyfir0rflbbothO/QCvHm4rN6wIvM5wq9fw0wPSgkYoVf6JwDNRDCTw
+	 9RD3sigWYvuUIBz761hOp5LrN9topNLNFFOyKZbJmHA88Fl67zlk2MdOfLkaeTZpc1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032294;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Df7zWvsro0SdgASo5FqVvQxCFDj9WvppjgP/hgMp/og=;
-	b=pnUjenYJD37ZUBeXvC9qGpymeVrlAdRe2uTr4M4LkWvsxiJhyahdW6pqWLEkQcHjJXYT
-	 a1mjGYdlp9Vvfk1Wgc4cn5oYfZ3UDUO65HfdSPQbSKqJB/kM5l8sXnLWOhBgbVbf5WR5B
-	 E9hienk0XyTnMe3lQQDJq9B0RJC4sjUlWFiBA+Zd+CDNeS17dKVpu/NeEFm/tbUdnHvVY
-	 oEz3Im+FQXeRSTX3RBmtHfsRkPCiJeQEmrEec6FscFXsO3iQW7mSdEzp1M+jsY0BocoHL
-	 OM8foCEiASlxWdCkHR+f8TwSAI+b7TUM0Z0b1DEiXNAuY9JkyMtb+f03fLOvUifbNmA==
+	bh=/nWhk2XJ/U6YPdjlZ8ghK9HxOy8p/K7WmwAcOWcazKE=;
+	b=UQokzEgcsFnjlJyERCaq8qE+2NigI5sQ9uA2I0u7yfctybFMDsCte2IzW+kF1NuHMuSD
+	 quCyUSqL4yi1Rxo4AiGKkE6mw+Ssy4CzxyLfiAul2gYZ7dSVdTpidKCw26Kk3JwKqSagL
+	 eGa3PxWQFUoTzWdE/kVVb2j1J9JWIWJzASbJV3qUUG6bUiTw9QbRgZNCEmx0on88BsEJ9
+	 klriPuwE4r+ZRwD/X43nO2iKu4ApJxF4vp1Y6Yl3iTFDRW2bLy1IXBoasOysnhB2SZqZr
+	 CFa27GtawTtQ2bLpinx7bFM6iRBdQX54ydidReYPICYoC1+Hc71Icyd06gt/uCgzyOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRIcImQo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0JOpbta;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E3C606A31A;
-	Fri, 11 Dec 2026 23:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FA5606A329;
+	Fri, 11 Dec 2026 23:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRIcImQo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85CCD1F01562;
-	Fri, 11 Dec 2026 23:38:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0JOpbta
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68D71F01565;
+	Fri, 11 Dec 2026 23:38:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797032291;
-	bh=Df7zWvsro0SdgASo5FqVvQxCFDj9WvppjgP/hgMp/og=;
+	s=k20260515; t=1797032294;
+	bh=/nWhk2XJ/U6YPdjlZ8ghK9HxOy8p/K7WmwAcOWcazKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aRIcImQoYMyf27Whs9m/WFtqLMmCJSQmsfHweBmRIPxjxeC2NEj/ElPOoZcSUkDFG
-	 dn1jyMaDUAuwozh3TDuXEfGsx7lUuzM9VI+hjPymB9KcgbkW5fktA9Kqkbhi3A9QnC
-	 JrhF9gjH6p30g58BQpVgjsZWg59CGREBHk7yOO3dDK1yijLzZnh32nxcKkXTihbkmJ
-	 ThkQDNNOHpW1Dz/qx++3RauS/M0SW1yH3DtnZO6rm2c+ewHB+rQ5SDMYdfQZAs1oNN
-	 paIDfjLTgrqeHynQrZAqyFszUQVHbsezcIYGUm3f9pXeKPUta/pPokA+xN3M1maDXu
-	 jW2O3tshGviJw==
+	b=J0JOpbtaE7es2EHhwRDDDz6oIorD42ovDsXZJzzLMct9GrkN5DZdDpzpqkPx2oA97
+	 2uKe5+uVV/rnfiXKGfPzD3AOOZ6YJgA3GQHLodXr+9h7i3Md32lJjty9uCZz5I2Ey9
+	 21lWLgunuTPmzVYweh63A2EZQOr0IuiwtOKrk0STMIwQ4B8Rw6vMabZBnXA2nP6e6u
+	 JSOb0zRADqvIM58Uk4nzyRCK9t+AnElyWZmpBL28CiejQ9JO8sE2POutIXcmHH0wOv
+	 IIc8FL/uBJaeTZO5Yl793nIbQYBpwL+NvLw1l9sNJx2iRUdKKBsiFV4V6T2r4/bBll
+	 j4tKbqmZscOzQ==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -52,9 +52,9 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com
-Subject: [PATCH v22 16/26] xfs: handle fsverity I/O in write/read path
-Date: Sat, 12 Dec 2026 00:32:22 +0100
-Message-ID: <20261211233232.76047-17-aalbersh@kernel.org>
+Subject: [PATCH v22 17/26] xfs: use read ioend for fsverity data verification
+Date: Sat, 12 Dec 2026 00:32:23 +0100
+Message-ID: <20261211233232.76047-18-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211233232.76047-1-aalbersh@kernel.org>
 References: <20261211233232.76047-1-aalbersh@kernel.org>
@@ -69,385 +69,501 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For write path set IOMAP_F_FSVERITY flag telling iomap to not update
-inode size.
+Use read ioends for fsverity verification. The ioends completion is
+executed in the BIO completion workqueue context while used with block
+device integrity. Otherwise, ioends are executed in atomic context. The
+data verification is offloaded to the fsverity workqueue not to deadlock
+with triggered metadata reads.
 
-For read path let iomap know that we are reading fsverity metadata. So,
-treat holes in the tree as request to synthesize tree blocks and hole
-after descriptor as end of the fsverity region.
+fsverity use additional bio_set to prevent deadlocking with block device
+integrity verification under memory pressure.
 
-The xfs_bmbt_to_iomap() sets IOMAP_F_FSVERITY for every caller which
-tries to write to the fsverity metadata region, on fsverity inodes or
-ones which are enabling fsverity.
+fsverity data verification could invoke more reads of merkle tree. With
+high amount of data verification ioends pending for metadata reads,
+mempool could be exhausted. Not to deadlock in this case, fsverity ioend
+context is allocated before submitting BIO.
 
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/xfs/Makefile          |  1 +
- fs/xfs/libxfs/xfs_bmap.c |  4 ++--
- fs/xfs/xfs_aops.c        |  5 ++--
- fs/xfs/xfs_fsverity.c    | 36 ++++++++++++++++++++++++++++
- fs/xfs/xfs_fsverity.h    | 14 +++++++++++
- fs/xfs/xfs_ioend.h       | 18 +++++++++++---
- fs/xfs/xfs_iomap.c       | 51 +++++++++++++++++++++++++++-------------
- fs/xfs/xfs_iomap.h       |  5 ++--
- fs/xfs/xfs_pnfs.c        |  2 +-
- 9 files changed, 110 insertions(+), 26 deletions(-)
- create mode 100644 fs/xfs/xfs_fsverity.c
- create mode 100644 fs/xfs/xfs_fsverity.h
+ fs/xfs/xfs_aops.c     | 20 +++++++---
+ fs/xfs/xfs_aops.h     |  5 +++
+ fs/xfs/xfs_file.c     |  3 +-
+ fs/xfs/xfs_fsverity.c | 77 +++++++++++++++++++++++++++++++++++++++
+ fs/xfs/xfs_fsverity.h | 37 ++++++++++++++++++-
+ fs/xfs/xfs_ioend.c    | 85 +++++++++++++++++++++++++++++++++++++++----
+ fs/xfs/xfs_ioend.h    |  4 +-
+ fs/xfs/xfs_super.c    | 25 ++++++++++++-
+ 8 files changed, 239 insertions(+), 17 deletions(-)
 
-diff --git a/fs/xfs/Makefile b/fs/xfs/Makefile
-index 399a207f2d0e..dd712c521862 100644
---- a/fs/xfs/Makefile
-+++ b/fs/xfs/Makefile
-@@ -150,6 +150,7 @@ xfs-$(CONFIG_XFS_POSIX_ACL)	+= xfs_acl.o
- xfs-$(CONFIG_SYSCTL)		+= xfs_sysctl.o
- xfs-$(CONFIG_COMPAT)		+= xfs_ioctl32.o
- xfs-$(CONFIG_EXPORTFS_BLOCK_OPS)	+= xfs_pnfs.o
-+xfs-$(CONFIG_FS_VERITY)		+= xfs_fsverity.o
- 
- # notify failure
- ifeq ($(CONFIG_MEMORY_FAILURE),y)
-diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index 050522c58b16..f74411312901 100644
---- a/fs/xfs/libxfs/xfs_bmap.c
-+++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -4414,7 +4414,7 @@ xfs_bmapi_convert_one_delalloc(
- 	 * the extent.  Just return the real extent at this offset.
- 	 */
- 	if (!isnullstartblock(bma.got.br_startblock)) {
--		xfs_bmbt_to_iomap(ip, iomap, &bma.got, 0, flags,
-+		xfs_bmbt_to_iomap(ip, iomap, &bma.got, offset, 0, flags,
- 				xfs_iomap_inode_sequence(ip, flags));
- 		if (seq)
- 			*seq = READ_ONCE(ifp->if_seq);
-@@ -4462,7 +4462,7 @@ xfs_bmapi_convert_one_delalloc(
- 	XFS_STATS_INC(mp, xs_xstrat_quick);
- 
- 	ASSERT(!isnullstartblock(bma.got.br_startblock));
--	xfs_bmbt_to_iomap(ip, iomap, &bma.got, 0, flags,
-+	xfs_bmbt_to_iomap(ip, iomap, &bma.got, offset, 0, flags,
- 				xfs_iomap_inode_sequence(ip, flags));
- 	if (seq)
- 		*seq = READ_ONCE(ifp->if_seq);
 diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
-index 1db6f3640c53..328fbb8cbad0 100644
+index 328fbb8cbad0..d70b73b7eeab 100644
 --- a/fs/xfs/xfs_aops.c
 +++ b/fs/xfs/xfs_aops.c
-@@ -265,7 +265,8 @@ xfs_map_blocks(
- 	    isnullstartblock(imap.br_startblock))
- 		goto allocate_blocks;
- 
--	xfs_bmbt_to_iomap(ip, &wpc->iomap, &imap, 0, 0, XFS_WPC(wpc)->data_seq);
-+	xfs_bmbt_to_iomap(ip, &wpc->iomap, &imap, offset, 0, 0,
-+			  XFS_WPC(wpc)->data_seq);
- 	trace_xfs_map_blocks_found(ip, offset, count, whichfork, &imap);
- 	return 0;
- allocate_blocks:
-@@ -441,7 +442,7 @@ xfs_zoned_map_blocks(
- 		imap.br_startblock = HOLESTARTBLOCK;
- 		imap.br_state = XFS_EXT_NORM;
- 		xfs_iunlock(ip, XFS_ILOCK_EXCL);
--		xfs_bmbt_to_iomap(ip, &wpc->iomap, &imap, 0, 0, 0);
-+		xfs_bmbt_to_iomap(ip, &wpc->iomap, &imap, offset, 0, 0, 0);
- 		return 0;
- 	}
- 	end_fsb = min(end_fsb, imap.br_startoff + imap.br_blockcount);
-diff --git a/fs/xfs/xfs_fsverity.c b/fs/xfs/xfs_fsverity.c
-new file mode 100644
-index 000000000000..c7e30e4ce0ac
---- /dev/null
-+++ b/fs/xfs/xfs_fsverity.c
-@@ -0,0 +1,36 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Red Hat, Inc.
-+ */
-+#include "xfs_platform.h"
-+#include "xfs_fs.h"
-+#include "xfs_shared.h"
-+#include "xfs_format.h"
-+#include "xfs_log_format.h"
-+#include "xfs_trans_resv.h"
-+#include "xfs_mount.h"
-+#include "xfs_inode.h"
+@@ -23,6 +23,7 @@
+ #include "xfs_ioend.h"
+ #include "xfs_zone_alloc.h"
+ #include "xfs_rtgroup.h"
 +#include "xfs_fsverity.h"
+ 
+ struct xfs_writepage_ctx {
+ 	struct iomap_writepage_ctx ctx;
+@@ -579,14 +580,14 @@ xfs_vm_bmap(
+ 	return iomap_bmap(mapping, block, xfs_read_iomap_next);
+ }
+ 
+-static void
++void
+ xfs_bio_submit_read(
+ 	const struct iomap_iter		*iter,
+ 	struct iomap_read_folio_ctx	*ctx)
+ {
+ 	xfs_ioend_submit_read(iter->inode, ctx->read_ctx,
+ 			ctx->read_ctx_file_offset,
+-			iomap_ioend_flags(&iter->iomap));
++			iomap_ioend_flags(&iter->iomap), ctx->vi);
+ 	ctx->read_ctx = NULL;
+ }
+ 
+@@ -598,10 +599,19 @@ static const struct iomap_read_ops xfs_iomap_read_ops = {
+ 
+ static inline const struct iomap_read_ops *
+ xfs_get_iomap_read_ops(
+-	const struct address_space	*mapping)
++	const struct address_space	*mapping,
++	loff_t				pos)
+ {
+ 	struct xfs_inode		*ip = XFS_I(mapping->host);
++	const struct iomap_read_ops	*ops;
+ 
++	/*
++	 * fsverity ops must be first to allocate these from fsverity bio_set,
++	 * they too could have integrity csum
++	 */
++	ops = xfs_fsverity_read_ops(ip, pos);
++	if (ops)
++		return ops;
+ 	if (bdev_has_integrity_csum(xfs_inode_buftarg(ip)->bt_bdev))
+ 		return &xfs_iomap_read_ops;
+ 	return &iomap_bio_read_ops;
+@@ -614,7 +624,7 @@ xfs_vm_read_folio(
+ {
+ 	struct iomap_read_folio_ctx	ctx = { .cur_folio = folio };
+ 
+-	ctx.ops = xfs_get_iomap_read_ops(folio->mapping);
++	ctx.ops = xfs_get_iomap_read_ops(folio->mapping, folio_pos(folio));
+ 	iomap_read_folio(xfs_read_iomap_next, &ctx, NULL);
+ 	return 0;
+ }
+@@ -625,7 +635,7 @@ xfs_vm_readahead(
+ {
+ 	struct iomap_read_folio_ctx	ctx = { .rac = rac };
+ 
+-	ctx.ops = xfs_get_iomap_read_ops(rac->mapping),
++	ctx.ops = xfs_get_iomap_read_ops(rac->mapping, readahead_pos(rac));
+ 	iomap_readahead(xfs_read_iomap_next, &ctx, NULL);
+ }
+ 
+diff --git a/fs/xfs/xfs_aops.h b/fs/xfs/xfs_aops.h
+index d5ae5c9d4c26..b10a456ca85b 100644
+--- a/fs/xfs/xfs_aops.h
++++ b/fs/xfs/xfs_aops.h
+@@ -6,9 +6,14 @@
+ #ifndef __XFS_AOPS_H__
+ #define __XFS_AOPS_H__
+ 
++struct iomap_iter;
++struct iomap_read_folio_ctx;
 +
-+loff_t
-+xfs_fsverity_metadata_offset(
-+	const struct xfs_inode	*ip)
+ extern const struct address_space_operations xfs_address_space_operations;
+ extern const struct address_space_operations xfs_dax_aops;
+ 
+ int xfs_setfilesize(struct xfs_inode *ip, xfs_off_t offset, size_t size);
++void xfs_bio_submit_read(const struct iomap_iter *iter,
++		struct iomap_read_folio_ctx *ctx);
+ 
+ #endif /* __XFS_AOPS_H__ */
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index 4c01316118a8..fe2ac58b6f54 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -182,7 +182,8 @@ xfs_dio_read_bounce_submit_io(
+ 	loff_t			file_offset)
+ {
+ 	xfs_ioend_submit_read(iter->inode, bio, file_offset,
+-			iomap_ioend_flags(&iter->iomap) | IOMAP_IOEND_DIRECT);
++			iomap_ioend_flags(&iter->iomap) | IOMAP_IOEND_DIRECT,
++			NULL);
+ }
+ 
+ static const struct iomap_dio_ops xfs_dio_read_bounce_ops = {
+diff --git a/fs/xfs/xfs_fsverity.c b/fs/xfs/xfs_fsverity.c
+index c7e30e4ce0ac..a20bce1d8d3e 100644
+--- a/fs/xfs/xfs_fsverity.c
++++ b/fs/xfs/xfs_fsverity.c
+@@ -11,6 +11,83 @@
+ #include "xfs_mount.h"
+ #include "xfs_inode.h"
+ #include "xfs_fsverity.h"
++#include <linux/fsverity.h>
++#include <linux/iomap.h>
++
++struct kmem_cache *xfs_fsverity_ioend_cache;
++mempool_t xfs_fsverity_ioend_pool;
++
++#define XFS_FSVERITY_IOEND_POOL_MIN	128
++
++/*
++ * fsverity data reads get their own bio_set instead of sharing
++ * iomap_ioend_bioset.  Their bios (and the ioend containing them) stay
++ * allocated until verification finishes on the fsverity workqueue, which
++ * itself can issue metadata reads through the same iomap read path.  Sharing
++ * the bio_set could exhaust its mempool and deadlock.
++ */
++static struct bio_set xfs_fsverity_bioset;
++
++#define XFS_FSVERITY_BIOSET_MIN	(4 * (PAGE_SIZE / SECTOR_SIZE))
++
++static const struct iomap_read_ops xfs_fsverity_iomap_read_ops = {
++	.read_folio_range	= iomap_bio_read_folio_range,
++	.submit_read		= xfs_bio_submit_read,
++	.bio_set		= &xfs_fsverity_bioset,
++};
++
++/*
++ * Back the fsverity ioend allocations with a mempool so that allocating a
++ * verification context from the read submission path cannot fail.  The
++ * allocation must happen before submit_bio(); the bio completion path must
++ * never block on the pool, as pool elements are freed on the fsverity
++ * workqueue and that workqueue can itself depend on bio completions.
++ *
++ * For deadlock to happen block device integrity should be in play, so metadata
++ * reads end up in the BIO completion.
++ */
++int
++xfs_fsverity_init(void)
 +{
-+	return round_up(i_size_read(VFS_IC(ip)), XFS_FSVERITY_START_ALIGN);
++	int error;
++
++	error = bioset_init(&xfs_fsverity_bioset, XFS_FSVERITY_BIOSET_MIN,
++			offsetof(struct iomap_ioend, io_bio),
++			BIOSET_NEED_BVECS);
++	if (error)
++		return error;
++	error = mempool_init_slab_pool(&xfs_fsverity_ioend_pool,
++			XFS_FSVERITY_IOEND_POOL_MIN, xfs_fsverity_ioend_cache);
++	if (error)
++		bioset_exit(&xfs_fsverity_bioset);
++	return error;
++}
++
++void
++xfs_fsverity_exit(void)
++{
++	mempool_exit(&xfs_fsverity_ioend_pool);
++	bioset_exit(&xfs_fsverity_bioset);
 +}
 +
 +bool
-+xfs_fsverity_is_metadata(
-+	struct xfs_inode	*ip,
++xfs_fsverity_is_file_data(
++	const struct xfs_inode	*ip,
 +	loff_t			offset)
 +{
-+	struct inode		*inode = VFS_I(ip);
-+
-+	if (!(fsverity_active(inode) || fsverity_is_building(inode)))
-+		return false;
-+
-+	if (offset < xfs_fsverity_metadata_offset(ip))
-+		return false;
-+
-+	return true;
++	return fsverity_active(VFS_IC(ip)) &&
++			offset < xfs_fsverity_metadata_offset(ip);
 +}
-diff --git a/fs/xfs/xfs_fsverity.h b/fs/xfs/xfs_fsverity.h
-new file mode 100644
-index 000000000000..448574358717
---- /dev/null
-+++ b/fs/xfs/xfs_fsverity.h
-@@ -0,0 +1,14 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Red Hat, Inc.
-+ */
-+#ifndef __XFS_FSVERITY_H__
-+#define __XFS_FSVERITY_H__
 +
-+#include "xfs_platform.h"
++const struct iomap_read_ops *
++xfs_fsverity_read_ops(
++	const struct xfs_inode	*ip,
++	loff_t			pos)
++{
++	if (!xfs_fsverity_is_file_data(ip, pos))
++		return NULL;
++	return &xfs_fsverity_iomap_read_ops;
++}
+ 
+ loff_t
+ xfs_fsverity_metadata_offset(
+diff --git a/fs/xfs/xfs_fsverity.h b/fs/xfs/xfs_fsverity.h
+index 448574358717..b65269dd4a5f 100644
+--- a/fs/xfs/xfs_fsverity.h
++++ b/fs/xfs/xfs_fsverity.h
+@@ -6,7 +6,42 @@
+ #define __XFS_FSVERITY_H__
+ 
+ #include "xfs_platform.h"
+-#include <linux/fsverity.h>
++#include <linux/iomap.h>
++#include <linux/mempool.h>
++
++#ifdef CONFIG_FS_VERITY
++int xfs_fsverity_init(void);
++void xfs_fsverity_exit(void);
++bool xfs_fsverity_is_file_data(const struct xfs_inode *ip, loff_t offset);
++const struct iomap_read_ops *xfs_fsverity_read_ops(
++		const struct xfs_inode *ip, loff_t pos);
++#else
++static inline int xfs_fsverity_init(void)
++{
++	return 0;
++}
++static inline void xfs_fsverity_exit(void)
++{
++}
++static inline bool xfs_fsverity_is_file_data(const struct xfs_inode *ip,
++					    loff_t offset)
++{
++	return false;
++}
++static inline const struct iomap_read_ops *
++xfs_fsverity_read_ops(const struct xfs_inode *ip, loff_t pos)
++{
++	return NULL;
++}
++#endif	/* CONFIG_FS_VERITY */
++
++struct xfs_fsverity_ioend {
++	struct iomap_ioend	*ioend;
++	struct work_struct	work;
++};
++
++extern struct kmem_cache *xfs_fsverity_ioend_cache;
++extern mempool_t xfs_fsverity_ioend_pool;
+ 
+ loff_t xfs_fsverity_metadata_offset(const struct xfs_inode *ip);
+ bool xfs_fsverity_is_metadata(struct xfs_inode *ip, loff_t offset);
+diff --git a/fs/xfs/xfs_ioend.c b/fs/xfs/xfs_ioend.c
+index 7f4a4a95afe5..82dd1fcb1e89 100644
+--- a/fs/xfs/xfs_ioend.c
++++ b/fs/xfs/xfs_ioend.c
+@@ -18,7 +18,24 @@
+ #include "xfs_ioend.h"
+ #include "xfs_error.h"
+ #include "xfs_errortag.h"
++#include "xfs_fsverity.h"
+ #include <linux/bio-integrity.h>
 +#include <linux/fsverity.h>
 +
-+loff_t xfs_fsverity_metadata_offset(const struct xfs_inode *ip);
-+bool xfs_fsverity_is_metadata(struct xfs_inode *ip, loff_t offset);
++static void
++xfs_end_fsverity_io_read(
++	struct work_struct		*work)
++{
++	struct xfs_fsverity_ioend	*fsv_ioend =
++			container_of(work, struct xfs_fsverity_ioend, work);
++	struct iomap_ioend		*ioend = fsv_ioend->ioend;
++	struct bio			*bio = &ioend->io_bio;
 +
-+#endif	/* __XFS_FSVERITY_H__ */
++	mempool_free(fsv_ioend, &xfs_fsverity_ioend_pool);
++
++	fsverity_verify_bio(ioend->io_vi, bio);
++	iomap_finish_ioends(ioend, blk_status_to_errno(bio->bi_status));
++}
+ 
+ static void
+ xfs_dio_bounce_end_io(
+@@ -93,12 +110,14 @@ xfs_read_bounce_and_resubmit(
+ 
+ static void
+ xfs_end_io_read(
+-	struct bio		*bio)
++	struct bio			*bio)
+ {
+-	struct iomap_ioend	*ioend = iomap_ioend_from_bio(bio);
+-	struct xfs_inode	*ip = XFS_I(ioend->io_inode);
+-	struct xfs_mount	*mp = ip->i_mount;
+-	int			error = blk_status_to_errno(bio->bi_status);
++	struct iomap_ioend		*ioend = iomap_ioend_from_bio(bio);
++	struct xfs_inode		*ip = XFS_I(ioend->io_inode);
++	struct xfs_mount		*mp = ip->i_mount;
++	int				error =
++			blk_status_to_errno(bio->bi_status);
++	struct xfs_fsverity_ioend	*fsv_ioend = ioend->io_private;
+ 
+ 	if (!error && (ioend->io_flags & IOMAP_IOEND_INTEGRITY)) {
+ 		error = iomap_ioend_integrity_verify(ioend);
+@@ -117,7 +136,30 @@ xfs_end_io_read(
+ 		}
+ 	}
+ 
+-	iomap_finish_ioends(ioend, error);
++	/*
++	 * fsverity verification can issue metadata reads. With block device
++	 * integrity those reads end up here on the same workqueue. Offload
++	 * verification to the fsverity workqueue to not block those metadata
++	 * reads.
++	 */
++	if (IS_ENABLED(CONFIG_FS_VERITY) && fsv_ioend) {
++		ioend->io_private = NULL;
++		/*
++		 * Let's not hold integrity payload over fsverity verification,
++		 * we don't need it anymore and holding it under memory
++		 * preassure could exhaust/deadlock mempool.
++		 */
++		if (bio_integrity(bio))
++			fs_bio_integrity_free(bio);
++		if (!error) {
++			fsverity_enqueue_verify_work(&fsv_ioend->work);
++			return;
++		}
++		mempool_free(fsv_ioend, &xfs_fsverity_ioend_pool);
++	}
++
++	if (!bio_complete_in_task(bio))
++		iomap_finish_ioends(ioend, error);
+ }
+ 
+ void
+@@ -125,13 +167,15 @@ xfs_ioend_submit_read(
+ 	struct inode		*inode,
+ 	struct bio		*bio,
+ 	loff_t			file_offset,
+-	u16			ioend_flags)
++	u16			ioend_flags,
++	struct fsverity_info	*vi)
+ {
+ 	struct xfs_inode	*ip = XFS_I(inode);
+ 	struct xfs_mount	*mp = ip->i_mount;
+ 	struct iomap_ioend	*ioend;
+ 
+ 	ioend = iomap_init_ioend(inode, bio, file_offset, ioend_flags);
++	ioend->io_vi = vi;
+ 	if ((ioend_flags & IOMAP_IOEND_DIRECT) &&
+ 	    READ_ONCE(mp->m_read_bounce) == XFS_READ_BOUNCE_ALWAYS) {
+ 		iomap_bounce_read(ioend, bdev_logical_block_size(bio->bi_bdev),
+@@ -139,10 +183,35 @@ xfs_ioend_submit_read(
+ 		return;
+ 	}
+ 
++	/*
++	 * The bio completion handler must never block on the mempool. Pool
++	 * elements are only returned by fsverity workqueue workers, and those
++	 * can be waiting for metadata I/O whose completion depends on the bio
++	 * completion workqueue.
++	 */
++	if (IS_ENABLED(CONFIG_FS_VERITY) && vi &&
++	    xfs_fsverity_is_file_data(ip, ioend->io_offset)) {
++		struct xfs_fsverity_ioend *fsv_ioend;
++
++		fsv_ioend = mempool_alloc(&xfs_fsverity_ioend_pool,
++				GFP_NOFS);
++		fsv_ioend->ioend = ioend;
++		INIT_WORK(&fsv_ioend->work, xfs_end_fsverity_io_read);
++		ioend->io_private = fsv_ioend;
++	}
++
+ 	if (ioend_flags & IOMAP_IOEND_INTEGRITY)
+ 		fs_bio_integrity_alloc(bio);
+ 	bio->bi_end_io = xfs_end_io_read;
+-	bio_set_flag(bio, BIO_COMPLETE_IN_TASK);
++	/*
++	 * Integrity verification and direct I/O completion require task
++	 * context.  Buffered fsverity reads without integrity only enqueue
++	 * verification work, which is safe from atomic context, so let them
++	 * complete directly and avoid the extra bio completion workqueue hop
++	 * before the high priority fsverity workqueue.
++	 */
++	if (ioend_flags & (IOMAP_IOEND_INTEGRITY | IOMAP_IOEND_DIRECT))
++		bio_set_flag(bio, BIO_COMPLETE_IN_TASK);
+ 	submit_bio(bio);
+ }
+ 
 diff --git a/fs/xfs/xfs_ioend.h b/fs/xfs/xfs_ioend.h
-index 7c2a1ea3e6ed..3d74c1b77fb9 100644
+index 3d74c1b77fb9..84eea3bb7b27 100644
 --- a/fs/xfs/xfs_ioend.h
 +++ b/fs/xfs/xfs_ioend.h
-@@ -2,13 +2,25 @@
- #ifndef __XFS_IOEND_H
- #define __XFS_IOEND_H
+@@ -8,6 +8,8 @@
+ #include "xfs_inode.h"
+ #include "xfs_fsverity.h"
  
-+#include "xfs_platform.h"
-+#include "xfs_shared.h"
-+#include "xfs_format.h"
-+#include "xfs_inode.h"
-+#include "xfs_fsverity.h"
++#include <linux/fsverity.h>
 +
  /*
   * Fast and loose check if this write could update the on-disk inode size.
   */
--static inline bool xfs_ioend_is_append(struct iomap_ioend *ioend)
-+static inline bool xfs_ioend_is_append(
-+	struct iomap_ioend	*ioend)
- {
--	return ioend->io_offset + ioend->io_size >
--		XFS_I(ioend->io_inode)->i_disk_size;
-+	struct xfs_inode	*ip = XFS_I(ioend->io_inode);
-+
-+	if (IS_ENABLED(CONFIG_FS_VERITY) &&
-+	    xfs_fsverity_is_metadata(ip, ioend->io_offset))
-+		return false;
-+
-+	return ioend->io_offset + ioend->io_size > ip->i_disk_size;
- }
+@@ -25,6 +27,6 @@ static inline bool xfs_ioend_is_append(
  
  void xfs_end_bio(struct bio *bio);
-diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index 50eae7ff6145..e6c1eda5e840 100644
---- a/fs/xfs/xfs_iomap.c
-+++ b/fs/xfs/xfs_iomap.c
-@@ -32,6 +32,7 @@
- #include "xfs_rtbitmap.h"
- #include "xfs_icache.h"
+ void xfs_ioend_submit_read(struct inode *inode, struct bio *bio,
+-		loff_t file_offset, u16 ioend_flags);
++		loff_t file_offset, u16 ioend_flags, struct fsverity_info *vi);
+ 
+ #endif /* __XFS_IOEND_H */
+diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
+index 2f6999b6947e..c5b0be093605 100644
+--- a/fs/xfs/xfs_super.c
++++ b/fs/xfs/xfs_super.c
+@@ -50,6 +50,7 @@
+ #include "xfs_rtalloc.h"
  #include "xfs_zone_alloc.h"
+ #include "xfs_healthmon.h"
 +#include "xfs_fsverity.h"
+ #include "scrub/stats.h"
+ #include "scrub/rcbag_btree.h"
  
- #define XFS_ALLOC_ALIGN(mp, off) \
- 	(((off) >> mp->m_allocsize_log) << mp->m_allocsize_log)
-@@ -101,6 +102,7 @@ xfs_bmbt_to_iomap(
- 	struct xfs_inode	*ip,
- 	struct iomap		*iomap,
- 	struct xfs_bmbt_irec	*imap,
-+	loff_t			offset,
- 	unsigned int		mapping_flags,
- 	u16			iomap_flags,
- 	u64			sequence_cookie)
-@@ -152,6 +154,15 @@ xfs_bmbt_to_iomap(
- 			iomap->flags |= IOMAP_F_INTEGRITY;
- 	}
+@@ -2516,8 +2517,20 @@ xfs_init_caches(void)
+ 	if (!xfs_parent_args_cache)
+ 		goto out_destroy_xmi_cache;
  
-+	/*
-+	 * Tell iomap when this I/O covers fs-verity metadata so it handles size
-+	 * updates and post-EOF folios correctly.  The attr fork uses a separate
-+	 * offset space, so exclude it.
-+	 */
-+	if (IS_ENABLED(CONFIG_FS_VERITY) && !(iomap_flags & IOMAP_F_XATTR) &&
-+	    xfs_fsverity_is_metadata(ip, offset))
-+		iomap->flags |= IOMAP_F_FSVERITY;
++#ifdef CONFIG_FS_VERITY
++	xfs_fsverity_ioend_cache = kmem_cache_create("xfs_fsverity_ioend",
++					     sizeof(struct xfs_fsverity_ioend),
++					     0, 0, NULL);
++	if (!xfs_fsverity_ioend_cache)
++		goto out_destroy_parent_args_cache;
++#endif
 +
- 	/*
- 	 * If the inode is dirty for datasync purposes, let iomap know so it
- 	 * doesn't elide the IO completion journal flushes on O_DSYNC IO.
-@@ -1006,7 +1017,8 @@ xfs_direct_write_iomap_begin(
- 	seq = xfs_iomap_inode_sequence(ip, iomap_flags);
- 	xfs_iunlock(ip, lockmode);
- 	trace_xfs_iomap_found(ip, offset, length, XFS_DATA_FORK, &imap);
--	return xfs_bmbt_to_iomap(ip, iomap, &imap, flags, iomap_flags, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags, iomap_flags,
-+			seq);
+ 	return 0;
  
- allocate_blocks:
- 	error = -EAGAIN;
-@@ -1037,7 +1049,7 @@ xfs_direct_write_iomap_begin(
- 		return error;
- 
- 	trace_xfs_iomap_alloc(ip, offset, length, XFS_DATA_FORK, &imap);
--	return xfs_bmbt_to_iomap(ip, iomap, &imap, flags,
-+	return xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags,
- 				 iomap_flags | IOMAP_F_NEW, seq);
- 
- out_found_cow:
-@@ -1045,13 +1057,15 @@ xfs_direct_write_iomap_begin(
- 	trace_xfs_iomap_found(ip, offset, length - offset, XFS_COW_FORK, &cmap);
- 	if (imap.br_startblock != HOLESTARTBLOCK) {
- 		seq = xfs_iomap_inode_sequence(ip, 0);
--		error = xfs_bmbt_to_iomap(ip, srcmap, &imap, flags, 0, seq);
-+		error = xfs_bmbt_to_iomap(ip, srcmap, &imap, offset, flags,
-+				0, seq);
- 		if (error)
- 			goto out_unlock;
- 	}
- 	seq = xfs_iomap_inode_sequence(ip, IOMAP_F_SHARED);
- 	xfs_iunlock(ip, lockmode);
--	return xfs_bmbt_to_iomap(ip, iomap, &cmap, flags, IOMAP_F_SHARED, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &cmap, offset, flags,
-+			IOMAP_F_SHARED, seq);
- 
- out_unlock:
- 	if (lockmode)
-@@ -1270,7 +1284,8 @@ xfs_atomic_write_cow_iomap_begin(
- 	trace_xfs_iomap_found(ip, offset, length, XFS_COW_FORK, &cmap);
- 	seq = xfs_iomap_inode_sequence(ip, IOMAP_F_SHARED);
- 	xfs_iunlock(ip, XFS_ILOCK_EXCL);
--	return xfs_bmbt_to_iomap(ip, iomap, &cmap, flags, IOMAP_F_SHARED, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &cmap, offset, flags,
-+			IOMAP_F_SHARED, seq);
- 
- convert_delay:
- 	xfs_iunlock(ip, XFS_ILOCK_EXCL);
-@@ -1622,8 +1637,9 @@ xfs_zoned_fill_srcmap(
++#ifdef CONFIG_FS_VERITY
++ out_destroy_parent_args_cache:
++	kmem_cache_destroy(xfs_parent_args_cache);
++#endif
+  out_destroy_xmi_cache:
+ 	kmem_cache_destroy(xfs_xmi_cache);
+  out_destroy_xmd_cache:
+@@ -2580,6 +2593,9 @@ xfs_destroy_caches(void)
+ 	 * destroy caches.
  	 */
- 	xfs_trim_extent(&smap, offset_fsb, *end_fsb - offset_fsb);
- 	*end_fsb = min(*end_fsb, smap.br_startoff + smap.br_blockcount);
--	return xfs_bmbt_to_iomap(ip, srcmap, &smap, flags, 0,
--			xfs_iomap_inode_sequence(ip, 0));
-+	return xfs_bmbt_to_iomap(ip, srcmap, &smap,
-+			XFS_FSB_TO_B(ip->i_mount, offset_fsb), flags,
-+			0, xfs_iomap_inode_sequence(ip, 0));
- }
- 
- static int
-@@ -1796,7 +1812,7 @@ xfs_zoned_buffered_write_iomap_begin(
- 	trace_xfs_iomap_alloc(ip, offset, XFS_FSB_TO_B(mp, count_fsb),
- 			XFS_COW_FORK, &got);
- done:
--	error = xfs_bmbt_to_iomap(ip, iomap, &got, flags, iomap_flags,
-+	error = xfs_bmbt_to_iomap(ip, iomap, &got, offset, flags, iomap_flags,
- 			xfs_iomap_inode_sequence(ip, IOMAP_F_SHARED));
- out_unlock:
- 	xfs_iunlock(ip, lockmode);
-@@ -2104,7 +2120,8 @@ xfs_buffered_write_iomap_begin(
- found_imap:
- 	seq = xfs_iomap_inode_sequence(ip, iomap_flags);
- 	xfs_iunlock(ip, lockmode);
--	return xfs_bmbt_to_iomap(ip, iomap, &imap, flags, iomap_flags, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags, iomap_flags,
-+			seq);
- 
- convert_delay:
- 	xfs_iunlock(ip, lockmode);
-@@ -2119,8 +2136,8 @@ xfs_buffered_write_iomap_begin(
- 
- found_cow:
- 	if (imap.br_startoff <= offset_fsb) {
--		error = xfs_bmbt_to_iomap(ip, srcmap, &imap, flags, 0,
--				xfs_iomap_inode_sequence(ip, 0));
-+		error = xfs_bmbt_to_iomap(ip, srcmap, &imap, offset, flags,
-+				0, xfs_iomap_inode_sequence(ip, 0));
- 		if (error)
- 			goto out_unlock;
- 	} else {
-@@ -2131,7 +2148,8 @@ xfs_buffered_write_iomap_begin(
- 	iomap_flags |= IOMAP_F_SHARED;
- 	seq = xfs_iomap_inode_sequence(ip, iomap_flags);
- 	xfs_iunlock(ip, lockmode);
--	return xfs_bmbt_to_iomap(ip, iomap, &cmap, flags, iomap_flags, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &cmap, offset, flags, iomap_flags,
-+			seq);
- 
- out_unlock:
- 	xfs_iunlock(ip, lockmode);
-@@ -2238,7 +2256,7 @@ xfs_read_iomap_begin(
+ 	rcu_barrier();
++#ifdef CONFIG_FS_VERITY
++	kmem_cache_destroy(xfs_fsverity_ioend_cache);
++#endif
+ 	kmem_cache_destroy(xfs_parent_args_cache);
+ 	kmem_cache_destroy(xfs_xmd_cache);
+ 	kmem_cache_destroy(xfs_xmi_cache);
+@@ -2660,10 +2676,14 @@ init_xfs_fs(void)
  	if (error)
- 		return error;
- 	trace_xfs_iomap_found(ip, offset, length, XFS_DATA_FORK, &imap);
--	return xfs_bmbt_to_iomap(ip, iomap, &imap, flags,
-+	return xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags,
- 				 shared ? IOMAP_F_SHARED : 0, seq);
- }
+ 		goto out;
  
-@@ -2298,7 +2316,7 @@ xfs_seek_iomap_begin(
- 			end_fsb = min(end_fsb, data_fsb);
- 		xfs_trim_extent(&cmap, offset_fsb, end_fsb - offset_fsb);
- 		seq = xfs_iomap_inode_sequence(ip, IOMAP_F_SHARED);
--		error = xfs_bmbt_to_iomap(ip, iomap, &cmap, flags,
-+		error = xfs_bmbt_to_iomap(ip, iomap, &cmap, offset, flags,
- 				IOMAP_F_SHARED, seq);
- 		/*
- 		 * This is a COW extent, so we must probe the page cache
-@@ -2322,7 +2340,7 @@ xfs_seek_iomap_begin(
- done:
- 	seq = xfs_iomap_inode_sequence(ip, 0);
- 	xfs_trim_extent(&imap, offset_fsb, end_fsb - offset_fsb);
--	error = xfs_bmbt_to_iomap(ip, iomap, &imap, flags, 0, seq);
-+	error = xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags, 0, seq);
- out_unlock:
- 	xfs_iunlock(ip, lockmode);
- 	return error;
-@@ -2370,7 +2388,8 @@ xfs_xattr_iomap_begin(
+-	error = xfs_init_workqueues();
++	error = xfs_fsverity_init();
  	if (error)
- 		return error;
- 	ASSERT(nimaps);
--	return xfs_bmbt_to_iomap(ip, iomap, &imap, flags, IOMAP_F_XATTR, seq);
-+	return xfs_bmbt_to_iomap(ip, iomap, &imap, offset, flags,
-+			IOMAP_F_XATTR, seq);
+ 		goto out_destroy_caches;
+ 
++	error = xfs_init_workqueues();
++	if (error)
++		goto out_fsverity_exit;
++
+ 	error = xfs_mru_cache_init();
+ 	if (error)
+ 		goto out_destroy_wq;
+@@ -2740,6 +2760,8 @@ init_xfs_fs(void)
+ 	xfs_mru_cache_uninit();
+  out_destroy_wq:
+ 	xfs_destroy_workqueues();
++ out_fsverity_exit:
++	xfs_fsverity_exit();
+  out_destroy_caches:
+ 	xfs_destroy_caches();
+  out:
+@@ -2763,6 +2785,7 @@ exit_xfs_fs(void)
+ 	free_percpu(xfsstats.xs_stats);
+ 	xfs_mru_cache_uninit();
+ 	xfs_destroy_workqueues();
++	xfs_fsverity_exit();
+ 	xfs_destroy_caches();
+ 	xfs_uuid_table_free();
  }
- 
- DEFINE_IOMAP_ITER_NEXT(xfs_xattr_iomap_next, xfs_xattr_iomap_begin);
-diff --git a/fs/xfs/xfs_iomap.h b/fs/xfs/xfs_iomap.h
-index 071fff666507..c9bd6de1bfda 100644
---- a/fs/xfs/xfs_iomap.h
-+++ b/fs/xfs/xfs_iomap.h
-@@ -22,8 +22,9 @@ xfs_fileoff_t xfs_iomap_eof_align_last_fsb(struct xfs_inode *ip,
- 
- u64 xfs_iomap_inode_sequence(struct xfs_inode *ip, u16 iomap_flags);
- int xfs_bmbt_to_iomap(struct xfs_inode *ip, struct iomap *iomap,
--		struct xfs_bmbt_irec *imap, unsigned int mapping_flags,
--		u16 iomap_flags, u64 sequence_cookie);
-+		struct xfs_bmbt_irec *imap, loff_t offset,
-+		unsigned int mapping_flags, u16 iomap_flags,
-+		u64 sequence_cookie);
- 
- int xfs_zero_range(struct xfs_inode *ip, loff_t pos, loff_t len,
- 		struct xfs_zone_alloc_ctx *ac, bool *did_zero);
-diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
-index 945f7a3e11ca..f364835e3b58 100644
---- a/fs/xfs/xfs_pnfs.c
-+++ b/fs/xfs/xfs_pnfs.c
-@@ -258,7 +258,7 @@ xfs_fs_map_blocks(
- 	}
- 	xfs_iunlock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL);
- 
--	error = xfs_bmbt_to_iomap(ip, iomap, &imap, 0, 0, seq);
-+	error = xfs_bmbt_to_iomap(ip, iomap, &imap, offset, 0, 0, seq);
- 	*device_generation = mp->m_generation;
- 	return error;
- out_unlock:
 -- 
 2.54.0
 
