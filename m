@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999999;
-	b=vP8AGncjSil8owIxZrquZ5+/aHIrVwvcAphfY80Bl9260OPYPTqvzyt+BTSP6MB3MfF0
-	 5nes1eGP6yhDKi2cxmTNOjK4hlO8ccpwSrN3NhRBWfiwqnXKwfCk2QV7HC+KqNoY7PVBe
-	 yvc/Un6TpnFMZEDGOp5jaBUCegc+3NEbrQnOSeiVnwjNsWmYHBPgou2JhTOvTkHgh2aaB
-	 tLAtS7i4SB1QoRvDHIJW21XQiEhWMfMB/+hEvOxZTXkZo9fOsfBRprroA+xvSm8RCjnul
-	 uoMjz7x+ZpuurV4KdPRgWzAFOKwQt/aQFO1CtTmMTzP1rmiWjbtolaNfK1S8SCE/mCw==
+	t=1797000946;
+	b=4AQgCH+l4fss3bxCtcyTabLSZ2npT/rOcaaI/Yw9vh/+iYC14p4WnQv2OZRJbnYstHwy
+	 8YzD94HVR00Lmz1LSffHlY51uzsEQb5bIIwhjKrxgwHrZ9N0jVTEqUePo/3L9/1OF3vdp
+	 f0TRKEDqKLaBEg4Jnyl6vUVAw90c68yOc4x7QlRDwI/x48ZcTLggYEoRVhM8GDZs4ASNo
+	 AEOir5w1690+ESBnm/jO4+jEaApa6jBSgaO29kaAuWldj5WPCXYGCo7jiTu3/hUFNXjMD
+	 rlrlQcM74gYSyiSPfSxhYgabpQVfNiiZTvG7IrvMU8ppdi80jbPlLZc+etRYq2BxLLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999999;
-	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9ca98YI7e6TJonI0+YNQFysUBH7lEX3BaZCW1lpWj8o=;
-	b=MJkIszFOu/rXqnfLWfwBFkE0kFm9GwcnHeEpHIFQ8Hvwu2l2R2g5NJkPdWk2yVj3HsA4
-	 VbG5yLpCm128wvRoX0RBVcAiEvI2tDob3QE0QlTAuqC9g5YKKm9loozyuxA5ZUC2KIFpX
-	 OIpUa6l1kFkcAdoXJh8ZnhYNI0HSzRxicmw63yUBXSRp/J621SMYLzyawJLfLPwgTGi+k
-	 Es+h180x7Og0x/KMl0KDpEtc43CVmwYHqyiY9T1dinOLuhBFnFsQZEBVNJFo4BrL27qwD
-	 97XdNKRYmCZUSLtNidY7Q0glpwdIcTEi/xSQMG4D9Q5FpM5Vffrfo0mDzDxyBIFCw8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000946;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xhPMdq4z8rKj/8b1JTOOoPKv3in1bGyucFWtSFC0xfo=;
+	b=sxzqG39FjBJHDL9MkVVYT1l8rK5y2zztBLZ1V77FwW6kTbHBCmpfh+HNpHwRrJ/k0SGa
+	 QseOsHbG+E+gkSykg1SwBK8SiZL/hsYfidmKkEym8iCxNkpeL5h6m+Uvco7IKWOY9usHE
+	 eKP5daFdPM0Lo152VpdBTTlPXWGFqwp/cDzP93mX4X9KmUIBlKlOcSU2chKoe5UE4RzvE
+	 Pw1E4KTMLvfnziagWfOCtQpFch/3QVXxlxltQXuz6TwOch2QPMfB0a/Bbl+JPPIIWAVLz
+	 aF55k99kq57KBVKEawqFGuCrZJmTz4CkjOkl7HmzRPk2/5bwbzfWb41CLB0cbGkvxcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3Bj9zUj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzRoZDxq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEF2606A31A;
-	Fri, 11 Dec 2026 14:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB94606A329;
+	Fri, 11 Dec 2026 14:55:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3Bj9zUj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14BA21F01562;
-	Fri, 11 Dec 2026 14:39:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzRoZDxq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC4DA1F01565;
+	Fri, 11 Dec 2026 14:55:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796999998;
-	bh=9ca98YI7e6TJonI0+YNQFysUBH7lEX3BaZCW1lpWj8o=;
-	h=Date:From:To:Subject:References:In-Reply-To;
-	b=B3Bj9zUjUVokdWnKpOfQH/9ZX8cGJl946IpUYoYNQhUZ+il96aMDE3nHoCLXmScHL
-	 ar3WkfrTCU+v/WakWMTnzRxmY63Fpc/cUyfM4xP3SN7cx+OfObSdcwtAwt5sUZ7zmi
-	 jnBk3lJ0H6+EMSdABYUoEi57qoDYNz1hKK+UIRNow0ZbFEj7sMRqtnKjOsrjEFcSFZ
-	 Y2su9kCB8Qfd4G2T6/vu2C48mouW0WEhXmSk7wVYa+Z5nfvFxfVY0L6QEy/SNlFbaG
-	 8vu/uwuRcw/KIjMN9Spk7uiYB4eo/cEge3cBWGafZdS3EgRpUNcYuoiDVgoAMts9XI
-	 HnPWexsArblew==
-Date: Fri, 11 Dec 2026 15:39:53 +0100
-From: Carlos Maiolino <cem@kernel.org>
-To: fstests@vger.kernel.org, Andrey Albershteyn <aalbersh@redhat.com>,
-	Dave Chinner <david@fromorbit.com>, linux-xfs@vger.kernel.org,
-	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org
-Subject: Re: [PATCH 0/6] Add test hook infrastructure
-Message-ID: <axwLOTj_GTNuQ9p9@cronus.toxiclabs.cc>
-References: <20261125212823.3389430-1-zlang@kernel.org>
- <axb_uMhr3dL8U-IO@zlang-mailbox>
+	s=k20260515; t=1797000946;
+	bh=xhPMdq4z8rKj/8b1JTOOoPKv3in1bGyucFWtSFC0xfo=;
+	h=From:To:Cc:Subject:Date;
+	b=NzRoZDxqvjSRS5G1fyLOFDstWe9MHjo2/hR3Z8oI0jbr9i3OslC9Ta+fPmmRUmgmW
+	 L0fIKx+CxE3IKDvNivgnaaGo1z57Z9qsyqNRXRarLEJ8qmgGT9sOCOUydSl87EdXWN
+	 x2M3G8aN0o2g2PgNEJA9voGNG+cXvL8rBFcAFQOfeqmODbfDqUA5sQHR2RsQovy6pn
+	 3U3sGH2FUkUiHJZMy2fBH5lLQQU6iO58aQQg8BTx9RBnevtvcMhaWDkRz8wLlzJYO8
+	 tMcXfTQwPLtBtnfJKX2ihWZEHSf8KofNLHXFqO/4pKuGHrtGPLrWI4oUQ8isNxEmCm
+	 YITjMUl9IPsdA==
+From: Zorro Lang <zlang@kernel.org>
+To: fstests@vger.kernel.org
+Cc: Theodore Ts'o <tytso@mit.edu>,
+	Christoph Hellwig <hch@infradead.org>,
+	linux-ext4@vger.kernel.org,
+	linux-xfs@vger.kernel.org
+Subject: [PATCH 0/4] check: add --loop* family options for repeating tests
+Date: Fri, 11 Dec 2026 22:55:30 +0800
+Message-ID: <20261211145534.3138580-1-zlang@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -57,84 +58,86 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axb_uMhr3dL8U-IO@zlang-mailbox>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 02:49:55AM +0800, Zorro Lang wrote:
-> Friendly ping here! Any thoughts or review comments?
+===
+The previous RFC version:
+https://lore.kernel.org/fstests/axvtJ3SKxtFw24xo@zlang-mailbox/T/#m04fc78ea97cc81318207ad8e7a5aeb145b9da28c
 
-Sorry, I'm overloaded with other stuff I couldn't come to this yet (same
-reason why I didn't follow up on your replies to my tmt patch.
+This version rebases the series onto the latest for-next branch and
+includes minor refinements to each commit with no functional changes.
+===
 
-> 
-> On Thu, Nov 26, 2026 at 05:28:17AM +0800, Zorro Lang wrote:
-> > Hi all,
-> > 
-> > This series adds test hook support to fstests, allowing users to
-> > customize a test run (e.g., collecting traces, capturing extra debug
-> > data, or reporting results to an external framework) without modifying
-> > fstests itself.  It is inspired by Dave Chinner's earlier hook
-> > infrastructure RFC [1] and also addresses the use cases from a recent
-> > fstests mailing list discussion [2], supporting both in-process and
-> > out-of-process hooks as well as a post-result event.
-> > 
-> > Hooks are registered on the command line via --hook-pre-test, --hook-post-test,
-> > and --hook-post-result:
-> > 
-> > 	--hook-<event> path=/path/to/hook[,mode=in|out][,match=<glob>]...
-> > 
-> > Options can be repeated and hooks run in the order given.  Optional
-> > match=<glob> patterns restrict a hook to matching test names; without
-> > them, the hook runs for every test.
-> > 
-> > Two execution modes are supported:
-> > 
-> >   - mode=in (default): a bash script defining hook_execute(), sourced
-> >     in a subshell with full access to the test environment and fstests
-> >     helpers.
-> > 
-> >   - mode=out: a standalone executable written in any language, invoked
-> >     via env(1) with the test variables in HOOK_ENV_LIST and the hook
-> >     context.
-> > 
-> > All hook output is appended to $seqres.hooks, and hook failures are
-> > logged there without affecting the test result.
-> > 
-> > Series overview:
-> > 
-> >   - Patch 1 adds the core hook infrastructure (mode=in) in common/hooks.
-> >   - Patch 2 adds out-of-process hook support (mode=out).
-> >   - Patches 3-5 wire up the pre-test, post-test, and post-result events
-> >     and CLI options in check.
-> >   - Patch 6 adds README.hooks documenting usage and examples.
-> > 
-> > [1] https://lore.kernel.org/all/20210722064725.3077558-1-david@fromorbit.com/
-> > [2] https://lore.kernel.org/fstests/20261119123910.294544-1-cem@kernel.org/
-> > 
-> > Feedback and reviews are welcome.
-> > 
-> > Thanks,
-> > Zorro
-> > 
-> > Dave Chinner (1):
-> >   common: add builtin test hook infrastructure
-> > 
-> > Zorro Lang (5):
-> >   common: add out-of-process hook mode
-> >   check: introduce pre-test hook and CLI option
-> >   check: introduce post-test hook and CLI option
-> >   check: introduce post-result hook and CLI option
-> >   doc: document the test hooks
-> > 
-> >  README.hooks | 156 ++++++++++++++++++++++++++++++++++
-> >  check        |  30 ++++++-
-> >  common/hooks | 230 +++++++++++++++++++++++++++++++++++++++++++++++++++
-> >  3 files changed, 414 insertions(+), 2 deletions(-)
-> >  create mode 100644 README.hooks
-> >  create mode 100644 common/hooks
-> > 
-> > -- 
-> > 2.56.0
-> > 
-> > 
+This series originates from Ted Ts'o's RFC:
+
+  [PATCH RFC] check: add new option "--loop <n>" which runs each test multiple times
+  https://lore.kernel.org/fstests/20260415213248.1795275-1-tytso@mit.edu/
+
+At the time, we didn't reach a consensus, and because the argument parsing in
+./check was quite messy, I decided to refactor it before introducing more
+options. That refactoring is now complete:
+
+  https://lore.kernel.org/fstests/20260826102857.3224318-1-zlang@kernel.org/
+
+so I think it's time to revisit this RFC and the follow-up changes.
+
+ --loop re-runs each test unconditionally, fixing two problems of "-i
+ <n>": per-run artifacts (e.g. NNN.out.bad) were not preserved, and
+result.xml was rewritten for every test set, losing cumulative junit
+statistics.  That RFC predates the check argument-parsing rewrite to
+getopt, so patch 2 was rewritten on top of it, generalizing the -L
+rerun state machine to support multiple loop modes.
+
+Per-test looping options (mutually exclusive; repeating the same mode
+overrides its count):
+
+  --loop <n>              run each test <n> times.  Artifacts of every
+                          run are stashed with .rerunN suffixes, the
+                          junit report gets one testcase per run, an
+                          aggregate pass/fail line is printed, and the
+                          test fails if any of its runs fails.
+  -L, --loop-on-fail <n>  rerun a test <n> times after its first
+                          failure (<n>+1 runs in total).  Existing -L
+                          behaviour, now with a long name.
+  --loop-while-successful <n>
+                          run each test up to <n> times, stopping at
+                          the first failure; handy for bisecting
+                          flaky tests.
+
+Whole-list iteration gets long names as well:
+
+  -i, --iterate <n>       iterate the entire test list <n> times
+  -I, --iterate-while-successful <n>
+                          same, but stop after the first round that
+                          contains a failure
+
+The short options -i, -I and -L keep their existing behaviour and
+remain available. Maybe we can remove them one day, or keep them.
+
+One open question about the junit report: with --loop each run adds a
+testcase to result.xml, but the testsuite tests/failures attributes
+still count unique tests, consistent with the "Ran: ... / Failed ..."
+summary.  Before this series the two were always equal, so report
+consumers that assume tests matches the number of testcase elements
+would see them diverge for the first time.  We kept the current
+semantics for now; comments on whether the attributes should count
+per-run testcases instead (a follow-up common/report change) are
+welcome.
+
+Thanks,
+Zorro
+
+Theodore Ts'o (1):
+  check: add --loop option to run each test multiple times
+
+Zorro Lang (3):
+  check: add long aliases --iterate and --iterate-while-successful
+  check: add --loop-on-fail long alias for -L
+  check: add --loop-while-successful option
+
+ check | 152 +++++++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 120 insertions(+), 32 deletions(-)
+
+-- 
+2.56.0
+
