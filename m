@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000954;
-	b=k4SHIbF5RZQ8NURoFPyYBbfYkM3ouslSN5mSlgri0bx/dnx8FhqAa5CtYB77tc+O0uW+
-	 ot+qbpB32tp5OxcPdGFkEACcMA6xLjMLFT/GK+nvlJfqppzHwxCItVBpsUk2+0qL/7FoO
-	 HX2QNy3nxrf1PVTcClL8mFRKrvG+3uIt+bv6WbL9+ixU51QJ0koVVAJ9umo7D2oZnx5Er
-	 1UB0HV/fQ5cCcESGa5QbDmaZ5vtmkZZRbJTpVyK2O2hBDAT53nShIUlrvan9oWV9OMdO4
-	 weJ0N0fbZXV6IrykHdLxxSy6OZfV+e5zaEwrQT8IhCCpYx90K7m+UDZOZDkkJrqEeOg==
+	t=1797000956;
+	b=MzmOxaeRe2/Wu9OeGhvkYg1+RSoWNu5U2afT5sf3N31KVR8kR6uRfnCYG042Qrx9C5sr
+	 c9DuDBb91K3+H10wU9cFcB8KPqcriX2b/+mFeCSx7IpcAofgUuK5k2hgAGt08IUj+voFz
+	 4UAhyKxnWixQNhCQi8/f+w4xdHIaKV3nF1KEYLsnARBQcMBJ6F4yeCYjrz6mxhUjQx3iI
+	 Qnf+elbo/IYJscuzIYC+KGv4BpgiomjlUkts5Lgl2UI+dLQQzqOw9UD5Re+sTSdChJuyx
+	 JduM7GUZgcSPxZtx/jQAnoGHeoEZlEdxqPIven/RqSnVEzy0ZcyCbRnslTXp6l3U0Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000956;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JsRvBhZFJ6geJNwWaP835t6p44a0oNU46dwFk/etS/s=;
-	b=dGkONHZ2EfVtUJAh1xJxh1b6Ph/5GxiRgyMSBKeEy8brv7tjFRMqUwUwOUDJC1EXsoGr
-	 M93a143w3nKK6a6Dy8OJdXr2xe+iywhmvzOSkqLcN5TAxBKy/vFGxbrCyDoPtUZVyBlmM
-	 p8AmtW6ZK+vF8EMK4gTyZIZkxXn0etbghx2pHabdb30KFOXCVshYcbaw7uhXdqrWyUZT3
-	 RNgTgzZvJcgyqsX8zUFY0g2Ow8FrGNtC4zHgXcogPfau5xNhdqJFnF1N7JcyPo6xV6gux
-	 lfIaC/0mt7TgiwONcxRvZpK+EhqhrxEOf/2c7665xZDpW8SCWdSNvbyKop1aYje1MHw==
+	bh=GO0M+mO9vEINbMnUzr3QLIfALdqlStKX+gtz0ituQRE=;
+	b=PnPDmLBCkEGR9U3V56EyTLod08ky6o7u4hicr37392NG3DqRXrqoF2SLbq0KAUG0JOmC
+	 r82iBPuME43kIAIhwVRYPSm2O86cP3gsvKt7u/xWXf8BKBFiB14FCCQk7ZcCi5XUE0wro
+	 lli/0fxkbTyZi4MJmPOIhoQBbc3MH6Oai0KstEUFlqn+66EU2L7tXvbCGNZ/4sTD8Omrh
+	 hc2BKrVZ4hyZGcOiG1ua/SXp3B1MQo53kY9PBFWPu5/aAmAB1ubxpL9dPLT1hPkeKblhP
+	 4mdd5x8AO6s495a2hMV2lTZWesw/oCbyvhm8+h5ISINfdAzDsxPvv6CBWjfIKXkLmUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dlns2q9G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EK4sP3iC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCBE60A2629;
-	Fri, 11 Dec 2026 14:55:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3381260A381D;
+	Fri, 11 Dec 2026 14:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dlns2q9G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09B3C1F01805;
-	Fri, 11 Dec 2026 14:55:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EK4sP3iC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92A2C1F01566;
+	Fri, 11 Dec 2026 14:55:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000954;
-	bh=JsRvBhZFJ6geJNwWaP835t6p44a0oNU46dwFk/etS/s=;
+	s=k20260515; t=1797000956;
+	bh=GO0M+mO9vEINbMnUzr3QLIfALdqlStKX+gtz0ituQRE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dlns2q9GDi6Fzh+dTz47IJak1EQduZ2a3yi5WKoHtPBX7CzMx2dhLsOTyS0D6Qtk7
-	 RI0Cr6t+xVPFXSUfNXsoZhxq3CAgEZDppsD9oOY9Z4UVmJMGT4hz53YABAOOvWfwUH
-	 lDcdb2w0LOA0vZWwckWQeAMXvADkgqjM8gNkhHQGZWAWorkbnRpUNgZ/f8TI/hFI+o
-	 qbXR4EJQiQX2oFZAcIA1VrGHIxQkCk4luFWMpWMhr2P38uZijHvY8gckNmcE/KONsJ
-	 oEKY1CXbgAvlniPzasDD5gKbHxnwaL5lJaCZ9HMIHs4Oxi6u8gx6E4gJFWlq3RfQjv
-	 OPIC9uB8pMPVA==
+	b=EK4sP3iCisLKPSSHnd3nFVGsbV5/RU+joOzpuMcwqmsv27iURix6GOqjSEUSbVg/l
+	 fQaYI8LnMHjXeNqt+odhrRTPrdcUWhLCxFVW2Wf8zu3bSDEJgaK98Lf13hVi3mSLqK
+	 5szb/2dfKVnVNpd+kqx6i0EzGvAOxpJ6XYyAcNQKSzy6v9duhCyswG4VhMR+K6pMg7
+	 DyoVtVui5tm55ujOpJK1fn9ohf5bsGmt7vm7WzO4LnStINGX4Be6T1gZOBOMrrKp4r
+	 fcYNzxrPhGksKO122rqJQ+mqPYAaWdLyHdhzk9Y4InLFYGvvWDGbAyxR75uFw9sj42
+	 NCE8vTVH1LcPw==
 From: Zorro Lang <zlang@kernel.org>
 To: fstests@vger.kernel.org
 Cc: Theodore Ts'o <tytso@mit.edu>,
 	Christoph Hellwig <hch@infradead.org>,
 	linux-ext4@vger.kernel.org,
 	linux-xfs@vger.kernel.org
-Subject: [PATCH 3/4] check: add --loop-on-fail long alias for -L
-Date: Fri, 11 Dec 2026 22:55:33 +0800
-Message-ID: <20261211145534.3138580-4-zlang@kernel.org>
+Subject: [PATCH 4/4] check: add --loop-while-successful option
+Date: Fri, 11 Dec 2026 22:55:34 +0800
+Message-ID: <20261211145534.3138580-5-zlang@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261211145534.3138580-1-zlang@kernel.org>
 References: <20261211145534.3138580-1-zlang@kernel.org>
@@ -62,79 +62,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The -L option reruns a test <n> times after its first failure.  Give
-it the long alias --loop-on-fail so that all the per-test looping
-options can be described consistently as a --loop family.
+Add one more member of the --loop family: --loop-while-successful runs
+each test up to <n> times but stops rerunning it at the first failure.
+This is faster than --loop for bisecting flaky tests, since the loop
+ends as soon as the failure is reproduced.  The failing run is recorded
+in @bad, so a reproduced failure is still reported as a failed test.
 
 Signed-off-by: Zorro Lang <zlang@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- check | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ check | 37 +++++++++++++++++++++++++++----------
+ 1 file changed, 27 insertions(+), 10 deletions(-)
 
 diff --git a/check b/check
-index 360ce39d..0015b24b 100755
+index 0015b24b..32daa4d9 100755
 --- a/check
 +++ b/check
-@@ -26,7 +26,7 @@ do_report=false
+@@ -26,7 +26,8 @@ do_report=false
  DUMP_OUTPUT=false
  iterations=1
  istop=false
--# Selected by -L / --loop: "", "always" or "on-fail"
-+# Selected by -L / --loop and its siblings: "", "always" or "on-fail"
+-# Selected by -L / --loop and its siblings: "", "always" or "on-fail"
++# Selected by -L / --loop and its siblings: "", "always", "on-fail" or
++# "while-successful"
  loop_mode=""
  # Total number of runs for the current loop mode
  loop_total=0
-@@ -70,7 +70,7 @@ General options:
-                             iterate the test list <n> times, but stops
-                               iterating further in case of any test failure
-     -l                      line mode diff
--    -L <n>                  loop tests <n> times following a failure, measuring
-+    -L, --loop-on-fail <n>  loop tests <n> times following a failure, measuring
+@@ -74,6 +75,9 @@ General options:
                                aggregate pass/fail metrics
      --loop <n>              run each test <n> times, measuring aggregate
                                pass/fail metrics (test fails if any run fails)
-@@ -391,10 +391,10 @@ process_remain_tests()
++    --loop-while-successful <n>
++                            run each test up to <n> times, stopping at the
++                              first failure
+     -n                      show me, do not run tests
+     -r                      randomize test order
+     -s section              run only specified section from config file
+@@ -391,10 +395,10 @@ process_remain_tests()
  	done
  }
  
--# Record the loop mode selected by -L / --loop and normalize its count into
--# the total number of runs (including the first one).  The loop modes are
--# mutually exclusive, while repeating the same mode just overrides its
--# count.
-+# Record the loop mode selected by -L / --loop / --loop-on-fail and
-+# normalize its count into the total number of runs (including the first
-+# one).  The loop modes are mutually exclusive, while repeating the same
-+# mode just overrides its count.
+-# Record the loop mode selected by -L / --loop / --loop-on-fail and
+-# normalize its count into the total number of runs (including the first
+-# one).  The loop modes are mutually exclusive, while repeating the same
+-# mode just overrides its count.
++# Record the loop mode selected by -L / --loop / --loop-on-fail /
++# --loop-while-successful and normalize its count into the total number
++# of runs (including the first one).  The loop modes are mutually
++# exclusive, while repeating the same mode just overrides its count.
  _set_loop_mode()
  {
  	local mode="$1"
-@@ -402,7 +402,7 @@ _set_loop_mode()
+@@ -402,7 +406,7 @@ _set_loop_mode()
  
  	[[ $count =~ ^[0-9]+$ ]] || usage
  	if [ -n "$loop_mode" ] && [ "$loop_mode" != "$mode" ]; then
--		echo "check: conflicting loop modes: -L and --loop are mutually exclusive" >&2
-+		echo "check: conflicting loop modes: -L/--loop-on-fail and --loop are mutually exclusive" >&2
+-		echo "check: conflicting loop modes: -L/--loop-on-fail and --loop are mutually exclusive" >&2
++		echo "check: conflicting loop modes: -L/--loop-on-fail, --loop and --loop-while-successful are mutually exclusive" >&2
  		usage
  	fi
  	loop_mode="$mode"
-@@ -421,6 +421,7 @@ parse_check_args()
- 	local long_opts="fs:,exact-order,large-fs,extra-space:,udiff,help"
+@@ -422,6 +426,7 @@ parse_check_args()
  	long_opts+=",iterate:,iterate-while-successful:"
  	long_opts+=",loop:"
-+	long_opts+=",loop-on-fail:"
+ 	long_opts+=",loop-on-fail:"
++	long_opts+=",loop-while-successful:"
  
  	compat_old_option "$@"
  
-@@ -528,7 +529,7 @@ parse_check_args()
- 			export SCRATCH_DEV_EMPTY_SPACE="$2"
+@@ -537,6 +542,10 @@ parse_check_args()
+ 			_set_loop_mode always "$2"
  			shift
  			;;
--		-L)
-+		-L|--loop-on-fail)
- 			_set_loop_mode on-fail "$2"
- 			shift
++		--loop-while-successful)
++			_set_loop_mode while-successful "$2"
++			shift
++			;;
+ 		-h|--help)
+ 			usage
  			;;
+@@ -808,11 +817,13 @@ _add_bad() {
+ 
+ # Print the aggregate results of the current loop once all loop_total runs
+ # have been recorded, then reset the loop state so that the next test can
+-# start.
++# start.  A non-empty @force argument ends the loop before loop_total runs,
++# which is used to stop a while-successful loop at the first failure.
+ _try_loop_aggregate() {
+ 	local test_seq="$1"
++	local force="$2"
+ 
+-	if ((${#loop_status[*]} >= loop_total)); then
++	if [ -n "$force" ] || ((${#loop_status[*]} >= loop_total)); then
+ 		printf "%s aggregate results across %d runs: " \
+ 			"$test_seq" "${#loop_status[*]}"
+ 		awk "BEGIN {
+@@ -848,7 +859,12 @@ _stash_test_status() {
+ 			# any failed run fails the test
+ 			_add_bad "$test_seq"
+ 		fi
+-		_try_loop_aggregate "$test_seq"
++		# a while-successful loop stops at the first failed run
++		if [ "$test_status" = "fail" ] && [ "$loop_mode" = "while-successful" ]; then
++			_try_loop_aggregate "$test_seq" force
++		else
++			_try_loop_aggregate "$test_seq"
++		fi
+ 		# the rerun loop updates @bad by itself; @notrun results are only
+ 		# counted in the aggregate
+ 		return
+@@ -868,7 +884,8 @@ _stash_test_status() {
+ 		notrun+=("$test_seq")
+ 		;;
+ 	pass)
+-		if [ "$loop_mode" = "always" ] && ((loop_total > 1)); then
++		if { [ "$loop_mode" = "always" ] || [ "$loop_mode" = "while-successful" ]; } \
++		   && ((loop_total > 1)); then
+ 			# start a rerun loop
+ 			_stash_loop_files "$test_seq" ".rerun0"
+ 			loop_status+=("$test_status")
 -- 
 2.56.0
 
