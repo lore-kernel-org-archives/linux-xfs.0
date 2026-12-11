@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032268;
-	b=zNviXay/R3BLw/jJbPvZ5nCX2GrZzhwtz5OtyYpxLpUF+tV4gcYpjL/LpLsQYEGDmSF3
-	 gFc41u+uN0t6jNSQYzOXB72iQxdS42HJL56Y/NqkmVzACgMTmZXptPhq4S2oE2in8h57i
-	 h8n2qlTh7P9d9IevwKHP4TzDtpl5L1ZwIdcqEWYeTsA2WGBg/+lY5CLKXWnbKeJWh/XYW
-	 YSfF/JYdfQKsEL7ktN5agM4b1ec75tldlhzNLAbf8PfMojQSIvsrvmTr0c9rqmWSh5+mP
-	 lSzInCqX4WXclucgfli0+r3hXYaMkzDAEFnQ+vziXHwrZt1MO7xAZ88WM1Ujy+QN1JA==
+	t=1797032275;
+	b=XwZIYFPJNVwz2vI1dFQwdp9Pl7unAzUxUmDslT0fOJV8z45VqDEKRugUNqSO3BvuIs0g
+	 tEvGfvADqJMiewaVx68dJzXgtYcP6I4JgHSDwx0jogvSFRgT3t7R8Iow1GZafKDpVYhIt
+	 DitdgApPFUercFi3vr1kq8WaX2cWKrimRue+InO4Brcoa1vxuopEZdSaSH1VL2A93Tr0m
+	 2VvvJeRjwBhVGtaw7bkV+a9NdnZ2LGbiXI1akRCLtMtyxIbUqOjwrbU+KLHiTsrIHYZt8
+	 vnG7J5mPIJu4rPtsY54JHjoaRqOaup/MTNw2/BYi10mEAouYuJ3BqmyaJilXpGzNLHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032275;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=n19FJYGKihcUE1j+YI5+2pMUyJG+kj+VA+8IezoUXX0=;
-	b=lnUddM8uHibaySxX6TrnJ/bW7s8aQvBh3btgJAYQ9hLc4wH7+rkkYbtnU0jZXDH+OJWt
-	 zPWSwFoGsXeR6sDWUL6g8ImHtZ1W+KRkcbMdSSUhSuxRepddwr12mztGCdjfNL9ZaCs8m
-	 /RbDdsyL+q+sljeBZjh8TXFzBLr/KFlr4VpmUi8E5hrQ7g0pjoaQAclXefyj/QMaY26Eg
-	 9/jrKKkWcH8s/xp6Nd3TtGu8JwtGMvNr15ul6So1wyAh8zIDvAgidoL/6kOSzqFyMOLIY
-	 /vfbTHQzcQaUBbuu7nV70NQzr81jLn25uHZ9ID93PBj9AeTLJiqurjD2Dqvieo7pkYQ==
+	bh=BEnDNVMpGkWqKFUcOvEjwn5kMfVphSmGysv52yrwjDg=;
+	b=Cmj+birLxZ3ky71weIGGXeoF9eFcmKHySV9nnQFg3I9NYDO3mLd21PRyAj/CgyBiVObm
+	 UXGfn03Bvxz7Ep3wuWnTk14b7Urvpfb5fBJFVrAtNVB06YBNtAUCzRZOPN7WT+4+LdJW7
+	 23joxkeCHUu6W99G0PbUbowp3nGYktaQzXn18qVB8e8XHEokuGeqFDEhBRQel5Syu85MN
+	 5sW6qdhbjmKCjIkIzhI3gpXbMrPANovPRBmUoKXWb4lAE4XfTg7asMXWP1/37idDbcRws
+	 VANGITcPAuxCwgBT5SG3B3hieuVbfR/IHzHs/xm+iqZT6nskwzLDEw+5nobQbl5++Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Opi7MRHc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aF3CbX9t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F35606A327;
-	Fri, 11 Dec 2026 23:37:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA24606A327;
+	Fri, 11 Dec 2026 23:37:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Opi7MRHc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA3D41F0156B;
-	Fri, 11 Dec 2026 23:37:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aF3CbX9t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40D6A1F01563;
+	Fri, 11 Dec 2026 23:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797032268;
-	bh=n19FJYGKihcUE1j+YI5+2pMUyJG+kj+VA+8IezoUXX0=;
+	s=k20260515; t=1797032274;
+	bh=BEnDNVMpGkWqKFUcOvEjwn5kMfVphSmGysv52yrwjDg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Opi7MRHckJgzrtdtueSNHlW2tnxJfkzd9PHt/Uicqw1iOjRUpQ1D+O4pDqsa6ncV5
-	 qSawOkph7NOgt23QjICcsijBIPGtKEbBbY49k79Q6QiIbrp8M/vlImXQthjBzZEXCq
-	 AccCdjYgw6KVS59Yku0BEMl3MBN8HlVjZQL2DRT7mpFg1vh6gWSHu+U+rj9iayxEfA
-	 9gD+lJ8VqZvd8DJodlNqFfEStWXRSo+WZiGjzKdvx1BkBSDwbBKUHWHKslZ54wOwDX
-	 nrLf/9aqxcqzlV1ezo5YKPEpWKdIRph+wCCuKkSZatOwsOKYKlu/SU5mfhYH+RRpkV
-	 itmmERtuc/Aow==
+	b=aF3CbX9t5wCGdms83lCQ7fFl2OgTX4NuVdl8Udi3QPnaOPEyPrB2Hb/ZrgN6U7ijj
+	 i/Cr8nmo6UCu9wjYuOXEL2bpChSM4V7XRHzZwRA7QYcn5444iFuc4h+V5oMQzI8Crr
+	 ryWn1W/wEP41gQG5RZBU6ZmyTLV2JTahnIrNJ3dYxy0tYmme/yXIDorkWNLfBShCM+
+	 xID5NAei0URBVEj3667xriK9FarvTniOlFpFdaTsl4K2O93NPR/MkAsk5/YmBaEQKE
+	 q16d47phJOmg9z6qcjI7xb8QK+2zxQYA3nmKnUW/krym5NFT946OPmK7DQ6N3dkqnA
+	 ZavEBUg24QB0Q==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -52,9 +52,9 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com
-Subject: [PATCH v22 09/26] iomap: zero uninitialized region marked uptodate
-Date: Sat, 12 Dec 2026 00:32:15 +0100
-Message-ID: <20261211233232.76047-10-aalbersh@kernel.org>
+Subject: [PATCH v22 11/26] xfs: don't read-modify inode flags
+Date: Sat, 12 Dec 2026 00:32:17 +0100
+Message-ID: <20261211233232.76047-12-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211233232.76047-1-aalbersh@kernel.org>
 References: <20261211233232.76047-1-aalbersh@kernel.org>
@@ -69,36 +69,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The hole after fsverity descriptor indicates end of the fsverity
-metadata region. The hole could land in the same folio if filesystem
-block size is smaller than the PAGE_SIZE. The folios containing
-descriptor are not exposed to the userspace, only merkle tree could be
-copied with FS_VERITY_METADATA_TYPE_MERKLE_TREE ioctl().
+The read-modify without lock and inode_set_flags() is racy. Other
+threads can modify flags in between.
 
-However, these folios could be read by ioctl() to provide user with
-merkle tree and fsverity descriptor. Let's always zero this region in
-case it is accidentally exposed. It doesn't make much sense to mark
-uninitialized memory as uptodate anyway.
-
-Fixes: 1d140731753a ("iomap: teach iomap to read files with fsverity")
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/iomap/buffered-io.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/xfs/xfs_iops.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index 9fb75bb025e3..469f66bec1bd 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -606,6 +606,8 @@ static int iomap_read_folio_iter(struct iomap_iter *iter,
- 			if (ctx->vi)
- 				fsverity_fill_zerohash(folio, poff, plen,
- 						       ctx->vi);
-+			else
-+				folio_zero_range(folio, poff, plen);
- 			iomap_set_range_uptodate(folio, poff, plen);
- 		} else if (iomap_block_needs_zeroing(iter, pos)) {
- 			/* zero post-eof blocks as the page may be mapped */
+diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
+index e04b7d9d212d..8e387b748fdb 100644
+--- a/fs/xfs/xfs_iops.c
++++ b/fs/xfs/xfs_iops.c
+@@ -1406,6 +1406,8 @@ xfs_diflags_to_iflags(
+ 	struct inode            *inode = VFS_I(ip);
+ 	unsigned int            xflags = xfs_ip2xflags(ip);
+ 	unsigned int            flags = 0;
++	unsigned int            mask =
++		S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME;
+ 
+ 	ASSERT(!(IS_DAX(inode) && init));
+ 
+@@ -1417,15 +1419,17 @@ xfs_diflags_to_iflags(
+ 		flags |= S_SYNC;
+ 	if (xflags & FS_XFLAG_NOATIME)
+ 		flags |= S_NOATIME;
+-	if (init && xfs_inode_should_enable_dax(ip))
+-		flags |= S_DAX;
++	if (init) {
++		mask |= S_DAX;
++		if (xfs_inode_should_enable_dax(ip))
++			flags |= S_DAX;
++	}
+ 
+ 	/*
+ 	 * S_DAX can only be set during inode initialization and is never set by
+ 	 * the VFS, so we cannot mask off S_DAX in i_flags.
+ 	 */
+-	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
+-	inode->i_flags |= flags;
++	inode_set_flags(inode, flags, mask);
+ }
+ 
+ /*
 -- 
 2.54.0
 
