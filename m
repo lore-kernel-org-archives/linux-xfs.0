@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797093555;
-	b=poWpzJLJgTPB63+umAxfF/miXolr20yhsyFyq2imN2n2/XrbUCfBVpqdzSUUpYW+eGJw
-	 3p3kiTLzZwVFO/OBjv57vkFNzrxKDwXHblFuVAWuqtEu2zkCwqMfAaeTs9siQShncNDXj
-	 LPJZz/EkvECgmofETfBcNu+nhaoBKCXprv0BxMkjjsM/GgpLcSbrD23Mx9M2h3DO6VuuM
-	 kPxJy5rjPGnN2CcXGEjv1qPY/JHfzAh/CsxwibYsq64Ufas/WSwqAK+Zn70ntYdho78mj
-	 SF45a82+e29bsOZSbovp20PgJf0jZwqkI0P8Q5leYtxkvAFSDO5zxT8LSqkgriiq+XQ==
+	t=1797094670;
+	b=F+WjeiXCSFA4PYvkMX3H6EmNk8Cu+/Rlrt0/XJNQ6uAJawkO8F8o6oSlzIF9pcwfYccp
+	 4GAk6X3cRtmKE8mDhvEqnVpTnPWy9O8M84wuZV8wWANqCF+/2zq49WSSCAGx2SAn02ZyR
+	 kHxUp4ypLEns/BuRxLqtXUaEXg3a0M7hQgdF8/bwlMzHwJ5HzXUy63aFDOqP6iADKMOND
+	 cDLnLwKiWCjUZpFNW3U/2U6gbVVYf59HFqXj3pNpr0WABrvMyFM9bKvH+ZybM7iaMZ7kx
+	 3KcBVn+qeLqyWBvFjcUPI4vR/h03JTvyPA6On1Xx2Mzt8QZtXjqgPEDY5yBtC/hWS4g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093555;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-	b=jEAi+psvjQJaqRSAEcYGQ37vpGV4V0gQ5CX4CWlINTL2XEvYtym+9zHWcbuqwtPKAFTD
-	 QOgFeJbmmu8XDOr7+6YFTPy/cmesIXI0CHbZEeLemf5oY+4gIdUgDEy0G6hQb28oTMvSt
-	 lL41u9OvhPmx3u15r8mO/jfzWWud7waMoX+YS+3rc3aE2QXe19SnTg6oUnqHl/q8mponx
-	 QVe8FsRBmfjKSjxIU55D02vfEhC9O5/Q3sDW0M2AWgfvEXNG9Nlhm8NrWDWycPnoTPhLP
-	 tDX9PrsS9w8buZjN/+AGmvW8TGa3Fuw0P1B4as4TmyjauBjm17ZJ5v7rUj1GNjwFmQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094670;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BYwsIi4zlc/jtBH85qofxwjPAK9q8iyggfqCgAUtJ6g=;
+	b=hDJ8GkBOqw/hP8nq2//DRLvGNtvf7UEDpQdwmeKE2nS2m8suwD2vwHqZzbAluVekPnAO
+	 F92rOO4QUrWy0tIecELp9MlTmS2TQydE8pPoNlBvPu4p+pJf/eK7sDq8RWTU+FLFIAPz+
+	 PV7OjRjlVeFl0rVutfVosOdFu3JiKCgSADQaot9DJY3dX1oamFUu16svznNcCLM8cu4PM
+	 IuHxUdtw2haXoQ2Ywd/u/Ow/Lx8hSopfLDj8GUvQdFli51nUL4mxInGY/yKFD0pNUnRzj
+	 N21fb9+cOQBtkkmwGM81kmQW/0fVozfzQ5oH+80usA+YMKmZYxq8bDKoUvZAPBGg32Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la+ZZYwS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlWQU39k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C892D606A31D;
+	Sat, 12 Dec 2026 16:57:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlWQU39k
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797094670;
+	b=VgXz5hlXf3NGfXUQTZHxEdtQbVsO55Uf1t4FnPfpt/sAosQpsWBXpLsQtfVTtioU7HO+
+	 28HWcL0eoASRB8NzLVkyMNwnma2hXca5GddAsM6xzBI57sFBu4Ioa20RZSLWdI3C3r/DK
+	 CysqTSU8hXzAATt1R9FIZqzm4JlMw12NKdbTd0/Wg+DPdNW5Tvs88jy+Wz82DEjTrkQJD
+	 A8YAP+/a+SUleKH4mThA/FUKOYGAtr604NEXp2eM8eW1WyUbrMQhdmseJzQ+s6AjNk+pj
+	 cuJDlEi+4sql+ZwF0AP1dW+SljopAivdwYVCZaw4YcjtuM0JDkuZ4oRbtrno7RCSo2w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797094670;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BYwsIi4zlc/jtBH85qofxwjPAK9q8iyggfqCgAUtJ6g=;
+	b=erwDKZ71AErm2ZevUKA3QNN97rz1/g+7196NLKJ1R5mMWZmQPFXRX8YKZjE0roxe7B1D
+	 eJr2S6jJ/WqRMmCy0mM7sAxuLs1K0OH/Rx5dWQDNWhgSsGyd61YrIRyMAQGyk+OMoEi/S
+	 kaLvCwBJXE+jELExsoz5TVo+WFPt0xFuvopJlgHWBYhVAIPHKRYxISgXZQ9CCDcm6++N+
+	 HKwI0NR2rJk0ltsl8gMO5RAAc0AiBN+UEEU2oPuxIUti3ovOPxHovIIdVlgQQXAOtD2Hf
+	 UFjdQBk/tGRzmJA8ne/hgnmfXPQB1PfTV+NSidLwEzENO571SRV58eM2d5oi/DdPxXA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99DCA606A32C
-	for <linux-xfs@vger.kernel.org>; Sat, 12 Dec 2026 16:39:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99DCA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la+ZZYwS
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so2079830a12.3
-        for <linux-xfs@vger.kernel.org>; Sat, 12 Dec 2026 08:39:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797093553; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KnjFP+/HXn0eo55VASxDpQprMOK8+xWiX1A63AgiTIj83Z+jWCsGLvaA3RQA88xb2B
-         e06F1xltAUqnQj83ykDtxkX+XadG+K0udGugZzVq3WA2hysI7bNL34Zr5awCJbSFmNK8
-         dTv59bFXY6Bz+oHqDhOk3aU1pGp0zyAX5ULjAjk8bNdx5D6qkI9E/MraKbFz9zrdGKmn
-         SlAoYSenyqzHBItqomp/0EfYvv7wNpRO6Wpy8rHQGNF36+Ug3LFUa+sUCVH1r5x/jlgf
-         RooMoVXgxXNJuLxB3KKU1cXwNUJfINdO41LNVCIKKtwiDlOXGLJPEegnscpVyHqS4EXz
-         z5Wg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        fh=AyYFCd+Ktw55kJTAt2xRSG1Dp75V3zFoNUGjCLhbP3M=;
-        b=sFjE/Iz8Zf+H4Q8xjZt/fmt3jCwg8Fr9zmiWoitiRS+HASc7lJHoJWFHMNZIYUN32s
-         F1NYUujzG5cHqXWtI2oyGbF110Jumf3NOsEuj0AIXPUc8iolNnhicNi7xCTQLXOReWbl
-         6Itb4bK5TkjI2hoViyj1P1QeoiB56MPA861I+NsIQ4a7J6nB5/OYKMgbFPkqDPCvaUIq
-         60Ix33Xfktsgu1jguy65dfFn04agvLl+nqKDWGn3zfJmxnhuevu5GxluhnyD5mPK6dVg
-         T8d7nU/TS1rUEP+WRMRIqxD0cs6cUZsvuuG+c9hyC5rnr6IOTDUXXgjiEhI8Hz4IsaSk
-         KpWw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797093553; x=1797698353; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        b=la+ZZYwSoNSySr6wWppABvj6LMfu4WWn5NnxKjlRM0xQLL+iVTTSDYKVBcMeDXvWBM
-         bz3f+BctxMLJk1rXiARz0TRSPlHY9O5xXe9d3vuy6Xs4SWFtICPuidowZ0rwnX/J+r/6
-         1TwzykM8osBA9DdDAi6ICUwM9c1rz7P5mTWLe8LSHpt2kPt5FMGaugsO+PrGfoSpX4b0
-         zvYJXOnTg6X9bNnSoZr/D60Q2AxmMTfOuy0SMKbVESPx1ZzI44gDwloGwUn9alDgHnpo
-         fJ5Tp2YNAKOVPPnLUvxkqVC3V2qIL9T5GjgbAbNoPlC64hlsHU4xV0iuKK1Sl2dRnqru
-         ZOMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797093553; x=1797698353;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ADiqp8Q8oIkNq0Y1YBDqpHDNdroN0uhjxO4Lxx+HINc=;
-        b=jCGGhEjlWrNk3Lfb448EUE3CGEGZJgW8I0KUJkakGvUkUmvGgMmvjkbxgaeoH44HMZ
-         JvtFCc5NiObaVxzmfWsq5lAEWmHukITV16+eu5J9ZLSx0C98mVsMnhblEW63Z5qE0jNS
-         7Hma2P5k6fCJ4DQAF/aBdGU65z/itJWESiPtc7LqoAzfWFJxwsbFFTHdVZJIhV0pqiSo
-         sH+JWX2VFE611hbDQifDNRItSfishrCD/ddb158e7RlYAu2U+pj4IDHhWvLZclp0nRnT
-         l2ANfTnIHgio1W+NOlbs/Awkiy1aX1IRwp4LIBCQWoWVwfTKLr9AtuZJnrQRr60JiQdE
-         QAEA==
-X-Forwarded-Encrypted: i=1; AL+hErFYRG+6xXi1o7CwWyY1vTQOhuSb6nztiGGawdaP4DODoNatsZ8V6Ok8MrFnH+CrpwcKLzIi/Nta2hE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJ6E7eYksPSrI/2Oqc4lIGLgGeG1bF2rRFZCR6dNxIEbecgNdB
-	oTFdgLrV1PZSrLf9MVwsE5YqeTxTuhVEtHPJa5XUOPYamHyXY0yCmxgvhJKJUy9doVgyb2ysxgl
-	r5Go8/zfEWBwAAFKyUw/vwZS1FknEjoU=
-X-Gm-Gg: AZFdTZfbYM8f5WmzUQ+bRryrhrO/AEdX+2ChNUye7mt2AP92pS4fLoHIsUi32sARhWy
-	u6yTdQWQd0nCWD9VvxqY8t2GvbQRK1InVhxrOyTeW7cCcD+lxMHisMf/4dE0dhkitsb06/vhWGn
-	a3H45HkKit/nGQb52dVU4Kzt/euBVWz+a+BC5lyRvccB5FU2nH7NovW1AVVPrNaOr7C8LvV448K
-	+T9rbHcm3Oyv5QfY0IA0u8lJOeUJiyfNYPir14oOGwxigujaD3ZVOW/PAtGPYFTXmkQ/bX4qrz+
-	EPPHIoyqHVbIgX7KIrLTBh/+1WXefHnSfx9cPbqBwCcLF0iQuPJbt+DJQZ4+Xn/YSXbj9pvHWki
-	M+w9e5YtenWXq65wgZP/A6mDyErCgEbzSS2bbrCYdabT/50wF+46o6GubUl1COkIKv6Z3qg==
-X-Received: by 2002:a05:6402:90b:b0:6b7:b872:27a0 with SMTP id
- 4fb4d7f45d1cf-6c3c58fc3e1mr638174a12.21.1797093552760; Sat, 12 Dec 2026
- 08:39:12 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id A9FA71F01562;
+	Sat, 12 Dec 2026 16:57:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797094670;
+	bh=BYwsIi4zlc/jtBH85qofxwjPAK9q8iyggfqCgAUtJ6g=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FlWQU39kSWU4Cdzi71022i36MrOEUuTW2wp7RAGEmjixm0JIEUlyzqMz/87A5Dc7y
+	 RHtJm5C315IYsyS3bA33meAjvrX5NwemQ0gGDdWCiI63RHgkObEn/UsS/FDbdYoYuS
+	 WLXq3YTIm3roWFOu/dBvzTxa5Tt//gm9tv1w+zHWwDC1fm62tGogjl1SdprOrVXHpH
+	 6Fv1nXYDpY2tLfziMXO1t4pHtiqg110LQB9C/Uu0uy5TBtZyaCZlZScg34PAiKgwj8
+	 Emm5k6BbCkl2ohxglBi+2QNTvUo5NmzICciND+yby679SqFp8wiFi+vDIFTtQWKEew
+	 C3sdEHpRzRfJQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3174B52FA6;
+	Sat, 12 Dec 2026 16:57:49 +0000 (UTC)
+From: Ramon Nogueira via B4 Relay <devnull+ramon.echophase.com@kernel.org>
+Date: Sat, 12 Dec 2026 11:57:48 -0500
+Subject: [PATCH v3 1/2] fs/dax: downgrade PMD entry on PTE CoW write fault
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -103,112 +82,318 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209143951.211723-1-koray.fra@gmail.com> <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
-In-Reply-To: <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 12 Dec 2026 17:39:01 +0100
-X-Gm-Features: Aa3M54quFMqeV_uvHpb82bOvzbqTD8kjieoRRmgl3VYHZKxMpwonLI9AT0-cEo8
-Message-ID: <CAOQ4uxi5Y3_jgt35JiVkAFOEmKnL0e7Q4Z68_tTkZRTdRBDoEQ@mail.gmail.com>
-Subject: Re: [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
-To: Chuck Lever <cel@kernel.org>
-Cc: koraynilay <koray.fra@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>, 
-	Hyunchul Lee <hyc.lee@gmail.com>, Paulo Alcantara <pc@manguebit.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Eric Biggers <ebiggers@kernel.org>, Theodore Tso <tytso@mit.edu>, 
-	Jaegeuk Kim <jaegeuk@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J. Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-dax-shared-read-v2-v3-1-16e3fcd7d492@echophase.com>
+References: <20261212-dax-shared-read-v2-v3-0-16e3fcd7d492@echophase.com>
+In-Reply-To: <20261212-dax-shared-read-v2-v3-0-16e3fcd7d492@echophase.com>
+To: Dan Williams <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, 
+ Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Ritesh Harjani <riteshh@linux.ibm.com>, 
+ Goldwyn Rodrigues <rgoldwyn@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Alison Schofield <alison.schofield@intel.com>, 
+ Shiyang Ruan <ruansy.fnst@fujitsu.com>, 
+ "Darrick J. Wong" <djwong@kernel.org>, linux-fsdevel@vger.kernel.org, 
+ nvdimm@lists.linux.dev, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Ramon Nogueira <ramon@echophase.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797094668; l=11306;
+ i=ramon@echophase.com; s=20261211; h=from:subject:message-id;
+ bh=uhw8jHa5GvMGSxXrtgkDKQhPWSsAtWktapPWaRWuyN0=;
+ b=KB1/hYAD3hARDEYc4y0wiu0uzSpxG+xt27cHV16hc0epcJBj/uesE+uR8Vm+lOK7Vy9XxxIGA
+ kqviNi9Db13CrN2ApV6HD1tCC7+olRTKcYEo2e2LuBpFKPDhlZ0yQxH
+X-Developer-Key: i=ramon@echophase.com; a=ed25519;
+ pk=tmzoYO1G402Qps9rZlcG4vaSDp0y0tqBrj+iSsGq93s=
+X-Endpoint-Received: by B4 Relay for ramon@echophase.com/20261211 with
+ auth_id=1837
+X-Original-From: Ramon Nogueira <ramon@echophase.com>
+Reply-To: ramon@echophase.com
+Content-Transfer-Encoding: 7bit
 
-> These posts are getting to be a nuisance.
->
-> The size of the change logs above suggest this series is not
-> ready to be merged, let alone reviewed.
->
->
-> > 2026-12-09 14:39 [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-08 17:45 [PATCH v7 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-07 23:51 [PATCH v6 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> > 2026-12-05 14:23 [PATCH v5 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
->
-> We have a standing policy on linux-nfs@ that states new series
-> versions should be posted at least 24 hours after the previous
-> version to avoid overloading our reviewers.
->
-> Each time your series is posted, it triggers a bunch of LLM
-> reviewing agents that consume tokens someone has to pay for.
->
+From: Ramon Nogueira <ramon@echophase.com>
 
-Hi Chuck,
+Commit e5d6df73302c ("fsdax: replace mmap entry in case of CoW") taught
+dax_insert_entry() to replace an existing XArray entry on a CoW write
+fault. However, grab_mapping_entry(&xas, mapping, 0) only downgrades PMD
+zero and empty entries; a real PMD entry (multi-index order PMD_ORDER
+spanning PG_PMD_NR indices) is returned intact.
 
-For my part, sorry for not noticing the linux-nfs spam, but for the most
-part, I think this is definitely fsdevel material.
+When a PTE CoW write fault hits an existing PMD entry (for example after
+dax_iomap_pmd_fault() falls back to PTEs, or through a non-PMD-aligned
+VMA), dax_insert_entry() calls dax_lock_entry(xas, new_entry) with an
+order-0 xas and an order-0 new_entry without first removing the
+multi-index PMD entry via xas_store(xas, NULL). In xas_store(), this
+overwrites the canonical slot of the multi-index PMD entry while leaving
+its sibling slots pointing at it, so all PG_PMD_NR indices in the PMD
+range resolve to the order-0 CoW entry:
 
-I did ask Koray to slow down a bit and do some offline review cycles
-with me on github before getting back with v9 to the list.
+- mapping->nrpages remains inflated by PG_PMD_NR - 1, triggering
+  BUG_ON(inode->i_data.nrpages) in clear_inode() on eviction/unmount.
+- Waiters sleeping on the PMD waitqueue hash key are missed when the
+  replaced entry (now lacking DAX_PMD) is unlocked at a non-zero offset.
+- Subsequent read faults on other pages in the same PMD range load the
+  stale CoW entry via its sibling pointer instead of their own PFN.
+  Previously, because dax_insert_entry() replaced entries on shared read
+  faults too, reading another page triggered WARN_ON_ONCE(folio_ref_count)
+  in dax_folio_put() or SIGBUS depending on the CoW offset. Once shared
+  read faults stop replacing existing entries (in the next patch), any
+  read of another page in the PMD fails with VM_FAULT_SIGBUS because
+  dax_fault_iter() increments the wrong folio's refcount and
+  vmf_insert_page_mkwrite() rejects the unreferenced target page.
 
-I do have a request specifically from you though.
+Note that the shared read-fault variant of the same PMD-to-PTE overwrite,
+introduced by commit c6f0b395b211 ("fsdax,xfs: set the shared flag when
+file extent is shared"), remains until the following patch.
 
-I have prepared a cleanup series to sort out some of the mess around
-the semantics of the api and the new CASEFOLD xflags [1].
+Fix the PTE CoW write path by factoring the PMD removal sequence from
+grab_mapping_entry() into dax_delete_pmd_entry() and adding
+dax_downgrade_pmd_entry(). In dax_iomap_pte_fault(), if a write fault
+gets a shared iomap (IOMAP_F_SHARED) while holding a locked PMD entry,
+end the iomap iteration without advancing so the iomap end callback
+(e.g. xfs_dax_write_iomap_end()) cancels the CoW reservation under the
+still-locked PMD entry, matching how dax_iomap_pmd_fault() cancels a CoW
+iomap on fallback. Then call dax_downgrade_pmd_entry() to unmap the PMD
+range, flush via dax_flush() if marked PAGECACHE_TAG_DIRTY or
+PAGECACHE_TAG_TOWRITE, remove the multi-index entry, wake all PMD
+waiters, and re-acquire a locked order-0 entry via grab_mapping_entry()
+(looping if another task installs a PMD in between), then restart the
+iomap iteration. Ending the iomap before downgrading ensures the entry
+lock is never dropped while a CoW iomap reservation is live.
 
-The main point is a change of behavior I wanted to run by you.
-Moving FS_XFLAG_CASEFOLD out of FS_XFLAG_RDONLY_MASK
-so that ext4 etc could set casefold also via the xflags api.
+Fixes: e5d6df73302c ("fsdax: replace mmap entry in case of CoW")
+Cc: stable@vger.kernel.org # v6.0+
+Reported-by: Alison Schofield <alison.schofield@intel.com>
+Closes: https://lore.kernel.org/all/axyBOB8STos-bqxS@aschofie-mobl2.lan/
+Signed-off-by: Ramon Nogueira <ramon@echophase.com>
+---
+ fs/dax.c | 128 ++++++++++++++++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 106 insertions(+), 22 deletions(-)
 
-The fs where CASEFOLD cannot be changed already deal with chattr +F/-F,
-and now apply the same rules to the xflags api, so a user trying to set
-it may get an error rather than having the flag silently stripped by
-the vfs.
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7ef3ef..caac1b238f5b 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -656,6 +656,20 @@ void dax_unlock_mapping_entry(struct address_space *mapping, pgoff_t index,
+ 	dax_unlock_entry(&xas, (void *)cookie);
+ }
+ 
++/*
++ * Remove a locked PMD entry from i_pages, wake any waiters, and adjust
++ * mapping->nrpages.  Caller must hold the i_pages lock and the entry lock,
++ * with @xas reset or positioned on @entry.
++ */
++static void dax_delete_pmd_entry(struct xa_state *xas,
++				 struct address_space *mapping, void *entry)
++{
++	dax_disassociate_entry(entry, mapping, false);
++	xas_store(xas, NULL);	/* undo the PMD join */
++	dax_wake_entry(xas, entry, WAKE_ALL);
++	mapping->nrpages -= PG_PMD_NR;
++}
++
+ /*
+  * Find page cache entry at given index. If it is a DAX entry, return it
+  * with the entry locked. If the page cache doesn't contain an entry at
+@@ -675,7 +689,9 @@ void dax_unlock_mapping_entry(struct address_space *mapping, pgoff_t index,
+  *
+  * The exception to this downgrade path is for PMD entries that have
+  * real storage backing them.  We will leave these real PMD entries in
+- * the tree, and PTE writes will simply dirty the entire PMD entry.
++ * the tree for non-CoW faults, and non-CoW PTE writes will simply dirty
++ * the entire PMD entry.  PTE CoW write faults downgrade real PMD entries
++ * via dax_downgrade_pmd_entry().
+  *
+  * Note: Unlike filemap_fault() we don't honor FAULT_FLAG_RETRY flags. For
+  * persistent memory the benefit is doubtful. We can add that later if we can
+@@ -735,10 +751,7 @@ static void *grab_mapping_entry(struct xa_state *xas,
+ 			xas_lock_irq(xas);
+ 		}
+ 
+-		dax_disassociate_entry(entry, mapping, false);
+-		xas_store(xas, NULL);	/* undo the PMD join */
+-		dax_wake_entry(xas, entry, WAKE_ALL);
+-		mapping->nrpages -= PG_PMD_NR;
++		dax_delete_pmd_entry(xas, mapping, entry);
+ 		entry = NULL;
+ 		xas_set(xas, index);
+ 	}
+@@ -771,6 +784,54 @@ static void *grab_mapping_entry(struct xa_state *xas,
+ 	return xa_mk_internal(VM_FAULT_FALLBACK);
+ }
+ 
++/*
++ * Downgrade an existing locked real PMD entry to a locked order-0 entry at
++ * xas->xa_index before restarting a PTE CoW fault, so xas_store() does not
++ * overwrite a multi-index PMD entry with an order-0 entry while leaving
++ * sibling slots and mapping->nrpages stale.  grab_mapping_entry(xas, mapping,
++ * 0) already downgrades zero and empty PMD entries, so @entry always refers
++ * to a real PFN.
++ *
++ * Must be called with no iomap active, because this drops the entry lock
++ * before calling grab_mapping_entry() to acquire a locked order-0 entry.
++ *
++ * Returns a locked order-0 entry, or an xa_mk_internal(VM_FAULT_*) error
++ * (in which case no entry is left locked).
++ */
++static void *dax_downgrade_pmd_entry(struct xa_state *xas,
++				     struct address_space *mapping,
++				     struct dax_device *dax_dev, void *entry)
++{
++	unsigned long index = xas->xa_index;
++
++	while (dax_is_pmd_entry(entry)) {
++		unmap_mapping_pages(mapping, index & ~PG_PMD_COLOUR,
++				    PG_PMD_NR, false);
++
++		xas_reset(xas);
++		xas_lock_irq(xas);
++		xas_load(xas);	/* Walk the xa_state */
++		if (xas_get_mark(xas, PAGECACHE_TAG_DIRTY) ||
++		    xas_get_mark(xas, PAGECACHE_TAG_TOWRITE)) {
++			xas_unlock_irq(xas);
++			dax_flush(dax_dev,
++				  page_address(pfn_to_page(dax_to_pfn(entry))),
++				  PMD_SIZE);
++			xas_reset(xas);
++			xas_lock_irq(xas);
++		}
++
++		dax_delete_pmd_entry(xas, mapping, entry);
++		xas_set(xas, index);
++		xas_unlock_irq(xas);
++
++		entry = grab_mapping_entry(xas, mapping, 0);
++		if (xa_is_internal(entry))
++			return entry;
++	}
++	return entry;
++}
++
+ /**
+  * dax_layout_busy_page_range - find first pinned page in @mapping
+  * @mapping: address space to scan for a pinned page
+@@ -1063,11 +1124,11 @@ static bool dax_fault_is_synchronous(const struct iomap_iter *iter,
+ }
+ 
+ /*
+- * By this point grab_mapping_entry() has ensured that we have a locked entry
+- * of the appropriate size so we don't have to worry about downgrading PMDs to
+- * PTEs.  If we happen to be trying to insert a PTE and there is a PMD
+- * already in the tree, we will skip the insertion and just dirty the PMD as
+- * appropriate.
++ * By this point grab_mapping_entry() (and dax_downgrade_pmd_entry() for PTE
++ * CoW faults) has ensured that we have a locked entry of the appropriate size
++ * so we don't have to worry about downgrading PMDs to PTEs.  If we happen to
++ * be trying to insert a PTE and there is a PMD already in the tree, we will
++ * skip the insertion and just dirty the PMD as appropriate.
+  */
+ static void *dax_insert_entry(struct xa_state *xas, struct vm_fault *vmf,
+ 		const struct iomap_iter *iter, void *entry, unsigned long pfn,
+@@ -1895,36 +1956,31 @@ static vm_fault_t dax_iomap_pte_fault(struct vm_fault *vmf, unsigned long *pfnp,
+ {
+ 	struct address_space *mapping = vmf->vma->vm_file->f_mapping;
+ 	XA_STATE(xas, &mapping->i_pages, vmf->pgoff);
+-	struct iomap_iter iter = {
+-		.inode		= mapping->host,
+-		.pos		= (loff_t)vmf->pgoff << PAGE_SHIFT,
+-		.len		= PAGE_SIZE,
+-		.flags		= IOMAP_DAX | IOMAP_FAULT,
+-	};
++	struct iomap_iter iter;
++	struct dax_device *dax_dev;
++	bool downgrade;
+ 	vm_fault_t ret = 0;
+ 	void *entry;
+ 	int error;
+ 
+-	trace_dax_pte_fault(iter.inode, vmf, ret);
++	trace_dax_pte_fault(mapping->host, vmf, ret);
+ 	/*
+ 	 * Check whether offset isn't beyond end of file now. Caller is supposed
+ 	 * to hold locks serializing us with truncate / punch hole so this is
+ 	 * a reliable test.
+ 	 */
+-	if (iter.pos >= i_size_read(iter.inode)) {
++	if (((loff_t)vmf->pgoff << PAGE_SHIFT) >= i_size_read(mapping->host)) {
+ 		ret = VM_FAULT_SIGBUS;
+ 		goto out;
+ 	}
+ 
+-	if ((vmf->flags & FAULT_FLAG_WRITE) && !vmf->cow_page)
+-		iter.flags |= IOMAP_WRITE;
+-
+ 	entry = grab_mapping_entry(&xas, mapping, 0);
+ 	if (xa_is_internal(entry)) {
+ 		ret = xa_to_internal(entry);
+ 		goto out;
+ 	}
+ 
++retry:
+ 	/*
+ 	 * It is possible, particularly with mixed reads & writes to private
+ 	 * mappings, that we have raced with a PMD fault that overlaps with
+@@ -1936,12 +1992,31 @@ static vm_fault_t dax_iomap_pte_fault(struct vm_fault *vmf, unsigned long *pfnp,
+ 		goto unlock_entry;
+ 	}
+ 
++	iter = (struct iomap_iter){
++		.inode		= mapping->host,
++		.pos		= (loff_t)vmf->pgoff << PAGE_SHIFT,
++		.len		= PAGE_SIZE,
++		.flags		= IOMAP_DAX | IOMAP_FAULT,
++	};
++	if ((vmf->flags & FAULT_FLAG_WRITE) && !vmf->cow_page)
++		iter.flags |= IOMAP_WRITE;
++
++	dax_dev = NULL;
++	downgrade = false;
+ 	while ((error = iomap_iter(&iter, next)) > 0) {
+ 		if (WARN_ON_ONCE(iomap_length(&iter) < PAGE_SIZE)) {
+ 			iter.status = -EIO;	/* fs corruption? */
+ 			continue;
+ 		}
+ 
++		if ((iter.flags & IOMAP_WRITE) &&
++		    (iter.iomap.flags & IOMAP_F_SHARED) &&
++		    dax_is_pmd_entry(entry)) {
++			dax_dev = iter.iomap.dax_dev;
++			downgrade = true;
++			continue;
++		}
++
+ 		ret = dax_fault_iter(vmf, &iter, pfnp, &xas, &entry, false);
+ 		if (ret != VM_FAULT_SIGBUS &&
+ 		    (iter.iomap.flags & IOMAP_F_NEW)) {
+@@ -1954,6 +2029,15 @@ static vm_fault_t dax_iomap_pte_fault(struct vm_fault *vmf, unsigned long *pfnp,
+ 			iter.status = iomap_iter_advance(&iter, PAGE_SIZE);
+ 	}
+ 
++	if (downgrade && !error) {
++		entry = dax_downgrade_pmd_entry(&xas, mapping, dax_dev, entry);
++		if (xa_is_internal(entry)) {
++			ret = xa_to_internal(entry);
++			goto out;
++		}
++		goto retry;
++	}
++
+ 	if (iomap_errp)
+ 		*iomap_errp = error;
+ 	if (!ret && error)
+@@ -1962,7 +2046,7 @@ static vm_fault_t dax_iomap_pte_fault(struct vm_fault *vmf, unsigned long *pfnp,
+ unlock_entry:
+ 	dax_unlock_entry(&xas, entry);
+ out:
+-	trace_dax_pte_fault_done(iter.inode, vmf, ret);
++	trace_dax_pte_fault_done(mapping->host, vmf, ret);
+ 	return ret;
+ }
+ 
 
-Below is the full commit message of this change and a link to the cleanup
-series.
-
-Do you see any problem with this change?
-
-Thanks,
-Amir.
+-- 
+Git-157)
 
 
-
-    fs: make FS_XFLAG_CASEFOLD writable via the xflags APIs
-
-    Commit 3035e4454142 ("fs: Add case sensitivity flags to file_kattr")
-    added FS_XFLAG_CASEFOLD as the counterpart of FS_CASEFOLD_FL, but made
-    it read-only in FS_IOC_FSSETXATTR and file_setattr(), "keeping the new
-    xflags strictly a reporting interface", while FS_CASEFOLD_FL can be
-    changed with FS_IOC_SETFLAGS.
-
-    There is no technical reason for that difference.  FS_XFLAG_RDONLY_MASK
-    is meant for flags that are read-only on every filesystem.  Whether
-    casefold can be changed depends on the filesystem: ext4 and f2fs can
-    change it on empty directories, while on other filesystems it reflects
-    the volume or mount state.  Those filesystems already accept an
-    unchanged FS_CASEFOLD_FL and reject a change, because chattr writes back
-    all the flags that it read, and the same applies to an xflags request,
-    which the VFS translates to ->flags for them.
-
-    Remove FS_XFLAG_CASEFOLD from FS_XFLAG_RDONLY_MASK and from the flags
-    that are kept from the old attributes on an xflags request, so that
-    FS_IOC_FSSETXATTR and file_setattr() can change casefold wherever
-    FS_IOC_SETFLAGS can, with the same rules.  In the UAPI header, replace
-    the block comments of the case handling flags, which say that
-    FS_XFLAG_CASEFOLD is read-only, with trailing comments like those of
-    the other flags, and mark FS_XFLAG_CASENONPRESERVING as read-only.
-
-    A read-modify-write of the xflags passes the bit back unchanged, so it
-    keeps the casefold state as before.  A request that sets or clears the
-    bit, which was silently ignored until now, now changes casefold or
-    fails with the same error as FS_IOC_SETFLAGS.
-
-Thanks,
-Amir.
-
-[1] https://github.com/amir73il/linux/commits/fileattr-fixes
