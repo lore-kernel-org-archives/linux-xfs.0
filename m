@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797053154;
-	b=r6QW8hfQZAVCqZNQ6iQfYTwi2Z3TvVsg8S84OMGVtq3tCMbrNPenqLJo3an0MTh55bUJ
-	 IfmHfD2rVs6RiGMKW/nLUZ5TBIcBF6f7QCnhKjRCW0qeD5e1J75zLJ7x1OFpNa8iIOq3U
-	 DYB46WoroJXq2RYKrmD+pCJMPfAhiZDFGDECjfqcmSJ1dIZg8BVfkmI0b1dEHbUtWjNzH
-	 4CzaS+Y6IKj8ZB8nLkho/MwHAThS8qbVyBXFEhWl9VK9Zb1vOkwxesHUmrIXWBYLCW+K7
-	 0eT2kLBLmeJRSWO3QWvuT6eTEKALSn6RNvC7JY1K3DJCevJ5POrznAPJF9THGY5sxkA==
+	t=1797054177;
+	b=JRdIt+Ri1UlZ5/j+B/Fdo3qKBKYWYMP2FK5fGnWy5vP7WbNCiqC6aOQzb5AViD8prDp3
+	 wmHomvDh4j0cEx2xFsFjM8tKZ/baPYfQxXhGh1kJ1yd58NS8iCxbiAUmV4ahN2TtTv7Cx
+	 VdlF6Skf6RsvJODKibMCnyHVDk3lFaO9agfFV4tePiPbbVWOWROyhxFS9aFKuP+nGAjpK
+	 s7VJUlwQR/zRgDF1OKmFOUv98hRhtkQgDAxLBxtfpq1g9rxiI7cedtvSTMs9VZQvkTf75
+	 oTFuZl2aUENfPiKBJ9Qt3izM96ycgb+DX4GWlOhNzj5gDL1rmtWO0N6/4VUfRtis/xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797053154;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Rlznxt968jARr9e63S4TZmDLjn3YhY/FOmizXI96CLI=;
-	b=tYhgP9Rpe3UmQbLt8/QomOe7TJGZswPtPsqK6mJ9Por/briU47cxihpWnNgU3rtT/lGb
-	 D9Svo4HCQZSlXahCQ+/pMtAOTHnejtd03nyD6AH7K0kd6yblS7/2N/cHE8wBR/5ne/0+Q
-	 QuH+w4kAFcvHf5PJy5iEbPTUKTIzZLIW2GGMCyua1K76SU/ohkCO60nCtC13+VmamAmA0
-	 9QJ/A1c8wP6ke+AtZBBxvgSchuyh8V8Y5yrClEkvSeanM5xQmXnTUu9tgcqC2AmIToeRn
-	 pMUeaMxT9e77Z/cwtYAS0YDfzLhZMiHW4h2NPHnoBqAinqQYS8WNzE3/NadA1xkgNpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797054177;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
+	b=Yh2M5oT+qyluaBEDG1tu05HBZKciZUbTpVzboGiHJpjgiK+txgXqpz6LN3526VzzOKt9
+	 VC5A7qTw8nFSFyD2NV6t2EtI6ZZBH9H+Cgn9ApwMhuEpv/tILyNBB2lIiqCUpeX1Nf116
+	 Q3c2dh5JyaDgt+UuNV4lp5snoOlzrrgsGsvDeitOy9Ec7qMlRpy0Dv6zURpdFmsZVcYHF
+	 rm35x9gSN3Vp9tOYf6MOUSoTnTBeFfbbg8D3Fu7WhnKz+8JPOlAizYWOEZYcixmHHY1dJ
+	 o6+vlAaKBk+DdQjO4bG+WdqGfGrvImLXGhP+34v0VT1y8ZsQQaVeLICzTYxMWUQ8OnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmiOkEHc;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AiOOus/d";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB070606A31A
-	for <linux-xfs@vger.kernel.org>; Sat, 12 Dec 2026 05:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB070606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECFB606A31A;
+	Sat, 12 Dec 2026 05:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmiOkEHc
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce170fb9dd4so1201820a12.1
-        for <linux-xfs@vger.kernel.org>; Fri, 11 Dec 2026 21:25:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797053153; x=1797657953; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rlznxt968jARr9e63S4TZmDLjn3YhY/FOmizXI96CLI=;
-        b=DmiOkEHcKUhP4Wb/0bGbwpRSSMM99M12dNdE4Hp9yXDny3eGSYOlQ5zxr8ahhE+eXO
-         jyuI1LJ+JQe4yz5PK/32Ea6KbXrMe/Hqae33Bx6AarlBIOen+NvgQyF1rrjIko1Ga0hf
-         yK7nsoEV2tSr5ssM688J9PMl18I9sbRonfVljTtovSKLNwSB6zQ578FVE6TnsPU95IaY
-         T8A4Oj9TxXr9vUQ80SGnKLmoAVJ9RmFgyOOeCMv2m+8DBMA9YQuPUSW0+5r9bwExfxYq
-         QcQUOB+8apgWOaiK53qQUo5H4+FUdfUux9IJGzFeXfob7n+60WSDP1ulHtWTasLqdEuH
-         adNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797053153; x=1797657953;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rlznxt968jARr9e63S4TZmDLjn3YhY/FOmizXI96CLI=;
-        b=eB8/B/a8do2XjNjd+X6ZvXo5gAdehrhZsCaFJrWvKxWRuLZG7qerO3t0vtkImLO/De
-         uYEAThC5g/GFr/1e/s44qnxl+LzgVcIuZdSiVw5ADFf9OS1nuyc1onQPg9PGIxOsNUrn
-         PYfQ8mfkghu3vKIxAaekp18gbbN6bn5IoC1r3gy+Fhvflbll0O26XFDAWpDjbwOBKkwD
-         L7TgSGu9yzJEvI0VBbvAHFMOYr28FsOxyZJQ594YpA02fREdlOHv1jN4M+cCikr7ERDo
-         Kuy5KKkh4ipiPCseAeGgf/y14ZKZFHxRWK8DkFhPtVlooEt2AQUAqaaJv9mNmHaxQsck
-         2KeQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMu3uN1+LiuAooDhWkx3Sv/i/q8XaTZucuOJ1oF9rtWoE71MzIdYUrBmEVdXMARZOZi3WY0+jbNos=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHewwjChIuKXHTcUGC4MpRh+p852lRDPjcSb2VcZgFhXo3MMGw0
-	gvRwEWuIkRR0w0egjTV/6KUjGlU7tKxYIcZBlFq12C5ONLLJbCbjpP+h
-X-Gm-Gg: AZFdTZeYEdhKDExqPuoco+SOJml7r1XAyq5wVulc2FbXajsBz2dfwTadXAqHEEpWkE7
-	J9bMa8/NIsOy6FAf5zZ0XCv/UYNtuvkOQAhhNfwJJ9CuGlhAxv77wyFs7rI+RE9//Dd3+x6YMfd
-	ZYi7EsKpTs1DVRQmd6lH1QOU98i0eiqrYROa7QgL05qYThs/LfSermfBPSzMNuj+kyFNDrldtiB
-	bbTOMn6M+iqqrDWi4Q1OIjOLj0GhzF5dSAIT8XUHoVjPlge5lk0A6LFeMRwr/cRxGIXquCjR6eU
-	s0Zo+R3BcfKtGNZo/OvpQ9zv//9aRYh69SPZgCKBZu4hohY/FRKB7nBGrpbIa//DrFl96FHLLy+
-	yU4yks7W7+SKb4yuy9aXWjQBda+erW2GJ5Ngbi7pytWIg6+pz95UCyjUFM2D8p6w4LK3Hvjx0q7
-	uggM216/TyxOoE2nCTh285Ii7vZ4q3iIN9opS+UhWxeKS4Pdkk5Dz45jG/OTMRf1syipDlHEzj3
-	Hc0TRV7BqrQaY+oqvNKC8IH8eNYFdyPzKQUZzg0ps8A6div4NHM0yRYkrSjDQbgp7vJ3y/AzL49
-	3bfAVKYxNtOVEqBVTrJrdHfwevR+lt2xnWBAGSC6pbDYBtdVM/FO2RuTb92BsbUt7+4ceVtak8v
-	Ayf6ZQQ==
-X-Received: by 2002:a17:90b:4d05:b0:3b8:adae:c2f7 with SMTP id 98e67ed59e1d1-3b8e06beb79mr684020a91.50.1797053153108;
-        Fri, 11 Dec 2026 21:25:53 -0800 (PST)
-Received: from DaejunLaptop.vivo.xyz ([98.98.232.243])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e96a9dc638sm632057b3a.26.2026.12.11.21.25.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 21:25:52 -0800 (PST)
-From: Daejun Park <pdaejun@gmail.com>
-To: Josef Bacik <josef@bacik.io>
-Cc: Carlos Maiolino <cem@kernel.org>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Dave Chinner <dgc@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Daejun Park <daejun7.park@samsung.com>,
-	linux-xfs@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiOOus/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E84F1F01562;
+	Sat, 12 Dec 2026 05:42:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797054176;
+	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AiOOus/d941lYz+2OKglVZ6QqWv9HIyx0v6xPiBId7rX8ep5BehBNjQULm5PWe6I/
+	 7itrs60Tx0ZN/au4/FM7JAyxepWkFnTafzi5+2J4meH/t05EyHmz2JBL/MPMBkATAZ
+	 6gnyXZwgLQdqADgYs/TDLMYU5kbO3DASLgmF7NN6IWEwAQfaKbKxNgxv/dJJY86bOy
+	 Y4d++bfrVFpG8xyH9Bv9vXVQ20ae9fp/77ujNxBpvcmKFJlMWH+MxJGKP2auvlZAPL
+	 hROvDgRStlfkLmibPUxGkFGELPhmynppqb606tqMatN65LZc/Klxc+0LaSvqsuouma
+	 t1LRM0j6Y57xQ==
+Date: Fri, 11 Dec 2026 21:42:55 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: fsverity@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] xfs: don't take the IOLOCK for POSIX_FADV_WILLNEED
-Date: Sat, 12 Dec 2026 14:25:45 +0900
-Message-ID: <20261212052545.6-1-pdaejun@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210-b4-xfs-fadvise-v1-0-2386dc16f74f@bacik.io>
-References: <20261210-b4-xfs-fadvise-v1-0-2386dc16f74f@bacik.io>
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	Christoph Hellwig <hch@lst.de>, stable@vger.kernel.org
+Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
+Message-ID: <20261212054255.GA15794@sol>
+References: <20261209231745.53819-1-ebiggers@kernel.org>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -106,43 +59,61 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
 
-On Fri, Dec 11, 2026 at 11:19:50AM -0500, Josef Bacik wrote:
-> I raced readahead with hole punch for 2000 rounds, and none of them left
-> stale data behind.  If I take the invalidate_lock out of readahead as well,
-> almost all of them do.  There are no new failures in the auto group of
-> fstests.  Patch 1 is only compile tested.
+On Wed, Dec 09, 2026 at 03:17:45PM -0800, Eric Biggers wrote:
+> FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
+> relying on deny_write_access() to keep the file from changing.
+> 
+> However, that doesn't exclude operations that take i_rwsem without
+> needing a writable fd.  Some of these are available to the file owner
+> (or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
+> file) and interfere with enabling verity:
+> 
+> - On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
+>   indirect block mapping.  Yet, enabling verity still completes.  The
+>   next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
+>   remount the filesystem read-only or panic.
+> 
+> - On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
+>   that has no blocks allocated yet.  That flips its compression or
+>   pinning state while the Merkle tree is being written.
+> 
+> Also, ext4 and f2fs write the Merkle tree using buffered writes to the
+> pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
+> EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
+> 
+> Fix this by holding i_rwsem from ->begin_enable_verity() through
+> ->end_enable_verity().
+> 
+> Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
+> btrfs, read the file data using filemap_read() instead of
+> __kernel_read().  Note: a side effect is that these internal reads no
+> longer generate fsnotify access events or count towards I/O stats.
+> 
+> This reverses the original decision not to hold i_rwsem during the
+> build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
+> wait -- possibly long enough to trigger hung task warnings on very large
+> files.  That risk is accepted: correctness requires the lock, and
+> enabling verity is rare and normally done on files not otherwise in use.
+> 
+> A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
+> EBUSY, but rather waits on the lock (killably) then fails with EEXIST
+> (or continues on, if the first call failed).  This breaks xfstest
+> generic/572, which tests the EBUSY case and will need to be updated; it
+> isn't known to break any real users.  The now-unreachable EBUSY checks
+> in the filesystems will be removed by later commits.
+> 
+> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
+> Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+> ---
+> 
+> This applies to v7.4-rc6.  It is targeting fsverity#for-current
 
-Thanks for fixing this. I tested both patches on for-next ab1a77ab136c
-in QEMU/KVM guests: an nfsd server on XFS and a Linux NFSv4.2 block
-layout client, sharing an NVMe/TCP namespace from a third guest.
+Applied to https://git.kernel.org/pub/scm/fs/fsverity/linux.git/log/?h=for-current
 
-Patch 1: the client writes and fsyncs 300 preallocated 1 MiB files
-while threads on the server keep reading them. Files with stale zeroes
-in the server's page cache afterwards:
-
-                        mmap    POSIX_FADV_WILLNEED
-  for-next              300     0
-  patch 1               0       0
-  patches 1 and 2       0       0
-  patch 2 only          300     300
-
-Zeroes reaching the disk also happens. With a 300 ms delay added before
-the conversion, a 512-byte write on the server to a stale block zeroed
-the rest of the client's data in that block. With patch 1 the data is
-intact.
-
-Patch 2: 40 POSIX_FADV_WILLNEED calls on a file that another thread
-keeps overwriting with 512 MiB buffered writes waited 1.9 to 2.2
-seconds in total, and about 0.1 ms with the patches, on a kernel
-without debug options. 2000 rounds of hole punch against readahead left
-no stale data. Without the invalidate_lock in readahead all 2000 did.
-
-The other tests also ran with KASAN and lockdep enabled, and they
-reported nothing.
-
-Tested-by: Daejun Park <daejun7.park@samsung.com>
-
-Best regards,
-Daejun
+- Eric
