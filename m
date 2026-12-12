@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797104535;
-	b=en4kaKxi24siRKriVzkrlHr8OuhKTQ9NNtXjQUDKsnea9WWu4TMYX8wPXtLykCd5LZcJ
-	 zMzQrVDN1ARMY/rhXnRwW4trmvk4iL17kEvPk2EzG7e4SNvoI9QxDTyxCO/bZg4VRnF1c
-	 HfaquB6vGotXmw4R+5CWOv6Gd8vyxqVc2MXgGsnpqS9PDmdPDd5SqvoWRBwj5CrRGnzb8
-	 CbQAaRhmNWby2RBHqhs8dy8xYlCTa/hWknWMtlaKRyJZFRa54xvUrBhvWa+acPBuBTrGr
-	 jSUhPEEu2WEeWN65T9KR8h8a2faIaVd1qfsTPkzX8f9h/QlANeNPUPk4wojBkcK6Lvg==
+	t=1797104712;
+	b=tpjqgX4wfmb5F5gSNnQpqaFpp7HDYl5q7ooBQkh4Ijo1yxUZQ9Xfeo8Ub22UmD1xYyCO
+	 +dQaoUtHP0lWmuyYfWJj2jlZGdkDctYPM1EyTW9xqHV8YOBp4vNzOqp8rxPx80GkCLTey
+	 dmaSqdS+X1+kjslWd8rIxYSttk7zn+4aHtERkyXNPCSvBXopHqNuECGCzJ9yn1gxEdyqv
+	 h85RzyfrsagmMvoMESjD57N5r9QwC6B3uerAhb0EINph67DIjnC3gBiNQc7M2sq9F82mD
+	 I/6L44e+CNdmr5gZVyRlP3ymJyttmA1ciFh7brBIpvaOKGZAqcYSOK6R3o2wOxFQ4cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797104535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797104712;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DGtaNW6wHKqQKS+QYZSarz70Vf10NoSMfweuaxnJlzo=;
-	b=hES7Y5e3zF6oNs2kAr+3QHBVVz+u2PXfzEdspwMY++BMYeB67DHp9XCowjFWT97q5alj
-	 Y/Wfhiv61ZLSSmVe3jML2vwdTxK0EBneCnRIVtAp7qx80MlCZ5r9c00PMi8fALaxYahoE
-	 kTnZUmrYayXZ4UZjC72IPYOnYd+6ECf/xzE52h2iMD8/D9WRBKeIU0TslbZoYYWaOyvtR
-	 LSk0FIkPQVqXhnW8JKgGYrRlkiZ1p6JbH8zf4yhogf2LkttgAAVUiagwK+gke1SW08nZy
-	 IvhVqt6ccRjb/dt0K8BaGuIlRH7luKX/YA5S84J/jMrGQKpoP9sESWvkMpb7pwRewtw==
+	bh=V8RrY7VmB4TrVAqm1f3sVxw391eayaiDbERtlml3Ie4=;
+	b=M0+kZwYsb6NP6xWVNeA33iRt39OSNdnnmqm8EKdtMEu4T2GVjw0TiIBFJNYbF43kmMOh
+	 5xbi877bpzuAmuG5BkHR+RWKoz+B+IlH8qe4NoRn6k90jz4/GPazgkAA7k8K0XBjkdQVA
+	 lsVfLsbIB/R07TCfnAOijUnfCESeB+MLJ0Qe3JXC6bQRoC+2vy/YxU19eEeqrOnTx7nxS
+	 oGDb1OOSpSKQHtcI45hxZcvK7uX5HSFlxl+MenFzExM9UEisEEfkQb2XatVrRdCw3MXwM
+	 wHQ97gvwBOZoZHJhisVTbMNvhBz/IK/rVyt5VCzq7QhY+V85YVz6nTirkXGm96Kbirg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpZnWSq8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RScs4i/d";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B6F606A31A;
-	Sat, 12 Dec 2026 19:42:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E7F606A31D;
+	Sat, 12 Dec 2026 19:45:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpZnWSq8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AA651F00936;
-	Sat, 12 Dec 2026 19:42:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RScs4i/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2B7E1F01562;
+	Sat, 12 Dec 2026 19:45:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797104535;
-	bh=DGtaNW6wHKqQKS+QYZSarz70Vf10NoSMfweuaxnJlzo=;
+	s=k20260515; t=1797104712;
+	bh=V8RrY7VmB4TrVAqm1f3sVxw391eayaiDbERtlml3Ie4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KpZnWSq8WLzXba9HySwvAaFKziD5QumqLZscUFmOtcqjsgU9Js6Mh6foPzYtvaMm3
-	 pgVkbUK50ths+CvEzsnjgDIjg5d/VDcb/bhWx8STdTP4VLoISEu4ffySMwj7s77OtV
-	 vC7DgXOwkeWxTF9bZKl44OBfZ6M+RXAsA7txPcahRWgcel5hz4zyl6pW5/k6eQ0Qgp
-	 Ds7QpKfJV3LxKPUz4YS0+LtCawGJE2E7MaExmK083sMGJZ25dMvoHgRl0l0+WFoyYG
-	 M17bP5fNJGAOVEV0F69zFqQtWyKXED6e+hf8Q5o8txD7/5CU2XLL8W7oraycvpMlMu
-	 gX0nS5XBP5GiA==
-Message-ID: <sashiko-outbox-265972@kernel.org>
+	b=RScs4i/dlUrKxKetZx0BB9j+Jy22V0WbI678Uou0xuX6vtcXbXsGEHfx2OgArAxS/
+	 UpAYiTNOqJE8YCmgjLWjGkcy31HuxsBPxazFnhnBknGTdQdCc9nWMa3n+PlMr1f4xS
+	 ichfcRkGziIc6Kn6nCiNiq+pUVvZrQ4Vbf91PzqHUQTIAwJvL6zRNPPb3BRrxC/02l
+	 2ii3NpDk/BQXlZ27uf1FOigEOcd1Ke6I/Vlp92q0fXRRAH4SolVZubzBbtVuuyaxZi
+	 76gjGjqPam5JgX7jivg1Y+sC1RdicLP5dYWtv/HnkkAH9aX7yICRljTFuoNjzM4p5p
+	 chbkpUH4WKgSg==
+Message-ID: <sashiko-outbox-265973@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] fs/dax: do not replace existing shared DAX entry
- on read faults
+Subject: Re: [PATCH v4 1/2] fs/dax: downgrade PMD entry on PTE CoW write
+ fault
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ramon Nogueira" <ramon@echophase.com>
 Cc: nvdimm@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261212-dax-shared-read-v2-v4-2-3de41170dc3a@echophase.com>
+In-Reply-To: <20261212-dax-shared-read-v2-v4-1-3de41170dc3a@echophase.com>
 References: <20261212-dax-shared-read-v2-v4-0-3de41170dc3a@echophase.com>
- <20261212-dax-shared-read-v2-v4-2-3de41170dc3a@echophase.com>
+ <20261212-dax-shared-read-v2-v4-1-3de41170dc3a@echophase.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
@@ -61,77 +61,58 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 19:42:14 +0000
+Date: Sat, 12 Dec 2026 19:45:11 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] fs/dax: failed PTE CoW leaves stale PFN unreplaced on shared
-  read faults
+- [Low] fs/dax: redundant unmap_mapping_pages() after
+  dax_downgrade_pmd_entry()
 --
 
-commit 1d83a2eaec9eacdc4f2bd8466c71fae4ac6b43b0
+commit 51e2440fd9a6edda46ed118e783e2b50ddde39c2
 Author: Ramon Nogueira <ramon@echophase.com>
 
-fs/dax: do not replace existing shared DAX entry on read faults
+fs/dax: downgrade PMD entry on PTE CoW write fault
 
-This commit restores the cow =3D write && shared check in dax_insert_entry(=
-) so
-that shared read faults no longer unmap mappings or replace existing popula=
-ted
-XArray entries, while still passing shared to dax_associate_entry() for emp=
-ty
-or zero entries.
+This commit adds dax_downgrade_pmd_entry() and calls it from
+dax_fault_iter() to split and downgrade a locked real PMD entry to a
+locked order-0 DAX_EMPTY entry before inserting a PTE CoW entry.
 
 > diff --git a/fs/dax.c b/fs/dax.c
-> index 954828311376c..2ee47832a4aa5 100644
+> index 9d161d7ef3ef7..954828311376c 100644
 > --- a/fs/dax.c
 > +++ b/fs/dax.c
+
 [ ... ]
-> @@ -1209,11 +1209,12 @@ static void *dax_insert_entry(struct xa_state *xa=
-s, struct vm_fault *vmf,
->  	bool write =3D iter->flags & IOMAP_WRITE;
->  	bool dirty =3D write && !dax_fault_is_synchronous(iter, vmf->vma);
->  	bool shared =3D iter->iomap.flags & IOMAP_F_SHARED;
-> +	bool cow =3D write && shared;
-[ ... ]
-> @@ -1225,7 +1226,7 @@ static void *dax_insert_entry(struct xa_state *xas,=
- struct vm_fault *vmf,
+
+> @@ -1868,6 +1999,15 @@ static vm_fault_t dax_fault_iter(struct vm_fault *=
+vmf,
+>  	if (err)
+>  		return pmd ? VM_FAULT_FALLBACK : dax_fault_return(err);
 > =20
->  	xas_reset(xas);
->  	xas_lock_irq(xas);
-> -	if (shared || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
-> +	if (cow || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
->  		void *old;
-> =20
->  		dax_disassociate_entry(entry, mapping, false);
+> +	if (!pmd && write && (iomap->flags & IOMAP_F_SHARED) &&
+> +	    dax_is_pmd_entry(*entry)) {
+> +		err =3D dax_downgrade_pmd_entry(xas,
+> +					      vmf->vma->vm_file->f_mapping,
+> +					      iomap->dax_dev, entry);
+> +		if (err)
+> +			return dax_fault_return(err);
+> +	}
+> +
+>  	*entry =3D dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
 
-[Severity: High]
-Can skipping entry replacement on shared read faults leave a stale CoW PFN
-in mapping->i_pages after a failed CoW write fault?
+[Severity: Low]
+Does this trigger a redundant unmap_mapping_pages() call on every PTE CoW
+PMD downgrade?
 
-In dax_fault_iter(), dax_insert_entry() installs the CoW PFN before
-vmf_insert_page_mkwrite() runs.  If insert_page() -> get_locked_pte() fails
-with VM_FAULT_OOM, dax_iomap_pte_fault() skips iomap_iter_advance() and
-unlocks the CoW entry in mapping->i_pages.
+dax_downgrade_pmd_entry() already unmaps the full PMD range and leaves a
+locked DAX_EMPTY entry.  Because dax_insert_entry() checks shared without
+excluding empty entries, it calls unmap_mapping_pages() again for the same
+index, retaking i_mmap_lock_read() and walking overlapping VMAs.
 
-xfs_dax_write_iomap_end() then sees !written and calls
-xfs_reflink_cancel_cow_range(), freeing the CoW block without clearing
-mapping->i_pages.  Before this change, the next shared read fault replaced
-that stale entry with the data-fork PFN because replacement checked shared.
-
-With cow gating replacement, dax_insert_entry() leaves the freed CoW entry
-in *entry while xfs_read_iomap_begin() returns the data-fork PFN.
-dax_fault_iter() then increments the refcount on dax_to_folio(*entry) while
-passing pfn_to_page(pfn) to vmf_insert_page_mkwrite().
-
-When the data-fork page has a zero refcount, validate_page_before_insert()
-fails with persistent VM_FAULT_SIGBUS.  If XFS reallocates the freed CoW
-block to another file, later read faults or eviction on this inode will
-corrupt the new owner's folio refcount and metadata.
-
-Should dax_insert_entry() still replace the entry when dax_to_pfn(entry)
-does not match pfn, or should dax_fault_iter() roll back the entry on error?
+Guarding the shared unmap check in dax_insert_entry() with
+!dax_is_empty_entry(entry) would avoid the duplicate walk.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-dax-shared=
--read-v2-v4-0-3de41170dc3a@echophase.com?part=3D2
+-read-v2-v4-0-3de41170dc3a@echophase.com?part=3D1
