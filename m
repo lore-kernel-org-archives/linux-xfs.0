@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197434;
-	b=C1zJ8Mz1iZtaYUC9fQjqPd5PZzBT+6y3LxLhKb8IA1f2j3PdPhWWArHKbkGbPIXRkD26
-	 TvdMUB2ziN5+GxpEQRMkdjdUJjUyhs2d40FF6Kn5W34WdlqM2gHAFPDi+WLB77LzM8JYZ
-	 3V2AzzKf80OAeja4MY4xlV2eZO1H6u/FVGC7+tWyPbJOdik7fgx0+v5JganGWcAeznkCJ
-	 XJgq1nKvanO7lLaRiOAPrKQONFhIkAM0dYc4t7takWSrgPJ9Ks9cqC/RSqo9lXgbMMbHJ
-	 0XXKYRMlseVBzUwoNU7YL5w3z4N/tAcPx5pS2c+c5vPneZk3Y6+PlsckU8jFYDWLJzw==
+	t=1797197439;
+	b=AOt3ubj5NFegtsoJ6cFTC0v0jBRoQgzu2weJVL1oKiYAL8uXlRf2srCLROnJGsQvbY8h
+	 pppAFhY1fJ9AVdgcbr3pPw95jo5IPN4+VYspgcWcUV5bUdLvUc7AfRotHuDCrfwN6A0Qj
+	 QXA2K7noNF+OLmoRoUM1TisjYXDb6t7yMCuYcMGpKwLIxZ4KPZxbp3y3R+L5Tc7rrJ07c
+	 ptsPWnfIAYf/23GttMxgUazAumLO6hNZylcmlhrJQ+8x/ogHceY0cOaJezsTtxdPqrTYD
+	 SVpLa6JrbRulz0NEXE/SobISz3UnZ1CstyiZugyVkoBSNLtF1qpYaB0atTQTzLZho1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197439;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=it2Kldm9LSC+DaADsuPMhYVLsFmxhixQoCJ66W72KUY=;
-	b=ouArHw1whRoaKVsqdgrORKTFFKuFl4K6NgUajx8fas/LNUDTt6Lj0wYBo0uLSqzfE3aG
-	 qNQtT826lBLeQa1Ida8N2FpypVO0aaL8gxN/bdccuzb/l8+Kc2qm00ZI7slprRJTQl5KO
-	 287pvvouwWjxNWKCir2rbCBQSPp1ZoTQ+PD9IlRCiUld1SXODDFa55FtqQHT9PQFetJYl
-	 2NnCGZPbgBO8d+DdFRIxn+ryZFMsGJj85ZhnHIumSstGXnXLrRHjFQdwxD0fN3mBCyPIX
-	 bt7gpX/OeM4iOUpezUQt51JlZQfz2w4bOtu1rAqX0GRo+JCwhKXV8iIRnlXle5X6ZmQ==
+	bh=WgaSyuUDr7qCquUxKvSS1ylhC19hMUMA76hVZj66mxk=;
+	b=v9/t3Clz7hR61gAqHWzYGGsudjaM9llZ+aVgeh1cPRnQCXDCZVXpbjhMfbxptzT/7SrZ
+	 iND+2j3/AcXWtcgEdvxXK3Vi7Q95+/w7wx01gUCo9zAu8Q72rrl6asjnXSPdzOBmc7Nw/
+	 f//l30cj/fwEzJZ+2c9EhS3Uj9TT4l3xELOo0GvawE5ofnKEG5FBqX7sIMTZa8+eLSwlo
+	 GRHoeZchP16+ZwA5MLhh7yRb5UP+OEpT/d2LOWZI6AoQ2bl7xGcyj2iHQCAIaggPurePO
+	 hprZIRpLCTrFSfRFKLKmWp4LE5IKGm0DqccxHFMIasKtMOf5StyMo0prIu+P5tM39oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGAVc+mT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEL9sbOx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E97C606A68C;
-	Sun, 13 Dec 2026 21:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97326606A33A;
+	Sun, 13 Dec 2026 21:30:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGAVc+mT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208841F01563;
-	Sun, 13 Dec 2026 21:30:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEL9sbOx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701E81F01562;
+	Sun, 13 Dec 2026 21:30:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797197434;
-	bh=it2Kldm9LSC+DaADsuPMhYVLsFmxhixQoCJ66W72KUY=;
+	s=k20260515; t=1797197439;
+	bh=WgaSyuUDr7qCquUxKvSS1ylhC19hMUMA76hVZj66mxk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DGAVc+mTcicrS2FwXsUkGGkRF8Fh2z3Ja0V85vQCVn7zmMDHzy7upfBxtCOMZzjiY
-	 wR5zSxrF5Jo/v/wxIC/m7Q1pwzycSjh+LKto9N23gaP1iEHLykL+vKtTei/nSH8qMQ
-	 w6DmglftbJoq398TqKeVaH64IBHVZeuqFNcEkGaLdZ03/mJadnkTdn142eVftPuYp4
-	 SxmS5Md0IVaNt97uc4bwKtVMAdbHsUxxpo3DnFeSA0ko2e45fdfcxzpwFmTRaCc22B
-	 UyLvoB65q3SyHEapk2ltzd9YfgCxQje5aYcThssz5s9ccE18SoG+PPRV5MiwTW70+S
-	 xFc/Bmo90A10w==
+	b=VEL9sbOx5qA5V77rM178fwi2Hj523fLaFZ65KLQ5P78u013ZIx54Dtiv6oEmiUjU7
+	 SFWLXQoT03Vwxcmzo9lbtGaT22+GS6UOZIRYnZ70UajS89/FqFIs8zcurF3ilniTr0
+	 PhnMJxOo17NOfkVrKqvxS9d9Azh+w3l5aFalpMQWWAWaMluEepQyR4paDOG3H9ORJT
+	 EdigIyyj2+qz2xvwkEr9Fnm97FQRfuNAwrEJ0mwyp4EuopB7In3d8e7fhW6rOC+1rN
+	 lJM8Z83F0UyHcWqLIgp4N2teTwAAupO/GGU8LzVwn8eTiZHoCj2NMvIVIuWJHP2WQs
+	 dEuC1rSAbnJcw==
 From: Zorro Lang <zlang@kernel.org>
 To: fstests@vger.kernel.org
 Cc: linux-nfs@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
 	linux-unionfs@vger.kernel.org,
 	Amir Goldstein <amir73il@gmail.com>
-Subject: [PATCH 2/6] common/rc: use _is_base_fs_managed() in shutdown helpers
-Date: Mon, 14 Dec 2026 05:30:13 +0800
-Message-ID: <20261213213029.3854311-2-zlang@kernel.org>
+Subject: [PATCH 4/6] common/rc: delegate base fs capability queries via ownership helpers
+Date: Mon, 14 Dec 2026 05:30:15 +0800
+Message-ID: <20261213213029.3854311-4-zlang@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261214053017.3854084-2-zlang@kernel.org>
 References: <20261214052929.3854084-0-zlang@kernel.org> <20261214053017.3854084-2-zlang@kernel.org>
@@ -62,124 +62,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-_require_scratch_shutdown() and the _scratch_shutdown*() helpers
-operate on the base fs mount only when fstests manages the base fs.
-Gate them on _is_base_fs_managed() instead of FSTYP=overlay checks:
-in legacy mode there is no managed base fs, so shutdown falls back to
-the upper fs mount and fails naturally, matching the "treat the upper
-fs as a local fs in legacy mode" rule.  Drop the legacy
-BASE_SCRATCH_DEV guards.
+_filesystem_timestamp_range, _fstyp_has_non_default_seek_data_hole,
+and _has_metadata_journaling consult the base fs for upper fs
+configurations.  Gate this delegation on _is_base_test_owned (plus
+_is_upper_fs on the fs type argument for the two functions that
+recurse on it).  In legacy mode, the upper fs is treated as a local
+fs and handled by the per-fs case statement, which now reports no
+metadata journaling for overlay just like other journal-less
+filesystems.
+
+Similarly, gate the base fs repair path in _repair_scratch_fs() on
+_is_base_scratch_owned().
 
 Signed-off-by: Zorro Lang <zlang@kernel.org>
 ---
- common/config | 20 ++++++++++++++++++++
- common/rc     | 41 +++++++++--------------------------------
- 2 files changed, 29 insertions(+), 32 deletions(-)
+ common/rc | 57 +++++++++++++++++++++----------------------------------
+ 1 file changed, 22 insertions(+), 35 deletions(-)
 
-diff --git a/common/config b/common/config
-index f28bde9e..d1c57367 100644
---- a/common/config
-+++ b/common/config
-@@ -753,6 +753,26 @@ _is_base_fs_managed()
- 	[ "$(_base_fs_mode)" == "modern" ]
- }
- 
-+# The managed mode label alone does not guarantee that fstests itself
-+# mounts the base fs: with legacy dir sources the override points the
-+# base layer at foreign mounts, which fstests must not operate on
-+# (e.g. shut down).  These check that the base fs is backed by a real
-+# device.
-+_is_base_fs_owned()
-+{
-+	_is_base_fs_managed && { [ -n "$BASE_TEST_DEV" ] || [ -n "$BASE_SCRATCH_DEV" ]; }
-+}
-+
-+_is_base_test_owned()
-+{
-+	_is_base_fs_managed && [ -n "$BASE_TEST_DEV" ]
-+}
-+
-+_is_base_scratch_owned()
-+{
-+	_is_base_fs_managed && [ -n "$BASE_SCRATCH_DEV" ]
-+}
-+
- # The per-fs config override dispatch table, keyed by the base fs
- # mode.
- #
 diff --git a/common/rc b/common/rc
-index 505068e1..f9f1c191 100644
+index a7af9c5b..4725fedd 100644
 --- a/common/rc
 +++ b/common/rc
-@@ -592,16 +592,8 @@ _scratch_cycle_mount()
- 
- _scratch_shutdown()
- {
--	if [ $FSTYP = "overlay" ]; then
--		# In lagacy overlay usage, it may specify directory as
--		# SCRATCH_DEV, in this case BASE_SCRATCH_DEV
--		# will be null, so check BASE_SCRATCH_DEV before
--		# running shutdown to avoid shutting down base fs accidently.
--		if [ -z $BASE_SCRATCH_DEV ]; then
--			_fail "_scratch_shutdown: call _require_scratch_shutdown first in test"
--		else
--			$here/src/godown $* $BASE_SCRATCH_MNT
--		fi
+@@ -1566,7 +1566,7 @@ _repair_scratch_fs()
+ 	local dev=$SCRATCH_DEV
+ 	local fstyp=$FSTYP
+ 	local fsopts=
+-	if [ $FSTYP = "overlay" -a -n "$BASE_SCRATCH_DEV" ]; then
 +	if _is_base_scratch_owned; then
-+		$here/src/godown $* $BASE_SCRATCH_MNT
- 	else
- 		$here/src/godown $* $SCRATCH_MNT
+ 		_repair_overlay_scratch_fs
+ 		# Fall through to repair base fs
+ 		dev=$BASE_SCRATCH_DEV
+@@ -2795,6 +2795,11 @@ _filesystem_timestamp_range()
+ 	s64max=$(((1<<63)-1))
+ 	s64min=$((1<<63))
+ 
++	if _is_upper_fs "$fstyp" && _is_base_test_owned; then
++		_filesystem_timestamp_range $BASE_TEST_DEV $BASE_FSTYP
++		return
++	fi
++
+ 	case $fstyp in
+ 	ext2)
+ 		echo "$s32min $s32max"
+@@ -2816,13 +2821,6 @@ _filesystem_timestamp_range()
+ 	btrfs)
+ 		echo "$s64min $s64max"
+ 		;;
+-	overlay)
+-		if [ ! -z $BASE_FSTYP -a $BASE_FSTYP != "overlay" ]; then
+-			_filesystem_timestamp_range $BASE_TEST_DEV $BASE_FSTYP
+-		else
+-			echo "-1 -1"
+-		fi
+-		;;
+ 	ocfs2)
+ 		echo "$s64min $s64max"
+ 		;;
+@@ -3417,6 +3415,11 @@ _fstyp_has_non_default_seek_data_hole()
+ 		local fstyp=$1
  	fi
-@@ -611,7 +603,7 @@ _scratch_shutdown()
- # Caller should _require_scratch_shutdown before using this.
- _scratch_shutdown_handle()
- {
--	if [ $FSTYP = "overlay" ]; then
-+	if _is_base_scratch_owned; then
- 		echo $BASE_SCRATCH_MNT
- 	else
- 		echo $SCRATCH_MNT
-@@ -620,16 +612,9 @@ _scratch_shutdown_handle()
  
- _scratch_shutdown_and_syncfs()
- {
--	if [ $FSTYP = "overlay" ]; then
--		# In legacy overlay usage, it may specify directory as
--		# SCRATCH_DEV, in this case BASE_SCRATCH_DEV
--		# will be null, so check BASE_SCRATCH_DEV before
--		# running shutdown to avoid shutting down base fs accidently.
--		if [ -z $BASE_SCRATCH_DEV ]; then
--			_fail "_scratch_shutdown: call _require_scratch_shutdown first in test"
--		fi
--		# This command is complicated a bit because in the case of overlayfs the
--		# syncfs fd needs to be opened before shutdown and it is different from the
-+	if _is_base_scratch_owned; then
-+		# This command is complicated a bit because the syncfs fd needs
-+		# to be opened before shutdown and it is different from the
- 		# shutdown fd, so we cannot use the _scratch_shutdown() helper.
- 		# Filter out xfs_io output of active fds.
- 		$XFS_IO_PROG -x -c "open $(_scratch_shutdown_handle)" -c 'shutdown -f ' \
-@@ -4199,17 +4184,9 @@ _require_scratch_shutdown()
- 	_scratch_mkfs > /dev/null 2>&1 || _notrun "_scratch_mkfs failed on $SCRATCH_DEV"
- 	_scratch_mount
- 
--	if [ $FSTYP = "overlay" ]; then
--		if [ -z $BASE_SCRATCH_DEV ]; then
--			# In legacy overlay usage, it may specify directory as
--			# SCRATCH_DEV, in this case BASE_SCRATCH_DEV
--			# will be null, so check BASE_SCRATCH_DEV before
--			# running shutdown to avoid shutting down base fs accidently.
--			_notrun "This test requires a valid \$BASE_SCRATCH_DEV as ovl base fs"
++	if _is_upper_fs "$fstyp" && _is_base_test_owned; then
++		_fstyp_has_non_default_seek_data_hole $BASE_FSTYP
++		return
++	fi
++
+ 	case "$fstyp" in
+ 	btrfs|ext4|xfs|cifs|f2fs|gfs2|ocfs2|tmpfs)
+ 		return 0
+@@ -3428,15 +3431,6 @@ _fstyp_has_non_default_seek_data_hole()
+ 		[ "$nfsvers" = "4.2" ]
+ 		return $?
+ 		;;
+-	overlay)
+-		if [ ! -z $BASE_FSTYP -a $BASE_FSTYP != "overlay" ]; then
+-			_fstyp_has_non_default_seek_data_hole $BASE_FSTYP
+-			return $?
 -		else
--			$here/src/godown -f $BASE_SCRATCH_MNT 2>&1 \
--			|| _notrun "Underlying filesystem does not support shutdown"
+-			# Assume that base fs has default behavior
+-			return 1
 -		fi
-+	if _is_base_scratch_owned; then
-+		$here/src/godown -f $BASE_SCRATCH_MNT 2>&1 \
-+		|| _notrun "base fs $BASE_FSTYP does not support shutdown"
- 	else
- 		$here/src/godown -f $SCRATCH_MNT 2>&1 \
- 			|| _notrun "$FSTYP does not support shutdown"
+-		;;
+ 	*)
+ 		# by default fstyp has default SEEK_HOLE behavior;
+ 		# if your fs has non-default behavior, add it to whitelist above!
+@@ -4364,8 +4358,18 @@ _has_metadata_journaling()
+ 		local dev=$1
+ 	fi
+ 
++	if _is_base_test_owned; then
++		local ret
++
++		_upper_config_restore
++		_has_metadata_journaling
++		ret=$?
++		_upper_config_override
++		return $ret
++	fi
++
+ 	case "$FSTYP" in
+-	ext2|vfat|msdos|udf|exfat|tmpfs|hfs|hfsplus)
++	ext2|vfat|msdos|udf|exfat|tmpfs|hfs|hfsplus|overlay)
+ 		echo "$FSTYP does not support metadata journaling"
+ 		return 1
+ 		;;
+@@ -4382,23 +4386,6 @@ _has_metadata_journaling()
+ 			return 1
+ 		fi
+ 		;;
+-	overlay)
+-		# The metadata journaling check is based on the base fs
+-		# configuration: restore it for the check and override it
+-		# back afterwards.
+-		if [ -n "$BASE_FSTYP" ] && [ "$BASE_FSTYP" != "overlay" ]; then
+-			local ret
+-
+-			_upper_config_restore
+-			_has_metadata_journaling
+-			ret=$?
+-			_upper_config_override
+-			return $ret
+-		else
+-			echo "No metadata journaling support for legacy overlay setup"
+-			return 1
+-		fi
+-		;;
+ 	*)
+ 		# by default we pass; if you need to, add your fs above!
+ 		;;
 -- 
 2.56.0
 
