@@ -1,48 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184288;
-	b=kZ6ZThlq0qgzZZsJfsUJZqMOPDCvhDqeCJ1f0DwuepdrBoQuqb4vFBimQmVo6ShsYX9s
-	 R9K0iYkm/8qI42dA45cnHHJn41ZUqWeVMa+L7FsjUym1twCswxx8qQVwLLx6CYtt5mY6q
-	 dpdyNkcKta6aMs+ukWa548N2cUr2uSV5K9R0D/sODbjkBvveDvbwmMpcwUdEwbXVY9A28
-	 Nm0711VCno8gPJc95rwHSpghbwpO2opT2qeXI4nzM3q4jauQOKZ8DjVz1FGGKUsSUUDv3
-	 X/6qdA1lUaUbvjtoFE06X3UKUiuaEi0koWYLhci6NzuAukNzVY5JC3BU0jQZlf7MCBA==
+	t=1797197382;
+	b=dBbs9cdLNddgaLBbFS6LRYkcS88ws3iCR2li6Htoj//asn5M9NWQZNMzHA4aov6fatGy
+	 SR+GGo+27JDxGH4Xz8fjVaduCClhYHSPBe9+Axx02qjdI1JqsydTN3pfj5Tci4dTWRUH0
+	 k921GNNsP8Fg4MfaL2IdKgN2SrnzVaDosmchzgA29qUmnjzMYS33TBDS6jkECXoimY1jE
+	 v+hlpz5tDTo1lsvsMs99K/GjCcKBD5vzwJe0Pv4CLRtC7c0tVkBdml0v2vXuPzweX/BwI
+	 78sfH2CQLDIVFPs0piqXzIRF+eRcWpLv5CaE0VHqFFJNHts67eH3b82Y/Swq/6ZWILw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184288;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2HFOqEB0reUsDM7MAICa65xkBz+Q5VipWH1+IsgS+T4=;
-	b=EVwiSQKy+J++ZDoO0095iXs8gj5pz/6ek562rFGdJ8OiBPR3uqHXgJGfwh4SLGUaPkP9
-	 OtQXjTOaVG9pJ9qehl/18swFrS4cubCFWZSwtInjbN5wZl0N5SbhgD3i6NPKD+6IKm9nA
-	 Qaf+/iofvkfgYribKOXjDC2Ke/6jBgz4Vo8SLOX2d99eI6DAALqIZhxTWvLA4gOm6IPse
-	 B85HzbL7PyZPnTiehQbXnXtUR51XW1goMqjF9m6/lx7kTDoe72U98cYNCTN+4ZhAlIOlc
-	 Jnvr8FCxdhI0tBaumvPRt1wiaRxvq340ObclgV3fTvkg9VdgQArGcKwLhVmGGnZVUrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197382;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=202vBaTqajMu89yJ2E4L/4IgNxF1LwPNxnyIgPh9wno=;
+	b=huT95Co+xS/c9w3MKSylxGs8L+S+rRei5geFgHoFdW0rx7s/4fbixTTaot6cdY0mmOWD
+	 syVjpFC/6pjKhl5/98WAdYzl751+x+OvCrarANx5wupCYqdFd7gEOQ0j2DERC80SZ4otz
+	 52wxKNvExtGYpynwsGoHn7fAMKMdKhPfjwAiP+Fbr27PLR+VN0G/BM5uzO9MRb9FeCuSt
+	 51WHYYLVce/IRvelcq2zdX9D2/+I+4dcOPF2T1FL3zqvDJ1PkIMm0gJp3Ceb1V4ZGS8xe
+	 McAS3jGaqKjW/Sf2QCqGsLS75rOv24/nxV8qwrCCLHcDeIKFe/+1EQcYz+MQbCrc7XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkZcqNw0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoVFBQao;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B45A606A33B;
-	Sun, 13 Dec 2026 17:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF6E606A696;
+	Sun, 13 Dec 2026 21:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkZcqNw0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3EF1F01566;
-	Sun, 13 Dec 2026 17:51:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoVFBQao
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1FB1F01565;
+	Sun, 13 Dec 2026 21:29:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797184288;
-	bh=2HFOqEB0reUsDM7MAICa65xkBz+Q5VipWH1+IsgS+T4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JkZcqNw0phRa30y52nFKOEXzS92i7y3cgDAOgIv0Cf+uq+u/GiaLzbNA/fSutzeoW
-	 pGlR5g+/wQFSQvhhfahIKGYXI1WeKTX0Yro0lx+znbUTpS4iUDxkQBEv2PL7OutYZp
-	 QxOuCNY2T9Mmk+ewR/3iksTRSc8LD+k4FO/7f0YEH97U2VtcQiwMB+G5RTQSZYyHYC
-	 5GDDFyrCNHprz+3VF3oZtm2MAFfv0Am1e3purD1QSCeEUFBw5q+KXoBL4sWWJwgdcB
-	 jZVnmJh8RPVi2Dh6FseYQew5fac2Go2Sj0mhLP+Pek03Qx7MKOpKk0XlYDjWNyz9KB
-	 x9OqKAc6iAhlQ==
-From: Anand Jain <asj@kernel.org>
-Date: Sun, 13 Dec 2026 23:20:23 +0530
-Subject: [PATCH v3 20/20] fstests: verify f_fsid for cloned filesystems
+	s=k20260515; t=1797197382;
+	bh=202vBaTqajMu89yJ2E4L/4IgNxF1LwPNxnyIgPh9wno=;
+	h=From:To:Cc:Subject:Date;
+	b=NoVFBQaodLZDXpBluyrIf55hx2hW7zaNvWraMIrOh2q5bRbe5M8RrUVLcPH8T0u53
+	 L8PqLigWCWQsW+562m6Wv0JD7t3GK4iLRnrNooWDQiPnRF/n+bDbJYJF0P5Cg5+avy
+	 +Hh/2tUCjvEsXQNDmgGyrAy5YLDd3TFVzTHipzXEVvsqEkumbx+fsArGFn+l+Z/qm+
+	 1dRGrx8YiG9RkjFMa6ejwlmF0Ft6rxSzD/pP7psnmnvzqxUslzCD92CsMrbvsUpitW
+	 EVqtDFV10f1VMd/r7+B+hQGi3xQhUb96AqCfmnnGFFkCZrpTWpa9IdJefYBI9Hx6oJ
+	 sdnWZt5U5chhA==
+From: Zorro Lang <zlang@kernel.org>
+To: fstests@vger.kernel.org
+Cc: linux-nfs@vger.kernel.org,
+	linux-xfs@vger.kernel.org,
+	linux-unionfs@vger.kernel.org,
+	Amir Goldstein <amir73il@gmail.com>
+Subject: [PATCHSET 0/3] fstests: generalize overlay base fs architecture and add nfs support
+Date: Mon, 14 Dec 2026 05:29:29 +0800
+Message-ID: <20261214052929.3854084-0-zlang@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -52,152 +58,163 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-f_fsid-v3-20-528f214bf54b@kernel.org>
-References: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
-In-Reply-To: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
-To: fstests@vger.kernel.org
-Cc: linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
- linux-xfs@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
- zlang@kernel.org
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4358; i=asj@kernel.org;
- h=from:subject:message-id; bh=ez0s2OBElylijcySfb+sF150+1PEFMO8PGq4iBn5RmE=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLLlbr21eHE2Llzpme4R4U+vrqpVPbm0eIradhuZrrbG3
- d8PWfvd6ShlYRDjYpAVU2SZ+9E4/l3PjEar8xNvwMxhZQIZwsDFKQATsZNl+M0SMf/fSyv9wz2q
- mfnn81ffU/s99T3raklX04zrV58deWrByND1xqLp6K3JD7kWT03j2q3p0SiYMfdUSKi414o+A/U
- TWTwA
-X-Developer-Key: i=asj@kernel.org; a=openpgp;
- fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Verify that the cloned filesystem provides an f_fsid that is persistent
-across mount cycles, yet unique from the original filesystem's f_fsid.
+fstests currently supports managing an underlying base fs only for
+overlayfs, hardcoded around OVL_BASE_* (OVL_BASE_FSTYP, etc.) and
+FSTYP=overlay checks.  This patchset upgrades that overlayfs-only
+mechanism into a generic upper/base fs architecture and uses it to
+add managed nfs support ('check --fs nfs').
 
-Signed-off-by: Anand Jain <asj@kernel.org>
----
- tests/generic/908     | 103 ++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/908.out |   2 +
- 2 files changed, 105 insertions(+)
+The work is split into three series:
 
-diff --git a/tests/generic/908 b/tests/generic/908
-new file mode 100644
-index 000000000000..cbbf11288cdc
---- /dev/null
-+++ b/tests/generic/908
-@@ -0,0 +1,103 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
-+#
-+# FS QA Test No. 908
-+# Check that the cloned filesystem provides an f_fsid that is persistent
-+# across mount cycles if the block device maj:min remains unchanged.
-+#
-+# Currently, there are three different approaches for deriving statfs f_fsid:
-+#   - XFS and F2FS: f_fsid is a hash of the uuid and dev_t.
-+#   - Ext4: f_fsid is a hash of the uuid only.
-+#   - Btrfs: f_fsid is a hash of the uuid for the original filesystem,
-+#            and a hash of the uuid and dev_t for cloned filesystems.
-+#            Mount order determines which is identified as the original
-+#            versus the cloned filesystem.
-+#
-+# For Btrfs and Ext4, use external tools to update the uuid
-+# and ensure a unique/consistent f_fsid for cloned filesystems.
-+
-+. ./common/preamble
-+
-+_begin_fstest auto quick mount tempfsid
-+
-+_require_test
-+_require_loop
-+
-+_fixed_by_fs_commit btrfs df84f6c77377 \
-+        "btrfs: use on-disk uuid for s_uuid in temp_fsid mounts"
-+_fixed_by_fs_commit btrfs c2a74ed0494c \
-+        "btrfs: derive f_fsid from on-disk fsuuid and dev_t"
-+_fixed_by_fs_commit btrfs 72de4807ba84 \
-+        "btrfs: derive f_fsid with dev_t only when temp_fsid is active"
-+
-+_cleanup()
-+{
-+	cd /
-+	_unmount $mnt1 $mnt2 2>/dev/null
-+	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
-+	rm -rf $TEST_DIR/$seq 2>/dev/null
-+	rm -r -f $tmp.*
-+}
-+
-+rm -rf $TEST_DIR/$seq 2>/dev/null
-+mkdir -p $TEST_DIR/$seq
-+# Setup base loop device and its clone
-+devs=()
-+_create_cloned_loop_devs devs
-+mnt1=$TEST_DIR/$seq/mnt1
-+mnt2=$TEST_DIR/$seq/mnt2
-+mkdir -p $mnt1
-+mkdir -p $mnt2
-+
-+# Mount both filesystems simultaneously using mandatory clone mount options
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-+						_fail "Failed to mount dev1"
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-+						_fail "Failed to mount dev2"
-+
-+# Capture baseline filesystem IDs for comparison
-+fsid_scratch=$(stat -f -c "%i" $mnt1)
-+fsid_clone=$(stat -f -c "%i" $mnt2)
-+
-+# Verify that the fsids remain stable after a mount cycle, even when the
-+# mount order is reversed.
-+_unmount $mnt1
-+_unmount $mnt2
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-+						_fail "Failed to mount dev2"
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-+						_fail "Failed to mount dev1"
-+
-+# Compare post mount-cycle values against the baseline
-+fsid_mnt1=$(stat -f -c "%i" $mnt1)
-+fsid_mnt2=$(stat -f -c "%i" $mnt2)
-+
-+case "$FSTYP" in
-+btrfs)
-+	# First-mounted btrfs device gets a consistent UUID-based f_fsid;
-+	# subsequent mounts get a dev_t-based f_fsid.
-+	[[ "$fsid_mnt2" == "$fsid_scratch" ]] || \
-+		_fail "Original filesystem f_fsid is inconsistent"
-+	;;
-+ext4)
-+	# f_fsid is always derived from the UUID for both the original
-+	# and cloned devices, they all same.
-+	[[ "$fsid_mnt1" == "$fsid_scratch" && \
-+	"$fsid_mnt2" == "$fsid_clone" && \
-+	"$fsid_mnt1" == "$fsid_mnt2" ]] || \
-+		_fail "f_fsid is inconsistent"
-+	;;
-+xfs|f2fs)
-+	# The f_fsid remains the same (UUID and devt based) regardless of the
-+	# mount order.
-+	[[ "$fsid_mnt1" != "$fsid_scratch" ]] && \
-+		_fail "Scratch filesystem f_fsid is inconsistent"
-+	[[ "$fsid_mnt2" != "$fsid_clone" ]] && \
-+		_fail "Cloned filesystem f_fsid is inconsistent"
-+	;;
-+esac
-+
-+echo Silence is golden
-+
-+_exit 0
-diff --git a/tests/generic/908.out b/tests/generic/908.out
-new file mode 100644
-index 000000000000..e07ef7c28d50
---- /dev/null
-+++ b/tests/generic/908.out
-@@ -0,0 +1,2 @@
-+QA output created by 908
-+Silence is golden
+- Part 1 (patches 1-8): Generalize the base fs config model.
+  Rename OVL_BASE_* to BASE_*, introduce a (FSTYP, BASE_FSTYP)
+  state machine (none/legacy/modern), and replace overlayfs-specific
+  override/restore hooks with generic entry points.  BASE_* remain
+  internal to a check run; configs still describe the base fs while
+  --fs selects the upper fs.  No behavior change for existing
+  overlayfs setups.
+
+- Part 2 (patches 9-14): Converge runtime paths on the mode
+  helpers.  Replace FSTYP=overlay checks in common/rc (tmpfs cycle
+  mounts, shutdown, capability queries, repair, and upper fs source
+  validation) with generic predicates and ownership helpers so
+  fstests never touches foreign mounts from legacy directory
+  sources.  Legacy mode now consistently treats the upper fs as a
+  local fs, and managed mode refuses to mount overlay if its base
+  fs is unmounted.
+
+- Part 3 (patches 15-18): Add managed nfs support on top of the
+  generic architecture.  A base fs config can now run with
+  'check --fs nfs': fstests manages the base fs, exports it via the
+  local nfs server, and mounts nfs on top (with nfs version chosen
+  via mount options).  Lifecycle helpers handle export/unexport and
+  nfsd pinning, wired into common/rc mount/unmount/mkfs paths.
+  Legacy server:/export setups remain unchanged.
+
+For more details, the full branch is available at:
+  https://github.com/zorrolang/xfstests/tree/for-nfs
+
+Feel free to pull and try it out.  Any review comments or feedback
+are welcome.
+
+Zorro Lang (18):
+  common: rename OVL_BASE_* to generic BASE_* in the framework
+  tests: rename OVL_BASE_* to generic BASE_* in tests
+  common/config: remove transitional OVL_BASE_* aliases totally
+  common/config: add base fs mode helpers
+  fstests: unify the upper fs config override entry point
+  common/config: clear stale BASE_* vars when restoring config
+  check, common/config: derive BASE_FSTYP in a single place
+  common/config,rc: move BASE_FSTYP handling out of overlay helpers
+  common/rc: use _is_base_fs_managed() for tmpfs base cycle mounts
+  common/rc: use _is_base_fs_managed() in shutdown helpers
+  common/rc: pull upper fs checks out of per-fs case statements
+  common/rc: delegate base fs capability queries via ownership helpers
+  generic/009: use _is_base_test_owned() for ext4 base fs zeroout quirk
+  common/overlay: refuse to mount overlay without its base fs
+  common: add upper fs mount point helpers
+  common: recognize nfs as an upper fs in the config layer
+  common/nfs: add mount helpers for managed nfs setups
+  common/rc: wire up the nfs mount helpers
+
+ check             |  14 +-
+ common/config     | 453 +++++++++++++++++++++++++++++++++++++++++-----
+ common/nfs        | 198 ++++++++++++++++++++
+ common/overlay    |  86 +++++----
+ common/rc         | 294 ++++++++++++++++--------------
+ tests/generic/009 |   4 +-
+ tests/overlay/001 |   4 +-
+ tests/overlay/002 |   2 +-
+ tests/overlay/003 |   2 +-
+ tests/overlay/004 |   4 +-
+ tests/overlay/005 |  30 +--
+ tests/overlay/006 |   8 +-
+ tests/overlay/008 |   4 +-
+ tests/overlay/009 |   2 +-
+ tests/overlay/010 |   8 +-
+ tests/overlay/011 |   4 +-
+ tests/overlay/012 |   4 +-
+ tests/overlay/013 |   2 +-
+ tests/overlay/014 |  10 +-
+ tests/overlay/015 |   2 +-
+ tests/overlay/016 |   2 +-
+ tests/overlay/017 |   2 +-
+ tests/overlay/018 |   2 +-
+ tests/overlay/019 |   2 +-
+ tests/overlay/020 |   2 +-
+ tests/overlay/021 |   6 +-
+ tests/overlay/022 |   2 +-
+ tests/overlay/023 |   2 +-
+ tests/overlay/024 |   2 +-
+ tests/overlay/027 |   2 +-
+ tests/overlay/028 |   2 +-
+ tests/overlay/029 |   4 +-
+ tests/overlay/030 |   2 +-
+ tests/overlay/031 |  10 +-
+ tests/overlay/032 |   6 +-
+ tests/overlay/033 |   4 +-
+ tests/overlay/034 |   4 +-
+ tests/overlay/035 |   8 +-
+ tests/overlay/036 |  12 +-
+ tests/overlay/037 |  10 +-
+ tests/overlay/038 |  12 +-
+ tests/overlay/039 |   4 +-
+ tests/overlay/040 |   4 +-
+ tests/overlay/041 |  10 +-
+ tests/overlay/042 |   2 +-
+ tests/overlay/043 |   6 +-
+ tests/overlay/044 |   6 +-
+ tests/overlay/045 |   8 +-
+ tests/overlay/046 |   8 +-
+ tests/overlay/047 |   2 +-
+ tests/overlay/048 |   6 +-
+ tests/overlay/049 |   4 +-
+ tests/overlay/050 |   6 +-
+ tests/overlay/051 |   8 +-
+ tests/overlay/052 |   8 +-
+ tests/overlay/053 |   8 +-
+ tests/overlay/054 |   6 +-
+ tests/overlay/055 |   8 +-
+ tests/overlay/056 |   8 +-
+ tests/overlay/057 |  10 +-
+ tests/overlay/058 |   6 +-
+ tests/overlay/059 |   4 +-
+ tests/overlay/060 |  10 +-
+ tests/overlay/061 |   2 +-
+ tests/overlay/062 |   4 +-
+ tests/overlay/063 |   4 +-
+ tests/overlay/064 |   2 +-
+ tests/overlay/065 |   2 +-
+ tests/overlay/066 |   6 +-
+ tests/overlay/067 |   8 +-
+ tests/overlay/068 |  10 +-
+ tests/overlay/069 |  12 +-
+ tests/overlay/070 |  12 +-
+ tests/overlay/071 |  12 +-
+ tests/overlay/072 |   2 +-
+ tests/overlay/073 |   6 +-
+ tests/overlay/075 |   4 +-
+ tests/overlay/076 |   6 +-
+ tests/overlay/077 |   4 +-
+ tests/overlay/078 |   6 +-
+ tests/overlay/079 |  12 +-
+ tests/overlay/080 |  10 +-
+ tests/overlay/081 |   6 +-
+ tests/overlay/082 |   4 +-
+ tests/overlay/083 |  16 +-
+ tests/overlay/084 |  14 +-
+ tests/overlay/085 |  12 +-
+ tests/overlay/086 |  12 +-
+ tests/overlay/087 |   4 +-
+ tests/overlay/088 |  12 +-
+ tests/overlay/089 |  10 +-
+ tests/overlay/090 |  14 +-
+ tests/overlay/091 |   6 +-
+ 93 files changed, 1104 insertions(+), 505 deletions(-)
 
 -- 
-2.43.0
+2.56.0
 
