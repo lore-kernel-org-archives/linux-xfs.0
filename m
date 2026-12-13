@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184257;
-	b=JV+NapLKORiafCuJtlDJIgsSK3ih42QZnVTcu/pCtNY8HUtbmScnAlwUAgJI6oGE0HFq
-	 d95923Wzs4kIu26DzaFvL49ShoGFIb2++g6cWSTM+Bm7nMtyxnIrkWYpASvhgT7sKbvum
-	 1Lv5hbgJE/KhxY4EHhguhx9mit6aBGXGfk6/BxK8bvaT5Ux6KoSsFg5pMw4jn/RTAqL2R
-	 YPdBKeAKBVRYyUq6IEpuulw/37EaRMi2XTF9vP2wXso5xkupyFTv2QvvJdqVxA0SJrBDV
-	 n3128OE/VK65CRPtOE8iebGZnYE3wjgkJ+RcXpJqjCx6hYIaXi7CnMJvUgJaxNXDgaQ==
+	t=1797184264;
+	b=FN810LQAP4VFIVUcE72z54594v59lqAWIMk8fi7oTzQWRqcVnvP5AoFMnDZ/WK+I4//x
+	 vut0w2Ikfbdoz4PwpzjdAa7ooJ+QUIpofc6UYjTTRIaVi5NkTh620lh/PqJJ96/DdYbYF
+	 A/PMfOXrxSJlo5rjVe1HdvCHTAB2qJcliKzVbrEJmO+4nYeMejYq0iFN/21Q0tfIt/3u9
+	 AN5IkUGtUt4MuUp6I+opoyrPmK/DTUdTPQP3NFTamrYqfSBPQKnWCJkSK3c4zmFDMmNuS
+	 NaJdVS5ud+e7Sywg31BIp6GspKvpDfWob58CxVAV5gCtrZSh9b0dav/5OniwAsIPbZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184264;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=G6QYBPBjpTHvD8iY/FB7OdFlNR/q5vv/zBXmcSxKHWI=;
-	b=KDesWgG4bYuVpTZx9aXUNSkCGWA6MfHXJoSL1W6QxyrDU0FPklpTswK4ye0ghVWQifOx
-	 iNmFMwFv4QEXQJIJj/if447uKR3V94p5tLACAysx3r3n5RJXzFWqT+9aeB9fg0PzIdnKl
-	 RZ9+rrLTsy4od05zna1Wc4WI4AUmj98j2P7RZA9HuovlmQG+uyr1tmZNlqV+xkmffI3I2
-	 1jtJEC2x3e5MSrmXbRhJXFrn99hujAo5U26dEdT7S+bY6NYIS13TTW7/AKqhgOHG+XVLR
-	 u1utpZ4S5HBWkTGPrbDuBVD4tuAhSTOSFj/FhntxnrPqsuUA5sWu+SufxYFIbxszSFw==
+	bh=U0Mc18Ksg94vwIwcyHe0KybBQBC6Ia+9doCdH8bIe+U=;
+	b=ubRrCqGvJ+kg7eCXursA0K4gMXgYDm9Wp6eNJvvIPOKKBuB+RE5bdsMCwD4WQKpLvFci
+	 9/mDY6lb2p61m5GDkdzgiDH7CetvctkOPPqnpKQTGQIJzd1rpyMF97K4GuT+hNacib+jx
+	 Ac6LhU5R0wWn2l8ZuIAyu/PAXIeGE1ylnM/woBvn4/V15e6+mAOy3VHpdC3OL6JoS/pX5
+	 uMNXfbk96P/iYozCdTzEISQxAhxSh9g9Z9/CwfX6We75O078vwmtvaQ/fDR8u4m7pAhsl
+	 +lfEzIn0sqCANMf0Nry80qjHN/G3uflBmfLkccRz2eQOmpnWjPLfoXeMtM4mPlzOO5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lWAcnrgV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iC1LF1u8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F750606A31D;
-	Sun, 13 Dec 2026 17:50:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85158606A31D;
+	Sun, 13 Dec 2026 17:51:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lWAcnrgV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 557AD1F01576;
-	Sun, 13 Dec 2026 17:50:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iC1LF1u8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F981F0156F;
+	Sun, 13 Dec 2026 17:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797184257;
-	bh=G6QYBPBjpTHvD8iY/FB7OdFlNR/q5vv/zBXmcSxKHWI=;
+	s=k20260515; t=1797184264;
+	bh=U0Mc18Ksg94vwIwcyHe0KybBQBC6Ia+9doCdH8bIe+U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=lWAcnrgVbQ5A3z/SMaYinYH8QSwSFZZUV+nCvoSaaxhwbYj9enVlK8nhTjLsND/4K
-	 h9lyK719b1PnplZ8P8PW2A3dTvLmeMIvBb8dA42/NAdV9wEML0By1xuDhysnDkrpEK
-	 N5gPTGblqtWEcBoQUR9cWiLvh7qK+E3CZWU9aOHvi1y040ylXxSTHGPq+uaUNM6Xs4
-	 r88LcigbJU2Jgi3Cti0GazPq1q/5+HM1XYAF5eRCh3Jt0JdvT2Ff2h6H/yHM3SQfzM
-	 9kZ29aniwZ+v1cDk9JcmxeqmJZ9DDoU2ZyOubSgEEVLeBI23gJ+0aG0zfI7wOzzVUL
-	 pHshq7o2WqIWA==
+	b=iC1LF1u8fJn7B6EXpKeFmZwwkNeca/K4IBhs4T7Nnnv5xRA+iSMQTLgWlTK1ov93s
+	 R5iq5wllvw0V/xam7mT+IyLif+7lZY/5yLlTgLzirK9oyLyAXgaC/ncBY5XlSRAcgA
+	 FOrgXe9KQ+5CCtT0KBtAx6guhDArkJQD5GlCqvMnWhl9khNIWf6dz3h7voKsouePOU
+	 2d2HDIMJcbUss8sgjiZ7z7TqIaeuAsjPKX8sLrTa08cQXHPqJ2kAm4CRQefxLE3BR/
+	 Wiek64FOhCw0j6/dtcT5KMK7Mw1YY+w8pcbaz0I0pnljsE3idnSUg9dp3IJMxArSGi
+	 sCHxRSbSevY+Q==
 From: Anand Jain <asj@kernel.org>
-Date: Sun, 13 Dec 2026 23:20:10 +0530
-Subject: [PATCH v3 07/20] fstests: add SEMANAGE_PROG
+Date: Sun, 13 Dec 2026 23:20:13 +0530
+Subject: [PATCH v3 10/20] fstests: add helpers to verify the expected
+ f_fsid
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-f_fsid-v3-7-528f214bf54b@kernel.org>
+Message-Id: <20261213-f_fsid-v3-10-528f214bf54b@kernel.org>
 References: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
 In-Reply-To: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
 To: fstests@vger.kernel.org
@@ -62,35 +63,71 @@ Cc: linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org,
  linux-xfs@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
  zlang@kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=661; i=asj@kernel.org;
- h=from:subject:message-id; bh=B+Od0CgbLay2JAZCmfuVdK8PZ47kZF2RZSkZrKLxaXM=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLLlbr04cMkydFvnVNEEy9SHjdNu2+8q+btE6L2A38uVk
- wNnamc/7ShlYRDjYpAVU2SZ+9E4/l3PjEar8xNvwMxhZQIZwsDFKQATyY1lZFjpc1v4WdR7VWa5
- 0qr1BbOlen8+zzpw0vVcydmz7ftbt2xl+KcsdI/7JPu+e5bTGl9o3f5y/4HrXVbn9S0Gf6XUoyO
- tAngB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1540; i=asj@kernel.org;
+ h=from:subject:message-id; bh=w61Gwq7xB3EalVUM3AEZNg9cJHnt3TNuDnrIompmOA4=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLLlbr28Lapw5GCiZ/Cv3ctm9vanXJlx9BKb0YurLzI+d
+ x5NO18V1FHKwiDGxSArpsgy96Nx/LueGY1W5yfegJnDygQyhIGLUwAmcmguw3/vdadMDJvuinZf
+ OaE7JXLe3OU+crO/Ffw8eWj2q1/bD75yYmQ4u+tf7I3Pt7UVZt46/Ijvq+M+3YxHDZq7TIKE519
+ MunadBQA=
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
 
-Define `SEMANAGE_PROG` for an upcoming test case that uses `semanage(8)`.
+Add two helpers to common/rc:
+
+_require_uuid_based_fsid() skips the test unless the filesystem derives
+statfs f_fsid from the UUID alone (currently btrfs and ext4).
+
+_scratch_expected_fsid() prints the f_fsid expected for a filesystem
+created with the fixed test UUID.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/config | 1 +
- 1 file changed, 1 insertion(+)
+ common/rc | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/common/config b/common/config
-index 76b43b8c6ad9..e8fecc168e5a 100644
---- a/common/config
-+++ b/common/config
-@@ -243,6 +243,7 @@ export PARTED_PROG="$(type -P parted)"
- export XFS_PROPERTY_PROG="$(type -P xfs_property)"
- export FSCRYPTCTL_PROG="$(type -P fscryptctl)"
- export FSNOTIFYWAIT_PROG="$(type -P fsnotifywait)"
-+export SEMANAGE_PROG="$(type -P semanage)"
+diff --git a/common/rc b/common/rc
+index 77b9b1530767..1d085a9b4228 100644
+--- a/common/rc
++++ b/common/rc
+@@ -6134,6 +6134,37 @@ hexdump()
+ 	_fail "Use _hexdump(), please!"
+ }
  
- # udev wait functions.
- #
++# Require a filesystem whose statfs f_fsid is derived from the filesystem
++# UUID only, so that it is stable across devices and mounts.
++_require_uuid_based_fsid()
++{
++	case $FSTYP in
++	btrfs|ext4)
++		;;
++	*)
++		_notrun "Require a filesystem that derives f_fsid from the UUID only"
++		;;
++	esac
++}
++
++# Print the statfs f_fsid expected for a filesystem created with the test
++# UUID 12345678-1234-1234-1234-123456789abc.
++# Must be guarded by _require_uuid_based_fsid.
++_scratch_expected_fsid()
++{
++	case $FSTYP in
++	ext4)
++		echo "4c44000088884c44"
++		;;
++	btrfs)
++		echo "444c444c888d"
++		;;
++	*)
++		return 1
++		;;
++	esac
++}
++
+ # Try to create a file with inode->i_blocks >= (length / blocksize).
+ # There may be some small overhead, e.g. ext2 filesystem allocates a
+ # substantial number of blocks to store block mappings. Those are accounted
 
 -- 
 2.43.0
