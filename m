@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259438;
-	b=bFJ7am+EnP6p2qjW79j0PsR8eUBugUTx6OUGYOG7f/s6Fy46+ty3qJg6XdQnrLKeZuv7
-	 xXCRdNcSSqHuLfZLknQGKH9NYdRUDOQDylJIFy1mcNz3e06qZzgC+VrVKhG6fJD0gvwab
-	 xHUVA6ke9WTK67EYqgI1Bon8g+JuAoScjV0XARkwS5RL+TDHskuQ2ftrusI0PGbOiWhDM
-	 IvH1NhILcHGmiS1wIeA0KwMTYNV+urNGV/HqW1eJoVCG9ETXzlcXKd/ExVxyC5Cx3O+vf
-	 Wvvni0+zb5BnMnvbD4kVocJjMBD8d5+szPFiXDrWoaoi3BzME7C9VsY8F9EBVjyAxJA==
+	t=1797259539;
+	b=W4Tp8MF31DwlxqllNu/vVvnFKl5wZloVb9XfVU1CjkelZwIa7PyD1qPHdeCUzCHvp9/K
+	 xdMK1UvYT3ARKyk4JukfaIDLfulu1e2EvP7hre85T3iwWjHh1DpJKbhjHLSOPFOskDUga
+	 pu2tUmmA42JP1CqI92jjtE2IrCaflX+zHpGZKUMK709ywp2I1OstqUzWLyWMpMfL8r89c
+	 g4VEmVACYJZl0XE4TggWU1P9oKt//dQfV/xQQz9uJtAPACpCgENZ0OGvEKgaOsvgUKAgL
+	 ToeSCqcVf/7rKfA2un3AgEDdbknXAbKMNpd/Wemkq4gsAX0yOTqRW70RdLs0V29uZww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259438;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=w++4a+89Y4SZSnHjkTzF7y+dT9xnwPmJu9rvEa3KMk0=;
-	b=WQg4pQquBUt4oKil70mSRihDYE6X6d6aI6sIcGLHim7vFogzu+6SCIrcTCandtcI1gL3
-	 OAqp4ADLBZQSW/HKPkdEhEF6/0gvM6eAg1CJAEo3uL8rb0IRCjJ+dN2SHxa4XglRLiBQA
-	 6E8YhEuZYDmLsavADsBToZwgFITaipxFyiIbLeZXPaLQNmlLaBRkQlQtMbeHF8Fe7w4U8
-	 FF9bwanGzZWG+vNy7R1AlwJgAmnx7UitR87IjrHHULJloKc4qHVWA26r0DT62Krw87LX/
-	 rRuO9kp16TjK3bWSUCN0nwwVBj/oeFlSqhMdS81h5kLPvZ2EtM6XVMcpaQ9Lk4iuZMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259539;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=u6IHeW7+DFSOU6HnmBgbnGv4EAgVPTmC54IaQol3cqo=;
+	b=erBDOJAtdxObtht+vQbCqYFWOo7aW/O8vp85nda8cutYeCkNLfa4DdgBIgewXS9UBMQH
+	 S6qb+xacNNs5UWRUIx0M/vV4kXfjJ7DS3QjssAXXeK66Tuh3xZ1Gd0aLGv1S+mZ/QV0Zs
+	 7ejv0iw4RtK7I3KVLzAywyhzHcROuSrV3hyOCYg2fwrmKu0KUflk/jPf5zEYuw4EsRKcR
+	 KQtA79sU+I4aFS6aSg15WN9/sRpoJ3hWNh6pH5qmyyD7k6lXW43vQb4eTbEd9HXcjH1Vu
+	 JmeOBzZP8okslWtPFIrr64FDFk/xTiezsFzekQMeUxMXeK/dtOks62pAOkBSPluPSOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cf7w+4i+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEY+q+E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3648C606A32E
-	for <linux-xfs@vger.kernel.org>; Mon, 14 Dec 2026 14:43:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA55606AA2D
+	for <linux-xfs@vger.kernel.org>; Mon, 14 Dec 2026 14:45:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cf7w+4i+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0BFE1F01564;
-	Mon, 14 Dec 2026 14:43:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEY+q+E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EABE21F01577;
+	Mon, 14 Dec 2026 14:45:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259438;
-	bh=w++4a+89Y4SZSnHjkTzF7y+dT9xnwPmJu9rvEa3KMk0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cf7w+4i+WfZq3RuFCr5RPGUx6yNIoklOeNVF/VaN41XRnMTQaQezLLX/9o0O/yfR+
-	 nePUi3APE9QCgLEer0W1FoZFifnA3ougm6JvyQAUzsQFfvkKGW0TU+7Elon5wPe+0e
-	 su6+7IyIChfm/F+S06xqqXTIGLFhYLGFjkEhP2ZH9ZRChR9jG86CIZ9y+Yld1kne+G
-	 E9xlIuBSkC2w5hJtvzLGIwFh+VPkWOcJkwf/I7ufqe3kJNA6HeW8Wq34UISyNlTiSF
-	 iamq4FYaktPPtiV5HggQ9+HRWCZuhrvml5uPLdTSbJLYxNsHMD8UD/7R5yUnzOo3sQ
-	 rUUr5utUFjDTw==
-Message-ID: <sashiko-outbox-268739@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] blk-mq: only pass BLK_STS_AGAIN to REQ_NOWAIT bios
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20261214091556.2677-1-mason@kernel.org>
-References: <20261214091556.2677-1-mason@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797259539;
+	bh=u6IHeW7+DFSOU6HnmBgbnGv4EAgVPTmC54IaQol3cqo=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=jlEY+q+E6oIbePCKUepFxmjq7BWSB0h6hZrGNRT3AhWs0qqaMPGyM0vWeC1lAkdKn
+	 8+/kauW4ycYrnN0KYGugj2IMPLCRjQ9xqGf/uE9LlzAj4MGlo9AadJmNVKEQV4WcXB
+	 Cptq2gX29s9ot3R2SiEMIl2IKPx8oJCXrPDK2yjeNKEsfoYEtCysCQUJIvb5ChKTWl
+	 YYdarnC2bBnv7RtrTYBqlccbiCC0aU8v9bc+hRB9dDf96UaH1/aQuFF+bbl3TBAp/T
+	 hr2ANKjYbVJ+/zvSW2wjejKqNdfnr3dPyUseuzyZv65WEHTC+PGE9TGbOm8Yy3yuKc
+	 KKtrzCHjKK0ew==
+From: Carlos Maiolino <cem@kernel.org>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Dave Chinner <dchinner@redhat.com>, Dave Chinner <dgc@kernel.org>, 
+ Eric Sandeen <sandeen@redhat.com>, Eric Sandeen <sandeen@sandeen.net>, 
+ "Darrick J . Wong" <djwong@kernel.org>, 
+ Chandan Babu R <chandanbabu@kernel.org>, linux-xfs@vger.kernel.org
+In-Reply-To: <179653694340.214440.11811679133529038009@skku.edu>
+References: <179653694340.214440.11811679133529038009@skku.edu>
+Subject: Re: [PATCH v3] xfs: reject totally zeroed logs as corrupt
+Message-Id: <179725953660.531644.14435625271904329973.b4-ty@kernel.org>
+Date: Mon, 14 Dec 2026 15:45:36 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,35 +60,31 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:43:57 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.3
 
-> If a ublk or loop device fails a blocking direct write with -EAGAIN,
-> XFS corrupts file data or loses the error.
->=20
-> ublk and loop turn an -EAGAIN from their server or backing file into
-> BLK_STS_AGAIN. That status is only valid with REQ_NOWAIT, but
-> blk_update_request() also passes it to bios without the flag.
->=20
-> XFS itself uses -EAGAIN to retry a direct write, so it restarts this one
-> at the same offset, with whatever is left in the iov_iter. If the write
-> needs two bios, A and B, and A fails:
->=20
->     before B is built:  B's data is written at A's offset
->     after B is built:   nothing is left, and write() returns 0
->=20
-> The fix used here is to turn a request's BLK_STS_AGAIN into an I/O error
-> for each bio without REQ_NOWAIT.
->=20
-> Callers that retried after a driver's -EAGAIN, such as io_uring, can now
-> get -EIO instead.
->=20
-> Fixes: 8cd55087dc45 ("loop: Report EOPNOTSUPP properly")
-> Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver=
-")
-> Signed-off-by: Chris Mason <mason@kernel.org>
+On Sun, 06 Dec 2026 17:02:19 +0900, Kyuwon Cho wrote:
+> xlog_find_head() accepts a totally zeroed log and xlog_find_tail()
+> returns without a valid record header to pass to xlog_set_state(). This
+> leaves the in-core log state incomplete. Since grant heads started
+> tracking byte counts, the stale AIL head can make returned log space
+> underflow and cause later reservations to hang.
+> 
+> Linux mkfs.xfs writes an unmount record containing the filesystem UUID
+> to every new log. A totally zeroed log is an ancient IRIX format, and
+> there is no valid record header from which to reconstruct the current
+> log state. Alert the user that the log is corrupt, recommend xfs_repair,
+> and reject it with -EFSCORRUPTED.
+> 
+> [...]
 
-Sashiko has reviewed this patch and found no issues.
+Applied to for-next, thanks!
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214091556.2677=
--1-mason@kernel.org?part=3D1
+[1/1] xfs: reject totally zeroed logs as corrupt
+      commit: ba19233e0a15a4dec4a7b54f36673fb274d3da96
+
+Best regards,
+-- 
+Carlos Maiolino <cem@kernel.org>
+
