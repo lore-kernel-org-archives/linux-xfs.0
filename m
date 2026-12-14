@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262070;
-	b=TXCk7P38TIFFb2fXE626+EDrre/um6xq1d+k9K+maZNR50bMTRh+DklbFhEWlejp3lg0
-	 3nlY8jhj/9rBjZcKu1T3CxzN1wzPfhuo4zoN/n0Yl+ipc4WSqhfLNIoLvKHGSY14O8cBp
-	 klW86lwt1wzCm3YWit5rbedTZVHMaWZGo6ZPkiw/rXYkrujA9wMLwTUbBbCjlWG/u4hcd
-	 covThuZ8Ekd/U/7KwC4uHF7F2i1m6s3HnCR9wfeD0s14a4Xl3BPzoRkEQF2ExnJT/PR/c
-	 OSTbLp6wx/TlWQmNw/YmI+NS0+g9cI20NW9FQMu8gMLdI3qQdUZv87MdO6i74dv6y5A==
+	t=1797264466;
+	b=UA87BIOj52Zv6HsuEhmtlMEzSrpopo8B2TcBBOQFFuEboGJa1QFJ1uRg3FxaqFCM9LIS
+	 MRRmgKucdjD98BpBJbi/QE6y3hvxwYl70L0b8walijiZUJ6kBXYPGfq2jJNCyizwFkxxq
+	 3DWbGbDHH0eHQU7xbxfpeSXXuyt3vt1lkMZ6e/581wZIf5ClDB3tSfjOL4wnXWnV1Dulu
+	 C43syQfNCSJzHOCxMwc+wkA+J0Q3X+ZRqIFsC+vdA2u/SxUjgQBFwUVopY/jZaATO/lJj
+	 I6LHip0a9pg34slQ9q+grBR6oAIIv55r3wi8bxIisHaQgXC0FIFLUmwc3PoAy/Cz9kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262070;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qBPiFwT9eTXOVOMalJejT8aDYo3CgyGbEyeuZZHVge4=;
-	b=0Pn4k+TN9VjjvtMA0za+CIohqMJnAaXOZ7slm24fOKGpmXzOnwi0IO3wR6DHlwFY1/+k
-	 k6CuwNQVZQTZjVLjW8Ak3WWZVYT+Zsf5Ah6nCRbzvoPNCa3MNJVKHYeUFfrZ9NAH9xU39
-	 IeVthQ5PStlBn3jDTL0f+AuzhhyR2Khd8o91b9EuFbPYTd13+w2FvBgT1LwBfhTO0/ouw
-	 +rwMw6TmjlQDu9VgFUIeoms6qRxyuH730soS5caEPCfRhEITSGxNBNc9kG1lY7hgRGHDm
-	 7mTgbPCcQ3IrmEXaTr6sYvG8oMBVeyeRlNj8NVsxVIoUFBWkutmP7T3cBchj9liWGzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264466;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=1FPLqqqrcOddwfxfUPOHJOS1pdsEyu+iak4KaVvQLFs=;
+	b=a10Q1OTtSAr/Ib+fGPdqZj0TZRRzQGDlG9KIKB83WBepVaTVg9hhjmULjD3T7ipj2t/2
+	 xFxXsu3rOigEC6sIQffv7zPKaAD8Mii3s4KC4UxW2k2kNVaKWskACJek+ZrcD9qDzcPUF
+	 jn1oMj9e87fKHCuGRqUaiRjz5ObWZg61XKUfw9kg1DcxRNto8+Dfy5Std5FAm3mOct/EJ
+	 Vz8yxVUmpz6EtMvzwVsfUJlSAt+vHmBM8ULG/2web3hZBkN/n9ERRRhNL82z9WGgEF2wo
+	 Z7xqLNAcGY/GcgUxHfQnPhATfkZQ2AVsOBApeDSQ5dz3pYe9l2hMl7YyOfHuqvzsGbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RwUVZBp6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Wr9pXVeJ;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B75B606A32D
-	for <linux-xfs@vger.kernel.org>; Mon, 14 Dec 2026 15:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBA2606A682;
+	Mon, 14 Dec 2026 16:07:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDBA2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RwUVZBp6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 045CA1F01564;
-	Mon, 14 Dec 2026 15:27:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262070;
-	bh=qBPiFwT9eTXOVOMalJejT8aDYo3CgyGbEyeuZZHVge4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RwUVZBp6JFnJ+7EDvaDnxidSMNaHkhkh0PorVmaH+L8n16jZfyHCsHbN6Xq2MJZmD
-	 dPQPUsSQGa+L7OpeKH+1hLMZMQCMvNoMRU2B65ZsLHdtabjcxyOFP8ics6cdAR4JeJ
-	 +xi8atuDSIO1MeI/8NODuTCJmnFScKd8+GJJot00RssIg1HuYrF0HuLtMOwdu+Y1Vc
-	 4HqNIaU2WOQa7rfVnaISf/Z/mPpsMKKeErnsJXb38+Cjejthq/2txxmkppIsFRD/O9
-	 WnydwS0PBdQ36DMG27AGhZkoROQPAQZZ1dWk/8wTDtFtLgcvShtKn/5zTsXhcEqv+S
-	 PuRY13ROlAxdw==
-Message-ID: <sashiko-outbox-268868@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/2] xfs: flush device caches in syncfs to avoid data
- loss
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Josef Bacik" <josef@bacik.io>
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20261214-b4-xfs-syncfs-flush-v2-0-d7d5dbbddaae@bacik.io>
-References: <20261214-b4-xfs-syncfs-flush-v2-0-d7d5dbbddaae@bacik.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Wr9pXVeJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=1FPLqqqrcOddwfxfUPOHJOS1pdsEyu+iak4KaVvQLFs=; b=Wr9pXVeJMLIZnqMwDxUkg3sPww
+	TtJZesmmaqk+QLqYYMEXL8fc9kHnievuWXkL1/KpNI0pOC6v5mLcOtTwKfc90O15YDPpHgF+Ys9Hv
+	Xgeiay6mTdtYczE9KN738lGt+7MxI+ZHPb75xvXbYrsBb3LNSkH9G6nMuCpsc4KeafZNnEIWasNm3
+	ZJ73O+10I4/RgQr0UiQ0dMipINDtDe9VPrmO9og9kLNCFHz38qz1LeMoQ3VFvi6NUQfaKS5ocrHgA
+	lg+rrdWjm2/0hq+QHcaTcDJejfh/B/3oaahbnZ86uJBRGVLqdhxtW++mg5bTBXH9Wix7/7ZECPzBm
+	BnuBGfRg==;
+Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd8aU-0000000608P-31Lt;
+	Mon, 14 Dec 2026 16:07:42 +0000
+Date: Mon, 14 Dec 2026 16:07:42 +0000
+From: Matthew Wilcox <willy@infradead.org>
+To: Chris Mason <mason@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	Mike Rapoport <rppt@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] mm/gup: don't return -EAGAIN to a killed task
+Message-ID: <ayAUTgW7CfRllsxI@casper.infradead.org>
+References: <20261214091555.2661-1-mason@kernel.org>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -60,16 +68,39 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:27:49 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214091555.2661-1-mason@kernel.org>
 
-Sashiko has finished reviewing this 2-patch series:
+On Mon, Dec 14, 2026 at 09:27:12AM -0500, Chris Mason wrote:
+> @@ -1679,7 +1679,7 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
+>  	 */
+>  	if (!*locked) {
+>  		if (mmap_read_lock_killable(mm))
+> -			return -EAGAIN;
+> +			return -EINTR;
+>  		must_unlock = true;
+>  		*locked = 1;
+>  	}
 
-- Patch 1: no issues found.
-- Patch 2 ("xfs: flush device caches in syncfs to avoid data loss"): 2
-  potential issues (2 Low)
+This is a perfectly good fix, but it was written this way because we
+return a different errno from EINTR.  It would (I think) be more
+idiomatic to do:
 
-A detailed review has been sent as a separate reply to patch 2.
+ 	if (!*locked) {
+-		if (mmap_read_lock_killable(mm))
+-			return -EAGAIN;
++		ret = mmap_read_lock_killable(mm);
++		if (ret)
++			return ret;
+		must_unlock = true;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-xfs-syn=
-cfs-flush-v2-0-d7d5dbbddaae@bacik.io
+> @@ -2013,7 +2013,7 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
+>  	 */
+>  	if (!*locked) {
+>  		if (mmap_read_lock_killable(mm))
+> -			return -EAGAIN;
+> +			return -EINTR;
+>  		must_unlock = true;
+
+(ditto)
