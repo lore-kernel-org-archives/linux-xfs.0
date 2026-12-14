@@ -1,57 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259560;
-	b=JVcZnTK3ZA/qhsEnXEoboNn6aAtQi8sJAcf8ic9IM+SlKms49sADoGNfjZLRcIzoco6w
-	 oiVTu72uuFZQ2vbQb5UR5rUPaK7shXhUV5NKwykF3YB6ebSQcYTuDbPsLW/By8ANcbBh4
-	 4a0E2mr1q+CkKYXVY6XWx43nt1QsCH5jxTWIQiE1zqQM2nqZuicE0tiPqNAuAIQvAK/Mc
-	 x1czEpL5YvyCm3tXU0bN067lrETXde3oyS4wdsIuIlQIqoqVQDEC8kmLrZJqIWAsltnhb
-	 LNYpwVX9BswztzzZw2TIBnfiXijWEHcxwmW24POlrLE7IZb9u3yaKvu9N2/oQPesrNQ==
+	t=1797260647;
+	b=wZcSeLkzG1avSDhtxYt/1xoliUmT/gEAbKBSdZ4LsjMJcaWeBZyfa+7BDcHgCU5o6XgK
+	 HabuxlLKtlGdx7ZgA4jeE/no5wTOVetOJ4EqcYFvG/+B1G5OsBgAB+yuwaxZK6URuElOg
+	 lyKbSU6NykLzoNUQjKqqUyL6C5+bWyQiotIWZDH4FBTRgNq8Wl9hLYQgJnQrhDvTNqt5h
+	 H0dkZQKhLX/O1p+BEYYf8iA8SS598CD/qYVqmjCiWob3zQuOkro2pPAsmKZd/JYA4yfga
+	 zo/kLfX1FYu3eMKJieXiWPMWrvdEavEdCXdvxCXErHqKYx6zZ5EGScSyQdAv4WRGgvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259560;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=p3E+/G73MLk4h2/zDGVBcTlM+HRRK6mwOnstIuUesZY=;
-	b=PUqPxSsGB/rExBibsalzjrFI7aSU9UiujfARMRi/tM+db8cDzLwFDn1k+5mUHhS1eSNh
-	 zuWh7S5KJ77jxnrXnIlQoFB0HR3LRKgAsH/yWH5em/dMqs4IzXEDDlBo0yLULBzR4+CXa
-	 I3jr+0t/SMPm+2IF6Ev0VLqouP2nuv8PWsHqKkDvN8ihbyAmpkEi5J+JPtd2T5h4Bxznn
-	 sRayOwtpUuCipSIAIpjV7Qe5NQa9O7BDtopO8AAlAz+BabIoP1PVHrrbo5DHQjUvFHl1d
-	 I8vI9a2v3tnGjY0vgX24Mj0EgreZigiCiuOr6rg5f4foH798JAYUUZAApU9hgGWuzAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260647;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=u/BaEldl/n7nsc8RzSEvTFJoorLgScGrbmDqDFyQHGQ=;
+	b=ZdHshAYZplUQQU14vj1fB8cwC6Sbe+EUKOGdMDtNJxmrf4oTA5c1VI8GRn0zOu28cgNb
+	 I5IQ76FwKl5tblvyRX904qEBp4WrKCqPnhhX9zj8acX8LbMfhEZypVn11DpgVUi4/aSIm
+	 gOZCL5mnmTbn8Xkt5eyeXSnGNEYZKOMX01efMpbxEeXKATqdpv5OrYq35jaYNUjoV4mLf
+	 25n7/U4EW2Cus3OJdGU3ZBLVD6lpB5P1WcK6g6z4Nz/7uCGjZFw+UiquwyvwH2xVrdcvH
+	 OI445l5dr7BHWk5fF1OrW+dyS3xYedisx2CnSPBqtOR0pIl2oUYCrW3tbdGIQZfXuEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8IuHDnE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE83606A6A7;
-	Mon, 14 Dec 2026 14:45:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8IuHDnE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0E71F01563;
-	Mon, 14 Dec 2026 14:45:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259559;
-	bh=p3E+/G73MLk4h2/zDGVBcTlM+HRRK6mwOnstIuUesZY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=g8IuHDnE+ARGpGba598yv2oz871tpVoSn1QF3JnA7/b/moWjiCzcKr36ObU0DSJyL
-	 wIzfZ1sxFS9vIm+5CmRwxcxuWlQQdtFgvDZA2YqXqYGjihJKtoBlk2J5RDb6McCck2
-	 BBbmlNKe7UFD/sHRzRpRHs+nqhL5SGEF8WhGWiGNQsaSQ2whmit0+FP4cj9B5gtjo9
-	 LwNsIf7R/m8JV49Isy1AugF0wrvQVrWw88ylZ7psBdbEVpM7IWpA2XX54ImF/WWhSH
-	 vvyweRmYq5KtaefBvW/XOqUReF2a0MrLsaWTM2UhpxmmkieE37AIkH7njB2UR1kqg9
-	 Q5T05TOqmvsBw==
-From: Carlos Maiolino <cem@kernel.org>
-To: linux-xfs@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
-Cc: Pankaj Raghav <p.raghav@samsung.com>, 
- Pankaj Raghav <pankaj.raghav@linux.dev>, John Garry <john.garry@linux.dev>, 
- "Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- Dave Chinner <david@fromorbit.com>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261112-xfs-hw-atomic-align-v2-1-c90394805e7b@samsung.com>
-References: <20261112-xfs-hw-atomic-align-v2-1-c90394805e7b@samsung.com>
-Subject: Re: [PATCH v2] xfs: check the disk address for hardware atomic
- writes
-Message-Id: <179725955643.531644.17016635138724681432.b4-ty@kernel.org>
-Date: Mon, 14 Dec 2026 15:45:56 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E876C606A32E;
+	Mon, 14 Dec 2026 15:04:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E876C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id B797468C7B; Mon, 14 Dec 2026 16:04:02 +0100 (CET)
+Date: Mon, 14 Dec 2026 16:04:02 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Chris Mason <mason@kernel.org>
+Cc: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+	Ming Lei <tom.leiming@gmail.com>, linux-block@vger.kernel.org,
+	Carlos Maiolino <cem@kernel.org>,
+	"Darrick J. Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org
+Subject: Re: [PATCH] blk-mq: only pass BLK_STS_AGAIN to REQ_NOWAIT bios
+Message-ID: <20261214150402.GA2911@lst.de>
+References: <20261214091556.2677-1-mason@kernel.org>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -61,30 +49,26 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214091556.2677-1-mason@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Thu, 12 Nov 2026 09:41:56 +0900, Daejun Park wrote:
-> xfs_bmap_hw_atomic_write_possible() checks the alignment of the encoded
-> br_startblock, not of the disk address. This was harmless while atomic
-> writes were capped at the greatest power-of-two factor of the group
-> size.
-> 
-> Commit ec8f62cc109a ("xfs: don't limit software atomic writes by the
-> group alignment") lifted that cap. The block layer can now fail a
-> misaligned write with -EINVAL, and XFS does not fall back to COW.
-> Unaligned AGs, such as those made by mkfs.xfs before 6.16, and rtgroups
-> made by any version can hit this.
-> 
-> [...]
+I'm still not really sure we want to I/O fast path to deal
+with buggy drivers, at least outside of debug builds.
 
-Applied to for-next, thanks!
+> ublk and loop turn an -EAGAIN from their server or backing file into
+> BLK_STS_AGAIN. That status is only valid with REQ_NOWAIT, but
+> blk_update_request() also passes it to bios without the flag.
 
-[1/1] xfs: check the disk address for hardware atomic writes
-      commit: 22d6f14a698a1c2d5cc96be523c466e928016272
+Very odd text.  No server for the loop device.  But this is a good
+finding - lo_complete_rq should not call errno_to_blk_status as that
+statuses really aren't good mappings.
 
-Best regards,
--- 
-Carlos Maiolino <cem@kernel.org>
+> The downside is the lost retries.  Filesystems rarely set REQ_NOWAIT, so
+> most direct I/O to a file now fails at the driver's first -EAGAIN, even
+> with io_uring or RWF_NOWAIT.  On the raw device, io_uring now retries at
+> most once, because its retry is blocking.
+
+Huh?  Returnin EAGAIN for !REQ_NOWAIT is a bug.
 
