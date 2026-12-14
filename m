@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254261;
-	b=TN0IL9djvGUbED/XuD2zO0YCySrdoY5Tp+yCVksEo6gxwKBFMFzSlSMc33uKM/P8n4Un
-	 HakNpjTRav0n2RuZflSsHUIw3QGzRAZkFSwh8mexjAfeDWby1AGTm+pCv8UZKta80V3Dm
-	 k2I6vcwT0S+WZ0wkvd9ChivxYUuYWZOaybm+CcwwmwCjYXm3365wfL8+2OZKQP4WpsRBe
-	 T3sx1KpZPVyA9JNLI2VzZvlwkXxMTu9+CIUWRqxx1pmocnSMQPqJRhZNUqOODU6xXML4F
-	 ys7D7wIuEJUSjPMQJtz7OcThgucutKnwJc2PCj3ens9r8nf2K8ZS+dg0X+YqCURGvzA==
+	t=1797254830;
+	b=Bga40wfb2zoLLsWutnA9TkTmwJJBG49Rw7SYNLrBOw5SkvGhdxG+OyJuCWbZAZRaeSIk
+	 /miIiifnXmLeK6uQD1SFxft4FUitCaiAIdw4ZtNqfoNXbW+rqu8iQAScUvctWZzwVuWdq
+	 SdCCV52gBdqdPf0jA79LhAgNiwAmlZOJcEzchX15jy3NSka/QIdIxa813LVo8rQ09hg5g
+	 CbgCtbWvZOI+HEy7IJX/GheL5ogacgf2LPQgJj4whTEC9FDUEhH5HgR0JNwKQWWcUwtyL
+	 dlW2pVGVYDIlbFnqWTq3NPTDyn7RqpIxGXqHYQKZ0/qvket7AQ+momJZfqPmF2z/FxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254830;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sBpsb4pw2e0GZUl8wnJDD0adZGqEDaNE4DDAoO12B7o=;
-	b=gfR63y1LhtGqw6k7svKU66IE8cRyVH7MF8JfDHnbgiJr9Ad4XU+qsLPBxwYsoyU4AN2w
-	 N226VXCsOIHIg8TueIahNzRW86hlLBQq9jL/um3nU2tF7ltTdL2222kFfjRjMikb5rkNw
-	 iUl0rEFCnzj/2GMYbFV7Z3eBJEHFzdxSjnb96pxlnvBMxCZKbEZ21uUp1q/jsGgf9kiCH
-	 +KhNQZhJj91wPon91rX6tS/fwSBtuxNo3mYqLczbdSdZ9ae1YO+/ljZWL+R8teLJndkbU
-	 L8I0Jq0iQJDkIi8Asq+GjuSS5CBmnquP/qcuPj25WTlvkOk4XFKcY0xegsD2i5HcLEA==
+	bh=6LJ5ecuUyM+D5ALeASR9SaUjT6tTeZdsK6atnLD57W8=;
+	b=cddRYaGdFKyQcnhryv2HYK3mOrrIdewZON11rYPAteZM2HEU31PjWVYhFtKFMFpk+A7j
+	 tiBWXDf9ggIxW7vpT19tY2eUHWofwfwvvdqTOBsIZFCZbzhZBtfqq4s0kIzwbmMzPtwbu
+	 E4WqQfFlGcPJrvz31kYI1KmBCavMuR41wL6CbauE4955aToqp1+sj4I34sij0T2H7qILC
+	 C8GScZSgiaIVPGmJAdKRejbJagtOMNlx5S1nIkUILogLN4UnueCfuKUSmU0MMP5nrMjFe
+	 qOrOfBGbn+ShyLtcZMtbE4i3JrKd+J4CeaZ5fuJgMBkWXhj3isolkCnEDA0Co0bERWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a9Jyb/d/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csRlKu9G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E1BD606A68E;
-	Mon, 14 Dec 2026 13:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590E3606A32F;
+	Mon, 14 Dec 2026 13:27:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9Jyb/d/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97B81F01565;
-	Mon, 14 Dec 2026 13:17:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csRlKu9G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C2881F00936;
+	Mon, 14 Dec 2026 13:27:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797254261;
-	bh=sBpsb4pw2e0GZUl8wnJDD0adZGqEDaNE4DDAoO12B7o=;
+	s=k20260515; t=1797254830;
+	bh=6LJ5ecuUyM+D5ALeASR9SaUjT6tTeZdsK6atnLD57W8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a9Jyb/d/gkMxjtapIz/4P3Xu9s7Hh2vyxLH0umtjfPckuLvlDJMyWNpZOyZZo4JQx
-	 KLV3lMydY9Pcf6tzwcgy/Og0i+LA2yMZcMTyUW/+dUDt9tOze1QzRBqk3c4pkOXLDV
-	 tQpxNZNCarn9ocovfopn1jDJWaZLaJzSiGCAMfEIzNTClNl+WcREjs74A/T8+3K4JL
-	 0UyBeB72L9Gu4eANhz3coYV27KTGMfnVhUfkz0hmEURFBd1in/+rpYDoudDQviQj9Y
-	 Bk/c/kvZ4eO1f6VGxLHrxJbJYk17zvkRvH0zDS3pVBtgXXo8amd8CmyUMmSwp9B+Iq
-	 z1AL8NBX2HsWA==
-Date: Mon, 14 Dec 2026 14:17:35 +0100
+	b=csRlKu9GuLyykm7GYZxns0bR62Ij5UhW5ufBfbiuOyfELBjWVHXZYeqqbfoDgfEfz
+	 RA4VGEi5r/CZIg0cr48kTmKgmG5EgUpF1s5SYH6R4YoS+iZNuKLddvSHcTQrqVfvjz
+	 YA+qh6RsFotFaDYm4tzImDvsYdklcRKmHkdFOaE5mzJx5vVf4jrxJYWXCRCh1JOdkU
+	 YMlYxJcw6EE3PaDUyM1ct1n94mlrKjHTG0Pz0w9G9wwZ4c083oMaaMQKaKGqXXI96i
+	 LpAFcOoDzFFoNI2mpNOmNmg/6JPkYpvz9wh9gdrbHR1BLWqjRcs7x1rtDSFDraUpi2
+	 S01x1EhAc0AHA==
+Date: Mon, 14 Dec 2026 14:27:05 +0100
 From: Carlos Maiolino <cem@kernel.org>
-To: Zheng Shuhao <viennaoffh@gmail.com>
-Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
-	hch@infradead.org, djwong@kernel.org, hemanth.selam@gmail.com,
-	shinsj4653@gmail.com,
-	syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4 RESEND] xfs: fix slab-use-after-free in
- xrep_newbt_free()
-Message-ID: <ax_sb3Jbvx6vjlpa@cronus.toxiclabs.cc>
-References: <179725308284.18692.16181336781417994929@gmail.com>
+To: Christoph Hellwig <hch@lst.de>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Joanne Koong <joannelkoong@gmail.com>, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH 1/2] iomap: factor out a iomap_read_submit helper
+Message-ID: <ax_uqdcEAasqut91@cronus.toxiclabs.cc>
+References: <20261210163016.3875630-1-hch@lst.de>
+ <20261210163016.3875630-2-hch@lst.de>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -62,60 +60,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179725308284.18692.16181336781417994929@gmail.com>
+In-Reply-To: <20261210163016.3875630-2-hch@lst.de>
 
-On Mon, Dec 14, 2026 at 08:58:02PM +0800, Zheng Shuhao wrote:
-> Hi,
+On Thu, Dec 10, 2026 at 05:30:09PM +0100, Christoph Hellwig wrote:
+> Prepare for adding more submit code by de-duplicating the logic around
+> the method call.
+> 
+> Signed-off-by: Christoph Hellwig <hch@lst.de>
 
-For the next patches, don't write the commit message as if you were
-writing an email. This goes into the commit log.
+Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
 
-I'll get rid of this during commit, so no need to re-send. This is just
-for the next patches
-
-> 
-> A failed deferred operation can shut down the filesystem and free
-> deferred items referenced by autoreaps. During repair unwind,
-> xrep_newbt_free() can then call xfs_alloc_commit_autoreap() on a stale
-> pointer from the junkit cleanup path, causing a slab-use-after-free.
-> 
-> Transaction teardown cancels any remaining deferred items, so remove the
-> autoreap commit from the junkit cleanup path.
-> 
-> Fixes: 6bb9ea8ecd2c ("xfs: log EFIs for all btree blocks being used to stage a btree")
-> Suggested-by: Christoph Hellwig <hch@infradead.org>
-> Reported-by: syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=e7f24354da9f7915bc54
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Christoph Hellwig <hch@lst.de>
-> Signed-off-by: Zheng Shuhao <viennaoffh@gmail.com>
-> 
 > ---
-> v4:
-> - Resend the same fix with the missing context line restored; the
->   previous v4 email contained a malformed hunk and did not apply.
+>  fs/iomap/bio.c         |  3 +--
+>  fs/iomap/buffered-io.c | 13 +++++++++----
+>  fs/iomap/internal.h    |  3 +++
+>  3 files changed, 13 insertions(+), 6 deletions(-)
 > 
->  fs/xfs/scrub/newbt.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> diff --git a/fs/xfs/scrub/newbt.c b/fs/xfs/scrub/newbt.c
-> index 584076b2a6eed..d7de07296edfa 100644
-> --- a/fs/xfs/scrub/newbt.c
-> +++ b/fs/xfs/scrub/newbt.c
-> @@ -514,12 +514,11 @@ xrep_newbt_free(
+> diff --git a/fs/iomap/bio.c b/fs/iomap/bio.c
+> index 659697406029..d6eb390d1e5a 100644
+> --- a/fs/iomap/bio.c
+> +++ b/fs/iomap/bio.c
+> @@ -75,8 +75,7 @@ static void iomap_read_alloc_bio(const struct iomap_iter *iter,
+>  	struct bio *bio;
 >  
->  junkit:
->  	/*
->  	 * If we still have reservations attached to @newbt, cleanup must have
-> -	 * failed and the filesystem is about to go down.  Clean up the incore
-> -	 * reservations and try to commit to freeing the space we used.
-> +	 * failed and the filesystem is about to go down.  Clean up the incore
-> +	 * reservations; transaction teardown cancels any remaining items.
->  	 */
->  	list_for_each_entry_safe(resv, n, &xnr->resv_list, list) {
-> -		xfs_alloc_commit_autoreap(sc->tp, &resv->autoreap);
->  		list_del(&resv->list);
->  		xfs_perag_put(resv->pag);
->  		kfree(resv);
+>  	/* Submit the existing range if there was one. */
+> -	if (ctx->read_ctx)
+> -		ctx->ops->submit_read(iter, ctx);
+> +	iomap_read_submit(iter, ctx);
+>  
+>  	/* Same as readahead_gfp_mask: */
+>  	if (ctx->rac)
+> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+> index 5d789655b860..dde832079c35 100644
+> --- a/fs/iomap/buffered-io.c
+> +++ b/fs/iomap/buffered-io.c
+> @@ -554,6 +554,13 @@ static void iomap_read_end(struct folio *folio, size_t bytes_submitted)
+>  	}
+>  }
+>  
+> +void iomap_read_submit(const struct iomap_iter *iter,
+> +		struct iomap_read_folio_ctx *ctx)
+> +{
+> +	if (ctx->read_ctx && ctx->ops->submit_read)
+> +		ctx->ops->submit_read(iter, ctx);
+> +}
+> +
+>  static int iomap_read_folio_iter(struct iomap_iter *iter,
+>  		struct iomap_read_folio_ctx *ctx, size_t *bytes_submitted)
+>  {
+> @@ -675,8 +682,7 @@ void iomap_read_folio(iomap_iter_next_fn next, struct iomap_read_folio_ctx *ctx,
+>  	while ((ret = iomap_iter(&iter, next)) > 0) {
+>  		iter.status = iomap_read_folio_iter(&iter, ctx,
+>  				&bytes_submitted);
+> -		if (ctx->read_ctx && ctx->ops->submit_read)
+> -			ctx->ops->submit_read(&iter, ctx);
+> +		iomap_read_submit(&iter, ctx);
+>  	}
+>  
+>  	if (ctx->cur_folio)
+> @@ -751,8 +757,7 @@ void iomap_readahead(iomap_iter_next_fn next, struct iomap_read_folio_ctx *ctx,
+>  	while (iomap_iter(&iter, next) > 0) {
+>  		iter.status = iomap_readahead_iter(&iter, ctx,
+>  					&cur_bytes_submitted);
+> -		if (ctx->read_ctx && ctx->ops->submit_read)
+> -			ctx->ops->submit_read(&iter, ctx);
+> +		iomap_read_submit(&iter, ctx);
+>  	}
+>  
+>  	if (ctx->cur_folio)
+> diff --git a/fs/iomap/internal.h b/fs/iomap/internal.h
+> index 4c9a720e8e07..12036e3ecbe4 100644
+> --- a/fs/iomap/internal.h
+> +++ b/fs/iomap/internal.h
+> @@ -29,4 +29,7 @@ static inline bool iomap_bio_has_room(const struct iomap *iomap,
+>  u32 iomap_finish_ioend_buffered_read(struct iomap_ioend *ioend);
+>  u32 iomap_finish_ioend_direct(struct iomap_ioend *ioend);
+>  
+> +void iomap_read_submit(const struct iomap_iter *iter,
+> +		struct iomap_read_folio_ctx *ctx);
+> +
+>  #endif /* _IOMAP_INTERNAL_H */
 > -- 
-> 2.43.0
+> 2.53.0
+> 
