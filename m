@@ -1,44 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232114;
-	b=jMqhMnuHezBq5axQSC7uoW8hcRn+jltDYbaE0zFPcbdIYB5MTzIpYJzJQxq6a1Wl1qTZ
-	 CL2zOg5SKKmdiUDxFB/9yNxh1VIuYYaiGb7Ylla8nfHuFPr8Su0y1vIv3B3K0x7GCNogE
-	 +3VtW1v8hlBzVyPk6kajPQ9i1eQ9uIsjiPlM3k/lpRQDd2i8JdGn6gXTsmeXIdq9gfctl
-	 wQUTVmSSwNVYsLTkGctIao0rmHfHKyi8+x6cjdNsVBbG4bN4UyxSvvuNKFV1FOGAaV/6Q
-	 ZALQsvRMrLOKUGdwPD6HQHu/stIAZZ/oqFpuF6NX6/CpLXWUJiErdRuic/zlXekSAQQ==
+	t=1797233910;
+	b=UdlPGoz2gjiLHTWu8JmAcMenba+hJB3cJgLgq8iv9oJmyGLJHgdu/17FvhxBrmlZNFCh
+	 Xb7+g3SA7PJpV9zA8CMdx+hBPsAfIXBkxAJzYnpMzJiN3eumu8P0w8jmMVFMwqMW6t7sP
+	 3asIEIh4plbrVoCQPF3cwC2l6wjO20qxpz0+5tnChLFmbfT19u8wVHpHYQOkU7KtKDZB4
+	 7F6BzCNRmU+d06DJlw2DrPTbqBR+cyIIhZO7d1vvzgB3IXqQkDGlK3f9FbKXdnO6a1X6x
+	 bUmZ8EL9FSQwgdAUrtLBqEBluHqcWzS8ZfssKP24+NYyc4EVSsNQ5b1H6HhiVK7JUzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232114;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=C3qokyjmRc5BOzPndeg7qdW8rsLmU7Nw8hGYE3B8xdQ=;
-	b=Kwkz4w12BMdyPfhkML7eWQUP2UxOi5w9gSAXLk3RlLW6WzOegTTi/17eM1pYnTFK3t4z
-	 axA7H1kjOx8xxdC6bx5mNvlRHkJBxvuNdwkjGc65GIWWUd9xaCB/C8OTvu1Virec01/B5
-	 ZFeJ66lHKhY8QO8qORjg6fweFrJCZcgpJV+q9sy2NdOTd/TbqXejZk2YHZjH2ofA7LrhS
-	 br4O9ad46o0BYECpniE+cE16UPb+IS49JLz5OKjuBgB1vbVpG1aQA0He3tIlqxSH9Ery0
-	 AXjRvd11xbJKSJag207xDP9LLaEqzSxwyJthX+NRmrc79au8f6ZIwteiwP0gmjnvR2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233910;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=r8FzoYSnIOGjqKEz9LnXco3AxK8+/8tFsfyHiz24eNs=;
+	b=em7Jh5ah8BtjTL/AnNmiEV/EM7itKiWfmO2kQXdFkCNLK32oBFo0u7NPp1eUqYZzOZVc
+	 NqG3108toOYAaW8iVoeDA51qYvMXoDTQlc4kukt8SdJsG+RlThfd6P3ZAXhwjK669MQzH
+	 e3658rAgPbIZehHOF8UUn/AtnpsLNOG5T6wdpCAW/FSnCAZ7fmuNCDqFk7Ruh0iI76Hkk
+	 HyK28/Ly/s0+v7un6JBbX1svdShZ9H2ZT1onmj3TQ8ywFobYVxsXfB7a4rqxVLDfSq7Zq
+	 7JoCLhPpufWEgfV8GEzeZPhmBhh4al9080wWU6uQZfeRA6ZMu7LuXeNam2iYhCG727g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x8egGy9x;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7397E606A31D;
-	Mon, 14 Dec 2026 07:08:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7397E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id DD0FB68BEB; Mon, 14 Dec 2026 08:08:29 +0100 (CET)
-Date: Mon, 14 Dec 2026 08:08:29 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Josef Bacik <josef@bacik.io>
-Cc: Carlos Maiolino <cem@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>,
-	Christoph Hellwig <hch@lst.de>, Dave Chinner <dgc@kernel.org>,
-	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xfs: flush device caches in syncfs to avoid data loss
-Message-ID: <20261214070829.GA8167@lst.de>
-References: <20261211-b4-xfs-syncfs-flush-v1-1-39928fd6a012@bacik.io>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0F3606A31D;
+	Mon, 14 Dec 2026 07:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0F3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x8egGy9x
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=r8FzoYSnIOGjqKEz9LnXco3AxK8+/8tFsfyHiz24eNs=; b=x8egGy9x98p6+Q8FZdXenrsBYU
+	3CA46oLEkyJBSB/NH+Ua6bNxWFthH3pbrbotCjz99AkuySVKujpijx0pju3nLgFY1hB9hY8yxMKzT
+	uOUSF9L+KVfrD2AkbnGitKTuZFA7ZMZrTZYXm1WPixNRTCauEU/grUvaYcAONyOzp7MN1MmKqsVEp
+	k3ER5gJ7u1ywfEqoa7g4mEx2ItJ/jgtu6D2zmByR2ASHPyCYBuMd9Jy7Ja9nxiPT1MOJdZy9vJ3/J
+	FcvhODaAHN83YEbrnFngNKd3seDeYE7cQOWRC1Cz5C1qakv4CDpvG1Jfn6YhevL95E/oQ3zSfLEgT
+	wpe7uHvQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd0dR-00000006WcL-2fNV;
+	Mon, 14 Dec 2026 07:38:13 +0000
+Date: Sun, 13 Dec 2026 23:38:13 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: clusk@northecho.dev
+Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
+	Andreas Gruenbacher <agruenba@redhat.com>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>,
+	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+	gfs2@lists.linux.dev, ntfs3@lists.linux.dev, ntfs@lists.linux.dev,
+	exfat@lists.linux.dev
+Subject: Re: [PATCH RFC v4 1/3] iomap: add iomap_zero_range_killable()
+Message-ID: <ax-c5cVS47CHB1_8@infradead.org>
+References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+ <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -50,113 +83,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211-b4-xfs-syncfs-flush-v1-1-39928fd6a012@bacik.io>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Fri, Dec 11, 2026 at 11:21:17AM -0500, Josef Bacik wrote:
-> xfs_fs_sync_fs() only forces the log, which flushes nothing if there's
-> nothing to write to it.  That's the case for an in-place overwrite whose
-> timestamp update has already been committed, by an fsync() of another file
-> for example.  syncfs() then writes the data, but leaves it in the disk
-> cache, so a power failure can lose it.
-> 
-> Fix by flushing the data and RT devices after the log force.  Always do
-> that, because xfs_log_force() doesn't say if it has flushed them, but not
-> on a frozen file system.  The freeze has already done it, and if
-> device-mapper has suspended the device, sync() would block.
-
-Ouch.  Pretty rare case, but a really nasty bug.
-
-> +/* Flush the write caches of the devices that can hold file data. */
+On Sat, Dec 12, 2026 at 08:58:03AM -0500, Christopher Lusk via B4 Relay wrote:
+> -int
+> -iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+> -		iomap_iter_next_fn next,
+> -		const struct iomap_write_ops *write_ops, void *private)
 > +static int
-> +xfs_flush_data_devices(
-> +	struct xfs_mount	*mp)
-> +{
-> +	int			error;
-> +
-> +	error = blkdev_issue_flush(mp->m_ddev_targp->bt_bdev);
-> +	if (error)
-> +		return error;
-> +	if (mp->m_rtdev_targp && mp->m_rtdev_targp != mp->m_ddev_targp)
-> +		return blkdev_issue_flush(mp->m_rtdev_targp->bt_bdev);
-> +	return 0;
-> +}
+> +__iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+> +		iomap_iter_next_fn next, const struct iomap_write_ops *write_ops,
+> +		void *private, unsigned int flags)
 
-This could do a parallel flush like xlog_flush_async (probably by
-moving and reusing that code).  If you're not up to that, we could
-do that later, though.
+Please just make this the new signture of __iomap_zero_range instead
+of adding wrappers.  And resplit the patches a bit - the initial
+patch just adds the flags argument, and then later we make the killing
+opt-in.  Also please add a WARN_ON_ONCE that checks for the allowed
+flags: initially none, then later the killable one.
 
->  STATIC int
->  xfs_fs_sync_fs(
->  	struct super_block	*sb,
-> @@ -875,6 +890,19 @@ xfs_fs_sync_fs(
->  	if (error)
->  		return error;
->  
-> +	/*
-> +	 * The log force only flushes the device caches if it has something to
-> +	 * write, and writing back an in-place overwrite doesn't dirty the log.
-> +	 *
-> +	 * Skip this once the filesystem is frozen.  The freeze has flushed
-> +	 * everything, and the devices may have been suspended since.
-> +	 */
-> +	if (sb->s_writers.frozen != SB_FREEZE_COMPLETE) {
-> +		error = xfs_flush_data_devices(mp);
-> +		if (error)
-> +			return error;
-> +	}
-
-The call to xfs_log_force above usually flushes the caches if it pushes
-anything out, and we really should avoid flushing it again for that
-(common) case.  This basically requires adding the same log_flushed
-output argument to xfs_log_force that xfs_log_force_lsn already has.
-
-Something like this untested patch would add the infrastructure for
-that.  We might be enable to also eliminate it for some of the wait
-cases, but without spending a lot of quality time with the code
-I'm not sure about that..
-
-diff --git a/fs/xfs/xfs_log.c b/fs/xfs/xfs_log.c
-index 74b324f915a1..9b96f09e8cba 100644
---- a/fs/xfs/xfs_log.c
-+++ b/fs/xfs/xfs_log.c
-@@ -2881,9 +2881,10 @@ xlog_force_and_check_iclog(
-  *		not in the active nor dirty state.
-  */
- int
--xfs_log_force(
-+_xfs_log_force(
- 	struct xfs_mount	*mp,
--	uint			flags)
-+	uint			flags,
-+	bool			*log_flushed)
- {
- 	struct xlog		*log = mp->m_log;
- 	struct xlog_in_core	*iclog;
-@@ -2919,7 +2920,8 @@ xfs_log_force(
- 
- 			if (xlog_force_and_check_iclog(log, iclog, &completed))
- 				goto out_error;
--
-+			if (*log_flushed)
-+				*log_flushed = true;
- 			if (completed)
- 				goto out_unlock;
- 		} else {
-diff --git a/fs/xfs/xfs_log.h b/fs/xfs/xfs_log.h
-index f715695e8fcb..a39a85bab122 100644
---- a/fs/xfs/xfs_log.h
-+++ b/fs/xfs/xfs_log.h
-@@ -96,7 +96,11 @@ struct xfs_item_ops;
- struct xfs_trans;
- struct xlog;
- 
--int	  xfs_log_force(struct xfs_mount *mp, uint flags);
-+int	  _xfs_log_force(struct xfs_mount *mp, uint flags, bool *log_flushed);
-+static inline int xfs_log_force(struct xfs_mount *mp, uint flags)
-+{
-+	return _xfs_log_force(mp, flags, NULL);
-+}
- int	  xfs_log_force_seq(struct xfs_mount *mp, xfs_csn_t seq, uint flags,
- 		int *log_forced);
- int	  xfs_log_mount(struct xfs_mount	*mp,
