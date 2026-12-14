@@ -1,46 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238230;
-	b=L4gKj2DB+ozqV9URhoTLMd6i1+Z8oqBk84VWO94z2k+jDI0MAxQc5Rr4URWbiV0BwLBb
-	 9XT8Lrt3OzkF7IUsiWrI75GqbB5YOGFFOsQkfd4QpepuRs3AmW8vWHmgVsmN0fKI31BID
-	 wW376CyIATfoUYr0+t1JZKzXvVFBWwNEHesrwYQD5Z4H07etlHZo3bh6VeJ7A/L7fOL3m
-	 5W0KoBCuy7XeJnfZy+lFHv3JMZ95LnImPcrEn9C0tUrNBchoajD9M/o7hcWvxv4k+t1k+
-	 Wje/z6zxN0MelPrNqRtu/ngbmqHVfX+95xgq9v0aQtiYZS0sV5YEOsKo/6pEmaxJxhg==
+	t=1797238485;
+	b=Z9KcA+fr8sLBUjB8BIQtcmkx5g7m9HmT4n9vEw3KJhjF++VnsjKzP5fFioesSuRnB/9f
+	 IKSnTqfiUblOsTPXFIK8RYFXIMHzOKQNMi1FQr27fnuDuG82GvAgsgMMdqH4wDePgKVZn
+	 LYUNkwZvLwM5+V8tytT07rpnieKLSOiPllYbAM4J5MQK108BbwPmGVAw8U0OmUZSTye/V
+	 LWIV6t1ZYJzCnnjuCnLH3taHi636hi0zWl6y+t7Kd8hf4bkkkypQfvWBF1rtyZE+/6f3c
+	 MRGezG7PyUbr1u/ldmTnW+n0Us8z1hBZ81Z1FVpiltvfzsVhjueKIc8Mgkfjf510x6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238230;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=pouGHjPfUlwSMJwodXDzQecdK16cZTCejzBR8oEiWzk=;
-	b=lyoITH+D2SW1MfBGQqgZhuSJFSQiebD2sXQkCGlsgLXQEBQwwi/5gb/5ljnNgsvzUSvk
-	 pcVJNmdgLERt49Ym2pZ0zxZbANLILWOiSZ3QYQ4OoG1kUwFG7mqKNmhLU+0PB0UKkcxS+
-	 73vsW+9nVzKyIVgCBAMq4Sqan2paPStGux77dzQbXXw11QAYAPyRlyRYibjEXFij765Qt
-	 xtYLAWDWR9E6ckaeVk9Z7+z++z3LaNNBj+d6J2AXq1B65qpZY00KUMDz/22HOP4B30Y9l
-	 yb9Oq408ncL2YOSVD5Gj3dhyFFjyJHgYmwgIUVC8Is0NV7Y/L9K65glDQsWw51yWXeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238485;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=4RmsYAP39IAH7AXsdPQgvid005kxZVIsMGL1UosRvps=;
+	b=L+7HI6PSW+h03QFGa5R3vm6QHh07bN5hG0OlrB/6qptZjyLJ3fWJt8e9Lrr35TEjW7+y
+	 58yLBv1wRx1ik8EIDbwy9cG1eUkIY1rOF0WTtXASoMng8sLcooV1ejC1pgbY/RyGjmK8T
+	 QxnIRR4xGxiR69vaPODWQ3T3p3EFPfFbN83qCR5lgVzaz3nV6oMhulhKfAVNMBE9jhNvm
+	 IK5UA3V2/EAslQoUa4TfABps2uEMNLM4ClVFrix2GLsnoHt/Th6de+tqsvh3yLjShX2EY
+	 wJIqVpSOCj8sxY1Osesv88aHXV7NiAiL5KwrgpKofhJQ7rxnuRfx6t+BcXT88gwZOwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=36ZFcAre;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE563606A31D;
-	Mon, 14 Dec 2026 08:50:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE563606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 67EDA68C7B; Mon, 14 Dec 2026 09:50:26 +0100 (CET)
-Date: Mon, 14 Dec 2026 09:50:26 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Christoph Hellwig <hch@lst.de>, glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, vdubeyko@coreweave.com,
-	brauner@kernel.org, linux-xfs@vger.kernel.org,
-	"Darrick J. Wong" <djwong@kernel.org>
-Subject: Re: [PATCH v6 01/11] iomap: add iomap_dio_end_io() helper
-Message-ID: <20261214085026.GA10752@lst.de>
-References: <20261211010633.502503-1-slava@dubeyko.com> <20261211010633.502503-2-slava@dubeyko.com> <20261211081743.GA28433@lst.de> <bffa4a4e70b859e9c1a28dad0d50c934c938508f.camel@dubeyko.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68522606A31D;
+	Mon, 14 Dec 2026 08:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68522606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=36ZFcAre
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=4RmsYAP39IAH7AXsdPQgvid005kxZVIsMGL1UosRvps=; b=36ZFcAreBNszNSvNwncBSOqghp
+	iem09fLSG+eLHOsrbKToSehgKzCCplOTPfszuTV/TAnet4qBSpCYAMjcylQFOpJJUdK/Wi49Ne6Sx
+	Y6nqPjxnziH3NIuT04Y6PILecccW2OLuEcHg31eGrXmMX/owcTSGQHHpzX8xyIvPcQZhdR1erjXsk
+	s2Uk2sNJh2qu6lhDQZ4YqVAQobnR2N21Pii2/gaShP7e+JYnkFytFY9FnfaEw+cUCmOBebd8vX5Ou
+	Oj6axl/aRJ1xDkcbITRsl93p1TAkzGpNWfy/pTBs4DPICRCy4+H0siEKHmvaDnLHTzV90c5wLcsr3
+	JfXOfajA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd1pU-00000006m2g-3TTa;
+	Mon, 14 Dec 2026 08:54:44 +0000
+Date: Mon, 14 Dec 2026 00:54:44 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Qu Wenruo <wqu@suse.com>
+Cc: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-xfs@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] iomap: don't rely on bi_vcnt when copying back
+ bounced reads
+Message-ID: <ax-u1Jj5uPnElfiU@infradead.org>
+References: <cover.1796980162.git.wqu@suse.com>
+ <9eb539b16166a7d18f4cf1e4bc282a7fa3deb564.1796980162.git.wqu@suse.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -52,32 +67,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <bffa4a4e70b859e9c1a28dad0d50c934c938508f.camel@dubeyko.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <9eb539b16166a7d18f4cf1e4bc282a7fa3deb564.1796980162.git.wqu@suse.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Fri, Dec 11, 2026 at 02:20:16PM -0800, Viacheslav Dubeyko wrote:
-> On Fri, 2026-12-11 at 09:17 +0100, Christoph Hellwig wrote:
-> > As mentioned multiple times, I'd much prefer this to be called
-> > directly
-> > from the core dio code if no ->end_io handler is set for writes.
-> 
-> I am happy to follow your suggestion if you would like to share more
-> details with me. Could you please explain your vision more clear? :)
+Looks good:
 
-Something like the whiteboarding below to wire it up, plus marking
-the helper static and then dropping the iomap_dio_ops for exfat and
-ext2.
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index f00b0841fdd0..b24aa7e446d9 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -120,6 +120,8 @@ ssize_t iomap_dio_complete(struct iomap_dio *dio)
- 
- 	if (dops && dops->end_io)
- 		ret = dops->end_io(iocb, dio->size, ret, dio->flags);
-+	else if (dio->flags & IOMAP_DIO_NEED_SYNC)
-+		iomap_dio_end_io(iocb, dio->size, ret, dio->flags);
- 	if (should_report_dio_fserror(dio->error))
- 		fserror_report_io(file_inode(iocb->ki_filp),
- 				  iomap_dio_err_type(dio), offset, dio->size,
+But you forgot to include the iomap maintainer, and this probably should
+be a separate series / individual patch given that noting in your patch
+2 relies on it.
+
