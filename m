@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233962;
-	b=JrH4egz5jbAzVZDJwdYwCIPUhMwChocYfSgxbOIq003g+8SmZtUrxvSzO/sTAcjZ0Y5l
-	 R0OEsKA7IDkzZBmjw37Mac4vdv/t2olOiBDfxjac4zCw3wC0sZj/MD8zbkvCmZItlFQv9
-	 F/+iqwBZENjS90SJHVL6NKAjzN+lCPQKXEBQgItQwDRMJ7nG5o5H6NbFnYgah6xlL5F5k
-	 oBoYrBaUa+dy4HUUlYUknkMmoTcW7021dr9E0iZkE3qJ4/XhNrzyy+6TcpiDSlqtg1cKO
-	 O8ARi/phssMmK2tZClawfCxqqNf91BnkjxQ2mC+avz9Kp1c+pV68IEWghKo5PDzV6NA==
+	t=1797234000;
+	b=0mmjFU/lDH6jHAroaUi61PQ99iubMewAD+y89xNdgHOnrOsdVXJMpyQuDS2Ny1EptDPE
+	 fFaInongH2u70IbFgAeMI5bMLelpooq/BgDD5pMRCcvQYiid5hrmhtZJl0qiplJGzLw+9
+	 XZtvPVKooiM6hFJkKbcyxhBAqDlfQM8J4B+o+/aypwywAgjoh9aIDBp+TW3HMoX/PofQj
+	 8nXSNn9GOxK0WMFO+tqD7HZGfqm8ukGDzoGlDvD8bne12l319t5CrbDj4zwWSSCLA5vot
+	 jNixCAQcmm6YUNA+dgcJhythdafO+XzZDmFPCYs0fe0eNISsFNYPzxYi8gX9POS25gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234000;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-SRS-Rewrite;
-	bh=0XHcLkVX20DyYrN1PY0M7VvynH8ncLHO2ULjwk/WkKc=;
-	b=WPjlboPE0rNcw7Q33DiNazLI5rJb77z6l6AmxJjla4czHDnuF8fd2aBfY0KgSu2qn0j3
-	 d1m7Dl2PRynn6DpP4AsTYk+yCImDZxkx5OMDAH8OChEgNX3IbfilQobKJc8Rk8h064jO0
-	 ALLMVHz9dXGOHusLo3KFU9qJU5L8Ro5BI59928AvVJbP43HUISZvYvFT75WLXeQAQnEU6
-	 h20szWYvzoOm7jf8So9p+3dejvttQH65fffFFSc7Sm2RGpPGTtn/MyrrZ81uic1pNJwB/
-	 7xMaU6mpu/U2XhFblJM4e54wVz7B1u9HbMHbC9aT1Brg3bEqZp7LsQV/gkP0U2mGBUQ==
+	bh=MqIhkBIUZlfrHe4v7XdrxU0pOrS3oIEs68W+PrjNlZc=;
+	b=Mvn8gYQ13YltTw2cgJd5aGIO8qUXSEmJqkfsCZ1uvcCOdtrzZ5omXSUAACHLLrddVrAy
+	 IQ5mivuKPwn5pXkpd8EkGEp8jKnrV5dHhsFzQ9jYWm/uPZ04WKMd+uNRMPuqj3prPgJN+
+	 8BdzXvtALXifFTzwt4ip4Aumq2dIQ9TugXQx07D/IkggredwLAyNfn+e95l7hsVRE2eTN
+	 hgNBzPzG4PM7N5O1uj1VAENSu8dkv4bEPRvMLKcrzRvRg4ru4og5QZsYgTTqLjJcNrrPE
+	 D2BXAfAneMq85xeaEffni9gQLB3duu5J/J3x1bOrvxezmMIhOQKs5hEGcJUzubmGGfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="j/VyIksa";
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="xp/YUDMX";
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1637A606A336;
-	Mon, 14 Dec 2026 07:39:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1637A606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B931F606A327;
+	Mon, 14 Dec 2026 07:39:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B931F606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j/VyIksa
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xp/YUDMX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
 	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=0XHcLkVX20DyYrN1PY0M7VvynH8ncLHO2ULjwk/WkKc=; b=j/VyIksanSmtELiTeVvssJhb1a
-	P2Ye+t5EYjudpiIQe15oTYFzSPq4za3ZKmktvepSkouCd07SynpqSFWciO8tJWjqLohDIs5+o97x2
-	smpqe9CtNV3oLUSekOkyiRg7eA5mQswo5j/L8BbBDovRStGB1qeVjbbwsrURlYEvlLuHiBr6qZ4oW
-	mPWqhuqBS3FhReTClTpsD24/SkwNRTAdJGq01AKKv8orCVUq4He1mQK/U6vY6josZPw9r+CwTmPbP
-	VpVuHiYnP14yt/k0olTJ1CdkSUyV8GLJwCxwinrxgMmGmK0COXP3kKbztGozGPB69jhphNf5ao2de
-	wmADRnzQ==;
+	bh=MqIhkBIUZlfrHe4v7XdrxU0pOrS3oIEs68W+PrjNlZc=; b=xp/YUDMX+yMznt+CkRfRvlpBjQ
+	2bIztKTWIE87bPMfWp/iaGNb+AJceK9b+GHI0npiZjpf1iGESzJrEdFj+AVdMlTkapyfrFJ3qWF+T
+	Hssr5IAFtveKhQXuGBALgP8opIVK0xG6bwLwS7WbDDPo6rTYz/xx9CCgRC5cdVC2FuN+RVyl95aNO
+	8kN1JDBNCdFSAhkvRUV8iakM7YwNIiOBuHbzwOBVpqkO7zQpssPmA5J3VBWz8QH8hLj744HRSap22
+	pFveAsd4MixwuzN2thw7JUdLFsUhk4G43wuMJ8nIutwXWCj9oRnCb5aLhx3+oVwTkzxe3XW0nEWQy
+	+CXfJPhg==;
 Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0eT-00000006Wf9-0Izb;
-	Mon, 14 Dec 2026 07:39:17 +0000
-Date: Sun, 13 Dec 2026 23:39:17 -0800
+	id 1xd0f8-00000006Whq-3Z4f;
+	Mon, 14 Dec 2026 07:39:58 +0000
+Date: Sun, 13 Dec 2026 23:39:58 -0800
 From: Christoph Hellwig <hch@infradead.org>
-To: clusk@northecho.dev
-Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+To: Christopher Lusk <clusk@northecho.dev>
+Cc: sashiko-reviews@lists.linux.dev, Christian Brauner <brauner@kernel.org>,
+	Theodore Ts'o <tytso@mit.edu>, Namjae Jeon <linkinjeon@kernel.org>,
 	Hyunchul Lee <hyc.lee@gmail.com>,
 	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Christoph Hellwig <hch@infradead.org>,
@@ -65,13 +65,15 @@ Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
 	Yuezhang Mo <yuezhang.mo@sony.com>,
 	Zhan Xusheng <zhanxusheng1024@gmail.com>,
 	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
-	gfs2@lists.linux.dev, ntfs3@lists.linux.dev, ntfs@lists.linux.dev,
-	exfat@lists.linux.dev
+	linux-mm@kvack.org, gfs2@lists.linux.dev, ntfs@lists.linux.dev,
+	exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	ntfs3@lists.linux.dev
 Subject: Re: [PATCH RFC v4 3/3] iomap: don't stop zeroing for a fatal signal
-Message-ID: <ax-dJcuiyVYcDcsm@infradead.org>
+Message-ID: <ax-dTsRJog1QOGzu@infradead.org>
 References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
  <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev>
+ <sashiko-outbox-266837@kernel.org>
+ <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -83,17 +85,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev>
+In-Reply-To: <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Sat, Dec 12, 2026 at 08:58:05AM -0500, Christopher Lusk via B4 Relay wrote:
-> +	/*
-> +	 * Zeroing is often one step of a truncate or hole punch that can't
-> +	 * back out, so only stop it if the caller asked for that.
-> +	 */
-> +	if (fatal_signal_pending(current) &&
-> +	    (!(iter->flags & IOMAP_ZERO) || (iter->flags & IOMAP_KILLABLE)))
+On Sun, Dec 13, 2026 at 10:25:17AM -0500, Christopher Lusk wrote:
+> Carlos, Christoph: do you want that zeroing to stay killable?
 
-Let's simplify the check by always passing IOMAP_KILLABLE or write and
-unshare so that you can drop the IOMAP_ZERO special casing.
+I'd rather not have it killable at least for now.
 
