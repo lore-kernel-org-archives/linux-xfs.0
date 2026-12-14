@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259195;
-	b=XJWhYnqb385UYKsbIgpDXGqvqDNChUUmg1nmD8kjFV4KRV51E0Sc8IaPaRITOjDCCIoO
-	 aTpe1BNnAh7akDu1uq1tIyRQsOeiC9Uu9IniGq9u1L6689F9Qa3rOaPthPJn2+uPMPlXZ
-	 uKwOvDvm6LsvCs0We4gjJi6m14j8tIgHjAMGDyRQgzeuQLUicdW7xdpMzRqnrUBpO4VEw
-	 DowCU9NYE9ZBXgMr98GTvKdaLIwc7zYMHBYanep4YHwTlHEoAiZX2E+k2YBYzqg4VduUW
-	 9HirU4YK3iWHzhwYi2Nrt9WH1hFFw0AQiB3EI41TEB51we5FMJTJhu4FS5+wA6I04xg==
+	t=1797259438;
+	b=bFJ7am+EnP6p2qjW79j0PsR8eUBugUTx6OUGYOG7f/s6Fy46+ty3qJg6XdQnrLKeZuv7
+	 xXCRdNcSSqHuLfZLknQGKH9NYdRUDOQDylJIFy1mcNz3e06qZzgC+VrVKhG6fJD0gvwab
+	 xHUVA6ke9WTK67EYqgI1Bon8g+JuAoScjV0XARkwS5RL+TDHskuQ2ftrusI0PGbOiWhDM
+	 IvH1NhILcHGmiS1wIeA0KwMTYNV+urNGV/HqW1eJoVCG9ETXzlcXKd/ExVxyC5Cx3O+vf
+	 Wvvni0+zb5BnMnvbD4kVocJjMBD8d5+szPFiXDrWoaoi3BzME7C9VsY8F9EBVjyAxJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259195;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259438;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2auOZ+hSZKFRhkS97DOpNUOvhsjPgYwZrc7uMOrK+pI=;
-	b=cfswPsSL+ick7DqbF6Vxo4z2Ckfs4lvRfiNVxFd60vYu0S+HIN+1saUaXKdtO9/AQ42z
-	 gsmwM2/sW2qCrkJr92DWqMrT9R+S+gl+agWdOZoKBe6QnATqgNWplRZhRGqODUJqgsuD7
-	 2yHixWCpNks/UuctyU7gDwrJ9AVLnJe6aH260ng91kr8ykCGaKcTbw62mFX6ukJQA9IHH
-	 Ow/BHsySbkCSkp4jeoe5D445RLvcYYGchIwshWReifJNtEeZe46Z2XPLGpIBycRy1szmf
-	 FnESvUvY+C+xJB9Y4U4g1kpnwWijcNgaUJQhyCla3FTrfjor9UdwdatSqfoJVHhWs1w==
+	bh=w++4a+89Y4SZSnHjkTzF7y+dT9xnwPmJu9rvEa3KMk0=;
+	b=WQg4pQquBUt4oKil70mSRihDYE6X6d6aI6sIcGLHim7vFogzu+6SCIrcTCandtcI1gL3
+	 OAqp4ADLBZQSW/HKPkdEhEF6/0gvM6eAg1CJAEo3uL8rb0IRCjJ+dN2SHxa4XglRLiBQA
+	 6E8YhEuZYDmLsavADsBToZwgFITaipxFyiIbLeZXPaLQNmlLaBRkQlQtMbeHF8Fe7w4U8
+	 FF9bwanGzZWG+vNy7R1AlwJgAmnx7UitR87IjrHHULJloKc4qHVWA26r0DT62Krw87LX/
+	 rRuO9kp16TjK3bWSUCN0nwwVBj/oeFlSqhMdS81h5kLPvZ2EtM6XVMcpaQ9Lk4iuZMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwVpnwJv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cf7w+4i+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E294F606A339
-	for <linux-xfs@vger.kernel.org>; Mon, 14 Dec 2026 14:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3648C606A32E
+	for <linux-xfs@vger.kernel.org>; Mon, 14 Dec 2026 14:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwVpnwJv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F97A1F01567;
-	Mon, 14 Dec 2026 14:39:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cf7w+4i+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0BFE1F01564;
+	Mon, 14 Dec 2026 14:43:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259194;
-	bh=2auOZ+hSZKFRhkS97DOpNUOvhsjPgYwZrc7uMOrK+pI=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=TwVpnwJvV/mSwmYUzzQLOI1lpghVzljc//9f0G+++g/fqU9mBYDzIRQQt1mZn4Ccy
-	 YzRqUgaEVBcmpZRzEp8kdbBB4K8qgaiBZ5TqclMGauaXkMeBcQC+ab9MX4sdLDJ+EZ
-	 XBe/nZJtwo3c8Eln3XDLaYK95gvMvy/ZHbthKutnApSQVAyV+yoaI2UyehrMxXk0X9
-	 l4uCvaee+8nBAabQHa+Z0ZF8nf7ROTqClOkfGul1Go+Rl8e+hqZpuaq/i2wBI0SAgx
-	 17QCki0jt0OIiO947PBAZTWXvhWPrcW9bRTj5/sjJNRkhmUa5+/hNgBfF87XOWW6MB
-	 VvdE4XBXOXNjQ==
-Message-ID: <sashiko-outbox-268731@kernel.org>
+	s=k20260515; t=1797259438;
+	bh=w++4a+89Y4SZSnHjkTzF7y+dT9xnwPmJu9rvEa3KMk0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Cf7w+4i+WfZq3RuFCr5RPGUx6yNIoklOeNVF/VaN41XRnMTQaQezLLX/9o0O/yfR+
+	 nePUi3APE9QCgLEer0W1FoZFifnA3ougm6JvyQAUzsQFfvkKGW0TU+7Elon5wPe+0e
+	 su6+7IyIChfm/F+S06xqqXTIGLFhYLGFjkEhP2ZH9ZRChR9jG86CIZ9y+Yld1kne+G
+	 E9xlIuBSkC2w5hJtvzLGIwFh+VPkWOcJkwf/I7ufqe3kJNA6HeW8Wq34UISyNlTiSF
+	 iamq4FYaktPPtiV5HggQ9+HRWCZuhrvml5uPLdTSbJLYxNsHMD8UD/7R5yUnzOo3sQ
+	 rUUr5utUFjDTw==
+Message-ID: <sashiko-outbox-268739@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] iomap: don't report -EINTR from direct I/O to fserror
+Subject: Re: [PATCH] blk-mq: only pass BLK_STS_AGAIN to REQ_NOWAIT bios
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Mason" <mason@kernel.org>, linux-xfs@vger.kernel.org
-In-Reply-To: <20261214091555.2643-1-mason@kernel.org>
-References: <20261214091555.2643-1-mason@kernel.org>
+To: "Chris Mason" <mason@kernel.org>
+Cc: linux-xfs@vger.kernel.org
+In-Reply-To: <20261214091556.2677-1-mason@kernel.org>
+References: <20261214091556.2677-1-mason@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
@@ -58,60 +59,35 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:39:54 +0000
+Date: Mon, 14 Dec 2026 14:43:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iomap: filtering -EINTR in should_report_dio_fserror() hides
-  bio I/O errors
---
+> If a ublk or loop device fails a blocking direct write with -EAGAIN,
+> XFS corrupts file data or loses the error.
+>=20
+> ublk and loop turn an -EAGAIN from their server or backing file into
+> BLK_STS_AGAIN. That status is only valid with REQ_NOWAIT, but
+> blk_update_request() also passes it to bios without the flag.
+>=20
+> XFS itself uses -EAGAIN to retry a direct write, so it restarts this one
+> at the same offset, with whatever is left in the iov_iter. If the write
+> needs two bios, A and B, and A fails:
+>=20
+>     before B is built:  B's data is written at A's offset
+>     after B is built:   nothing is left, and write() returns 0
+>=20
+> The fix used here is to turn a request's BLK_STS_AGAIN into an I/O error
+> for each bio without REQ_NOWAIT.
+>=20
+> Callers that retried after a driver's -EAGAIN, such as io_uring, can now
+> get -EIO instead.
+>=20
+> Fixes: 8cd55087dc45 ("loop: Report EOPNOTSUPP properly")
+> Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver=
+")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-commit 65b93f8b00608dd94dc9cb9cebda592d0f21492f
-Author: Chris Mason <mason@kernel.org>
-
-iomap: don't report -EINTR from direct I/O to fserror
-
-This commit adds -EINTR to should_report_dio_fserror() so that direct I/O
-failures caused by a killed task do not trigger fserror notifications.
-
-> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> index 1326cb0af0d32..073b599e20937 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -103,8 +103,9 @@ static inline bool should_report_dio_fserror(int erro=
-r)
->  	switch (error) {
->  	case 0:
->  	case -EAGAIN:
-> +	case -EINTR:
->  	case -ENOTBLK:
-> -		/* don't send fsnotify for success or magic retry codes */
-> +		/* don't send fsnotify for success, signals or retry codes */
->  		return false;
->  	default:
->  		return true;
-
-[Severity: Medium]
-Can filtering -EINTR here hide real block-layer errors from already-submitt=
-ed
-bios?
-
-If a multi-bio direct I/O submits a bio under the plug and a later
-bio_iov_iter_get_pages() returns -EINTR when the task is killed,
-__iomap_dio_rw() flushes the plug and calls iomap_dio_set_error(dio, -EINTR)
-before the in-flight bio completes.
-
-Because iomap_dio_set_error() uses cmpxchg(&dio->error, 0, ret), a later
-storage error in iomap_dio_bio_end_io() (such as -EIO) is discarded, leaving
-dio->error set to -EINTR.
-
-With -EINTR filtered out here, iomap_dio_complete() skips fserror_report_io=
-(),
-so the storage failure is never reported to fsnotify or filesystem error
-handlers.  Allowing bio completion errors to override non-reported submissi=
-on
-errors in dio->error would avoid masking storage failures.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214091555.2643=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214091556.2677=
 -1-mason@kernel.org?part=3D1
