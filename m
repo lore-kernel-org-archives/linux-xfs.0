@@ -1,46 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237293;
-	b=5t1ZNMPOvXatoo+fNtHMp2KFR+9mFj8Mvf1l3LylvuaWuNl1dG1HNprb0s7fqW0tQ+xN
-	 /2BSIJDF4Jr5flnh45n0wzp3JQ7L2ULycIdKTRWd0KnvsKRfuxi11agwbfCocoF+csLXb
-	 HtKjg4VlTwmr25gCa09h//4zMshGjCQdXR2Ku9jUilbg9vvxpCBcpMTt/EX/4UrWrEGth
-	 A+1v/M0/K0E6XKEJytegDZU+fGaNDttIKW79F6vnAsWjPN42CXa6dsguZiMBsOQbKiHov
-	 Oq2CBlCqvGVKG5DEX6J6fz7ivD9joWujTDkbBptYO9p8otE11ogZSPqoq1akJ45Klhg==
+	t=1797237913;
+	b=XqbYh5x4auFjMJRNeMr6lggcxz9QkFwDauiZ3LYiFrF8jmjCN+PQiJzlqhz19m8KNnl5
+	 +AfGKhX6po2/hhmS1kBrmnosWwHoDbZ0yWwz5A/Y2V5GuKCFGZO2MRTRcASGlqIQxYO+/
+	 +Ln4Rt0aDdp4YAT4tm++jGGSW/dcvmmMl+tmpRyb+BFaj3lOcmOzRuoSLshGw2doP1YFE
+	 16PrLhj8W7i+2EEJyEcBoTQwGXOM3N8Nov1Sf4BfCaQ8kfbsXipBIHXHkM9Fi3qFoZLFW
+	 SvYBaR+mLW18PvUi02UQqOc17PYoc8t53a7MDd3+lq0Ja0yoA6Y35hXEAXhKSZFYNYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237293;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=rKI/wO+6P3GMICD/xcgqyOIXoHuCbngTqz417NmVv08=;
-	b=LsMYuTgqydzYuE0uI0xJFJCEPv13xvtjNMLmwbIi/BatYoi7i+k+HC+0FtU07pw1FGiM
-	 Iyyaui5OOzem3Y0fUdO9lDZEpuGx+GF/fv7UKZeju9qE5x1UUiKteFowf4XbTOKcgNshf
-	 hM94JmyLG3spinoaNCJ8XLfERyeTyC8Ucru4rGJtlmwLAdGEoRH2tiQYsqpj6T+UxEf5L
-	 e0mYTI+1FXHPPG3dhF69iMfvV3nKd5A8MqKNG4MZ52t9vHTOUDQJKvmXZQhzXUYqo3agt
-	 H9+uHUDHzx/haYJCla0n08idzN2HMFdrw4kQTDjjQ4iZgcFr2/nd9sMo83eSH3ORSfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237913;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GQuCwF1ouMXNVsWfSV1b4f0ojN+JOT+SeLgEI6CPZgs=;
+	b=5O7VPpkh3jw+n/FtcyWU1/3BopxOK/KJXgf4GmN3iyy95xAr8yqwaGORJdP8YtVEAOsU
+	 hRe2mKtES8G0nKaxHBk9BmmqAt8tVqjuR3cpJg/P2k9XYq5ZYihxG7Byz0mdNszpwVdNy
+	 c3BOALd0SjuEtMu0Y/+3utc5F1CInGuueVZQoNYR40dS/zbVYrciA/m7K3piUEKnycMo3
+	 kIXebVJbsvZYa4rNFxPX3Yq5wbyXsa+oqJrCz/BkyaKEWzdDsrBfHiFY7uzE13FzYwPZw
+	 CRdSH9SNHA1Alhw/mg74MS6dzNVDtxma18+560c21kHPqT3llZw3S4RaaCToB/i497w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BtWS/Pv5";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F51606A31D;
-	Mon, 14 Dec 2026 08:34:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F51606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id A0A1668C7B; Mon, 14 Dec 2026 09:34:48 +0100 (CET)
-Date: Mon, 14 Dec 2026 09:34:48 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Christian Brauner <brauner@kernel.org>
-Cc: hch@lst.de, djwong@kernel.org, dgc@kernel.org, cem@kernel.org,
-	jack@suse.cz, hans.holmberg@wdc.com,
-	Kanchan Joshi <joshi.k@samsung.com>, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, anuj20.g@samsung.com,
-	gost.dev@samsung.com
-Subject: Re: [PATCH v8 0/9] write streams and xfs support
-Message-ID: <20261214083448.GA9610@lst.de>
-References: <20261125083313.106334-1-joshi.k@samsung.com> <20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1E4606A32C;
+	Mon, 14 Dec 2026 08:45:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtWS/Pv5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F671F00936;
+	Mon, 14 Dec 2026 08:45:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237913;
+	bh=GQuCwF1ouMXNVsWfSV1b4f0ojN+JOT+SeLgEI6CPZgs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BtWS/Pv5OMQeN8F83QmR4qkUMQcwC3utW0pxfR50MAZC+75KafLNQHPTEqUEvAPEO
+	 2v/+ktmEZTeM6RARLbOYXc20jdgk8DXpENZMnZnB58XGZBJfCHHEEEgaDmXcm3Afnq
+	 juZA0ONPJHD2xGvnDDxtw7LnQ0x3czo16M7pZU96auZ2A4qHiWVE4Bb8dqIOxZwcG8
+	 PL+nWaPfL+3aTl56HrT8q40jF7lK+khTnWRb1dNxo4DIO0SFhNO1kJ5lGtkO4qNXU6
+	 y9p18yW7z+4pkomTWkjJqrWQYkNY8RP2fuOM1+q+qUKG+qKewv5yxc9IeZEPfmKVzI
+	 9/CfHFjeOKfPA==
+Date: Mon, 14 Dec 2026 09:45:07 +0100
+From: Andrey Albershteyn <aalbersh@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: fsdevel <linux-fsdevel@vger.kernel.org>, 
+	linux-ext4 <linux-ext4@vger.kernel.org>, linux-btrfs <linux-btrfs@vger.kernel.org>, 
+	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>, Eric Biggers <ebiggers@kernel.org>, 
+	Carlos Maiolino <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, 
+	linux-xfs <linux-xfs@vger.kernel.org>, Christian Brauner <brauner@kernel.org>, david@fromorbit.com
+Subject: Re: [PATCH v22 04/26] fs,fsverity: add I_VERITY_BUILDING inode state
+ flag
+Message-ID: <ax-kdI1FrU4IVEkL@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261211233232.76047-1-aalbersh@kernel.org>
+ <20261211233232.76047-5-aalbersh@kernel.org>
+ <20261214074455.GA8589@lst.de>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -52,14 +64,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <20261214074455.GA8589@lst.de>
 
-On Fri, Dec 11, 2026 at 05:29:01PM +0100, Christian Brauner wrote:
-> I've taken this now but I looked through it and the xfs bits are missing Acks?
-> Christoph?
+On 2026-12-14 08:44:55, Christoph Hellwig wrote:
+> On Sat, Dec 12, 2026 at 12:32:10AM +0100, Andrey Albershteyn wrote:
+> >  	trace_fsverity_enable(inode, &params);
+> >  
+> > +	if (fsverity_is_building(inode)) {
+> > +		err = -EBUSY;
+> > +		goto out;
+> > +	}
+> 
+> As pointed out by Sashiko the unlocked test is kinda racy.  But with
+> the new locking from Eric, we probably don't really need it anyway.
 
-Please don't rush it in.  There's still outstanding issues form Hans'
-review, the zoned xfs bits are missing and I really need to do a proper
-review which I won't be able to rush in this week.
+Yes, but make sense for me to still have to return early. On a large
+file calling enable() again would return immediately instead of
+waiting for the original enable() to finish and then just fail. The
+early return here is probably a much more common than the race found.
 
+> 
+> >  	err = vops->begin_enable_verity(filp);
+> > -	if (err)
+> > +	if (!err) {
+> > +		spin_lock(&inode->i_lock);
+> > +		inode_state_set(inode, I_VERITY_BUILDING);
+> > +		spin_unlock(&inode->i_lock);
+> > +	} else {
+> >  		goto out_unlock;
+> > +	}
+> 
+> Not sure if I missed this last time, or it is new, but the structure
+> here is a bit odd.  Please stick to the normal goto on error and not
+> hide it in an else:
+
+sure
+
+> 
+> 	if (err)
+> 		goto out_unlock;
+> 
+> 	spin_lock(&inode->i_lock);
+> 	inode_state_set(inode, I_VERITY_BUILDING);
+> 	spin_unlock(&inode->i_lock);
+> 
+> 
+
+-- 
+- Andrey
