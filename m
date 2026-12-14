@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797223840;
-	b=C9w9vTYm/rZFvt1kD1dxZdlA78sjsn3LyLrNlwzNKqRMu9TSIntiQK83zIecHgnl7p/8
-	 6kaiHRtdnCWwF7eTVTfjpLTuOAQt0uARQkhVJ664cuVdj8WUJ/5zKZpMYwMn1HU+yJcRE
-	 xoKq9TS7U1PuWT00Peu/0ExNc76mFCGjDhCSB97u/c5FHUHFR9Y5yhLpHZXVb0CXGKhm/
-	 9A3mWnlBFifqBE8Ea/o6TD3np2XUCyOun6lLlDoLmuMC37p8pvEP6myoQN7VIpdwFllOl
-	 74TJCDoc3JjVTR/ZnSoASTX9Q64YCBZ1svqtsFLQ4N6WZcApwnkPCf1l5CrYDgDw86Q==
+	t=1797223886;
+	b=P1T/QXgJDADygQSGjvlEQ7AYvmjnCC86ucPvoQxHw3MxDDgtBXh6tRaUur2sDzgnKchq
+	 kWy0uwHkGVJCavqK6Fz68snq+36o8od2cfdQmskIQaQEYLiliGlAnwqV/Aiw1h4bQ1QV2
+	 sDIyD2sHPKAGO96lz7bcxeKIxxuVxDaUT3Yhv3naRL0xOIe3ALvJAR9Qai1eY6CP3PfYN
+	 Xsjn0MI2x0Ifb+wgM0R89HB0ePwv4KXq0DokUpZpAYqj1x9fH/muwaITqYuGoHfZisJh1
+	 zUmb/bVKhfpD0aA2KIYYCWLjJnIxE04I++4t8Rl1A/U3Hvo3rMH5dMVqX8QAfe1FE/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797223840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797223886;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+MW5Ggz0pt/rMlWtsF/gJFSswamCe1ZuuulAZYcKCO8=;
-	b=S8nAN89mbQHp5LRX1Pe8Ut1SFPax6TGT+ZrLEI63mB0WQCMGHBeW6X8QbfQHn4IED60h
-	 cQUX9gZ4m7XC5kpScxYUKopr3z2vlWpQYh99BCproto/O9o3+yH/Tz7H3fZKPQW3DdEjb
-	 x6Ro/qRjbEFLl+M8PKod9yJpiUqembEPoqVNsdqLx+k/PZE3WcGSsSchwOreACDmzxccE
-	 Ol3RTSdX8FUYI+lcI15bVcsOgs5NIRnpW+NJKU9KgwqJvU/cFKkIOjRUvpVaV17L+HMPG
-	 zHQh28Cj6IbZCvALFCPnec1oGboJeXyGgiY5YtsYSNKY1w/IEThzXe5H7+uoMLRgvrg==
+	bh=WccyEfFe9l8ls8e1naoqieiX71JjdjTMRkDcMHNW1gk=;
+	b=uxx8nXqtau1HwLzwTyII0gwBblDAbTvz07S0BYs7O5QicA/TranKfWgcyLhUPtBXIeev
+	 tNXkMz3pLY6BRyC0c+7/xUbv68Vjq9utn+OHCseESsswCSUcEU5QXSgptRSXCuwccCEch
+	 Rc/D4pxZ1C1yogB7v+4HKCkO9GgWdzxEDFQK4hfZ8VS2dq6kEpx1xI7ceIYBDjkGdTHlw
+	 1mGPN38mqRNT1joj3s2MusW8GP49wXLRAM45AF+ANmE8c1k5qSztuRJvG7gx0c15q0TEK
+	 25O6uxnkCDwVJ5QW02WUOCrsQGw+G7AAWdqxJh0ysq9z+HSMfKX+lziPYgJYinp/FaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Bf/Vwvbj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEyA2wgq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F241606A31D
-	for <linux-xfs@vger.kernel.org>; Mon, 14 Dec 2026 04:50:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B8F606A327
+	for <linux-xfs@vger.kernel.org>; Mon, 14 Dec 2026 04:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bf/Vwvbj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B0031F00936;
-	Mon, 14 Dec 2026 04:50:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEyA2wgq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E95E31F00936;
+	Mon, 14 Dec 2026 04:51:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797223840;
-	bh=+MW5Ggz0pt/rMlWtsF/gJFSswamCe1ZuuulAZYcKCO8=;
+	s=k20260515; t=1797223885;
+	bh=WccyEfFe9l8ls8e1naoqieiX71JjdjTMRkDcMHNW1gk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Bf/VwvbjijXS0mirTu6WdBsU8WagyrIme3Ao8Pp7QvHK48JB+ZZweSjm02kqj4jft
-	 6hQu4T/oG/KQpoXnddJDuFiffZmf8O2EHgckLLVvMkrrgAaDwmZe8FetPs1r885+cE
-	 aSNDvqTS5J6ehTOfWHGUQ6I82IgFIQ+/6c2AWPAB1jWFps7Zh0nfZVFgl4KCGmKlkB
-	 I7xRnaIqYt9xbiLTKQ/S7XcNSS+Bd1th7UXiDlAfWN5ZKXwXrQAhZiqagoL23nwz6s
-	 bX2TMMsogbqF5vbnrCbw/I/dIkAEbJoNiTSt1b+/IHl96cMNPLDZjg5pSaF9FUg42V
-	 FqhejxqalL8QA==
-Message-ID: <28bf2fcb-3068-4b7c-af92-b96f27f88a6d@kernel.org>
-Date: Mon, 14 Dec 2026 13:50:35 +0900
+	b=aEyA2wgq/FaqkrZMuOfe3f9XQKFnbrVpKaqTQySUmnh43lNRpdD1sSOd5TaRxZj/h
+	 5Q22sBLWv4JDI4LA3qPhymDzi22w64P/LbIG76EUH1NYClMmI7o2evccz1qgEPZcQd
+	 zfNmjsUcO3dm/2bYWBs6/Rv6+DQaI58gPpJdTolHHczqeUPjU3njN8pZta1u74BjvR
+	 7wtSjGp9DmjXWczeuGTqHtWrqYT0y8NKgoz+yDEsOAj+W+3eQ4ZL733pn+ze1CW7lg
+	 7XMwxkFq1EYTQln1IJbfkbMF4nsARCKVGOHecgYyWGRq5xK88b7YKe++d3FAqO8f7B
+	 /7cXgkkUe1+NA==
+Message-ID: <33d4f587-b770-4827-9e16-8c862829eb55@kernel.org>
+Date: Mon, 14 Dec 2026 13:51:23 +0900
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -52,25 +52,27 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/3] xfs: add a tracepoint to track records in a zoned
- GC victim
+Subject: Re: [PATCH v3 2/3] xfs: constify xfs_refcount_extent_class record
+ argument
 To: cem@kernel.org
 Cc: hch@lst.de, hans.holmberg@wdc.com, linux-xfs@vger.kernel.org
 References: <20261211132703.430929-1-cem@kernel.org>
- <20261211132703.430929-2-cem@kernel.org>
+ <20261211132703.430929-3-cem@kernel.org>
 Content-Language: en-US
 From: Damien Le Moal <dlemoal@kernel.org>
 Organization: Western Digital Research
-In-Reply-To: <20261211132703.430929-2-cem@kernel.org>
+In-Reply-To: <20261211132703.430929-3-cem@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/11/26 22:25, cem@kernel.org wrote:
 > From: Carlos Maiolino <cem@kernel.org>
 > 
-> During the zoned GC operation, it's useful to find out what records have
-> been found in the current GC's victim RTG so we know what should be
-> relocated before we can reset the zone.
+> The tracepoint won't change it and in places where we also have a const
+> record pointer we'd need to cast it down to a writable pointer which
+> gets ugly.
+> Change the pointer to a const so we don't need to cast the parameter
+> being passed to the tracepoint.
 > 
 > Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
 > Reviewed-by: Christoph Hellwig <hch@lst.de>
