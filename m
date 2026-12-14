@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254830;
-	b=Bga40wfb2zoLLsWutnA9TkTmwJJBG49Rw7SYNLrBOw5SkvGhdxG+OyJuCWbZAZRaeSIk
-	 /miIiifnXmLeK6uQD1SFxft4FUitCaiAIdw4ZtNqfoNXbW+rqu8iQAScUvctWZzwVuWdq
-	 SdCCV52gBdqdPf0jA79LhAgNiwAmlZOJcEzchX15jy3NSka/QIdIxa813LVo8rQ09hg5g
-	 CbgCtbWvZOI+HEy7IJX/GheL5ogacgf2LPQgJj4whTEC9FDUEhH5HgR0JNwKQWWcUwtyL
-	 dlW2pVGVYDIlbFnqWTq3NPTDyn7RqpIxGXqHYQKZ0/qvket7AQ+momJZfqPmF2z/FxA==
+	t=1797256261;
+	b=xN5GiY0Lz5UBT2axXAscPsS1f9hpsfn/xs6r+xp9TQb8Nt33nSoGfq22zSsA8T6HQGo2
+	 G0bbcYHYZUwrbwG/CSEew2QT3qYXUP8PYkDumELdpkENmi4KPTivnf9RgpcIvGsRxESyB
+	 VyPZhSU7blplgl9b6Ywl9+bBWbL8Elx+kk+F4V5yFKFe8gTEQ9vzIekJIQPs8MZLCM+HS
+	 7CBKrDmBs0eIjqOTHNBRY+jQl8De/rStZqmfu91NT3noyQnGDS+XJj6eJg8bWUDjfHK+d
+	 6YR0OJVbdwZ1xlULE8QR5M+O68wiELR+OfjvoRu5Ni9Mgq3nDjeUxjXnxPjpkoQUauQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256261;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6LJ5ecuUyM+D5ALeASR9SaUjT6tTeZdsK6atnLD57W8=;
-	b=cddRYaGdFKyQcnhryv2HYK3mOrrIdewZON11rYPAteZM2HEU31PjWVYhFtKFMFpk+A7j
-	 tiBWXDf9ggIxW7vpT19tY2eUHWofwfwvvdqTOBsIZFCZbzhZBtfqq4s0kIzwbmMzPtwbu
-	 E4WqQfFlGcPJrvz31kYI1KmBCavMuR41wL6CbauE4955aToqp1+sj4I34sij0T2H7qILC
-	 C8GScZSgiaIVPGmJAdKRejbJagtOMNlx5S1nIkUILogLN4UnueCfuKUSmU0MMP5nrMjFe
-	 qOrOfBGbn+ShyLtcZMtbE4i3JrKd+J4CeaZ5fuJgMBkWXhj3isolkCnEDA0Co0bERWw==
+	bh=7OICHvS1ftsmhEkEvmsSoSq5I23uVoG9Py2sDnDj7Nk=;
+	b=cke1a01xObe7qjMawysADN0QGdCNpHyeF92vi6A3xaUESFqX6ayMIytp3PBZM3hMvN4g
+	 h8i4CTYn3QQkDc42MlEZKqhlJP5xlmY+SHxcQnexJG8/2L1NTlN+Q/w3kXulvT9uwQD+D
+	 3WfgtQ0o5TSxKZGYHPCHl4seMVzKsKYc4FhIrM6CblwGuPGFXqzZjKPL9hHyCKg6r1jvx
+	 wNy+akYJBE1M/3w1qQUOuzOQ2Qc0JgV5M/LOuBieNVC2gODxY/cIMUhcfA59Q7pe25rdO
+	 4HOWZTxzI/54Ie9sxF6IXTXnEBO+AFkp9vR7WutfqsbjBXxrkTBvzqrZmNpKS0oD/yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csRlKu9G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuCiLQva;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590E3606A32F;
-	Mon, 14 Dec 2026 13:27:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FFB606A31D;
+	Mon, 14 Dec 2026 13:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csRlKu9G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C2881F00936;
-	Mon, 14 Dec 2026 13:27:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuCiLQva
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D459C1F00936;
+	Mon, 14 Dec 2026 13:50:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797254830;
-	bh=6LJ5ecuUyM+D5ALeASR9SaUjT6tTeZdsK6atnLD57W8=;
+	s=k20260515; t=1797256261;
+	bh=7OICHvS1ftsmhEkEvmsSoSq5I23uVoG9Py2sDnDj7Nk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=csRlKu9GuLyykm7GYZxns0bR62Ij5UhW5ufBfbiuOyfELBjWVHXZYeqqbfoDgfEfz
-	 RA4VGEi5r/CZIg0cr48kTmKgmG5EgUpF1s5SYH6R4YoS+iZNuKLddvSHcTQrqVfvjz
-	 YA+qh6RsFotFaDYm4tzImDvsYdklcRKmHkdFOaE5mzJx5vVf4jrxJYWXCRCh1JOdkU
-	 YMlYxJcw6EE3PaDUyM1ct1n94mlrKjHTG0Pz0w9G9wwZ4c083oMaaMQKaKGqXXI96i
-	 LpAFcOoDzFFoNI2mpNOmNmg/6JPkYpvz9wh9gdrbHR1BLWqjRcs7x1rtDSFDraUpi2
-	 S01x1EhAc0AHA==
-Date: Mon, 14 Dec 2026 14:27:05 +0100
+	b=AuCiLQvauXkGw3Om5bA/015NDUz+drVvBhftf+iYSkN8ukeGujR57PQg4X8sAYMym
+	 4us6BSU00CrXFqhvtqgAlMKO3qJ9DOB88b4ZvhhbEnEkTg44hw+J3L6MxaSxlmQbHv
+	 iAONj97WB25oR++F5oR080QLOSuK8YHdC9sq0XLl0nwvZfD4W6rAvv7xOr8LP64hYl
+	 utYmKSWCBdOM7cMsc8qwQ4Y4rl18c+lfJwsaDppbQItB4GmD3Ta2q1x1TyOktiIX86
+	 6au8Pjn10MCISiMt3YNdYBpB19pi8XoTOfiT966+9KuZ1QI9tzjlK73Q4zR8hVndaW
+	 cl/ChirDQ0AOw==
+Date: Mon, 14 Dec 2026 14:50:56 +0100
 From: Carlos Maiolino <cem@kernel.org>
 To: Christoph Hellwig <hch@lst.de>
 Cc: Christian Brauner <brauner@kernel.org>,
 	Joanne Koong <joannelkoong@gmail.com>, linux-xfs@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH 1/2] iomap: factor out a iomap_read_submit helper
-Message-ID: <ax_uqdcEAasqut91@cronus.toxiclabs.cc>
+Subject: Re: [PATCH 2/2] iomap: move optional ioend initialization to the core
+Message-ID: <ax_0QAt3pdyu1-85@cronus.toxiclabs.cc>
 References: <20261210163016.3875630-1-hch@lst.de>
- <20261210163016.3875630-2-hch@lst.de>
+ <20261210163016.3875630-3-hch@lst.de>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -60,86 +60,271 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210163016.3875630-2-hch@lst.de>
+In-Reply-To: <20261210163016.3875630-3-hch@lst.de>
 
-On Thu, Dec 10, 2026 at 05:30:09PM +0100, Christoph Hellwig wrote:
-> Prepare for adding more submit code by de-duplicating the logic around
-> the method call.
+On Thu, Dec 10, 2026 at 05:30:10PM +0100, Christoph Hellwig wrote:
+> For various features that require the file system to hook into the
+> bio submission and completion, and ioend can be overlayed on the
+> bio for direct I/O and buffered reads (buffered writes use the ioend
+> unconditionally).
+> 
+> Move the code to do this from the file system to the core iomap code
+> by adding a set of flags to the direct I/O / read ops to prepare for
+> passing checksums from the core to the file system in the ioend.
 > 
 > Signed-off-by: Christoph Hellwig <hch@lst.de>
 
 Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
 
 > ---
->  fs/iomap/bio.c         |  3 +--
->  fs/iomap/buffered-io.c | 13 +++++++++----
->  fs/iomap/internal.h    |  3 +++
->  3 files changed, 13 insertions(+), 6 deletions(-)
+>  fs/iomap/buffered-io.c |  8 +++++++-
+>  fs/iomap/direct-io.c   | 13 ++++++++++---
+>  fs/iomap/internal.h    |  2 ++
+>  fs/iomap/ioend.c       |  1 -
+>  fs/xfs/xfs_aops.c      |  5 ++---
+>  fs/xfs/xfs_file.c      | 10 ++++------
+>  fs/xfs/xfs_ioend.c     | 14 +++++---------
+>  fs/xfs/xfs_ioend.h     |  3 +--
+>  include/linux/iomap.h  | 22 ++++++++++++++++++++--
+>  9 files changed, 51 insertions(+), 27 deletions(-)
 > 
-> diff --git a/fs/iomap/bio.c b/fs/iomap/bio.c
-> index 659697406029..d6eb390d1e5a 100644
-> --- a/fs/iomap/bio.c
-> +++ b/fs/iomap/bio.c
-> @@ -75,8 +75,7 @@ static void iomap_read_alloc_bio(const struct iomap_iter *iter,
->  	struct bio *bio;
->  
->  	/* Submit the existing range if there was one. */
-> -	if (ctx->read_ctx)
-> -		ctx->ops->submit_read(iter, ctx);
-> +	iomap_read_submit(iter, ctx);
->  
->  	/* Same as readahead_gfp_mask: */
->  	if (ctx->rac)
 > diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-> index 5d789655b860..dde832079c35 100644
+> index dde832079c35..3d7f40a1b677 100644
 > --- a/fs/iomap/buffered-io.c
 > +++ b/fs/iomap/buffered-io.c
-> @@ -554,6 +554,13 @@ static void iomap_read_end(struct folio *folio, size_t bytes_submitted)
->  	}
+> @@ -557,8 +557,14 @@ static void iomap_read_end(struct folio *folio, size_t bytes_submitted)
+>  void iomap_read_submit(const struct iomap_iter *iter,
+>  		struct iomap_read_folio_ctx *ctx)
+>  {
+> -	if (ctx->read_ctx && ctx->ops->submit_read)
+> +	if (ctx->read_ctx && ctx->ops->submit_read) {
+> +		if (ctx->ops->submit_flags & IOMAP_SUBMIT_F_IOEND) {
+> +			iomap_init_ioend(iter->inode, ctx->read_ctx,
+> +					ctx->read_ctx_file_offset,
+> +					iomap_ioend_flags(&iter->iomap));
+> +		}
+>  		ctx->ops->submit_read(iter, ctx);
+> +	}
 >  }
 >  
-> +void iomap_read_submit(const struct iomap_iter *iter,
-> +		struct iomap_read_folio_ctx *ctx)
-> +{
-> +	if (ctx->read_ctx && ctx->ops->submit_read)
-> +		ctx->ops->submit_read(iter, ctx);
-> +}
-> +
 >  static int iomap_read_folio_iter(struct iomap_iter *iter,
->  		struct iomap_read_folio_ctx *ctx, size_t *bytes_submitted)
->  {
-> @@ -675,8 +682,7 @@ void iomap_read_folio(iomap_iter_next_fn next, struct iomap_read_folio_ctx *ctx,
->  	while ((ret = iomap_iter(&iter, next)) > 0) {
->  		iter.status = iomap_read_folio_iter(&iter, ctx,
->  				&bytes_submitted);
-> -		if (ctx->read_ctx && ctx->ops->submit_read)
-> -			ctx->ops->submit_read(&iter, ctx);
-> +		iomap_read_submit(&iter, ctx);
+> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+> index 1326cb0af0d3..e47901baab46 100644
+> --- a/fs/iomap/direct-io.c
+> +++ b/fs/iomap/direct-io.c
+> @@ -74,9 +74,16 @@ static void iomap_dio_submit_bio(const struct iomap_iter *iter,
+>  		WRITE_ONCE(iocb->private, bio);
 >  	}
 >  
->  	if (ctx->cur_folio)
-> @@ -751,8 +757,7 @@ void iomap_readahead(iomap_iter_next_fn next, struct iomap_read_folio_ctx *ctx,
->  	while (iomap_iter(&iter, next) > 0) {
->  		iter.status = iomap_readahead_iter(&iter, ctx,
->  					&cur_bytes_submitted);
-> -		if (ctx->read_ctx && ctx->ops->submit_read)
-> -			ctx->ops->submit_read(&iter, ctx);
-> +		iomap_read_submit(&iter, ctx);
+> -	if (dio->dops && dio->dops->submit_io) {
+> -		dio->dops->submit_io(iter, bio, pos);
+> -		return;
+> +	if (dio->dops) {
+> +		if (dio->dops->submit_flags & IOMAP_SUBMIT_F_IOEND) {
+> +			iomap_init_ioend(iter->inode, bio, pos,
+> +					iomap_ioend_flags(&iter->iomap) |
+> +					IOMAP_IOEND_DIRECT);
+> +		}
+> +		if (dio->dops->submit_io) {
+> +			dio->dops->submit_io(iter, bio, pos);
+> +			return;
+> +		}
 >  	}
 >  
->  	if (ctx->cur_folio)
+>  	WARN_ON_ONCE(iter->iomap.flags & IOMAP_F_ANON_WRITE);
 > diff --git a/fs/iomap/internal.h b/fs/iomap/internal.h
-> index 4c9a720e8e07..12036e3ecbe4 100644
+> index 12036e3ecbe4..1c16a5efe9e9 100644
 > --- a/fs/iomap/internal.h
 > +++ b/fs/iomap/internal.h
-> @@ -29,4 +29,7 @@ static inline bool iomap_bio_has_room(const struct iomap *iomap,
->  u32 iomap_finish_ioend_buffered_read(struct iomap_ioend *ioend);
->  u32 iomap_finish_ioend_direct(struct iomap_ioend *ioend);
+> @@ -31,5 +31,7 @@ u32 iomap_finish_ioend_direct(struct iomap_ioend *ioend);
 >  
-> +void iomap_read_submit(const struct iomap_iter *iter,
-> +		struct iomap_read_folio_ctx *ctx);
-> +
+>  void iomap_read_submit(const struct iomap_iter *iter,
+>  		struct iomap_read_folio_ctx *ctx);
+> +struct iomap_ioend *iomap_init_ioend(struct inode *inode, struct bio *bio,
+> +		loff_t file_offset, u16 ioend_flags);
+>  
 >  #endif /* _IOMAP_INTERNAL_H */
+> diff --git a/fs/iomap/ioend.c b/fs/iomap/ioend.c
+> index 4da248ff99f8..53630920adf8 100644
+> --- a/fs/iomap/ioend.c
+> +++ b/fs/iomap/ioend.c
+> @@ -34,7 +34,6 @@ struct iomap_ioend *iomap_init_ioend(struct inode *inode,
+>  	ioend->io_private = NULL;
+>  	return ioend;
+>  }
+> -EXPORT_SYMBOL_GPL(iomap_init_ioend);
+>  
+>  /*
+>   * We're now finished for good with this ioend structure.  Update the folio
+> diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
+> index 1db6f3640c53..4ed11eb072db 100644
+> --- a/fs/xfs/xfs_aops.c
+> +++ b/fs/xfs/xfs_aops.c
+> @@ -583,9 +583,7 @@ xfs_bio_submit_read(
+>  	const struct iomap_iter		*iter,
+>  	struct iomap_read_folio_ctx	*ctx)
+>  {
+> -	xfs_ioend_submit_read(iter->inode, ctx->read_ctx,
+> -			ctx->read_ctx_file_offset,
+> -			iomap_ioend_flags(&iter->iomap));
+> +	xfs_ioend_submit_read(iter->inode, ctx->read_ctx);
+>  	ctx->read_ctx = NULL;
+>  }
+>  
+> @@ -593,6 +591,7 @@ static const struct iomap_read_ops xfs_iomap_read_ops = {
+>  	.read_folio_range	= iomap_bio_read_folio_range,
+>  	.submit_read		= xfs_bio_submit_read,
+>  	.bio_set		= &iomap_ioend_bioset,
+> +	.submit_flags		= IOMAP_SUBMIT_F_IOEND,
+>  };
+>  
+>  static inline const struct iomap_read_ops *
+> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+> index f7e474161c22..d83a5c098eac 100644
+> --- a/fs/xfs/xfs_file.c
+> +++ b/fs/xfs/xfs_file.c
+> @@ -180,13 +180,13 @@ xfs_dio_read_bounce_submit_io(
+>  	struct bio		*bio,
+>  	loff_t			file_offset)
+>  {
+> -	xfs_ioend_submit_read(iter->inode, bio, file_offset,
+> -			iomap_ioend_flags(&iter->iomap) | IOMAP_IOEND_DIRECT);
+> +	xfs_ioend_submit_read(iter->inode, bio);
+>  }
+>  
+>  static const struct iomap_dio_ops xfs_dio_read_bounce_ops = {
+>  	.submit_io	= xfs_dio_read_bounce_submit_io,
+>  	.bio_set	= &iomap_ioend_bioset,
+> +	.submit_flags	= IOMAP_SUBMIT_F_IOEND,
+>  };
+>  
+>  STATIC ssize_t
+> @@ -667,7 +667,6 @@ xfs_dio_zoned_submit_io(
+>  	struct xfs_mount	*mp = XFS_I(iter->inode)->i_mount;
+>  	struct xfs_zone_alloc_ctx *ac = iter->private;
+>  	xfs_filblks_t		count_fsb;
+> -	struct iomap_ioend	*ioend;
+>  
+>  	count_fsb = XFS_B_TO_FSB(mp, bio->bi_iter.bi_size);
+>  	if (count_fsb > ac->reserved_blocks) {
+> @@ -681,15 +680,14 @@ xfs_dio_zoned_submit_io(
+>  	ac->reserved_blocks -= count_fsb;
+>  
+>  	bio->bi_end_io = xfs_end_bio;
+> -	ioend = iomap_init_ioend(iter->inode, bio, file_offset,
+> -			iomap_ioend_flags(&iter->iomap) | IOMAP_IOEND_DIRECT);
+> -	xfs_zone_alloc_and_submit(ioend, &ac->open_zone);
+> +	xfs_zone_alloc_and_submit(iomap_ioend_from_bio(bio), &ac->open_zone);
+>  }
+>  
+>  static const struct iomap_dio_ops xfs_dio_zoned_write_ops = {
+>  	.bio_set	= &iomap_ioend_bioset,
+>  	.submit_io	= xfs_dio_zoned_submit_io,
+>  	.end_io		= xfs_zoned_dio_write_end_io,
+> +	.submit_flags	= IOMAP_SUBMIT_F_IOEND,
+>  };
+>  
+>  /*
+> diff --git a/fs/xfs/xfs_ioend.c b/fs/xfs/xfs_ioend.c
+> index 7f4a4a95afe5..900e9593e32d 100644
+> --- a/fs/xfs/xfs_ioend.c
+> +++ b/fs/xfs/xfs_ioend.c
+> @@ -123,23 +123,19 @@ xfs_end_io_read(
+>  void
+>  xfs_ioend_submit_read(
+>  	struct inode		*inode,
+> -	struct bio		*bio,
+> -	loff_t			file_offset,
+> -	u16			ioend_flags)
+> +	struct bio		*bio)
+>  {
+>  	struct xfs_inode	*ip = XFS_I(inode);
+> -	struct xfs_mount	*mp = ip->i_mount;
+> -	struct iomap_ioend	*ioend;
+> +	struct iomap_ioend	*ioend = iomap_ioend_from_bio(bio);
+>  
+> -	ioend = iomap_init_ioend(inode, bio, file_offset, ioend_flags);
+> -	if ((ioend_flags & IOMAP_IOEND_DIRECT) &&
+> -	    READ_ONCE(mp->m_read_bounce) == XFS_READ_BOUNCE_ALWAYS) {
+> +	if ((ioend->io_flags & IOMAP_IOEND_DIRECT) &&
+> +	    READ_ONCE(ip->i_mount->m_read_bounce) == XFS_READ_BOUNCE_ALWAYS) {
+>  		iomap_bounce_read(ioend, bdev_logical_block_size(bio->bi_bdev),
+>  				xfs_bounce_submit_ioend);
+>  		return;
+>  	}
+>  
+> -	if (ioend_flags & IOMAP_IOEND_INTEGRITY)
+> +	if (ioend->io_flags & IOMAP_IOEND_INTEGRITY)
+>  		fs_bio_integrity_alloc(bio);
+>  	bio->bi_end_io = xfs_end_io_read;
+>  	bio_set_flag(bio, BIO_COMPLETE_IN_TASK);
+> diff --git a/fs/xfs/xfs_ioend.h b/fs/xfs/xfs_ioend.h
+> index 7c2a1ea3e6ed..684ca93eef36 100644
+> --- a/fs/xfs/xfs_ioend.h
+> +++ b/fs/xfs/xfs_ioend.h
+> @@ -12,7 +12,6 @@ static inline bool xfs_ioend_is_append(struct iomap_ioend *ioend)
+>  }
+>  
+>  void xfs_end_bio(struct bio *bio);
+> -void xfs_ioend_submit_read(struct inode *inode, struct bio *bio,
+> -		loff_t file_offset, u16 ioend_flags);
+> +void xfs_ioend_submit_read(struct inode *inode, struct bio *bio);
+>  
+>  #endif /* __XFS_IOEND_H */
+> diff --git a/include/linux/iomap.h b/include/linux/iomap.h
+> index f23e0a4eef73..253eaf533ce4 100644
+> --- a/include/linux/iomap.h
+> +++ b/include/linux/iomap.h
+> @@ -602,8 +602,6 @@ struct iomap_writepage_ctx {
+>  	void			*wb_ctx;	/* pending writeback context */
+>  };
+>  
+> -struct iomap_ioend *iomap_init_ioend(struct inode *inode, struct bio *bio,
+> -		loff_t file_offset, u16 ioend_flags);
+>  struct iomap_ioend *iomap_split_ioend(struct iomap_ioend *ioend,
+>  		unsigned int max_len, bool is_append);
+>  void iomap_finish_ioends(struct iomap_ioend *ioend, int error);
+> @@ -628,6 +626,16 @@ void iomap_bounce_read(struct iomap_ioend *orig_ioend, unsigned int minsize,
+>  void iomap_bounce_read_end_io(struct iomap_ioend *ioend, struct bio *orig_bio,
+>  		int error);
+>  
+> +/*
+> + * Initialize the ioend for the bio before submitting.  The file system
+> + * needs to provide a bio_set with enough room for an ioend.
+> + */
+> +#ifdef CONFIG_BLOCK
+> +#define IOMAP_SUBMIT_F_IOEND		(1U << 0)
+> +#else
+> +#define IOMAP_SUBMIT_F_IOEND		0
+> +#endif
+> +
+>  struct iomap_read_folio_ctx {
+>  	const struct iomap_read_ops *ops;
+>  	struct folio		*cur_folio;
+> @@ -662,6 +670,11 @@ struct iomap_read_ops {
+>  	 * can be allocated from the provided bio_set.
+>  	 */
+>  	struct bio_set *bio_set;
+> +
+> +	/*
+> +	 * Optional, for IOMAP_SUBMIT_F_* flags.
+> +	 */
+> +	unsigned int submit_flags;
+>  };
+>  
+>  /*
+> @@ -685,6 +698,11 @@ struct iomap_dio_ops {
+>  	 * iomap_dio_bio_end_io.
+>  	 */
+>  	struct bio_set *bio_set;
+> +
+> +	/*
+> +	 * Optional, for IOMAP_SUBMIT_F_* flags.
+> +	 */
+> +	unsigned int submit_flags;
+>  };
+>  
+>  /*
 > -- 
 > 2.53.0
 > 
