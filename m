@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259539;
-	b=W4Tp8MF31DwlxqllNu/vVvnFKl5wZloVb9XfVU1CjkelZwIa7PyD1qPHdeCUzCHvp9/K
-	 xdMK1UvYT3ARKyk4JukfaIDLfulu1e2EvP7hre85T3iwWjHh1DpJKbhjHLSOPFOskDUga
-	 pu2tUmmA42JP1CqI92jjtE2IrCaflX+zHpGZKUMK709ywp2I1OstqUzWLyWMpMfL8r89c
-	 g4VEmVACYJZl0XE4TggWU1P9oKt//dQfV/xQQz9uJtAPACpCgENZ0OGvEKgaOsvgUKAgL
-	 ToeSCqcVf/7rKfA2un3AgEDdbknXAbKMNpd/Wemkq4gsAX0yOTqRW70RdLs0V29uZww==
+	t=1797259544;
+	b=AXnFhn8hOaSc+GTpXW+xwUgYJa7t2xOlW0qTVny2jWJSwcZtYO87mmfz/D2Klv++sQ+h
+	 TaSGvv50KjCntnPVPiLhQyl0pVj3AsbziKRyKQvSPf4TO+Hsl37/dX83BJrRnraU+oUDC
+	 ikJDBx/UwSC+qZlTWInejyADqO9AcxIgrNRcH6j162IJFFF8sekmTDq0kWaBsExjLqZiL
+	 36hW3SLqJU7O5xaz1EUfxDZfWAaTAWSAd60MFjdvEJvAoTSkd3GizF1lkz3E7qblW69p3
+	 BDDiqtZNgveBw4mcvMPmjsmohBaO6uYOWKGCIbtqPV3CSpvsVexAlfeP/7K/lidUwgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259544;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=u6IHeW7+DFSOU6HnmBgbnGv4EAgVPTmC54IaQol3cqo=;
-	b=erBDOJAtdxObtht+vQbCqYFWOo7aW/O8vp85nda8cutYeCkNLfa4DdgBIgewXS9UBMQH
-	 S6qb+xacNNs5UWRUIx0M/vV4kXfjJ7DS3QjssAXXeK66Tuh3xZ1Gd0aLGv1S+mZ/QV0Zs
-	 7ejv0iw4RtK7I3KVLzAywyhzHcROuSrV3hyOCYg2fwrmKu0KUflk/jPf5zEYuw4EsRKcR
-	 KQtA79sU+I4aFS6aSg15WN9/sRpoJ3hWNh6pH5qmyyD7k6lXW43vQb4eTbEd9HXcjH1Vu
-	 JmeOBzZP8okslWtPFIrr64FDFk/xTiezsFzekQMeUxMXeK/dtOks62pAOkBSPluPSOA==
+	bh=MeFGYOiDRRNjcUBthoTOVEMcTpajmbA/4QpLnTSF5xQ=;
+	b=lHzIJKtg9kQS60KMZgL3L9/iXgA8wpk2OoXPKokQIVTKaQ+fjNjv7NVRvbrs40IBBYWK
+	 v4HXRqncbqZ1JlvTs+V3uIbUil1G9rb+0R9aSWbzJXPH/v9CTHI4xJUpwX24tfrcZKE0I
+	 Yi24i/fWDR8I9WfhIA9wd30At/ttIxjoc6UMSdJRw2qWlrsNWj8gKLwVahUMFqKI6VykQ
+	 OtzffZQ6sDRZMs/UHMFKY83LBgyPDSmiNu4xNRXuX4MyjBCdgniqF/reXDZw6GzLaAvbE
+	 xxLluBVxZR2kS2o9TNbHigQ3aSwaNFdZwNgbJ5OYg7XCtsO6EzmssQTLtRKI8qi1fAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEY+q+E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOjPy8yf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA55606AA2D
-	for <linux-xfs@vger.kernel.org>; Mon, 14 Dec 2026 14:45:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A45607A676;
+	Mon, 14 Dec 2026 14:45:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEY+q+E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EABE21F01577;
-	Mon, 14 Dec 2026 14:45:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOjPy8yf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEFD21F01563;
+	Mon, 14 Dec 2026 14:45:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259539;
-	bh=u6IHeW7+DFSOU6HnmBgbnGv4EAgVPTmC54IaQol3cqo=;
+	s=k20260515; t=1797259543;
+	bh=MeFGYOiDRRNjcUBthoTOVEMcTpajmbA/4QpLnTSF5xQ=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=jlEY+q+E6oIbePCKUepFxmjq7BWSB0h6hZrGNRT3AhWs0qqaMPGyM0vWeC1lAkdKn
-	 8+/kauW4ycYrnN0KYGugj2IMPLCRjQ9xqGf/uE9LlzAj4MGlo9AadJmNVKEQV4WcXB
-	 Cptq2gX29s9ot3R2SiEMIl2IKPx8oJCXrPDK2yjeNKEsfoYEtCysCQUJIvb5ChKTWl
-	 YYdarnC2bBnv7RtrTYBqlccbiCC0aU8v9bc+hRB9dDf96UaH1/aQuFF+bbl3TBAp/T
-	 hr2ANKjYbVJ+/zvSW2wjejKqNdfnr3dPyUseuzyZv65WEHTC+PGE9TGbOm8Yy3yuKc
-	 KKtrzCHjKK0ew==
+	b=eOjPy8yfDtrSRmqRYmyJmi89gXOv2Cj4xL94J4fte/D3PqHcsGAHjrt+zLe8cQvQA
+	 fb8L1YxpQiBN9+7j2qu9e5LdDV0igtgBxAj18qz1k2YSbeCBkfMageJNiPlRGkB9CI
+	 XpD2MFsJNKmsuc+57H6fRen9MMavOvCWlnxtCvG/wSLdhyrOA93g2KsCCBguzp9uVh
+	 8dl51aVl4f5pzGRyw/nwW+VfhxnxvCpuRVoCkaaEiR9urxl1dAL+RQMe/q1AW4FpST
+	 jjIiYPcXyPRxsH+7u4wr15EqvOSFHXtf+RNOANaoWjvQVRyUn5oJZWooJNWmwIRN5C
+	 rY48Au8XfApSg==
 From: Carlos Maiolino <cem@kernel.org>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Dave Chinner <dchinner@redhat.com>, Dave Chinner <dgc@kernel.org>, 
- Eric Sandeen <sandeen@redhat.com>, Eric Sandeen <sandeen@sandeen.net>, 
- "Darrick J . Wong" <djwong@kernel.org>, 
- Chandan Babu R <chandanbabu@kernel.org>, linux-xfs@vger.kernel.org
-In-Reply-To: <179653694340.214440.11811679133529038009@skku.edu>
-References: <179653694340.214440.11811679133529038009@skku.edu>
-Subject: Re: [PATCH v3] xfs: reject totally zeroed logs as corrupt
-Message-Id: <179725953660.531644.14435625271904329973.b4-ty@kernel.org>
-Date: Mon, 14 Dec 2026 15:45:36 +0100
+To: "Darrick J. Wong" <djwong@kernel.org>, Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Dave Chinner <dchinner@redhat.com>, 
+ Christoph Hellwig <hch@infradead.org>, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <179672126876.633877.14352750820609325278@skku.edu>
+References: <179672126876.633877.14352750820609325278@skku.edu>
+Subject: Re: [PATCH v2] xfs: reject same-inode exchanges to EOF
+Message-Id: <179725954152.531644.13509083336628255677.b4-ty@kernel.org>
+Date: Mon, 14 Dec 2026 15:45:41 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -64,25 +63,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
-On Sun, 06 Dec 2026 17:02:19 +0900, Kyuwon Cho wrote:
-> xlog_find_head() accepts a totally zeroed log and xlog_find_tail()
-> returns without a valid record header to pass to xlog_set_state(). This
-> leaves the in-core log state incomplete. Since grant heads started
-> tracking byte counts, the stale AIL head can make returned log space
-> underflow and cause later reservations to hang.
+On Tue, 08 Dec 2026 18:37:59 +0900, Kyuwon Cho wrote:
+> XFS allows nonoverlapping range exchanges within one inode.  With
+> XFS_EXCHANGE_RANGE_TO_EOF, however, the exchange also computes two new
+> file sizes from the two range offsets.  When both files refer to the same
+> inode, recovery records two different intended sizes for that inode and
+> the live path writes both sizes to the same VFS inode in succession.
 > 
-> Linux mkfs.xfs writes an unmount record containing the filesystem UUID
-> to every new log. A totally zeroed log is an ancient IRIX format, and
-> there is no valid record header from which to reconstruct the current
-> log state. Alert the user that the log is corrupt, recommend xfs_repair,
-> and reject it with -EFSCORRUPTED.
+> The final size can leave exchanged mappings beyond EOF.  A later size
+> change encounters one of those folios and warns:
 > 
 > [...]
 
 Applied to for-next, thanks!
 
-[1/1] xfs: reject totally zeroed logs as corrupt
-      commit: ba19233e0a15a4dec4a7b54f36673fb274d3da96
+[1/1] xfs: reject same-inode exchanges to EOF
+      commit: d8dceab708c65521de77fd31b8064f05cd3c2e55
 
 Best regards,
 -- 
