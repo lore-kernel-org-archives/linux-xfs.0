@@ -1,55 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229971;
-	b=cxiAoeLwrnSuHEuVRIg22OSNzKCdG1eyEcCuTqXkDmjBZWeMOSJS1tprInwFcbM8cZzL
-	 nz3HB3LA5moc9Z6Q5QbT1r0Y3bpqQFRJWNivKXRJG7/woa1vj90dNY0RZctjo2nJniBkM
-	 Y7gNbyyxbNC8/XTzazo4IO6XjUAweYRIxJ5ESnoDpi48b96WxRHUbCXN2MlgJXzQLv5iA
-	 Ro/lKw/yfJGsPVuoftDdzZndabsx6Bbvku75doU4yT/fgOttQHusjJC5EFnymkXI9Y2m8
-	 isGWestPoV3/NUmna7ODynsgKauZ0RSDwWN4SbVWyORjQv6QXHJUQ1R063K4GIkxMMQ==
+	t=1797231189;
+	b=4ds3KFz/v8+bVbSIC08g+rfaBSU8DPVd8HYcN/Kc7s4Yfs/eytAfjR77pa7SQ562KcvG
+	 h54ZHBkxdPMnU0ILiVmL1ZEW/TqghSR6TNbwuMxc7rgL2uwfB8ZYd+gQ8+/JzEN+3oU/L
+	 TwwB741NncJwbnp5qKNhSvqxuHp0meOrI6k057mqahP1RxbXWcJTcN2Ojg1ODMSka+Pkp
+	 xXoL8xPtyobTT6hwTLGI64AkLxBtpHECL4DrOePcjJKozKCcAXq5HIWeZcvCe2/4ebPnn
+	 7RiRLQNgpNFlTBFQGoZoqExvFKT6SNrSlb7oS4gsx9Tu7zfEuvnjpb82k4p0/Y7fxww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229971;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UKylNn8iOkXisVBO7HVh10REZFKSQAAnQl/q5Y3srRY=;
-	b=cPiYQrB1jum7Tfn6zw3UzhWKMmezy9HIadaTvusLRQfD0Jt8xtsZxkjJipp/cni8GE6b
-	 Ay1VhCnwvhOF9qRWo6GvcgBTshQVG81Y6nF7P6rV/0aBQYjWCM6g9WLC9M/IcG9+YPG0O
-	 gUXGsKbGfXQiwtwnIaHSgtsXYplb/HfudPjfszUhS26fXQ4NBmu4PRBXRFHuWo9XCWMN3
-	 v/jAFmZUtzFFVhL0TXvuf5Ce4mt3VV/hIvML5em+fKao4PGAyaKpYB0SlGPoFXs81Srp3
-	 MJhUrrlrpbq2w/9KyVlRyr1mDRWn3xqpMHxQoAVMF92Z0kxnSnHmTv3BbAAeU4C7WEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231189;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=HDydUSV5fjnp6JeYdQUV77nx9yaPSuRmPl8OGE0wd6fvO3BYjmqiY4DYghI+WuJZ4jhQ
+	 BXTZGUxDoFIgL+EcxGIHVXgj3uhgl/D2hh1wbYP48SLevsPDZOx83OuwQ3WVXltqioWTZ
+	 sbPwh+0/9v9JPTh3pknLkq/iVvxwWUK7OIZLORPTigjK10SrnzoqmJHHO5qXYAJjeXsJd
+	 9vg6D5o7RWNnPaj50UhKlpjZg7yK6w7bXiZbUrX4UnJoM1Hpop4NC3gVs7YnW36oUswAR
+	 b9LdW0v1XoGbhAAVsa/Mn8oHjfPtmpx5Hrs3SLG1OAjBDMNbpJtgrIlP1S0ni5L5jIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Da9OZ5yw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5BC606A327
-	for <linux-xfs@vger.kernel.org>; Mon, 14 Dec 2026 06:32:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Da9OZ5yw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECD461F00936;
-	Mon, 14 Dec 2026 06:32:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797229971;
-	bh=UKylNn8iOkXisVBO7HVh10REZFKSQAAnQl/q5Y3srRY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Da9OZ5ywmD3lHFiPwxe/xGDl0nvZI8NJs83tyLsrCjLastjQcrJU2Zsk8hsYgCosX
-	 q4IEIuy0H0aTZWMgc3I0bIEzmsuAeI3dnJqaFJrl2eMzePqRw3n8rlUtRfFaPi5o0f
-	 aVYCIgfduaiyfXfsPjo1Eia7Xhj7h0a5sFDjIxs9AkWhB0iZfxK71onPQJeStIb0OR
-	 SpiKqHkZnQho2rljQankQkreRq5O1NxepLE92+7ofvl8dQLK2wrSX1W3U596g/c4jM
-	 ps33dipv6rw5RnX9+bXOmvvv4PDCxJcHUC+FdbJkGnRSqgTap2wcTVkroXEUBusTyC
-	 1qwRx8b1qexXA==
-Message-ID: <sashiko-outbox-267911@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] xfs: make synchronous blockgc walks killable
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kunhai Dai" <daikunhai@didiglobal.com>
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20261214062341.30489-1-daikunhai@didiglobal.com>
-References: <20261214062341.30489-1-daikunhai@didiglobal.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5DEE606A31D;
+	Mon, 14 Dec 2026 06:53:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5DEE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 71B1F68BEB; Mon, 14 Dec 2026 07:53:05 +0100 (CET)
+Date: Mon, 14 Dec 2026 07:53:05 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Zizhen Liu <pointerliu@126.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	"Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iomap: don't read iocb->ki_pos after queueing a simple
+ direct read
+Message-ID: <20261214065305.GA7743@lst.de>
+References: <20261212125131.1483327-1-pointerliu@126.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,34 +49,11 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 06:32:49 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212125131.1483327-1-pointerliu@126.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-> A synchronous blockgc walk retries an entire allocation group if it
-> cannot acquire the IOLOCK or MMAPLOCK of even one eligible inode.
-> Under sustained contention, every pass can skip an inode. The caller
-> then keeps retrying without checking for fatal signals.
->=20
-> On container hosts running overlayfs over XFS with project quotas,
-> hundreds of buffered writers remained in this loop for days despite
-> SIGKILL. Freeing quota did not help because the writers could not
-> return from the scan to retry the write. They held overlayfs inode
-> locks and blocked PID namespace teardown.
->=20
-> Let buffered write reclaim and synchronous XFS_IOC_FREE_EOFBLOCKS
-> requests opt into killable walks. Check for a fatal signal before
-> taking references to each batch, including after a killable retry
-> delay. Preserve an earlier corruption error if a signal is pending.
-> On EINTR, drop the per-AG reference and skip the buffered write retry.
->=20
-> Keep the synchronous walk for a read-only remount uninterruptible.
-> It must finish cleaning up preallocations before the remount can
-> proceed.
->=20
-> Fixes: dc06f398f000 ("xfs: run an eofblocks scan on ENOSPC/EDQUOT")
-> Signed-off-by: Kunhai Dai <daikunhai@didiglobal.com>
+Looks good:
 
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214062341.3048=
-9-1-daikunhai@didiglobal.com?part=3D1
+Reviewed-by: Christoph Hellwig <hch@lst.de>
