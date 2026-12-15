@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344281;
-	b=CHWGfAVr6hXZasN1TrfWH/i7duvKlTvXkG8iiRPChOnU0fvnpIiC1GTo/V+56SQ9Uq/I
-	 d3SUfM59Zr1WdLAJUFFeSY6Izjr2awmJiPw7zGkZX1Jey7vWsxtcAbxkNsa31CQSHFHAU
-	 BUg80REKEX7fkvdAFb0hfBF56spt6608W2OlfmvcEe8pzXGDY34jMUeJ8clXETJNtdexH
-	 BUjKwUkuQCoLzOsgpNOpPzC//nuMmaWGfI6ynSXeysYfns6ocn/b5vlW2Baumd92vSMwU
-	 D1k5J3Ju7dvz+w24wEnmMwmKvATK9ILI5fq7AsCnef+Em76pTxE65zj8keIvX4sdbnQ==
+	t=1797351706;
+	b=qUoTLlZImatY68822LesGYAILKmTaxfTjCDQKUo4FDsPsLOEj52F0LWK4gLLgG/4uIFU
+	 t0I9M9ssUzei2nclLkru5fxjR1YRY5D7rHK43ZwdnfEcWNHpOjAAcjCO6g9OD0Tqamms5
+	 1w44tuyOEBjwfEm5DoZ+CVbFPreUt84FjVPpC/jiKcFbY3qpcrm/UOtxOdpzSRIsqjXME
+	 XWmt5KEGfsmySC77j1cRw3Hewv8BN6zg2ZwVsz2wCkQ2L2W8O5R7rPa1zJfcaVk2ebGjD
+	 1/MVTyOPEESu+12iXDUeP3Brrok1LS2qEee2TaPx/m5j+g/l3m0f9dimilkckUF540g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344281;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BQ5VYdc29+WyC5T1tLaUWrArDms7GrGoy2BPQXr1k70=;
-	b=XPdbvBIzsIiR4xLbR/Vpk2TQDaFTw+zsmlAiW36swwaLZpyGfice9TcgwGylKC8PMxT8
-	 y6sl4nWuHoDUmO643b7BvAKXgkRaCpaLm7LW4ekZO5pjerSX9aw//8cuZp/1Md3JSjKk7
-	 zIYXvlMSGwbDK8MYq1jN5gdk3GfQ93MZ3I/p/Tl6NJ0osPC+H+QaCc6UQINROYVc65sbm
-	 hWUbUYfctM3a19Udo0yIGXIN7WHkX6tX718PSxvVNaI6Wv3B9ndhma4QxEZQ4WUq/RsAD
-	 I/O1PtPmS9Bq8YQNY1qQGBYFKMtohHrEIW4kZ0CKyywomAuqNJH/N+gvwdPuypSeqTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351706;
+	h=Received:DKIM-Signature:From:To:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=6+YQM5I6TtxgWQFpcnUi45IpFI+h4t61J0hki30Rl18=;
+	b=eThVb2hQcNXdR/o4f+YVhx50EBso4TJb/YJ/aac2PDAiM6HMN+doMfhjQO5wuA1xlJAs
+	 +E0sUGhUh61Q/lsnVgBKKVYK1k3PEqaoOwpO0PaDXapmWldM6B1+4h8M6M1lOdr+72nC4
+	 c5YwpeiDNTBYuiEJeG5sS4AoR0zqT/TApFHVyvowfXMxAwisptpt4fcpt0DvMgLkRZFFT
+	 Thy6izHHelkxePexAa/ZnYlxHW9pV6wuzOQeo22DE8gdPMqXVnR4iHOMQlWQozHhEBCkk
+	 KszfjXg0UIatxJRDsDy0WHalQLK3K7+HnhIYZFS5FnjOtrZ9TO4VizvLRB7JfH0ei7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKV1tluz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkVTwmsY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3DF606A31D
-	for <linux-xfs@vger.kernel.org>; Tue, 15 Dec 2026 14:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9571606A31D;
+	Tue, 15 Dec 2026 16:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKV1tluz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83C841F01564;
-	Tue, 15 Dec 2026 14:18:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkVTwmsY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1101F00936;
+	Tue, 15 Dec 2026 16:21:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344281;
-	bh=BQ5VYdc29+WyC5T1tLaUWrArDms7GrGoy2BPQXr1k70=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PKV1tluz9T7sRsWZcU4l8tfs+cSRl9NuoDeVrMlHoFyCDh8K5J35z7YRwBB6ajdNt
-	 ic/r6BkpLBM7HNUbqeFXnN0eSNQx5Y/tB72U13dkut01lCgie1zuHsaX4elpwPYVCX
-	 CVKI87ZuErxqEyDCz6z8mbZGUE6aE3r9uyX0x9fdH6Ga1gLsV0ZV6Irlbn5oIIHww0
-	 nGROpr2bTESJ66jxcuXP+oafkT4JwiWG/LHy61aX9QdgvNU5Lc1THlXjWnyTOUKbxf
-	 1EnJpgaz5PWyDrqqz1n+QlERVyOE8xLDySq3I1BcezLBzi88TQvEsRjwDNhvR4eCTN
-	 rUYno+0JkR/cg==
-Message-ID: <sashiko-outbox-270786@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] xfs: optimize getbmap with a cached refcount cursor
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shida Zhang" <zhangshida@kylinos.cn>
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20261215140236.1182707-1-zhangshida@kylinos.cn>
-References: <20261215140236.1182707-1-zhangshida@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797351706;
+	bh=6+YQM5I6TtxgWQFpcnUi45IpFI+h4t61J0hki30Rl18=;
+	h=From:To:In-Reply-To:References:Subject:Date;
+	b=AkVTwmsYuxsiFO52Juqahb/lGJ9nnnAP2J6Hw3JtGl7QlLqinNLOx0Q/5t57KQzBe
+	 PcNxUdImeYrBGgjUiq0dBihEWSFTXRiHpOsR0rQoAOwBcb7qivCIyiYTzgUv4aOqCi
+	 STr363/g/f3V/LS8hLuHnXmXsLRycq6uNv2G3LKfM6cEJN7kGEMxJfPTNo9qRrsTxJ
+	 UyiO11UkPjsTC7NiqBHgH+eng7h3D1dgMczKHLwNSPVli8ohAcrQwGwitSgXSA4aZ+
+	 ltCnRtwRTCwro+T+qlW0lazWbu+9QP+SBtBwlqkpOmfxJht+hb2pN0rJ3FQLl8LcnQ
+	 ktJ1ryD0g/vfA==
+From: Christian Brauner <brauner@kernel.org>
+To: linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ linux-xfs@vger.kernel.org, Qu Wenruo <wqu@suse.com>
+In-Reply-To: <cover.1796980162.git.wqu@suse.com>
+References: <cover.1796980162.git.wqu@suse.com>
+Subject: Re: (subset) [PATCH v4 0/2] btrfs: always bounce direct reads for
+ inodes with data checksum
+Message-Id: <20261215-kursrutsch-zumutbar-dabei-6431ed3095aa@brauner>
+Date: Tue, 15 Dec 2026 17:21:43 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,111 +58,38 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:18:01 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] xfs: xfs_trans_alloc_empty() under XFS_ILOCK causes
-  fs_reclaim lock inversion
-- [Medium] xfs: empty trans and BLI overhead in
-  xfs_reflink_find_shared()
-- [Low] xfs: detached doc comment for xfs_reflink_find_shared()
---
+On Fri, 11 Dec 2026 19:45:06 +1030, Qu Wenruo wrote:
+> [CHANGELOG]
+> v4:
+> - Simplify the fix in iomap_ioend_unbounce()
+>   Follow Christoph's advice, with a minor change: only call
+>   bio_iter_iovec() after checking to.bi_size.
+> 
+> - Rebased to the latest btrfs/for-next branch
+>   There is a minor conflict related to the recent direct write extent
+>   size change.
+> 
+> [...]
 
-commit 6afd4aba59ba5e688f5a6efbb68624f15bb9d683
-Author: Shida Zhang <zhangshida@kylinos.cn>
+Applied to the vfs.fixes branch of the vfs/vfs.git tree.
+Patches in the vfs.fixes branch should appear in linux-next soon.
 
-xfs: optimize getbmap with a cached refcount cursor
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-This commit caches the refcount btree cursor, AGF buffer, and an empty
-transaction across extents in xfs_getbmap() so sequential shared-extent
-queries step forward instead of re-descending from the root.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-> diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
-> index 466415a2fec1c..c18279c2ad485 100644
-> --- a/fs/xfs/xfs_reflink.c
-> +++ b/fs/xfs/xfs_reflink.c
-> @@ -134,6 +134,189 @@
->   * blocks.  If there are no shared extents, shared_offset and shared_len=
- will be
->   * set to 0;
->   */
-> +void
-> +xfs_reflink_shared_cache_put(
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
-[Severity: Low]
-This doc comment describes xfs_reflink_find_shared() rather than
-xfs_reflink_shared_cache_put().  It should move down directly above
-xfs_reflink_find_shared().
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs.fixes
 
-[ ... ]
+[1/2] iomap: don't rely on bi_vcnt when copying back bounced reads
+      https://git.kernel.org/vfs/vfs/c/3562b8643749
 
-> @@ -152,15 +336,40 @@ xfs_reflink_find_shared(
->  	pag =3D xfs_perag_get(mp, XFS_FSB_TO_AGNO(mp, irec->br_startblock));
->  	orig_bno =3D XFS_FSB_TO_AGBNO(mp, irec->br_startblock);
-> =20
-> -	error =3D xfs_alloc_read_agf(pag, tp, 0, &agbp);
-> -	if (error)
-> -		goto out;
-> -
-> -	cur =3D xfs_refcountbt_init_cursor(mp, tp, agbp, pag);
-> -	error =3D xfs_refcount_find_shared(cur, orig_bno, irec->br_blockcount,
-> -			&found_bno, shared_len, find_end_of_shared);
-> -	xfs_btree_del_cursor(cur, error);
-> -	xfs_trans_brelse(tp, agbp);
-> +	if (cache) {
-> +		/* Reuse the cached cursor while the extent stays in this AG. */
-> +		if (cache->pag !=3D pag) {
-> +			xfs_reflink_shared_cache_put(cache, 0);
-> +			/*
-> +			 * Empty transaction so btree reads use recursive buffer
-> +			 * locking and detect a corrupt cycle instead of
-> +			 * self-deadlocking (as xfs_ioc_getfsmap does).
-> +			 */
-> +			cache->tp =3D xfs_trans_alloc_empty(mp);
-
-[Severity: Medium]
-Can calling xfs_trans_alloc_empty() here trigger a lockdep fs_reclaim
-inversion with XFS_ILOCK?
-
-xfs_getbmap() holds XFS_ILOCK across the extent walk without
-memalloc_nofs_save(), while __xfs_trans_alloc() allocates from
-xfs_trans_cache with GFP_KERNEL | __GFP_NOFAIL before calling
-memalloc_nofs_save().
-
-On CONFIG_LOCKDEP kernels this records XFS_ILOCK -> fs_reclaim,
-reversing fs_reclaim -> XFS_ILOCK_EXCL in xfs_fs_free_cached_objects()
--> xfs_reclaim_inode() and causing a lockdep splat on the first written
-extent of a reflinked file.
-
-Allocating the empty transaction in xfs_getbmap() before acquiring
-XFS_ILOCK (and dropping only the cursor and AGF buffer at AG or batch
-boundaries) would avoid this.
-
-> +			error =3D xfs_alloc_read_agf(pag, cache->tp, 0, &agbp);
-> +			if (error)
-> +				goto out;
-> +			cache->cur =3D xfs_refcountbt_init_cursor(mp, cache->tp,
-> +					agbp, pag);
-
-[Severity: Medium]
-Does using an empty transaction unconditionally in xfs_getbmap() regress
-workloads that cannot amortize cursor reuse?
-
-With a non-NULL cache->tp, xfs_trans_read_buf_map() joins every clean
-AGF and refcount btree buffer to the transaction via xfs_buf_item_init(),
-allocating and freeing an xfs_buf_log_item per buffer in addition to the
-xfs_trans itself on every AG switch and batch boundary.
-
-On single-extent reflinked files or walks that alternate across AGs,
-cursor reuse never pays this back: each extent pays 3 + bc_nlevels slab
-alloc/free pairs instead of the single cursor alloc/free in the
-tp =3D=3D NULL path.
-
-Skipping the cached path when only one query can run, or reusing a
-single empty transaction across AG switches and batches, would reduce
-this overhead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215140236.1182=
-707-1-zhangshida@kylinos.cn?part=3D1
