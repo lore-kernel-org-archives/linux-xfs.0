@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375676;
-	b=3xvj9bycGhJEOD3OX6vLrk/mwvMWfSaVDHzQEA+jtKZYwAsB8VrgS2/d5r2aH4JOTAqF
-	 JbWVhgyTG1QC4e0icBjI8lkCJPvcp6x1p+fcbhdgVrgx/hVjYgmMcVdMHqv5KiuArqwvj
-	 O4DyC8vgilBAkNKDyA9T1tDwz4RnRgml+USJkVz99kNAe4bKo4AtirVOxx9QaUlCkOSUY
-	 pJO6zNMKs5XY9vkybB2b6CF5KXhckC8gXZnQ2NssaPQa8iJyHRXFyK9O71cMR3xi/u/Iu
-	 DSUmGWEp25tcMfhbbHP/EpN2gjf0cdsABf6T18SJpFdA95sOKfulFcIix3l/sFRLAfw==
+	t=1797375732;
+	b=zfRxA3wYwEFnOj1RV7aqJsy0cyjDij8rLoqYO89rFI7mNXKBy4a3Y3O/9USfr/26xtMV
+	 hrULTyffAyGqNKmfd+PyEHvP7912w7KR89BHnF3agmY1ESaKqAV+9y7gGctS694/O57PF
+	 iQhf/j1uLKSfwblcwDsduV/PhOUX+CC58chmUADcFIB1o8tfooAPhhF2206v8MqrcTWXg
+	 qX8TV5Qv1wL12dCGo32yOUp+6H10Qpj5lipHFPwxjDyqPRtp0RIULcVqRke4t0M15V/39
+	 3VpwtV02R4Drx4MlAb67171azeHtRFyAXZX9TGEzKChtUi92yR+3B2JkGur2np0Kwww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375732;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=cBb8oJEX4KFul0cUmxOUxQr8zBv6qnKbq3kUsSUKKD0=;
-	b=z/xcXDdaocOeUUgo0i0yQ074gFKTWXGYTq70yEG5zBsHYifSIqZf2YIdrXRMeKBynqVk
-	 9u3teyWRORkmFLs4ruQovK9uKfnK+yoJt5fw6F4KvG2TsJuAHSWoNaKhjTtoMqgLyZG0S
-	 N9Ng9OVjb2kSeWDgjnhHvBD5qs2UhUxIHEFNCSmpYS5pJVsiE4bQsDpSx5BZZRhFCZh/g
-	 Lxwe/kF1idOn5I1IBlHJjjKqr98YTp+0y97OSNqM/Bu+ot32xse/0OKIGFykgkGwwfQ8T
-	 A3c5/4NM0iBVOqInrl0CDhM6ZruEsy07cXPTMgy+zL6+l58hxwGMlhy+J8qnTsb0lvA==
+	bh=JppM8yGdovV8MDWguuLNe9CwwFXSPMhyUVBVAAC8tTA=;
+	b=WQxtemsrezEcp2X52clMXoiEw+ORVNTVm8wTsjJ/0JLIopOFJYbSZ1FAAZjgTVy5O1qx
+	 l/lxmJa9Hu9UO6yR5auW+wjpZX9cCVIpDca8oaF6cjQVGzuTXY8r3BmYmPoj2rzvUrgJU
+	 wokwCS9OtM5NRKoIC0GNZfwhOyRPZtcFsF5+pvilHJ546YYXsZMFZrp3EZd672dEDiioR
+	 bSuVYebOm1IUfwVye2qDUB04iCpqcfj1eECKjLaImTmZM7tETfWGVanwCZmdvtZ5uYFuZ
+	 c93mxtrFgPzpyFmKqdheAPZK8EgTydlGUBIm6pVlMDBjjojh1qVKhUKzN9QzDuXdxHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cq3sLZmL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iz1iVAas;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDC8606A31D;
-	Tue, 15 Dec 2026 23:01:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F32606A31D;
+	Tue, 15 Dec 2026 23:02:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cq3sLZmL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 125461F00936;
-	Tue, 15 Dec 2026 23:01:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iz1iVAas
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7671F00936;
+	Tue, 15 Dec 2026 23:02:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797375675;
-	bh=cBb8oJEX4KFul0cUmxOUxQr8zBv6qnKbq3kUsSUKKD0=;
+	s=k20260515; t=1797375732;
+	bh=JppM8yGdovV8MDWguuLNe9CwwFXSPMhyUVBVAAC8tTA=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Cq3sLZmLZOeycio+WNZayUDd5vzke3hnLi10F7PnoeN1i/9P/oqINq9PAXRGsUghC
-	 k+AJQ+NlzzeXWY6oP4HoSqsD+1vQQPRe4qut1q+TDaeJFWsnuuMvRwIQdAKZFvpPJj
-	 kyfFs1bvc4750DSHqEsVK7Djuv9e4xKUrZOz01S1c3+znFzegoNMRiz0J4TpTmvgsL
-	 Qsmhv8mbXDapie9O/KR/DjzgAT1sngfqD/xMg4e1ajEglErWo7UR5NiTBSOsJrUiM3
-	 KlO1ybvOFw8bcFItYY3oCKn+rjDBnH5RLFsoeJjY7IG2SdnqQhHueK+ceqcDWv2Oks
-	 YwRI9n4GTMP/Q==
+	b=Iz1iVAasRhNnUkyj1q8Im3DUs8saccMo3GdShQdC+jQbEqtZhVNmmB1W163l4k3At
+	 dv+SzC0563X8GbREZ3RftMt68yhzEYGycXZJ9t4wjBxzwHEbBYKt938cYcYUjkKmei
+	 RUKTz81zUpYqrxwOKSuaOpcWpMWSxP465XuBhmKF6uDiWF+7dK+T2mW89eqrSYkwKk
+	 6rLKACUBimjRDOomxrTMyHxegEwXjthAXjM/iwGQJWdm1ZguACWMQTO3Hkxp3sZ2d7
+	 71hDudIXxNfXacQqPQ4YXPOV2XTKTFZno+XQWC4OmWKrYA3ZHrhTInV9iWXevYIuiv
+	 YKu6asDCyvJjA==
 From: Christian Brauner <brauner@kernel.org>
-To: Zizhen Liu <pointerliu@126.com>
-Cc: Christoph Hellwig <hch@lst.de>, "Darrick J . Wong" <djwong@kernel.org>, 
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261212125131.1483327-1-pointerliu@126.com>
-References: <20261212125131.1483327-1-pointerliu@126.com>
-Subject: Re: [PATCH] iomap: don't read iocb->ki_pos after queueing a simple
- direct read
-Message-Id: <20261216-selten-ewigkeit-filmt-5d79644bdf2d@brauner>
-Date: Wed, 16 Dec 2026 00:01:11 +0100
+To: Christoph Hellwig <hch@lst.de>, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>
+Cc: "Darrick J. Wong" <djwong@kernel.org>, Carlos Maiolino <cem@kernel.org>, 
+ John Hubbard <jhubbard@nvidia.com>, David Hildenbrand <david@kernel.org>
+In-Reply-To: <20261214091555.2643-1-mason@kernel.org>
+References: <20261214091555.2643-1-mason@kernel.org>
+Subject: Re: [PATCH] iomap: don't report -EINTR from direct I/O to fserror
+Message-Id: <20261216-muffig-putzlappen-nachwachsen-fa38d76bfed3@brauner>
+Date: Wed, 16 Dec 2026 00:02:08 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -64,21 +63,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-61706
 
-On Sat, 12 Dec 2026 20:51:31 +0800, Zizhen Liu wrote:
-> __iomap_dio_read_simple() should not access iocb after calling submit_bio()
-> on an asynchronous direct read because the simple direct I/O path holds no
-> submitter reference on the kiocb.
+On Mon, 14 Dec 2026 09:26:25 -0500, Chris Mason wrote:
+> iomap reports a false I/O error to fanotify if a task is killed during
+> direct I/O.
 > 
-> Currently, __iomap_dio_read_simple() calls submit_bio(bio) and then reads
-> iocb->ki_pos for trace_iomap_dio_rw_queued(), introduced by
-> commit 335d4b6201ac ("iomap: decouple simple direct I/O reads from
-> iomap_dio_rw") replacing iomi->pos with iocb->ki_pos. Once submit_bio()
-> is called, iomap_dio_simple_end_io() owns the kiocb and invokes
-> iocb->ki_complete(), where asynchronous in-kernel callers such as the LIO
-> fileio backend free the object embedding iocb, resulting in a slab
-> use-after-free read when the tracepoint is enabled. This is the same
-> bug class fixed in commit a63f17c4caca ("ext4: don't use the kiocb
-> after a direct read was queued").
+> GUP returns -EINTR instead of faulting in a killed task's buffer, and
+> iomap_dio_complete() reports that like a real failure.
+> 
+> The fix used here is to add -EINTR to the errors that direct I/O doesn't
+> report.
 > 
 > [...]
 
@@ -97,6 +90,6 @@ trailer updates or similar. If in doubt, please check the listed branch.
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
 branch: vfs.fixes
 
-[1/1] iomap: don't read iocb->ki_pos after queueing a simple direct read
-      https://git.kernel.org/vfs/vfs/c/b503d87d9804
+[1/1] iomap: don't report -EINTR from direct I/O to fserror
+      https://git.kernel.org/vfs/vfs/c/d0933e972e8e
 
