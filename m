@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298228;
-	b=IQ0aaDwJrBuEyoyVdktUNY/4Lq9D6FFKadeWU4Hc7co20H7c6bJDl4h2gnKasNRjOI+y
-	 m93rKAq7YQTVNEcvCrsuS/gbaHaG4ytAoXbAk7iSs/5LoVO3I54k6lmnloLPn4E5EDzQ+
-	 1cou5OGZDPQYDXQSXxCXCcgmZhyvxEWPTtFH4AVB1UZ9BVD8qz1vtpFSZAADsZyF5OZ+w
-	 VySRfhhx9ZchLmYpL0Y0AMB7DkcKGSHBYHt1S9kAYDSBpAe77EdJCJryVgX4tvi0/NOJa
-	 vhIzA3xSMkyVxG0cW3GHf83HEH6qxsFT3m7wGbmdI96FvdpPWZgyPzfFYEE0g8fW2VQ==
+	t=1797298367;
+	b=QXERLn4mqLoDp3jipIGuZPWP8NScSapxaRVNcpzVqr+BDlM9JNO7wwEhar/805HA9GWK
+	 4p/QEKjULOTII/mLgmjTB47rQQFSYjmSegJuA+eIaLRgrrRZPAtY46XI3uInCZLPA4kOL
+	 /ySQ8IIBznelBK3LyGLijvCEUwtlc75WGchBOuBQIbTf7BzS5/R3Y3DzrEUhLktgafvZW
+	 vIKwRB/hIYLaE6JhPA+urz0csDSXRtgoRt8Glk2xzNT1XEMmBvkwPfA5JP8joDLoNrXTX
+	 LvCBU9+0cLtCBiUdcfBZxPJkEC6zRy2oSXYq7yd7vTdZ01nw9PKulDzqY3RFQsz+uCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298367;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=u4zdd4GoZVVgn8QZdWWkJlr6ZxZTWd7kg8lyrBRwwRA=;
-	b=E6XV8irwICFgcICv/CSgOLO2RFTmrOD/FuBLJ6lNoH2aO4/vQ3YKQ7YxqP8KhGSp0gbk
-	 8uorOdSU8vorY+KYenHcHWpLnnnUc38LD2YCx171ZU/3tvjAufTPSQ8gCWhafEz5oGhwd
-	 33fal1Nt2zDiijnnp/OC4GtH3m1ZZZwDwSe4khyi1uQpwmLNL6wld61jRTs1v8F9NKX7O
-	 gUX7kEUoVyUgW0cXRrB2x2atxjsJy6N9GwVojCatZrS0/Aojab4XjDxtfRxMH4Q0jDsgg
-	 uEvRXEOmVd0zTjawZQ9zhLugCTnR2ERWhZ+xw4LZUpPnPq74TRLppm2EeuBU+9okrBQ==
+	bh=Oe/8MO9u4Wqy1q7YxMNd5pVykXxEfuX/oOUe4wNOP30=;
+	b=nfV6Wm6C7L47PU4PR13Yw4b4ZixsUWJjYGvsUjwII7RUe853LBqE0r2Hgo727R52yFV0
+	 Q+UlivtMmbn99Pm+RcCDSzYf/FSb+ZkOrdoMzeFU9PxMCBljbCMLRVTNGxMgP10cOWuaS
+	 jpC7IzBGxIkd28FPb/nFd+hxrQQQZjxU73P0PUj6Avt5YYOE9eqq0cBkhxeVRgIuSl1aj
+	 6YhveJa70AxH9Vxse8anGPsYd7410VZ6hsH67oeJ5l2qQlPZuyxKliFPrQgAT/LCPt/e+
+	 6PcUTCX9kXJ0KR2lVekefQM7r5p9lVRUpT15lz2qM1Qzlq7nE0Bcuurfb1Q8WB3VHtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFUvgaZD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGox1Znw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8F0606A31D;
-	Tue, 15 Dec 2026 01:30:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2FA606A31D;
+	Tue, 15 Dec 2026 01:32:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFUvgaZD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B7F1F00936;
-	Tue, 15 Dec 2026 01:30:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGox1Znw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 709051F00936;
+	Tue, 15 Dec 2026 01:32:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298227;
-	bh=u4zdd4GoZVVgn8QZdWWkJlr6ZxZTWd7kg8lyrBRwwRA=;
+	s=k20260515; t=1797298367;
+	bh=Oe/8MO9u4Wqy1q7YxMNd5pVykXxEfuX/oOUe4wNOP30=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iFUvgaZDJ/R9eScb0/EIDVT1XnhLQJpDhefwGALLZKHFAWtxYPly+iJnB7mkM6sN9
-	 k/ZxkPXnVKCqA6ofXc6nxDkgAIgU317wH21QCfL4K/aGro1NsDRJiNGO8DFP20vYje
-	 TOu1mlrZMz1z11kkB+oBzuC4PcclA/M8wLD3z6YdlfGzd1WmEX6iV9MqfffcYmj1XB
-	 crAH3hyyygnIFaZFs/YSbjcmGJM/XkC88vnRK9Kyd4eNYhsvgEqX98cAlyHXPMdW1/
-	 CaHhyXAVSTK8Ifhr9px/cUKpsKlXDqMyUtszuC1/j3E3UXoRps8JfEULlDnBcb7wRY
-	 rTHIZnaVi0d2A==
-Message-ID: <sashiko-outbox-269781@kernel.org>
+	b=SGox1ZnwihZmz+qq59xghFMJ6n8R8tP+ox9Vj7b+sdj5gUeAh5tQl2wxk1uFNg8ls
+	 paTNKdeZtfSsmN2oWQhAb041Z6K1WHTbOhVX1cIR8z4pHUh8r/+XZrPS/8BJOc/Pxv
+	 3mXvBxl0lmkk/w6omvsV3mNjMigEhIyJvVgmzBfQV8Wz30kR1/Jguduv9lKB6NEBZ/
+	 KQ7SZ4WkJhMv0J3gEjLBGHaoMi8/6lj7UzbIQoC9DK7mA4LAMZ1Vl5aJIN2IvmMa6H
+	 ixWUveiNBnb1xFmtIMNL85A70EG17rR+CJpiDK7iptAIneVPhgTUS46VUPQ9s2XF8d
+	 UW0WWEnoObmmw==
+Message-ID: <sashiko-outbox-269785@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 06/18] ntfs: release the delalloc reservations of an
- evicted inode
+Subject: Re: [PATCH v10 11/18] ntfs: revalidate a buffered write's mapping
+ after its clusters were allocated
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261215-b4-ntfs-delalloc-fixes-v10-6-0ddc527ea7b8@proton.me>
+In-Reply-To: <20261215-b4-ntfs-delalloc-fixes-v10-11-0ddc527ea7b8@proton.me>
 References: <20261215-b4-ntfs-delalloc-fixes-v10-0-0ddc527ea7b8@proton.me>
- <20261215-b4-ntfs-delalloc-fixes-v10-6-0ddc527ea7b8@proton.me>
+ <20261215-b4-ntfs-delalloc-fixes-v10-11-0ddc527ea7b8@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
@@ -61,59 +61,79 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 01:30:27 +0000
+Date: Tue, 15 Dec 2026 01:32:47 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ntfs: unconditional linear runlist scan on eviction in
-  ntfs_evict_big_inode()
+- [Medium] ntfs: persistent per-folio runlist.lock slow path in
+  ntfs_iomap_valid()
 --
 
-commit bc3f84511cb845ded200726fe538237799dc8361
+commit f733f64e32d16cf7b06f00c2bae88c1f5ef470a7
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs: release the delalloc reservations of an evicted inode
+ntfs: revalidate a buffered write's mapping after its clusters were allocat=
+ed
 
-This commit releases delayed allocation cluster reservations from
-ni->runlist.rl during inode eviction in ntfs_evict_big_inode() and removes
-the counter-based release from ntfs_non_resident_dealloc_clusters().
+This commit adds an ->iomap_valid() callback backed by a per-inode
+allocation sequence counter so buffered writes revalidate delalloc
+mappings when clusters are allocated concurrently.
 
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 9ce6d028ebe06..a3a114d854278 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index 105898dfc66e2..f376af343f712 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+> @@ -79,8 +79,55 @@ static void ntfs_iomap_put_folio(struct inode *inode, =
+loff_t pos,
 [ ... ]
-> @@ -2484,6 +2483,14 @@ void ntfs_evict_big_inode(struct inode *vi)
-> =20
->  	truncate_inode_pages_final(&vi->i_data);
-> =20
-> +	/*
-> +	 * The dirty folios dropped above never reach writeback.  Give back
-> +	 * the reservations of the delalloc runs they had, for named streams
-> +	 * and attribute inodes as well as for base inodes.
-> +	 */
-> +	if (NInoNonResident(ni) && ni->runlist.rl)
-> +		ntfs_release_delalloc_evicted(ni);
+> +static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *io=
+map)
+> +{
+> +	struct ntfs_inode *ni =3D NTFS_I(inode);
+> +	struct ntfs_volume *vol =3D ni->vol;
+> +	struct runlist_element *rl;
+> +	s64 vcn, end;
+> +	bool valid =3D true;
+> +
+> +	if (!iomap->validity_cookie ||
+> +	    iomap->validity_cookie =3D=3D ntfs_alloc_cookie(ni))
+> +		return true;
+> +
+> +	vcn =3D ntfs_bytes_to_cluster(vol, iomap->offset);
+> +	end =3D ntfs_bytes_to_cluster(vol, round_up(iomap->offset + iomap->leng=
+th,
+> +						  vol->cluster_size));
+> +	down_read(&ni->runlist.lock);
+> +	rl =3D __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
+> +	if (IS_ERR(rl))
+> +		valid =3D false;
+> +	for (; valid && vcn < end; rl++) {
+> +		if (!rl->length || rl->lcn !=3D LCN_DELALLOC)
+> +			valid =3D false;
+> +		vcn =3D rl->vcn + rl->length;
+> +	}
+> +	up_read(&ni->runlist.lock);
+> +	return valid;
+> +}
 
 [Severity: Medium]
-Can this unconditional scan of ni->runlist.rl cause a performance regression
-during inode cache reclaim and unmount?
+Does returning true after a cookie mismatch leave the rest of the mapping
+stuck on the ni->runlist.lock slow path?
 
-ntfs_release_delalloc_evicted() calls __ntfs_release_delalloc_from() to walk
-every element of ni->runlist.rl right before __ntfs_clear_inode() frees it.
-Previously, evicting clean linked inodes freed ni->runlist.rl via kvfree()
-in O(1) without touching its memory.
+Whenever concurrent writeback or a write fault allocates clusters anywhere
+in the same inode, ntfs_attr_map_cluster() bumps ni->alloc_seq.  Because
+iomap is const, returning true leaves iomap->validity_cookie stale for the
+remaining folios in the mapping.
 
-Because ntfs_file_release() keeps mapped runlists attached until eviction a=
-nd
-NInoNonResident(ni) is also set on indexed directories and read-only files,
-eviction now faults cold runlist cachelines across fragmented files and
-directory trees that never used delayed allocation.
+Because ntfs uses 4 KiB folios and iomap_write_begin() calls
+ntfs_iomap_valid() per folio under folio_lock(), a large buffered write
+takes down_read(&ni->runlist.lock) on every remaining folio, contending
+with writeback in ntfs_write_da_iomap_begin_non_resident().
 
-Since ntfs_write_simple_iomap_begin_non_resident() is the only place that
-inserts LCN_DELALLOC runs, could a flag in ni->state gate this call so
-inodes without delalloc runs skip the scan?
+Returning false on a cookie mismatch (as xfs and ext4 do) would force a
+single remap with a fresh cookie instead of repeating the runlist lookup on
+every folio.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-ntfs-de=
-lalloc-fixes-v10-0-0ddc527ea7b8@proton.me?part=3D6
+lalloc-fixes-v10-0-0ddc527ea7b8@proton.me?part=3D11
