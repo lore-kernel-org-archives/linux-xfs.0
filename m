@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298122;
-	b=mw1fHEFyG8YtwGfV18kpwhjVB6iSaR1L1FKR1MhglYKK4pjcz2tU6vzedXMf0iU36CvJ
-	 Ypar4M6a+cAAy7M2GE3+DY+ltZH2AJbh/eIf/bv1DgDx/NToO6KEf4C1jtiI0hXmd4+sk
-	 hBr6EQPAHRoRa9G2h28Z+KK5gvo8dDg9q6tnJOA+ufp2uRa/xkkwa5HxhrHw+3bPP0y+Q
-	 +F1Wxn+3ufykv28Iu/qZk7IEyNpA08arkU9tZyM0f03Q7qZtGPfsS66J0EL7STtsfiOfr
-	 nm8c7KRBV3bx9xGzJ1T9TICzw3PacqO5C8oInxz5yBaloSkM6w/V7gtxy4AEajWjhfw==
+	t=1797298228;
+	b=IQ0aaDwJrBuEyoyVdktUNY/4Lq9D6FFKadeWU4Hc7co20H7c6bJDl4h2gnKasNRjOI+y
+	 m93rKAq7YQTVNEcvCrsuS/gbaHaG4ytAoXbAk7iSs/5LoVO3I54k6lmnloLPn4E5EDzQ+
+	 1cou5OGZDPQYDXQSXxCXCcgmZhyvxEWPTtFH4AVB1UZ9BVD8qz1vtpFSZAADsZyF5OZ+w
+	 VySRfhhx9ZchLmYpL0Y0AMB7DkcKGSHBYHt1S9kAYDSBpAe77EdJCJryVgX4tvi0/NOJa
+	 vhIzA3xSMkyVxG0cW3GHf83HEH6qxsFT3m7wGbmdI96FvdpPWZgyPzfFYEE0g8fW2VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298228;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=a3OxQXOL34IhtMcuvDey0suJwkRRXgj7y+vf0EEMzlg=;
-	b=quvXrGDj+OLZ2XA07TFS4joMkp3rMWSOKIspbhuN1jeQHTHZKBL8fByjA5XuGaCBZ2Vd
-	 umt31tRL4azeUxI8/ApYe12HG/D59Uq9Y6S1a328fZh6ksbXNTAaXz5yCucvi5/vYJKcv
-	 qBrX+tmk2J8W2Qyk9uZhnmw+BWcovh45tdenEKUsh0M4yQzs5skpbe53CD97REDH1IVbu
-	 se6o6+dVx+JznQPN0epIrdKlzuKRrIJo7PjHTOMjdbOVtb2oobDsTyOFhjDKMDlYysvvb
-	 bCo7C1KZmfYG1ipw1e3a2/ley/UcOBUDbC4xVp2fKMF+IB7WGdw3HotdurgI/1ubJyw==
+	bh=u4zdd4GoZVVgn8QZdWWkJlr6ZxZTWd7kg8lyrBRwwRA=;
+	b=E6XV8irwICFgcICv/CSgOLO2RFTmrOD/FuBLJ6lNoH2aO4/vQ3YKQ7YxqP8KhGSp0gbk
+	 8uorOdSU8vorY+KYenHcHWpLnnnUc38LD2YCx171ZU/3tvjAufTPSQ8gCWhafEz5oGhwd
+	 33fal1Nt2zDiijnnp/OC4GtH3m1ZZZwDwSe4khyi1uQpwmLNL6wld61jRTs1v8F9NKX7O
+	 gUX7kEUoVyUgW0cXRrB2x2atxjsJy6N9GwVojCatZrS0/Aojab4XjDxtfRxMH4Q0jDsgg
+	 uEvRXEOmVd0zTjawZQ9zhLugCTnR2ERWhZ+xw4LZUpPnPq74TRLppm2EeuBU+9okrBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icZ3UeNR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFUvgaZD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62A2606A31D;
-	Tue, 15 Dec 2026 01:28:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8F0606A31D;
+	Tue, 15 Dec 2026 01:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icZ3UeNR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D5E11F00936;
-	Tue, 15 Dec 2026 01:28:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFUvgaZD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B7F1F00936;
+	Tue, 15 Dec 2026 01:30:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298121;
-	bh=a3OxQXOL34IhtMcuvDey0suJwkRRXgj7y+vf0EEMzlg=;
+	s=k20260515; t=1797298227;
+	bh=u4zdd4GoZVVgn8QZdWWkJlr6ZxZTWd7kg8lyrBRwwRA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=icZ3UeNRISFDWqiTaWId7rKzUUxTtWjdiNu+7jTIIK06soHB4uDUM/JOf0VeTj+7P
-	 XWU004EFkQ5iGAJQChoebRmObOdZ9MUGZNiGdQj1WO3TJKqs04ybOc5jmpRBvw14ND
-	 JIsPjcX88UAK6z9v2J0y6ed88qvQ9CvV2I5gcUV3bhcQ7HELroXvXb0p465oAUXV7x
-	 9+s+2dOcj+ugsiyDSJ7uZqQL7ASQp8RtyFu2VZxJKGBJpkse8JDC6mVjS62vYgEyEI
-	 xHHEOEP1HKdsarbpTvGm7vumRM7LDiF8ZbG/Ts5gY1sVisVLAYpZhLDE9A5nSowJiV
-	 2bwogxv2cV8lw==
-Message-ID: <sashiko-outbox-269777@kernel.org>
+	b=iFUvgaZDJ/R9eScb0/EIDVT1XnhLQJpDhefwGALLZKHFAWtxYPly+iJnB7mkM6sN9
+	 k/ZxkPXnVKCqA6ofXc6nxDkgAIgU317wH21QCfL4K/aGro1NsDRJiNGO8DFP20vYje
+	 TOu1mlrZMz1z11kkB+oBzuC4PcclA/M8wLD3z6YdlfGzd1WmEX6iV9MqfffcYmj1XB
+	 crAH3hyyygnIFaZFs/YSbjcmGJM/XkC88vnRK9Kyd4eNYhsvgEqX98cAlyHXPMdW1/
+	 CaHhyXAVSTK8Ifhr9px/cUKpsKlXDqMyUtszuC1/j3E3UXoRps8JfEULlDnBcb7wRY
+	 rTHIZnaVi0d2A==
+Message-ID: <sashiko-outbox-269781@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 01/18] iomap: punch out a run of clean blocks in one
- call
+Subject: Re: [PATCH v10 06/18] ntfs: release the delalloc reservations of an
+ evicted inode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261215-b4-ntfs-delalloc-fixes-v10-1-0ddc527ea7b8@proton.me>
+In-Reply-To: <20261215-b4-ntfs-delalloc-fixes-v10-6-0ddc527ea7b8@proton.me>
 References: <20261215-b4-ntfs-delalloc-fixes-v10-0-0ddc527ea7b8@proton.me>
- <20261215-b4-ntfs-delalloc-fixes-v10-1-0ddc527ea7b8@proton.me>
+ <20261215-b4-ntfs-delalloc-fixes-v10-6-0ddc527ea7b8@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
@@ -61,106 +61,59 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 01:28:41 +0000
+Date: Tue, 15 Dec 2026 01:30:27 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] iomap: signed loff_t overflow of folio_next_pos() in
-  iomap_write_delalloc_ifs_punch()
-- [Low] iomap: missing Fixes trailer for 4ce02c679722 on stable bug fix
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs: unconditional linear runlist scan on eviction in
+  ntfs_evict_big_inode()
 --
 
-commit 22f21838a1628b72f9a974f5d7c4de367129ebed
+commit bc3f84511cb845ded200726fe538237799dc8361
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-> iomap: punch out a run of clean blocks in one call
->
-> iomap_write_delalloc_ifs_punch() calls ->punch() once for every clean
-> block of a dirty folio. A file system that reserves delayed allocation
-> space in units larger than a block can release a unit only when one call
-> covers it whole. ntfs reserves whole clusters and uses 512 byte blocks,
-> so with 1 KiB clusters a buffered write into a hole that fails after
-> zeroing the first cluster of a 4 KiB folio leaves the other three
-> clusters of that folio reserved, and writeback later allocates them.
->
-> Pass each range of contiguous clean blocks to ->punch() in one call.
-> The clean blocks at the start of a dirty folio join the range that ends
-> there, and the clean blocks at the end of the part of the folio being
-> scanned are left to the next punch, which also covers what follows
-> them: the next folio, the gap to the next cached data, or the range past
-> the end of the scan. Otherwise a clean 1 KiB cluster that straddles
-> the end of the scan, which stops at the block that holds EOF, still goes
-> to ->punch() in two parts and stays reserved. The blocks left over
-> are punched after their folio is unlocked, as the range past the end
-> of the scan always was. XFS and ext4 punch any range they are given,
-> so for them this only means fewer calls.
->
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+ntfs: release the delalloc reservations of an evicted inode
 
-[Severity: Low]
-This fixes a delalloc reservation leak in iomap_write_delalloc_ifs_punch()
-and is tagged for stable.  Should this include:
+This commit releases delayed allocation cluster reservations from
+ni->runlist.rl during inode eviction in ntfs_evict_big_inode() and removes
+the counter-based release from ntfs_non_resident_dealloc_clusters().
 
-  Fixes: 4ce02c679722 ("iomap: Add per-block dirty state tracking to improv=
-e performance")
-
-> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-> index 25915c0f5e1cc..d847b807a4eab 100644
-> --- a/fs/iomap/buffered-io.c
-> +++ b/fs/iomap/buffered-io.c
-> @@ -1350,33 +1350,38 @@ int iomap_fsverity_write(struct file *file, loff_=
-t pos, size_t length,
-
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index 9ce6d028ebe06..a3a114d854278 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
 [ ... ]
+> @@ -2484,6 +2483,14 @@ void ntfs_evict_big_inode(struct inode *vi)
+> =20
+>  	truncate_inode_pages_final(&vi->i_data);
+> =20
+> +	/*
+> +	 * The dirty folios dropped above never reach writeback.  Give back
+> +	 * the reservations of the delalloc runs they had, for named streams
+> +	 * and attribute inodes as well as for base inodes.
+> +	 */
+> +	if (NInoNonResident(ni) && ni->runlist.rl)
+> +		ntfs_release_delalloc_evicted(ni);
 
->  static void iomap_write_delalloc_ifs_punch(struct inode *inode,
-> -		struct folio *folio, loff_t start_byte, loff_t end_byte,
-> -		struct iomap *iomap, iomap_punch_t punch)
-> +		struct folio *folio, loff_t *punch_start_byte, loff_t start_byte,
-> +		loff_t end_byte, struct iomap *iomap, iomap_punch_t punch)
->  {
+[Severity: Medium]
+Can this unconditional scan of ni->runlist.rl cause a performance regression
+during inode cache reclaim and unmount?
 
-[ ... ]
+ntfs_release_delalloc_evicted() calls __ntfs_release_delalloc_from() to walk
+every element of ni->runlist.rl right before __ntfs_clear_inode() frees it.
+Previously, evicting clean linked inodes freed ni->runlist.rl via kvfree()
+in O(1) without touching its memory.
 
-> +	loff_t range_end =3D min_t(loff_t, end_byte, folio_next_pos(folio));
-> +	unsigned int start_blk =3D offset_in_folio(folio, start_byte) >> blkbit=
-s;
-> +	unsigned int last_blk =3D offset_in_folio(folio, range_end - 1) >> blkb=
-its;
-> +	unsigned int blk;
-> +
-> +	while ((blk =3D ifs_next_dirty_block(folio, start_blk, last_blk)) <=3D
-> +			last_blk) {
-> +		loff_t pos =3D folio_pos(folio) + ((loff_t)blk << blkbits);
-> +
-> +		if (pos > *punch_start_byte)
-> +			punch(inode, *punch_start_byte,
-> +			      pos - *punch_start_byte, iomap);
-> +		start_blk =3D ifs_next_clean_block(folio, blk + 1, last_blk);
-> +		*punch_start_byte =3D min(range_end, folio_pos(folio) +
-> +					  ((loff_t)start_blk << blkbits));
->  	}
->  }
+Because ntfs_file_release() keeps mapped runlists attached until eviction a=
+nd
+NInoNonResident(ni) is also set on indexed directories and read-only files,
+eviction now faults cold runlist cachelines across fragmented files and
+directory trees that never used delayed allocation.
 
-[Severity: High]
-Can folio_next_pos(folio) overflow signed loff_t to LLONG_MIN here?
-
-On 64-bit kernels, filesystems such as XFS set sb->s_maxbytes to
-MAX_LFS_FILESIZE (LLONG_MAX), so a file can have a folio ending at 2^63
-(for example, a 64 KiB folio at 0x7fffffffffff0000).  For that folio,
-folio_next_pos(folio) overflows to LLONG_MIN and min_t(loff_t, ...) sets
-range_end to LLONG_MIN instead of end_byte.
-
-range_end - 1 then underflows to LLONG_MAX, making last_blk scan past
-end_byte to the end of the folio.  Once a dirty block is found,
-*punch_start_byte is clamped to LLONG_MIN, so later ->punch() calls
-receive a negative offset and an overflowed length.  On XFS,
-xfs_bmap_punch_delalloc_range() then computes start_fsb > end_fsb and
-skips punching the clean delalloc blocks, leaking space reservations.
-
-Computing the folio end in unsigned u64 avoids the signed overflow.
+Since ntfs_write_simple_iomap_begin_non_resident() is the only place that
+inserts LCN_DELALLOC runs, could a flag in ni->state gate this call so
+inodes without delalloc runs skip the scan?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-ntfs-de=
-lalloc-fixes-v10-0-0ddc527ea7b8@proton.me?part=3D1
+lalloc-fixes-v10-0-0ddc527ea7b8@proton.me?part=3D6
