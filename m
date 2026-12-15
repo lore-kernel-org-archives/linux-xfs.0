@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367994;
-	b=kpcvNbZJuqKctTYUxeJTPadGR646IOgbKXiYdpE5iUlxlRKw1WiS4dPFvDHmUI18RJjn
-	 bXW/kNkX6JvT0V9V1tWpxN7LBEPWYvio03P9wlL/8yqdGUSTxgCZFgD6WRUDFtb04B/em
-	 V/y01NgUatVGcXZQQxskZalNAxu7Tiscgph2fLM2u75wt24nvsxuOBkrDupd/qklwTl83
-	 N0GOmtdg2qbXbdZn7AA4xg50V8QWr/dhPpjvleQ+uZPwF8BGseAPt8bpME6hQdqWDptlI
-	 szG2BtPndX5HLG3ocZrMe9+NoO0V9ecytthOCZrRV9w8qzRjPHrZQqP+HnL3mMMbHcg==
+	t=1797373254;
+	b=SaEXXxLpg73xTMds4IGEPMEN824xdwdhqX+oFtM4I9rydj60afOmCwgYfyNT4fXDVs0q
+	 vKVI3DkJem/wK5js2pqu9hthzRJxOKTRazU4KXO0grwSW+qlPfthzxioJUvJKxeXvnkRe
+	 HBWm8YJU3ATa403GxZpQGGqymzawDcQf9yLgx/nLFKBHRX27VcDvlUflm7bRpOmk1FFcq
+	 dk/T46/Q0CSRljZhMIAnX9jD9i7mxxewgM9yPpDZOaZcgoil8FxeyjRxwHdmWNGFUId/W
+	 LHrhHcWJ5Y2G2grBrkmgz600gwV4OCcLlemBeG5ZcBVRyC0kmLoLUgbLkkmOfIG/9vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367994;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ib/fSCGgeqHcsPXBLHB/gwBAGUaT9AEtwdqfajr8+O8=;
-	b=cmjdOCUHWJbAkhb92qJkP9oBvNwps+FLWZOTrvVGFrTdbd1bZSZWCLsdbytZJH79zYwu
-	 ZpEJDn8M2aYDbv7c7wTsp90G60DMLHdMbdipfshv7JTA5LEpb6IrmgPfbKpOpn22VF28l
-	 VFkrS9YlaCNSvGRk/h+Do0A5lEfNBFYxKWePk0jZem9kezs9cFnAN7XCzmIIZJ6c86YoD
-	 io0lmAuPLAWdDTjGaM/lZB9XHG9YjO8y33szSfu6AZsjJyXnNJW9I+rKswrvQTOGUXOMl
-	 9PNHyVSWqqwKXY89lmQL+wc8JI9xrnwNCA0qSjbX17G3nqOjZizkXs1/iWAaZtUu3Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373254;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=T0dRMiM1WUQG8LuvxrhIp1iPo+/8Mi3PV5Jeaz1whYo=;
+	b=TDn8SIXmMIryycJ86/fIRP8O+4XhRm7D7h5VNUdPjIIpljRkfLd9gKZ3ZkiwsoRke4ws
+	 hVmwWdNefqh86kSxtkeWefMDBeT7vpAFtonc5qv4T/fpQUO4QQp6631AR1qFBG2UpROXc
+	 /yp7IZPOub4aUTrGXrsY1itNmU6r8qrzJ4CAzfpqJTnBYoR3PbZX1+4671OsXUY1qDbNS
+	 kO8E1jL6iEv0PuVWEJQ30jUZNIS2eU1QK7kc/REUpu5Eg5p5u7y8zWr7m6SpAEkrMHg18
+	 rE0fKx/ps2Czj6NpN58n8GxCR6Xw/ZJRuvlkmSkwh9qpHNq1HInGaHx8v/cwhjW/HIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZECpvcX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWh+y8aU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52388606A680
-	for <linux-xfs@vger.kernel.org>; Tue, 15 Dec 2026 20:53:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E0B606A31D;
+	Tue, 15 Dec 2026 22:20:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZECpvcX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F79B1F00936;
-	Tue, 15 Dec 2026 20:53:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWh+y8aU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9901F00936;
+	Tue, 15 Dec 2026 22:20:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367993;
-	bh=ib/fSCGgeqHcsPXBLHB/gwBAGUaT9AEtwdqfajr8+O8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HZECpvcXdo64L9qy03widfPIrBa9m9D0Y2vu097Z4P8UmbjBUdNjPJldaOKzR29Ev
-	 sa54cI10UKo2mVnztm/3RuEyS7rbAqa20T9aCygZXHtQ++UpNjiBK+Eo+0KukpgSEy
-	 jNal9u2ak/DVSUQ7ZZ6pyDX2djluMy23jDoEEHRbZ9yvgZFVpooAbsJuhgjHvztYqi
-	 Bis0aq0QWZUJ9EMvCbsqym/smKLB5R4Pfao+PJSJGA6kYvtmKl2QXT1GAYXF0MGnB1
-	 x7Bj0kq04hpyYSoYvg85bh5TvpEj0WmYO1dtHB4uk53PWI+XOsMdiEok3LrFT5Yx1R
-	 b5yZR9v0T7Vvw==
-Date: Wed, 16 Dec 2026 07:53:04 +1100
-From: Dave Chinner <dgc@kernel.org>
-To: Yifan Deng <cucdylandeng@gmail.com>
-Cc: Carlos Maiolino <cem@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Dave Chinner <dchinner@redhat.com>, linux-xfs@vger.kernel.org,
-	Yi Lai <yi1.lai@intel.com>, aisec@cuc.edu.cn
-Subject: Re: [BUG] xfs: single-task b_sema self-deadlock in xfs_qm_dqflush()
- -> xfs_log_force() on synchronous log shutdown
-Message-ID: <ayGosJK44xCPLMzX@dread>
-References: <20261215122947.1588943-1-cucdylandeng@gmail.com>
+	s=k20260515; t=1797373253;
+	bh=T0dRMiM1WUQG8LuvxrhIp1iPo+/8Mi3PV5Jeaz1whYo=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=NWh+y8aUD5xiLB+7O2llMv8eZLfGpbCGsBgypccpdduzrnzPDC7joh9oaldIAK7GN
+	 2JahW5e+XNbiqYp0p5ifZ2mb+bXDvFTNbwntPCA49M4aFPaEGTG+R1lsiRBuDolRAk
+	 mNzEn/1Y9qCDsKvw8eYVjkQEr+aVHgkm+u6WtcCRo8PSJ63roGLcGNv4n7L8/5ZE4e
+	 P7/75iYRWeEx0cPvMDMEKXLDXIL1DJw8tSARN800xTia5KHHjoHfb0P0Q61yAfd+7a
+	 hozZcDgllKDzWSIV372yNZUahOBXu4t7xoL8ijHvTuTFwj1jHiIb9YKuj6qRqXv/ux
+	 I+6CqkR9VFF6Q==
+From: Christian Brauner <brauner@kernel.org>
+To: Kelvin Zhang <zhangkelvin@google.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org
+In-Reply-To: <20261210213222.490217-1-zhangkelvin@google.com>
+References: <20261210213222.490217-1-zhangkelvin@google.com>
+Subject: Re: [PATCH] iomap: mark iomap_folio_state allocations as
+ __GFP_RECLAIMABLE
+Message-Id: <20261215-pilzbefall-leitsatz-bergregion-13dd47222b1d@brauner>
+Date: Tue, 15 Dec 2026 23:20:51 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,38 +58,36 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215122947.1588943-1-cucdylandeng@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-61706
 
-On Tue, Dec 15, 2026 at 08:29:47PM +0800, Yifan Deng wrote:
-> Hi Carlos, Christoph, Darrick, Dave, and linux-xfs developers,
+On Thu, 10 Dec 2026 13:32:22 -0800, Kelvin Zhang wrote:
+> ifs_alloc() allocates per-folio struct iomap_folio_state metadata when
+> the filesystem block size is smaller than the folio size (such as 4KB
+> blocks on 16KB-page kernels or large folios). Because its lifetime is
+> tied to the reclaimable page cache folio and freed via ifs_free() on
+> folio release, allocating it without __GFP_RECLAIMABLE mixes
+> reclaimable metadata into unmovable slabs and pageblocks, inflates
+> SUnreclaim, and undercounts MemAvailable.
 > 
-> We found a deterministic single-task semaphore self-deadlock in XFS quota
-> flushing where xfs_qm_dqflush() calls xfs_log_force(mp, 0) while holding
-> bp->b_sema. When xlog_write_iclog() encounters a synchronous pre-submit
-> error (such as xlog_flush_data_caches() failing on an rtdev), shutdown
-> callbacks run synchronously in the same thread and call xfs_buf_item_unpin()
-> -> xfs_buf_lock(bp) (down(&bp->b_sema)), permanently deadlocking the task
-> against itself.
+> [...]
 
-Forcing the log to expedite unpinning of items is a function of the
-AIL infrastructure, not the individual item push methods.
+Applied to the vfs-7.5.iomap branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.iomap branch should appear in linux-next soon.
 
-Hence if a buffer is pinned when we attempt to push it, we should
-abort the push and return XFS_ITEM_PINNED so that the AIL knows it
-has attempted to push a pinned item that cannot be flushed
-immediately.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-i.e. The fix is to check xfs_buf_ispinned() immediately after it
-being obtained in xfs_qm_dquot_logitem_push() before calling
-xfs_qm_dqflush(). We hold the buffer locked at this point, so the
-pin status of the buffer cannot change until we drop the buffer
-lock. Hence we return XFS_ITEM_PINNED instead of flushing the dquot
-to the buffer and then issuing a log force whilst holding a locked
-buffer.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
--Dave.
--- 
-Dave Chinner
-dgc@kernel.org
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.iomap
+
+[1/1] iomap: mark iomap_folio_state allocations as __GFP_RECLAIMABLE
+      https://git.kernel.org/vfs/vfs/c/2b2e2103461c
+
