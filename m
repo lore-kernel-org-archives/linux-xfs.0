@@ -1,77 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324568;
-	b=QmtEjenugp4Gm11ODwfM2hu6hY5vCRSttVeB0CxFz9buPhfpnTUnd8EEvimXTVxiIvUq
-	 tac8e28pZl8b4P6hOm9Hvu3DmUsopVxlbztts2ye+9d5p9dZFdwWXmmaA/5FqdMaXJLt1
-	 NyoCZZvNJlHpQClHykRFF+7ABW8Nb0MEd1aOPx+gT4YW2K2HsFg07ZpSYxxpW3n7smJW3
-	 46YU1ixZJ4Ujpqa7gVflywr3TvWT1CMbAjaATUsVIGZ8JdudzcsR34d4BfVs61paNlbFd
-	 2rZE9zfU+nFnqp+kpMnGj+iDAFPEzjkzORxVU7tdBx8As4Cyw/CL222N0WZGLdVmZDg==
+	t=1797337123;
+	b=lIwT9c1zGDK77SASnqA8e19mW3YOE7yOgzHHX9FpTT57LxuvpnD709oy8h6jlastcQhg
+	 ufkA98bxl2NAgSJUGohuW6pi5zn/Jcitr3O+GhUw4/TrysDkH4nzXIn/C7Rumtw9evN8r
+	 8YJ/3J7+ZhcS4DnY4/AR7YgGleuJM1qNVVHkWcBMtnGONEcfgkrNzy8vk7qIl7Mw9nhdI
+	 n1/eGRNKLPraClWJ5XVOfhnu+Sr7wjs2dRwHXdD/bH9wxJicgj5upeiUZi4LDujJZJrNt
+	 36Dt39C7XfAroe3NrWxMLgUeHsVt6S7qhKY6ytkd6NWPZFq++mxfTuaWvKf7f/XpKRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324568;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337123;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=gpVrU6n/YtrIzCqWWDpF1flBINVckhjk673Jq3LE5go=;
-	b=aT8WFvzRQBOC0SJHXajft85kQoUi7y5yVqKUJUdo7zOagObdp/Sld5PnurQ+0tBkvRND
-	 AwSa9BgVMujHNBA7EQz3bId11reYJCrLB/dGoPAi02FLXLXq+ISFW/UflfzJ/+IfB+shV
-	 AjIecGI28o6FIz+Uweq0z9dLXwuggo218dxt2N1FT7sLG/uUnLbikrxvT/p0+BrAp2kL1
-	 osUNMc7C2ll4udud8W8C4auwJ+T+d8iVvy6OMdKJZ9qJN3MFyopLSCqQCokHpM1dGeYDI
-	 A0MJ7FVWevry/aUdNxdq0bcsti1oMqgXPAvzDkw8PYDkjF6ZakL7NP1wNrbDZkLr/mQ==
+	 In-Reply-To:X-Scanned-By;
+	bh=Kl6GEmhk3U3p1Jzuy4gYwmt8KskswPVlgqdEHzpQpVo=;
+	b=xoeY05w63PmrcY/N4zI45bBiXkYPMBnFTza3/77Z0FcGP+TkqIm9EyCNNmiOirqxo8dO
+	 75cOCmgpyBGINF9P5Q/dPr4i7WkNQv6nzPUST7VxEaPdPuH3oNWWhDsDzfIpmZZF6AKo+
+	 lIq3+KQF8hUAs8pILoy8SBy2nDy1xfwtyLDizkfS2hI2CWNqTagLRK0xgfPq4MyEsOfzk
+	 fmQSKpxneGgfPBcsyh7YG4Ev2C8MSTFf2x1iuHHn2rwY1/zO1VSixEsoIvAql6ONx/418
+	 cd8v+JFleLRzhaJLnT2RPPXUI1tTKfe2pxXOM3gKo2R5Omww12S3EgQ/RO7hUaSDwJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="wCTX1/E+";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bRUilvLX;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F24B4606A31D;
-	Tue, 15 Dec 2026 08:49:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F24B4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1994606A31D
+	for <linux-xfs@vger.kernel.org>; Tue, 15 Dec 2026 12:18:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1994606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wCTX1/E+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=gpVrU6n/YtrIzCqWWDpF1flBINVckhjk673Jq3LE5go=; b=wCTX1/E+Uc8VuHYv0DGJWOu+pD
-	omPNNSuY2NJNjVcXeBi9ux0odIVnj6Rby1/W2sBE8K71CnWpTTeavtZzYCgbrdKi26jO37PXVl/4E
-	EA3tQYSlMxGYZAbK62jkjaftte2fmvA1lskyL5rlV9t2BOIBpc+SBmWoA9pA1MonK1EH83ZEq7rwo
-	ZM7qAZa9OHbw2huA5vqFOo1QTi5GRQav62bQ+n/RVh1sllSJ6q1XGY9hiql7j40IJ/D92Gth2PmK8
-	M0RSbznOFBDxY0z/fVKy8yZ3t6ZuED4PDIG5Q4KDiZDGITHPVSeAS1xQR5hcJvue8rFbhrh5iClrE
-	WKUv5Jaw==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdODr-00000009wrO-0v52;
-	Tue, 15 Dec 2026 08:49:23 +0000
-Date: Tue, 15 Dec 2026 00:49:23 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: clusk@northecho.dev
-Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>, linux-ext4@vger.kernel.org,
-	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, gfs2@lists.linux.dev,
-	ntfs3@lists.linux.dev, ntfs@lists.linux.dev, exfat@lists.linux.dev
-Subject: Re: [PATCH RFC v5 4/4] iomap: don't stop zeroing for a fatal signal
-Message-ID: <ayD_E8TZEulKNhdt@infradead.org>
-References: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
- <20261214-b4-ext4-eintr-v5-4-8472d845919d@northecho.dev>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bRUilvLX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797337121;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Kl6GEmhk3U3p1Jzuy4gYwmt8KskswPVlgqdEHzpQpVo=;
+	b=bRUilvLXhYfmpC/F7jHbrVu/VCSVI+GFmMeMFFgSu7ClzyUZBv2klAFYV5jdSLEa5/F8Qo
+	QTdWgKuPoMttxpGVZfiHPm3jWvrkl+CRgaSOAHQ4EV7zmWa3iNY7nVk1gCRFRAbcgUdWrb
+	FrKUSecxFxS0JmLOLziAM4PDcXOxgh0=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-693-g_AylWluN0SFOYdqZJ2Q3w-1; Tue,
+ 15 Dec 2026 12:18:37 +0000
+X-MC-Unique: g_AylWluN0SFOYdqZJ2Q3w-1
+X-Mimecast-MFC-AGG-ID: g_AylWluN0SFOYdqZJ2Q3w_1797337116
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CE601195608B;
+	Tue, 15 Dec 2026 12:18:35 +0000 (UTC)
+Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CFB031956086;
+	Tue, 15 Dec 2026 12:18:34 +0000 (UTC)
+Date: Tue, 15 Dec 2026 07:18:32 -0500
+From: Brian Foster <bfoster@redhat.com>
+To: Kunhai Dai <daikunhai@didiglobal.com>
+Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	Dave Chinner <dchinner@redhat.com>
+Subject: Re: [PATCH] xfs: make synchronous blockgc walks killable
+Message-ID: <ayEwGDlBxQSheUR3@bfoster>
+References: <ax_nOjjlD6A5L52O@bfoster>
+ <20261215072021.24065-1-daikunhai@didiglobal.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -83,12 +79,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-b4-ext4-eintr-v5-4-8472d845919d@northecho.dev>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <20261215072021.24065-1-daikunhai@didiglobal.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-maybe in the subject line you could add a "unless requested" at the end.
+On Tue, Dec 15, 2026 at 03:20:21PM +0800, Kunhai Dai wrote:
+> On Mon, Dec 14, 2026 at 07:55:22AM -0500, Brian Foster wrote:
+> > This all seems reasonable to me, but is it worth preserving the existing
+> > mode just for remount? It looks like remount can return error just as
+> > well. I assume if that occurs there is either a problem or the user
+> > specifically tried to kill the task for some reason (i.e. spinning,
+> > etc.). Hm?
+> 
+> I agree it makes sense to let the user abort a stuck remount. I kept
+> the walk unkillable there because xfs_remount_ro() currently calls
+> xfs_force_shutdown(mp, SHUTDOWN_CORRUPT_INCORE) on any error from
+> xfs_blockgc_free_space(). If we just made the walk killable, a SIGKILL
+> could shut down the filesystem.
+> 
+> By that point we've already called xfs_blockgc_stop(mp). To abort the
+> remount on -EINTR and leave the filesystem writable, we'd need to
+> restart background blockgc before returning the error.
+> 
 
-Otherwise looks good:
+Yep.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+> Would you prefer that I handle -EINTR in xfs_remount_ro() in v2 so we
+> can make all synchronous blockgc walks killable and drop the new flag?
+> 
+
+It's not clear to me we need the shutdown there in the first place.
+Unless there's a good reason for that, I'd suggest we remove it entirely
+and allow the remount to fail more gracefully.
+
+Brian
+
+> Thanks,
+> Kunhai
+> 
 
