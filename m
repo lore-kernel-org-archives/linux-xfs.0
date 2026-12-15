@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373254;
-	b=SaEXXxLpg73xTMds4IGEPMEN824xdwdhqX+oFtM4I9rydj60afOmCwgYfyNT4fXDVs0q
-	 vKVI3DkJem/wK5js2pqu9hthzRJxOKTRazU4KXO0grwSW+qlPfthzxioJUvJKxeXvnkRe
-	 HBWm8YJU3ATa403GxZpQGGqymzawDcQf9yLgx/nLFKBHRX27VcDvlUflm7bRpOmk1FFcq
-	 dk/T46/Q0CSRljZhMIAnX9jD9i7mxxewgM9yPpDZOaZcgoil8FxeyjRxwHdmWNGFUId/W
-	 LHrhHcWJ5Y2G2grBrkmgz600gwV4OCcLlemBeG5ZcBVRyC0kmLoLUgbLkkmOfIG/9vg==
+	t=1797373305;
+	b=B2xlOcBEQIYaWfWef0EswDj6Z75dY+li4iqvsGPHNidvaVaXyZ22A3YcrRWhqorPqbKc
+	 pdG/KT4ySYY1Xw1BfAd8xYcwOyCZFtq5H1ve5Mb3Nhzvs50+2JqH1om6j3ha2lygdy9Ci
+	 3ITMtwWjujtmDHlDJxUJMBmus3oPA3RDaICdDCTt2NdRFzSuS8t2JZuq93qO7X2UUsOn7
+	 lxZYaVtMmwzXltD2xNqa0QEyfFKRLgDzMeOxE4hBZyTaY8ST2X1We9HC1HS98E8+UF/pO
+	 +tKGy8ExSHc+CxkM+i8L11ZqymfVqJpgTINbJ+TGN1XrQfq9KjGp6uxfh9YHWr1HrBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373305;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=T0dRMiM1WUQG8LuvxrhIp1iPo+/8Mi3PV5Jeaz1whYo=;
-	b=TDn8SIXmMIryycJ86/fIRP8O+4XhRm7D7h5VNUdPjIIpljRkfLd9gKZ3ZkiwsoRke4ws
-	 hVmwWdNefqh86kSxtkeWefMDBeT7vpAFtonc5qv4T/fpQUO4QQp6631AR1qFBG2UpROXc
-	 /yp7IZPOub4aUTrGXrsY1itNmU6r8qrzJ4CAzfpqJTnBYoR3PbZX1+4671OsXUY1qDbNS
-	 kO8E1jL6iEv0PuVWEJQ30jUZNIS2eU1QK7kc/REUpu5Eg5p5u7y8zWr7m6SpAEkrMHg18
-	 rE0fKx/ps2Czj6NpN58n8GxCR6Xw/ZJRuvlkmSkwh9qpHNq1HInGaHx8v/cwhjW/HIA==
+	bh=hxtSAUHxey7fDN5AezIVT+6S/h20z1il7oBOpWrt4R0=;
+	b=U1hxl4NQ7Is2rYhtpD3kCIjeat2dzmjaZla1hsZMUQLD8wcTWv00ww5+v7b6n3C/qFQP
+	 6skUFrW+5iPjudVt1Eoa8vdfB4qeXxrblR4DOPLhs7LkkW/NVeyesDpowblPWKlZsDHkh
+	 /qFHcpELkb1J3j13UFhCVbob+GZb6hvAzQBtcKxFt2rLZOxvILYj9wTCvkvC8khpGOmJj
+	 Tb6vw3pe2cPZvjef1NRuw3SmkU8IjCkCboaSkxO5Q/Q1KfpWOqe7lf9pb1IVC9AQY/z53
+	 SYDhvdKjoS8ASTouzoyg+HhMvmnzbAqgwc2FiwybNa0TMhjXfc8cxsqlvxHeGLhNl/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWh+y8aU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVZ4qkqS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E0B606A31D;
-	Tue, 15 Dec 2026 22:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03B4606A31D;
+	Tue, 15 Dec 2026 22:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWh+y8aU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9901F00936;
-	Tue, 15 Dec 2026 22:20:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVZ4qkqS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993C51F00936;
+	Tue, 15 Dec 2026 22:21:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797373253;
-	bh=T0dRMiM1WUQG8LuvxrhIp1iPo+/8Mi3PV5Jeaz1whYo=;
+	s=k20260515; t=1797373305;
+	bh=hxtSAUHxey7fDN5AezIVT+6S/h20z1il7oBOpWrt4R0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=NWh+y8aUD5xiLB+7O2llMv8eZLfGpbCGsBgypccpdduzrnzPDC7joh9oaldIAK7GN
-	 2JahW5e+XNbiqYp0p5ifZ2mb+bXDvFTNbwntPCA49M4aFPaEGTG+R1lsiRBuDolRAk
-	 mNzEn/1Y9qCDsKvw8eYVjkQEr+aVHgkm+u6WtcCRo8PSJ63roGLcGNv4n7L8/5ZE4e
-	 P7/75iYRWeEx0cPvMDMEKXLDXIL1DJw8tSARN800xTia5KHHjoHfb0P0Q61yAfd+7a
-	 hozZcDgllKDzWSIV372yNZUahOBXu4t7xoL8ijHvTuTFwj1jHiIb9YKuj6qRqXv/ux
-	 I+6CqkR9VFF6Q==
+	b=bVZ4qkqSSBPcnA/2a12ukvUp5tMwMDkOb+08Ek6fDEIhwcIgFnM837v+4Mu5Ld9EE
+	 vhg7BOz2G0xVVnf/p3EyfI3FJ32Of7JiNBgXcyhwKHf5qJPiOb791a5w9FPIfbNWZ3
+	 xULkKNrwOe9djimMspICSHyWBDJ7gB4uPGVejRpu824pz+SA6+nPmmV+8+asQ15Abf
+	 84PeZnvyoUlsonigON7VgwL1ZpCHMkJox9iTLM7k1JlHF7d+l5H1jsZH5Qqb2k4rQS
+	 9h6F9zhTptJX8mZgRQ0+VKEXNwM3ZAxvyiyapuYv+egxLjjmCJL60caD3nHdS+7rl8
+	 4P4WufVs58ZEw==
 From: Christian Brauner <brauner@kernel.org>
-To: Kelvin Zhang <zhangkelvin@google.com>
-Cc: linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org
-In-Reply-To: <20261210213222.490217-1-zhangkelvin@google.com>
-References: <20261210213222.490217-1-zhangkelvin@google.com>
-Subject: Re: [PATCH] iomap: mark iomap_folio_state allocations as
- __GFP_RECLAIMABLE
-Message-Id: <20261215-pilzbefall-leitsatz-bergregion-13dd47222b1d@brauner>
-Date: Tue, 15 Dec 2026 23:20:51 +0100
+To: Christoph Hellwig <hch@lst.de>
+Cc: Theodore Ts'o <tytso@mit.edu>, Carlos Maiolino <cem@kernel.org>, 
+ Fengnan Chang <changfengnan@bytedance.com>, Jan Kara <jack@suse.cz>, 
+ linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org
+In-Reply-To: <20261211075044.4000714-1-hch@lst.de>
+References: <20261211075044.4000714-1-hch@lst.de>
+Subject: Re: speed up 4k dio reads by up to 12% v4
+Message-Id: <20261215-rennwagen-wehrhaft-keimen-0ad798a38c13@brauner>
+Date: Tue, 15 Dec 2026 23:21:41 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -62,14 +64,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-61706
 
-On Thu, 10 Dec 2026 13:32:22 -0800, Kelvin Zhang wrote:
-> ifs_alloc() allocates per-folio struct iomap_folio_state metadata when
-> the filesystem block size is smaller than the folio size (such as 4KB
-> blocks on 16KB-page kernels or large folios). Because its lifetime is
-> tied to the reclaimable page cache folio and freed via ifs_free() on
-> folio release, allocating it without __GFP_RECLAIMABLE mixes
-> reclaimable metadata into unmovable slabs and pageblocks, inflates
-> SUnreclaim, and undercounts MemAvailable.
+On Fri, 11 Dec 2026 08:50:33 +0100, Christoph Hellwig wrote:
+> this series remove a bit of dead code and then optimizes the iomap
+> simple dio read path.
+> 
+> Changes since v3:
+>  - use a sensational subject to get more reviewer interest
+>  - rebased to vfs-7.5.iomap now that is has all the requirenents
+>  - fix an overflow added to the ext4 simple map helper in the last
+>    version
 > 
 > [...]
 
@@ -88,6 +91,8 @@ trailer updates or similar. If in doubt, please check the listed branch.
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
 branch: vfs-7.5.iomap
 
-[1/1] iomap: mark iomap_folio_state allocations as __GFP_RECLAIMABLE
-      https://git.kernel.org/vfs/vfs/c/2b2e2103461c
+[1/2] iomap: don't call sb_init_dio_done_wq from the simple dio read path
+      https://git.kernel.org/vfs/vfs/c/fdf0246dc013
+[2/2] iomap: don't use struct iomap_iter for simple dio reads
+      https://git.kernel.org/vfs/vfs/c/676ccb3f23a9
 
