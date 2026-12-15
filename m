@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340002;
-	b=sde4Xhek3Y2poYMSy/DK4RZMABUVL4K8OkvaFFMGrkpTQfAfo4s7z/8npSSUJSdPDr32
-	 HzaBZhdUB6p8zlNVbhcbbDB1iuY74plvWIa48aKAKzjgewxtRG0vyH2ESjw8nk09Fv/64
-	 TOMNJJCWieDkyvuT65uTk1HFAcpv3I+Qp6te3AP1y4U3I5ufw0l/KnbIvu2yHqYkwoTFS
-	 aZchbEzrjKqd6X6GeW4m4IuOIkGg3Lm0cJJYIoL438KRumvNEACvX0fSZReqvdkEaZytp
-	 LLwvycXkE0/rXjS/GBEEKr9NW+AdtaFotrlPSyrqJTrzYFMYyZOw5UMdddYgAB6fsEg==
+	t=1797341924;
+	b=eQZ1rXTBNiwwBH3ScjlSmOMgknW4DRFR/0fEZc0BWqO9dbh84WZvTtVPLLu4UPGfw6ky
+	 V7VZwtRBdeXZxXp8IntXprJGXT1JGHjZkGUDspIq+x/iqt3qeOkU2hz5EoQ9lD7/5lMQY
+	 FKO+GY/mBbodTxgdxMwmoa13lKDyfQG0eb12QQFtocF+reKhJhTyIuVeKopgSC4K02Wgh
+	 Km2mLOvtxFrKxmF0dnGhO1kyrA/0s7kaFqZKjGuHxl/t0Gx3kC/1zDpfdran2dq3hlqvI
+	 YWTXfUigkdafk5UNAnP+kmonIT0MCZPhLUxJASxCOgzCN7yYq5XuQDCU8x65x8nQOIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341924;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
 	 Cc:Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:CMS-TYPE:cpgsPolicy:
 	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=FL6EMg5mLvpmQa6zIZdV7KtFNXWxS7NyuaTYuQV9c7M=;
-	b=nVCeBccVEnLBIYe8iT+lkqFk621f73Sg4ZNaBgJR8EsrJysvdS19NdxDXLeU8o1jbRXV
-	 BdI7VqY8wbMUMI/h343NtAoi4dT55H51jGm5HHkAOYP+loVOAoiPelcOcsSC8Jr+26Ohc
-	 AVudUXtLVYEzf1xiyFubbk/hIDW/o4EewqxhDe+HG5gcDuyoGZgmISxAnfuSLm20wygBe
-	 8dls97B4hp8QbOopcdMbEokH/2LgUsrUTDT7Rg8WxldjMqFhKTnqi/WfNaTvj3RUZHgXc
-	 97jlwsP7s3pNm/rMK1WeM/GqsirRfHAekeoKMGbeSznAMpDawsEb1K+XbQEXO8UCGaQ==
+	bh=QZ7oUDQBEdc4Q28BVTciqrlMHUGTPWqTZGD6Gkj47IA=;
+	b=Hl03hZqLZlfQbNJzWOoCvHn7QsemuhtmOD73zYlLHhumNsozLdvu6eWEOeFKpiLk4TEA
+	 17YGcoNh4HzEWvWgy5XrEfR8mETKxwJ6M2siEZpJmWH+K29pKLgzhSGMfqvTmMf4tGzms
+	 On12+63neAbs+CAadrfG1co6jgA1NUVTjivgIqEheflARTQ2MlM1LZfP23k3M0KzPAwDd
+	 PY5ZWdxr4Ps8vBZ3gm+vg6aAFxrqJ5Udjmmp0d3dVyccVI7iMIRjd5I+5y8WxtYLC6ZAh
+	 DfwSlzcWSnBuoTAJcwvM3PonpTRUNRdoA8W/ndjeahglg/GjLEgMXnT3cFlS84IZzcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FpgmBzMt;
-	arc=none smtp.remote-ip=203.254.224.24
-Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uz1Y+hDn;
+	arc=none smtp.remote-ip=203.254.224.34
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7931606A31D
-	for <linux-xfs@vger.kernel.org>; Tue, 15 Dec 2026 13:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7931606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DEA2606A334
+	for <linux-xfs@vger.kernel.org>; Tue, 15 Dec 2026 13:38:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DEA2606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FpgmBzMt
-Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
-	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261215130638epoutp0120b236b13b9385c39c0f9ab73787944f~xbzS_bnSG0313103131epoutp01E
-	for <linux-xfs@vger.kernel.org>; Tue, 15 Dec 2026 13:06:38 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261215130638epoutp0120b236b13b9385c39c0f9ab73787944f~xbzS_bnSG0313103131epoutp01E
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uz1Y+hDn
+Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261215133839epoutp04f6a00e9ec3ffb1e20d721fda7a3a9212~xcPQW5RzT0526305263epoutp04a
+	for <linux-xfs@vger.kernel.org>; Tue, 15 Dec 2026 13:38:39 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261215133839epoutp04f6a00e9ec3ffb1e20d721fda7a3a9212~xcPQW5RzT0526305263epoutp04a
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797339998;
-	bh=FL6EMg5mLvpmQa6zIZdV7KtFNXWxS7NyuaTYuQV9c7M=;
+	s=mail20170921; t=1797341919;
+	bh=QZ7oUDQBEdc4Q28BVTciqrlMHUGTPWqTZGD6Gkj47IA=;
 	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=FpgmBzMtMXJXapOX276Od4WX7K2xXaTrHVjgdWURWDc4pnu6qeQxFo1RywBDQIeAy
-	 eoTXYBr0ZwkYWfUtriEDZXCQNnxXcWpQWViFaEKsVR2jhnmUy97Tdd5n0VMOH0Vu7Q
-	 GxdjbC6iUtt5Cnpzck1IwihTtcBl2EWYWKZZwZXo=
-Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261215130638epcas5p18d36eaa1f111025361e3a6f5bc940964~xbzSc4VPS0549305493epcas5p1G;
-	Tue, 15 Dec 2026 13:06:38 +0000 (GMT)
-Received: from epcas5p3.samsung.com (unknown [182.195.38.87]) by
-	epsnrtp01.localdomain (Postfix) with ESMTP id 4jpckj2RPVz6B9m4; Tue, 15 Dec
-	2026 13:06:37 +0000 (GMT)
+	b=uz1Y+hDnFbvCbXcVflOEqCpX0HfDgO97sY552AA1S9hNEkrRE8s6Sw/yC+Gj59ddA
+	 TR4QJknW1dsbffnWwbIiRQ2MUS2dMELU0IRyOj7/tjJe+bG7H7/4FVE0WEV2P2htXN
+	 j+RNr7eLwfQvKg3BYBZ7TCeQ1kLAGLFWVk4Zt2xo=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
+	20261215133838epcas5p22af8f45d31fe4dd6a1cc2ed928555e03~xcPPI25oM0475704757epcas5p2r;
+	Tue, 15 Dec 2026 13:38:38 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.90]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jpdRd6b1Jz3hhT3; Tue, 15 Dec
+	2026 13:38:37 +0000 (GMT)
 Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
-	20261215130636epcas5p35f99f7871d90dc79fa548f3915cd4711~xbzRWzKOo0601106011epcas5p3Y;
-	Tue, 15 Dec 2026 13:06:36 +0000 (GMT)
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261215133837epcas5p28d9f833ef669b5daa726e78173edf0ef~xcPOBORGd1432214322epcas5p28;
+	Tue, 15 Dec 2026 13:38:37 +0000 (GMT)
 Received: from [107.122.11.51] (unknown [107.122.11.51]) by
 	epsmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261215130635epsmtip224a11f5933ff07d60429869dfdd38316~xbzPtwKYC2799527995epsmtip2f;
-	Tue, 15 Dec 2026 13:06:34 +0000 (GMT)
-Message-ID: <8f754dde-7f2a-42d7-9d98-a709b151a8e4@samsung.com>
-Date: Tue, 15 Dec 2026 18:36:34 +0530
+	20261215133835epsmtip2ea1f55d0a95c0f6308eb5945a7a6812e~xcPMZhgvx1357313573epsmtip2K;
+	Tue, 15 Dec 2026 13:38:35 +0000 (GMT)
+Message-ID: <6cc1170a-a775-4a62-8f87-e790736263c4@samsung.com>
+Date: Tue, 15 Dec 2026 19:08:34 +0530
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -73,75 +73,43 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v8 0/9] write streams and xfs support
-To: Dave Chinner <dgc@kernel.org>, Christian Brauner <brauner@kernel.org>
-Cc: hch@lst.de, djwong@kernel.org, cem@kernel.org, jack@suse.cz,
+To: Christoph Hellwig <hch@lst.de>, Christian Brauner <brauner@kernel.org>
+Cc: djwong@kernel.org, dgc@kernel.org, cem@kernel.org, jack@suse.cz,
 	hans.holmberg@wdc.com, linux-xfs@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org, anuj20.g@samsung.com, gost.dev@samsung.com
 Content-Language: en-US
 From: Kanchan Joshi <joshi.k@samsung.com>
-In-Reply-To: <ayBUZVZY3_BdfMtd@dread>
+In-Reply-To: <20261214083448.GA9610@lst.de>
 Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261215130636epcas5p35f99f7871d90dc79fa548f3915cd4711
+X-CMS-MailID: 20261215133837epcas5p28d9f833ef669b5daa726e78173edf0ef
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 CMS-TYPE: 105P
 cpgsPolicy: CPGSC10-542,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261214204122epcas5p4366c99ecc9cce8a0f94b6d8cd8f86b01
+X-CMS-RootMailID: 20261214083456epcas5p22021f1da6804b10bd0ce094ccf657523
 References: <20261125083313.106334-1-joshi.k@samsung.com>
 	<20261211-werten-distribuieren-sagte-71f8def036c1@brauner>
-	<CGME20261214204122epcas5p4366c99ecc9cce8a0f94b6d8cd8f86b01@epcas5p4.samsung.com>
-	<ayBUZVZY3_BdfMtd@dread>
+	<CGME20261214083456epcas5p22021f1da6804b10bd0ce094ccf657523@epcas5p2.samsung.com>
+	<20261214083448.GA9610@lst.de>
 
-On 12/15/2026 2:11 AM, Dave Chinner wrote:
-> I haven't acked the XFS parts because the author has not been
-> responsive to requests to change the XFS allocator alogirhtms that
-> he is hard coding into the write streams interface. I have use cases
-> where being able to direct the write stream to specific XFS
-> locations are required and the hard coded allocation policy would be
-> harmful.
+On 12/14/2026 2:04 PM, Christoph Hellwig wrote:
+> On Fri, Dec 11, 2026 at 05:29:01PM +0100, Christian Brauner wrote:
+>> I've taken this now but I looked through it and the xfs bits are missing Acks?
+>> Christoph?
 > 
-> Hence both the userspace API for write stream vs allocator hints and
-> hte XFS allocator policy/algorithm for hints do not actually have
-> agreement or consensus for being generically useful.
-Have you seen the response I posted at that time (in v5)?
-https://lore.kernel.org/linux-xfs/ef9844a0-3a9f-48e4-8092-2de2e03db1c8@samsung.com/
+> Please don't rush it in.  There's still outstanding issues form Hans'
+> review, the zoned xfs bits are missing and I really need to do a proper
+> review which I won't be able to rush in this week.
 
-In short, generic write-stream interface is for fs-agnostic 
-applications. Xfs tool specific usecases should rather be served by xfs 
-specific ioctl that can take agno/rgno as input.
-Something like:
+As noted in cover, Zoned xfs is added by a separate RFC that Hans sent. 
+It needed no changes to the interface. And this round already contains 
+few changes that simplifies adding zoned xfs bits [1].
 
-XFS_IOC_SET_GROUP(fd, AG/RG no, flags);
-To set the 'hard' allocation-directive so that all allocations happens
-from that AG/RG no and ENOSPC if not.
-
-Given the separate requirements/contract, it is a separate project 
-outside of write-stream (but above new xfs-only ioctl can reuse some 
-code that we add here).
-
-If not, do you see a way to reconcile different usecases and serve them 
-with a single interface which is both opaque/generic (ongoing direction) 
-and explicit (xfs_fsr like usecases).
-
-
-> I also note that someone recently posted a whole 'XFs allocator
-> policy via write stream control with BPF code' interface for XFS,
-> which largely smashes over the top the hard coded XFS
-> allocator/write hint stuff in this patch, as well as adds a bunch of
-> new XFS specific ioctls to manage.
-> 
-> Hence I'd say none of the XFS side of this series is settled code -
-> there are competing implementations, no consensus on allocator
-> alogirhtms, multiple user APIs, etc - and so I'm not sure any of
-> this should be merged at this point...
-
-Maybe you are talking about Naohiro's series [1].
-It is not a competing implementation. It sets write-hint (and 
-write-stream) on files using a BPF policy rather than application. For 
-cases when modifying applications is not realistic. But write-stream 
-placement is still done by the filesystem allocator code (AG/RG 
-allocator) that comes from this series.
+As for outstanding comments from Hans', I can fold into v9. Or do it 
+after your review.
 
 [1] 
-https://lore.kernel.org/linux-xfs/20261201043452.3866039-1-naohiro.aota@wdc.com/
+https://lore.kernel.org/linux-xfs/4a91a430-63c9-48ab-939d-e5fca0c2c794@samsung.com/ 
+
+
