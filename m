@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.202.70.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401906;
-	b=msqzBqN5zqKizhek59UN0Ly/+GneXvADSabfVKmhSA6Enm6nF9LDZDe4AzfZIo1aJj+Z
-	 JVzfekUhIJqfrnDjxmxN5b/Tx3HPrk6HZJsbRrLWn3Km9VvA0Qz+ykM6uDpFO/nNlwEyW
-	 fcDs4K65TTBPrHtePQe8yTmdXEIh9DF7NQSKnh/XlLyx34N5I9ljbW85ll5BslhKMVOum
-	 n2ysG9F4WGtT3R5+28huX0E5m7a8KrECTaii+g1te9sIX/5fqjiyWtFQiA0XOdoOLSF43
-	 YRtpuRhFi82ingFANHr04AQnLFpGGnNb5xF+Cjnnxy5hrUsfb6E4HUEZzMpbOpoSlrA==
+	t=1797406532;
+	b=v2s3GeEAqg2y1SHHmFEnzu0Akr0takDOCygZrSGkOu8i+7C18T+NCX5NCaJB7ZVzXdcc
+	 lTAACMbTnbBmeeS6s5Z3PTHcUXjGDVAPFJMIaRBlu6tmSgIudzhQOUKdEPIvjsbBQM+as
+	 pyehkWC7WxLnynflFmtNmFpNRyr8t2McQMCo4fZZTyUVU81i+uUnXBYU4Gbevq/8saK6b
+	 aUGVBMQRXLAJC0/JieacDm9U2u75k2qI94kawfBGc9Oshu3EKDQzBUgrKYYwk17K6/ZUH
+	 R02yPXRjIK00GPX7Rfx+HphjJPstL2q6S2RPD6Pa+2346nJsRoHtxclzjxAVyaMT/dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401906;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-SRS-Rewrite;
-	bh=B2+jJgM5yVFrA23eCrkO9n/heR2os9JbvpT4M+ELf9U=;
-	b=UwZLiENo3d1SgavDyngSRk92iMbHce7ELIfQKB5cv5ZFc1Y52b+oPG2zQq6X5LPa3dNa
-	 P8IKBGlLcGvudkana+of7tY7ThE6h3SZszel7htfVWfL9M038P1hro6OGsSV15G5t241q
-	 r6jLw0zoYjazgaRUjv7gdEDih//HMfWqVQIickeHtgom+JUAwDD6s6A7gcrXgjqaGT906
-	 CAYSi2/4jPEJN5QZvvRlv3mObC5VFpGZ2iPuUNTguj+gcsVUQHJ98SBo4jxp8vjwjwljE
-	 gTK+Mxz8n5b35PLtAHZN93tvRHdDKP5GbFfhhgceys5ArJYY12EM1OdpRWhf5oOpOaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406532;
+	h=DMARC-Filter:Received:Received:Received:X-MD-Sfrom:X-MD-SrcIP:From:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:DKIM-Signature;
+	bh=VwdLdCNFga5LYbwJ1oRTVmpstftgyxEMr0Y5OEDjb0k=;
+	b=shhzhD0nGwlm62tL95xA0WE/hTWBB31dN9ZC5SZ9LaP2PAHMLusTsgI8RDSqSOQ2zds+
+	 WDV7QQB/NWFpGSyqQvVhia18c7odq8T6SCH/ik0yAXMdan7RpiLdnM3vWxT6cliGS9nDb
+	 /L+MfHcW9AEG5tZsCEqW10NMGvMwrZkco/mmfFjx1icXN4+ZBbO6xCnlzZ1Ay4khdo4qA
+	 GgWlwaY5skSJidEqU33KICoS6Vig6Oj39GWaygy22Dmo7/kR4st4WRLj2fta3dq4Z0JH1
+	 0FDW9tQ6CUtwazPv/LB1MWAeffAVnqCLQxCRupWRKMmBdMCFBQKWbpo+a8xqPpwPv6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=lst.de;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=172hzBpf;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C88C606A31D;
-	Wed, 16 Dec 2026 06:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C88C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	dmarc=pass header.from=didiglobal.com;
+	spf=pass smtp.mailfrom=didiglobal.com;
+	dkim=pass header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=LxbfE0xw;
+	arc=none smtp.remote-ip=111.202.70.124
+Received: from mx9.didiglobal.com (mx9.didiglobal.com [111.202.70.124])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id CB6FB606A31D
+	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 07:35:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB6FB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=didiglobal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=didiglobal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=172hzBpf
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
-	Content-ID:Content-Description:In-Reply-To:References;
-	bh=B2+jJgM5yVFrA23eCrkO9n/heR2os9JbvpT4M+ELf9U=; b=172hzBpffjwMrOQzXTEwzkiE21
-	wHy6RwVzBErWhKeKqrOyDhGfJeorbMo6vzLjg6IHDpOkxD3TCkVg5270xK96/HgeFoCvwZCP8Zi1+
-	l6K1EGbma7U0dCReGAq28BCQhFobErg53IQ0cTL/FBcdn9K3wx/hAReszVFHBBmY2qmAimVcvmM4+
-	+iyD1G1mDcVpG5nPDXRCu5p9MzcT9aT6FIDPDTUzqR0VrkHOk5cKpogFKFF4oR8zRZ+Eg7GHwIkmX
-	pzRm+gwHWJcLrH+TrKUpW56atteSMKkmvDqc49H/AuLhftu1pu4B0ZFMgOx3DgCg4fefbSJYwf8Wd
-	173S3q3Q==;
-Received: from [2a02:8108:9781:7300:7c08:be4b:c4cc:c822] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdiLH-0000000ChAB-2UAZ;
-	Wed, 16 Dec 2026 06:18:23 +0000
-From: Christoph Hellwig <hch@lst.de>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Carlos Maiolino <cem@kernel.org>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: always initialize ioends in the core iomap code v3
-Date: Wed, 16 Dec 2026 07:18:12 +0100
-Message-ID: <20261216061820.783762-1-hch@lst.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=LxbfE0xw
+Received: from mail.didiglobal.com (unknown [10.79.65.20])
+	by mx9.didiglobal.com (MailData Gateway V2.8.8) with ESMTPS id 1336D18912986F;
+	Wed, 16 Dec 2026 15:35:15 +0800 (CST)
+Received: from BJ01-ACTMBX-05.didichuxing.com (10.79.64.32) by
+ BJ02-ACTMBX-02.didichuxing.com (10.79.65.20) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Wed, 16 Dec 2026 15:35:14 +0800
+Received: from localhost.localdomain (10.79.65.101) by
+ BJ01-ACTMBX-05.didichuxing.com (10.79.64.32) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.45; Wed, 16 Dec 2026 15:35:14 +0800
+X-MD-Sfrom: daikunhai@didiglobal.com
+X-MD-SrcIP: 10.79.65.20
+From: Kunhai Dai <daikunhai@didiglobal.com>
+To: Brian Foster <bfoster@redhat.com>
+CC: Carlos Maiolino <cem@kernel.org>, <linux-xfs@vger.kernel.org>, "Dave
+ Chinner" <dchinner@redhat.com>
+Subject: Re: [PATCH] xfs: make synchronous blockgc walks killable
+Date: Wed, 16 Dec 2026 15:35:01 +0800
+Message-ID: <20261216073501.20881-1-daikunhai@didiglobal.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <ayEwGDlBxQSheUR3@bfoster>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -67,32 +63,39 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Type: text/plain
+X-ClientProxiedBy: BJ03-PUBMBX-01.didichuxing.com (10.79.71.11) To
+ BJ01-ACTMBX-05.didichuxing.com (10.79.64.32)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=didiglobal.com;
+	s=2026; t=1797406517;
+	bh=VwdLdCNFga5LYbwJ1oRTVmpstftgyxEMr0Y5OEDjb0k=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=LxbfE0xwUH83T1zZvGsC9zg1h2gO00ccqcnguHZ4eW02s3yLGG8R4WPk6J6Lj+ma3
+	 7FQLvkL7DhTArPBg/ScrrgEw++JSIpe+izCMEiyrLNOQgnZuZqBGt78jLZK9igsaqk
+	 DO/1jUBKpAFduAZ1imiixLLXTPDRaqyCO9YWVfz8=
 
-Hi all,
+On Tue, Dec 15, 2026 at 07:18:32AM -0500, Brian Foster wrote:
+> Unless there's a good reason for that, I'd suggest we remove it entirely
+> and allow the remount to fail more gracefully.
 
-this series moves initialization of optional ioends from file systems
-code (currently only XFS) into the core iomap code.  This prepares
-for supporting file data checksums in iomap which will be implemented
-in XFS soon, but I think it also generally improves the architecture
-by having a more clear layering.
+I traced this back to 10ddf64e420f ("xfs: remove leftover CoW
+reservations when remounting ro"). We need to finish the cleanup
+before going read-only. I agree we can just restart blockgc and
+return the error if an ordinary remount fails and the filesystem
+is still live.
 
-Changes since v2:
- - trivial rebase to vfs iomap-7.5
+One case gives me pause. On an emergency remount (SysRq-u), the VFS
+passes SB_FORCE. If ->reconfigure() fails, reconfigure_super() warns
+but sets SB_RDONLY anyway. At the point where blockgc fails, we
+haven't called xfs_set_readonly() yet. Restarting blockgc here would
+leave XFS running background cleanup on a filesystem the VFS now
+considers read-only.
 
-Changes since v1:
- - send out based on linux-next as both mainline and the vfs iomap-7.5
-   branch miss critical dependencies
+This can happen on a scan error independently of the signal handling.
+For v2 I'd keep the shutdown only for SB_FORCE, make all synchronous
+blockgc walks killable and drop the new flag.
 
-Diffstat:
- fs/iomap/bio.c         |    3 +--
- fs/iomap/buffered-io.c |   19 +++++++++++++++----
- fs/iomap/direct-io.c   |   13 ++++++++++---
- fs/iomap/internal.h    |    5 +++++
- fs/iomap/ioend.c       |    1 -
- fs/xfs/xfs_aops.c      |    5 ++---
- fs/xfs/xfs_file.c      |   10 ++++------
- fs/xfs/xfs_ioend.c     |   14 +++++---------
- fs/xfs/xfs_ioend.h     |    3 +--
- include/linux/iomap.h  |   22 ++++++++++++++++++++--
- 10 files changed, 63 insertions(+), 32 deletions(-)
+Does that sound reasonable to you?
+
+Thanks,
+Kunhai
