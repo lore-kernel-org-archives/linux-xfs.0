@@ -1,53 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400215;
-	b=Ee9u2zqXR9oj1AmHJigLZbVJ/61WMDa4YqW/pVDlIL4mp6RQ+JuaoNtoC3OqPZ4pyv80
-	 OTBqDHd3dTz3iKzLDkJOXi/e3GJ/h99Pi9KbfIOpBUc77RIYjYM6sGbmt2taRRDiIRJek
-	 ibCZRvXvuoLhUjicE2REogjzAt29BZjjgqvXXoN4vTBUFcFNhNpWRSMYpOJFktTFRN2CE
-	 2xPszGKuEHAQcBUDbouoTn7438m+jFjdOJmCOstrXA+TVJ9AWCuRw+RUUQDzWuCf4DFSC
-	 yInfsbh7hJRNlFhgY8YXYf0fU/ZYjoaYqtdOa6zHWOqAz9NGTOMLfSoYQiPTPZjYOmw==
+	t=1797401907;
+	b=MVVXzdLGahp6sCPX9tVcwVrRavFmdi2rPBNy4PmK1w9HgNU9BaWcr1jt6Dotome3K7+4
+	 2XVFDo1Z2Cqj/g6XG3WLR/tCg7H4gLRjXectotyhiQY2oSBfjaOKKP0oI5rlxUxDBvrqZ
+	 c8w+ok80Xnr47GCaPq4RsrRkuw1hWB3U8Im71w74r39In+yze4BquRuQ1qGg2cYLa3ERu
+	 HmMUCKK8XlD8Paye7NPBxjYRUMYdt60XBlKjjICKJOYk1121Af7e4xdAeEsL4GvX9edHl
+	 f+bNKWXa3UIAuTyRevELBPhWTMdGNLnHbG6QT7CC8qkA9R02K4oARcIeEcvMnMstsvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400215;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iU2Go/z/wphACAJCezziqEsHYQyMoDn2APvDLV6MPJo=;
-	b=4wciK5Cp5aKzp1eozkobmY49ogoTK475yu8JEOtrXBnd30Ys9tVxJCnRxQzNBa0n8cpz
-	 wXg0dOK/hFN5WO/FjkcseDCBJAz3k/pyXztcQ33w1pqLbAl1EmxpHiZZhv824Spzd6CcE
-	 KTvdX0ABSm4GCBn4AM1tmc5cvlMZZkYZeMKyQ4cueOQ9ZpktZlm6Aho4hnjvrNWTyJndw
-	 MBhQrvJ6C4YzM5htgAoNTPHBIgNz33hxClwikcE6UKVQJdvLIAcFyL85ouprTviYf0DhX
-	 KrHvhlV3e0693O7pJWsrnQkreQjcBqtgWfglg+XGhn4f+xAotfpaxPRLij+19wfzNmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401907;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-SRS-Rewrite;
+	bh=cA7Uar1obPS7mM0czC8SjiCqhHBnOAIWkhHSFeB2oeY=;
+	b=I4WamLY6w3DmIMvJqGzNESij8QIlAEpQ9rg+xvLcCERD/vBe9zWh4YMC3PqL/TlA3MbY
+	 KIhjvIGeh/hHN0wJkjiHBETisO20euJIPRILpWaYXE/+NbxLdLyqr84m/IZLQzxvn6FsK
+	 gMYoDh7dUqB1RRpK8IZIHNKoQ2675AFluFVs8fnXNT+ROLcQcXS78DJ+c510oW2XgS+6w
+	 u7eke5HPgM833Mmezg+2NnuyjyGzXWLykK6pI6+43FTP5uoAvWqcIY1rz09J9LtXNE8Jf
+	 mAx2lmYjLPl/8RVhaRbQ3TST7JwkmcjnRQbox67rD7QvTm9sAZ0jJ3ajLfeKEmSC5Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhRomW83;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=lst.de;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s+uDml6m;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E1C606A31D
-	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 05:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E30606A322;
+	Wed, 16 Dec 2026 06:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64E30606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhRomW83
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3A681F00936;
-	Wed, 16 Dec 2026 05:50:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797400214;
-	bh=iU2Go/z/wphACAJCezziqEsHYQyMoDn2APvDLV6MPJo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PhRomW83kSL0IftikGRQO6AO0mD+9znr1Q7z9t6x5416/sWJVT7oVKWWk19JWrg52
-	 M3tzOdBWczTZV8P3RQ356Yl6Hne/AkICyy6RJ+imGFF9zqqRfmGYZc88Umo9TwfhpS
-	 exR9ZCEuPYbYrHTNyeRcwhjr9UaMfsCbBJ4NgJRphZjl/qk3mEUBshXXl1nFa2K7ex
-	 DTixk6hwhAbgq3PJiFXj+n13KwwV+hg4FW635BRy32sLtz86U+ImV2d2IxsLOKiOoY
-	 aDGilNYc9CQAvVuKQNR44R6E+244S1pbQZHg6vwtDZii+P3rAaag0F+wXpb/Nvbeyl
-	 /d7eoGOvwa6lA==
-Date: Wed, 16 Dec 2026 16:50:06 +1100
-From: Dave Chinner <dgc@kernel.org>
-To: Patrick Boettcher <p@yai.se>
-Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
-	=?iso-8859-1?B?Suly9G1l?= Bertorelle <jerome.bertorelle@vsora.com>
-Subject: Re: [PATCH] xfs: attach dquots before joining the inode in
- xfs_trans_alloc_inode
-Message-ID: <ayImjmQbNGW_TE0R@dread>
-References: <20261215231734.1290225-1-p@yai.se>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s+uDml6m
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=cA7Uar1obPS7mM0czC8SjiCqhHBnOAIWkhHSFeB2oeY=; b=s+uDml6mTM4SCz3RMTPvcBUWpk
+	F+uqQnYTt+0z44q5vhos6m2EEsWdkAZxe2RvhusrBtODkDmIE6DRKLlB9L0S2dHM8gYl7yVfq5b+B
+	llvlqfbU+T6i9Z/6tB2+ZFq6UVUghsTEWzrMftVQpU+81mywFko46q4az+AdBpfJf1Fj4AEiJSbjC
+	H8LbHZl9iVsg/h9iJkCms1MBx7WWIXaEs0FPzU5py799K6tTBN31WuJjznFS5YpTdgBhv6swPpmI4
+	lbw0E2MKkSgsXIL2TEunJkj6Gap2QmC0ncARssuQeC7dU+jVMdiMc2QMO8F1XgT5YmNRG8L+SN5N+
+	/qdMwZHQ==;
+Received: from [2a02:8108:9781:7300:7c08:be4b:c4cc:c822] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdiLK-0000000ChAY-2cnZ;
+	Wed, 16 Dec 2026 06:18:27 +0000
+From: Christoph Hellwig <hch@lst.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Carlos Maiolino <cem@kernel.org>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH 1/2] iomap: factor out a iomap_read_submit helper
+Date: Wed, 16 Dec 2026 07:18:13 +0100
+Message-ID: <20261216061820.783762-2-hch@lst.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216061820.783762-1-hch@lst.de>
+References: <20261216061820.783762-1-hch@lst.de>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -57,68 +68,83 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215231734.1290225-1-p@yai.se>
+Content-Transfer-Encoding: 8bit
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Wed, Dec 16, 2026 at 12:17:34AM +0100, Patrick Boettcher wrote:
-> xfs_trans_alloc_inode() takes the ILOCK, joins the inode to the new
-> transaction and only then calls xfs_qm_dqattach_locked().  On a dquot
-> cache miss, xfs_qm_dqget_inode() drops the ILOCK around
-> xfs_qm_dqread().  In that window another thread can take the ILOCK and
-> join the same inode to its own transaction.
+Prepare for adding more submit code by de-duplicating the logic around
+the method call.
 
-Well, that's the general bug that needs to be addressed. Joining the
-same inode to two different transactions at the same time will never
-end well.
+Signed-off-by: Christoph Hellwig <hch@lst.de>
+---
+ fs/iomap/bio.c         |  3 +--
+ fs/iomap/buffered-io.c | 13 +++++++++----
+ fs/iomap/internal.h    |  3 +++
+ 3 files changed, 13 insertions(+), 6 deletions(-)
 
-This needs to be addressed regardless of the cause - likely we need
-debug guards in xfs_trans_ijoin() that catches this situation, so
-that we know when it occurs during dev/test cycles....
-
-As to the propsoed fix:
-
-> diff --git a/fs/xfs/xfs_trans.c b/fs/xfs/xfs_trans.c
-> index 973e82e1e..57b900601 100644
-> --- a/fs/xfs/xfs_trans.c
-> +++ b/fs/xfs/xfs_trans.c
-> @@ -1092,8 +1092,13 @@ retry:
->  		return error;
->  
->  	xfs_ilock(ip, XFS_ILOCK_EXCL);
-> -	xfs_trans_ijoin(tp, ip, 0);
->  
-> +	/*
-> +	 * Attach the dquots before joining the inode to the transaction: on a
-> +	 * dquot cache miss xfs_qm_dqget_inode() drops the ILOCK while it reads
-> +	 * the dquot, and another thread can then join the inode to its own
-> +	 * transaction, which moves the inode log item off our t_items list.
-> +	 */
->  	error = xfs_qm_dqattach_locked(ip, false);
->  	if (error) {
->  		/* Caller should have allocated the dquots! */
-> @@ -1101,6 +1106,8 @@ retry:
->  		goto out_cancel;
->  	}
->  
-> +	xfs_trans_ijoin(tp, ip, 0);
-
-This addresses only one of four identical occurrences of this issue
-in xfs_trans.c. The same pattern occurs in these functions:
-
-	xfs_trans_alloc_inode()
-	xfs_trans_alloc_ichange()
-	xfs_trans_alloc_dir() (twice because two inodes)
-
-The same pattern also occurs in xrep_tempfile_remove_metadir(), and
-I suspect xrep_tempfile_adjust_directory_tree() is buggy because it
-doesn't attach dquots before calling xfs_trans_mod_dquot_byino()
-(i.e. should follow the same pattern but doesn't).
-
-When you find a bug like this, please do at least a cursory search
-for similar instances of the same buggy pattern...
-
--Dave.
+diff --git a/fs/iomap/bio.c b/fs/iomap/bio.c
+index 659697406029..d6eb390d1e5a 100644
+--- a/fs/iomap/bio.c
++++ b/fs/iomap/bio.c
+@@ -75,8 +75,7 @@ static void iomap_read_alloc_bio(const struct iomap_iter *iter,
+ 	struct bio *bio;
+ 
+ 	/* Submit the existing range if there was one. */
+-	if (ctx->read_ctx)
+-		ctx->ops->submit_read(iter, ctx);
++	iomap_read_submit(iter, ctx);
+ 
+ 	/* Same as readahead_gfp_mask: */
+ 	if (ctx->rac)
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 6b520e4f30f8..dd6ef2990539 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -554,6 +554,13 @@ static void iomap_read_end(struct folio *folio, size_t bytes_submitted)
+ 	}
+ }
+ 
++void iomap_read_submit(const struct iomap_iter *iter,
++		struct iomap_read_folio_ctx *ctx)
++{
++	if (ctx->read_ctx && ctx->ops->submit_read)
++		ctx->ops->submit_read(iter, ctx);
++}
++
+ static int iomap_read_folio_iter(struct iomap_iter *iter,
+ 		struct iomap_read_folio_ctx *ctx, size_t *bytes_submitted)
+ {
+@@ -675,8 +682,7 @@ void iomap_read_folio(iomap_iter_next_fn next, struct iomap_read_folio_ctx *ctx,
+ 	while ((ret = iomap_iter(&iter, next)) > 0) {
+ 		iter.status = iomap_read_folio_iter(&iter, ctx,
+ 				&bytes_submitted);
+-		if (ctx->read_ctx && ctx->ops->submit_read)
+-			ctx->ops->submit_read(&iter, ctx);
++		iomap_read_submit(&iter, ctx);
+ 	}
+ 
+ 	if (ctx->cur_folio)
+@@ -751,8 +757,7 @@ void iomap_readahead(iomap_iter_next_fn next, struct iomap_read_folio_ctx *ctx,
+ 	while (iomap_iter(&iter, next) > 0) {
+ 		iter.status = iomap_readahead_iter(&iter, ctx,
+ 					&cur_bytes_submitted);
+-		if (ctx->read_ctx && ctx->ops->submit_read)
+-			ctx->ops->submit_read(&iter, ctx);
++		iomap_read_submit(&iter, ctx);
+ 	}
+ 
+ 	if (ctx->cur_folio)
+diff --git a/fs/iomap/internal.h b/fs/iomap/internal.h
+index 4c9a720e8e07..12036e3ecbe4 100644
+--- a/fs/iomap/internal.h
++++ b/fs/iomap/internal.h
+@@ -29,4 +29,7 @@ static inline bool iomap_bio_has_room(const struct iomap *iomap,
+ u32 iomap_finish_ioend_buffered_read(struct iomap_ioend *ioend);
+ u32 iomap_finish_ioend_direct(struct iomap_ioend *ioend);
+ 
++void iomap_read_submit(const struct iomap_iter *iter,
++		struct iomap_read_folio_ctx *ctx);
++
+ #endif /* _IOMAP_INTERNAL_H */
 -- 
-Dave Chinner
-dgc@kernel.org
+2.53.0
+
