@@ -1,106 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418343;
-	b=oVqxKSsmKaQXjVfzcymJhwGrIk9crFZJ4ZsREWhN/oIhr1IOgYpTTFjcTcQvNYneDEd3
-	 4bXjxEL4aOjqbcT1WdYhJIfV/jnaJnCDEUd3+rrohWAaenxhLvL3UkjjIwr0yzgHiegQU
-	 kFhBm4nxE10SbewSJNYecOO2dcA6w51QP6MjknqynhTCT0u4rfOiziI1unqw5aYim8egg
-	 vUzp3AdN2Xq6vJVp2GzViPJh9LTNGgcPPZRWnAHp5NWUsP3F3D299ZEN+PCX5XCozRDYP
-	 NWVBhPPktw5tx7VkutWzrFowbCJp9nq2jJLhKGeyvF7x1RJV+Q/ZOnsbF3jgSHb/oEA==
+	t=1797418487;
+	b=xhP51DNWuL+y7Z+7mPZc9eXarSZlSDr2f8Uw1YSnoTrfsDlbCk0w9DmYwyLo3R3LWSEF
+	 kYwDIoSX7HkIvSOO1/+rywB9bVquRPd7rsvvqmBXNYjXtNdDd54ZzuSFHt6b82nbvGEsm
+	 de4ScYRODasfMqgt5u39ULBEqiHKGkZOAQ+SqFg0W9fbzd/ZFNlNzBtesM7d7BZZ727B7
+	 6jgMPU7NEXimucTP7eq0r3Xab/EtFpw+SIAFdLbuEaNemrblUQoxPl1tjavG0k9HPq82k
+	 xq9Hz44AU7CqF+zz+ZBHTm/zOkuqoD2l9ZurPv0PIUM3KjNtCvs8ROt9g7udV7okrmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418487;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=p+djlP7tpLOhSZ7ZHC6QPnB/DxDBn29zo+ZeKsXv80w=;
-	b=4hai0qicuIEHAGSS+FuXP+89k/PB2Xgp9gOoBJ0x36uQDys9hw9de/DpXVpBXvgiW7ss
-	 MZruLt37pmFiLx6NMzA7iAiSc4AJwnFAbybDXL5qDlv/lH+qCtH5ennpyA1rJxL6moCDe
-	 fm4Rd2XiOBY0Q19N60tku3PSIjdr00yfXLyDqtJdvKiLug4I6PZLYd4+ngoK4i7SnNv0z
-	 RmuW3iG+eKoc0nmUInrEj1b/qfOZKtWGM2i4dPfBufODvqFLBZHxdoEoFPAWcuIddp1NY
-	 sbzBZsZy6EV9d9wHbJuDz+eQrUbKhVQrv9VWgRaepGcwBSVrGGEDDq7ryBCStLkCXDA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Kpp6c5BhXJQVlThKwcgm9vGKIKPZI+3f3Bfn/BGE92E=;
+	b=ZrGn4TE28asE/PtbhCUwY4bm0feOrIwTunTXpKsMbGLf/lln6ICK0kExlYsM+PaMR6cr
+	 mBMexdGYIp4rOPrUa84+trby+BIQyJvWVC23wMzUz9lscZz33viMAu3GTSyVc52Cc3o+7
+	 nP+PNW5nqTINVb6qWoByFtfk+A72mAAlwV4spiI1dfJm7I2vWGt0ov0wcaxyKA5VpimR7
+	 kIcaNmwehlozFqDgovg0N8MnT63REnDCBfeqyvjEcKdNBKqdvPJmhhthuehtL4FcufDk1
+	 JxOD6J56dGprPjOnWKNFJ8hjrJXfiklTgedU8ZJOtH2DBVJeLCntqicfJFyPVwmxNlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dilger.ca;
 	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="E86I/LGy";
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bpTwM6YM;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D6F60A261E
-	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 10:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D6F60A261E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD43D606A68A
+	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 10:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD43D606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=E86I/LGy
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so1157579a91.0
-        for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 02:52:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bpTwM6YM
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so822681b3a.2
+        for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 02:54:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797418341; x=1798023141; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p+djlP7tpLOhSZ7ZHC6QPnB/DxDBn29zo+ZeKsXv80w=;
-        b=E86I/LGyK+qVb1KNdPOWajaSYXUaswccw6Trq//H0Ih5SNxZRIxEcAavt8r/nBzA3f
-         BXL4Nk0RXxo7WJabzSyrY+T/Glf8EVzhXRc3UwRCM/0Lh1aAw0F2Kl8BSmlLtEr66xvh
-         Gm8T8BtcFlQiRmVQN5n+N49chku/gTcEQ341S0D7VQBTypgAt6t6i3FoE/+WrvsTD31y
-         b1LWPkZG16asnUj9DaA2hMGfDB7Uh+iWN6yxd6W31p7eR6b6cSbd36TaAmS2ZU2pVBeN
-         MIJH1zNtbMTlsS5/zqKMzfke2hS+S3kzzftjs/kk7eSzHd9waWFtQkMx8RsWutTqWFJU
-         K6Bg==
+        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797418486; x=1798023286; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Kpp6c5BhXJQVlThKwcgm9vGKIKPZI+3f3Bfn/BGE92E=;
+        b=bpTwM6YMziUd0eT1j4Z1/gpi39UwINl944ADAU1+7vmtXVRR24q27L61PWAbi1Tifk
+         16vOWKYyqmEfcjRsj7fnU7ure7PjVjZ4XHew2b/m5yJJskvyIAVXtRZE2k7Bzd+KWtj7
+         yGXcMD+/r/h8PvIYy3htbUEbSe7xX7eWFhcCn66z5ZRl5+6VUPosgVNEE6SI5TTrtvYp
+         FAT31rFLFgIe6gYYiwpWL2DAFzv9egZmRrMJ4XZgh9qIFl6JiAhmi1WTfqnOcmfRZYNf
+         uR4SfOPvsyFNzECMAFzGvk7h0dvTaPG5yX2h1xTA8O7xrOqd43EY6DxFlIDNZ4cjOkC0
+         wh+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418341; x=1798023141;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p+djlP7tpLOhSZ7ZHC6QPnB/DxDBn29zo+ZeKsXv80w=;
-        b=2Nv9JImaWHpqD/rp7pl6p4On7hvkPEccQKyzFUwyj4mooNt+YvyPWqfgG5oNeNz16D
-         UvEPToR3kgp0xIe7dz1FpTE4Ed6dilxbtsIDwORQY9HP6jPd8eP6oPEBNZTiNY1LyFkv
-         Wzn7dG0Aog+iNzdZJ5cwpzjt1sx/prbwWB9MA6r7I5osF/8lX2IHHupZsKqIhJiHS5vS
-         1SelHqN1RgYs1/8Tzu451a/E1NM5u0AKOIHEyHUsoTVNHtL4ttpyH5uoCUUxuvnb2D1E
-         wh+ag8gWYH5Neg9B7v7p/yffML++ZJKfeNZCefMBSUHj9nSe2okGaA7n8o5Gd4OBi60a
-         IdTQ==
-X-Forwarded-Encrypted: i=1; AL+hErF4v+BkW5vrsqpYDoVNg0sb7LG78AqX7jGb13KX5Ha/5fgz6iDDMdHf4yvlImxN44k1YSvURG/XbDg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFj/jveRQXxQMhATQODEYHp4ion5iQXtHNqyndlKjXp2s+vQjQ
-	ATdhTuoJ/uiI383BgY+Jg0AKb22Euen1szxi2B4y58w9uvOFCNjSA7W8YAKedBBwcaw=
-X-Gm-Gg: AZFdTZdNVjQJ/PNbMi5RR0VYp0TwizJDZuIZZ0DQd/nowzjAlNKrvO++UhUp6+FJX9n
-	kCZF8I66HOHWYXKl1iJw+bhUS6i9/sgf4EBBOLBMlRuYrbRuQQslIgNV5QHqbWyb4fknPBRGSq/
-	QmTRaQSi+FBMiVHSRLlqik5jvTLKxWWGoqgVkKrzqWRwjHBQSBmZp385plE2W5+uKvi0gwJ1qok
-	ScxXreNBp9zaUoujKdDjcL049vhU+bcE/oxshKHJtWP8M8s0M9uP/BeQJLs6IfBbKUZVak5eLYb
-	q6gBFWZZfHH6j5o0j6vVehBSRyEo7GRXqoz7HOR0k+p+bMY+m8o8ctdtLGYK+tTB9bIoMBgyZ0f
-	PS4moUGPr6sVOd60vXJ06sdu0Lzia1qNV7OA5W9DxHdlJc6Mdgaf6Ig76qc9WncQf9WTRMck0Af
-	4HpmlkOvzpGWcljjrIbe31DwSwPDgLtNC8gBRSmxxCbYbusw9crWlxhxt41v8ufkDBOuzb4lEEE
-	6+PWDgXU4JPp5K6RKUhndawEuRfAQeeKtNX3rqB8lH3C3HOZJ0UZi1l6nSiT3QZ4OFdafF0MTcs
-	aic/DCZqs2/lPq0xIqg5pCRjT6bAGN4JFTNZDzUKC38iKuQYNVAQLOHP7FNJZTM1WYW9Zck8rc3
-	+ey+zyXy3DCGLyWk=
-X-Received: by 2002:a17:90b:4c81:b0:3b5:35eb:5e9d with SMTP id 98e67ed59e1d1-3b94c7732admr1533255a91.3.1797418341559;
-        Wed, 16 Dec 2026 02:52:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797418486; x=1798023286;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Kpp6c5BhXJQVlThKwcgm9vGKIKPZI+3f3Bfn/BGE92E=;
+        b=iYOJUKxbyRq4AzO7xcphE5F407vENzjxwPa9gf9PftE08cdx9wt2Uy7vw5farhblnd
+         EVm9RzenZjGWq7uFUE9FwdIFgdDVOZYID76Xpb2Q7GUbtQtAYE3Vtrc2u5NOWUXMRX4M
+         l/Rjzz/rDcI0UcyH9SXdVTJO57TCHKTZTBUdeHmXNJWrboyW72ADYKZH5DccKEQHiqDv
+         vDRtQW5RjJ5skK4OkxYcvXUL1ZD8E0CMY5tlGpAJRLykRqRzvHXXv74RQGcxoSZrbMcK
+         UwjMNYKfMY4+KYn4HPrjX5DCKTWk6pU5e8SK3AX/5YJxqXcyR9XhVUO2Pu79AdlP5NUq
+         6SHw==
+X-Forwarded-Encrypted: i=1; AL+hErEhakOXwcoL5ck/dW0WeqDHiFze2BjVlqysRK66tpQ2+U9RFvNjZvBekryJwG9I3q/QKUkqyEyHsGA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmIsuFxdz0NsmWyFvAoTT1SD8EuHOidBZGGxuODtuPpgKKj7RL
+	CQYSy6tAZ4ohwCtgABxgn2qQpLPePkFIUxwpxFAMudjfEQdJrLPIfsbaytlW4DxxKpM=
+X-Gm-Gg: AZFdTZf7TcXzTO+3WfMKnISom6gdn6RfKcqAve+wlqv/WxFkKT9QqYsqmaHuKxfxgQ+
+	FsuOAYeBkEb6Ws8rQgJ+0agYGoQHelV6DFBxFsD2ho9hgcuXeVWXpUYju6PkHci9pfAmV6fhEbs
+	qtapdqeoMjWA2zlwXCW6U9uMPbuw/Nce7VnzRqH7sxSPY3zgUdK3bYYJQI2XDt3B0qxJFjkA0kr
+	SwaGMdYkMuBCis7LbbD2OlZSSs92ks+ZeR8sVLao9jfh27tuGeqo2bOLOFAD7jE9kaZzJ3vzTMx
+	QLWLZ4X06n/1qvDi6TAvvm5fiGTbWONdvbq+7wfqEtzUzXi1e9/yUEDi821Nn4BrrYcx7ZEjjSK
+	2amDjEi3Nor8wAePLHQnVs9v/yTvpUw4Kj0VpVLZHM+iMHrsoUX6ZzjaHqAis+bxzbtZYsc1jgw
+	vhY2S1ZhJ4c+QUPZomMes2Ak28BmD9benkE/KpeCa/tx9QaNKeKlX1loNax/rC7V4NdHVfhVUq7
+	oVRnlQsL+m6n6lH4bvHcH5IvABCmJkTqVgDz+zYQhKGhvEt+v5soMLQfuP/8UMtmb1QulXNaHeZ
+	ZcRJ+LwYSskhaHGS3PxWDU2o55YuCao2bDOA3MyVshmas32uEiD7hQ1P0NM5m0q+Yh9mTsw3cYM
+	UXXFADg8H4MvyMMM=
+X-Received: by 2002:a05:6a00:4506:b0:8e4:bdfa:20ef with SMTP id d2e1a72fcca58-8f0a3906493mr1481973b3a.38.1797418486021;
+        Wed, 16 Dec 2026 02:54:46 -0800 (PST)
 Received: from sookie.adilger.int (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d78f6sm9568079a91.6.2026.12.16.02.52.20
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5ad101sm4761873b3a.53.2026.12.16.02.54.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:52:21 -0800 (PST)
+        Wed, 16 Dec 2026 02:54:45 -0800 (PST)
 From: Andreas Dilger <adilger@dilger.ca>
-To: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Jan Kara <jack@suse.cz>,
-	David Howells <dhowells@redhat.com>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Carlos Maiolino <cem@kernel.org>,
-	Dave Chinner <david@fromorbit.com>,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	Chao Yu <chao@kernel.org>,
+To: fstests@vger.kernel.org
+Cc: Zorro Lang <zlang@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
-	linux-api@vger.kernel.org,
 	linux-ext4@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
 	linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 5/5] samples/vfs: show the project ID in test-statx
-Date: Wed, 16 Dec 2026 03:47:37 -0700
-Message-ID: <20261216105146.1375614-6-adilger@dilger.ca>
+	David Howells <dhowells@redhat.com>
+Subject: [PATCH 0/2] add a test for statx() STATX_PROJID
+Date: Wed, 16 Dec 2026 03:52:35 -0700
+Message-ID: <20261216105434.1376465-1-adilger@dilger.ca>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216105146.1375614-1-adilger@dilger.ca>
-References: <20261216105146.1375614-1-adilger@dilger.ca>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -112,46 +102,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Request STATX_PROJID and print the project ID when the filesystem
-returns it.  Show STATX_ATTR_PROJINHERIT as 'P' in the attributes,
-the same letter that lsattr uses for this flag.
+Add a test for the new STATX_PROJID statx() mask bit and the
+STATX_ATTR_PROJINHERIT attribute, posted to linux-fsdevel as
+"[PATCH 0/5] statx: add STATX_PROJID to return project ID".
 
-Signed-off-by: Andreas Dilger <adilger@dilger.ca>
----
- samples/vfs/test-statx.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+The first patch teaches src/stat_test to check stx_projid and the
+projinherit attribute.  The second adds generic/812, which sets project
+IDs and PROJINHERIT with xfs_io, and checks that statx() reports them,
+that new files and directories inherit them, that 32-bit IDs work, and
+that the values match FS_IOC_FSGETXATTR before and after a remount.
 
-diff --git a/samples/vfs/test-statx.c b/samples/vfs/test-statx.c
-index 424a6fa157..148ce814cb 100644
---- a/samples/vfs/test-statx.c
-+++ b/samples/vfs/test-statx.c
-@@ -143,6 +143,8 @@ static void dump_statx(struct statx *stx)
- 		printf("Uid: %5d   ", stx->stx_uid);
- 	if (stx->stx_mask & STATX_GID)
- 		printf("Gid: %5d\n", stx->stx_gid);
-+	if (stx->stx_mask & STATX_PROJID)
-+		printf("Project: %u\n", stx->stx_projid);
- 
- 	if (stx->stx_mask & STATX_ATIME)
- 		print_time("Access: ", &stx->stx_atime);
-@@ -163,7 +165,7 @@ static void dump_statx(struct statx *stx)
- 			"????????"	/* 55-48 */
- 			"????????"	/* 47-40 */
- 			"????????"	/* 39-32 */
--			"????????"	/* 31-24	0x00000000-ff000000 */
-+			"??P?????"	/* 31-24	0x00000000-ff000000 */
- 			"????????"	/* 23-16	0x00000000-00ff0000 */
- 			"???me???"	/* 15- 8	0x00000000-0000ff00 */
- 			"?dai?c??"	/*  7- 0	0x00000000-000000ff */
-@@ -224,7 +226,7 @@ int main(int argc, char **argv)
- 	struct statx stx;
- 	int ret, raw = 0, atflag = AT_SYMLINK_NOFOLLOW;
- 
--	unsigned int mask = STATX_BASIC_STATS | STATX_BTIME;
-+	unsigned int mask = STATX_BASIC_STATS | STATX_BTIME | STATX_PROJID;
- 
- 	for (argv++; *argv; argv++) {
- 		if (strcmp(*argv, "-F") == 0) {
+The test is skipped when the kernel or filesystem does not return
+STATX_PROJID.  With the kernel series it passes on ext4, xfs and f2fs;
+it fails on all three with a kernel that does not copy stx_projid out,
+and is skipped on v6.18.  generic/423, which also uses stat_test,
+still passes.
+
+
+Andreas Dilger (2):
+  src/stat_test: check stx_projid and STATX_ATTR_PROJINHERIT
+  generic: test statx() project ID reporting
+
+ src/stat_test.c       |  12 +++++
+ src/statx.h           |   6 ++-
+ tests/generic/812     | 104 ++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/812.out |   2 +
+ 4 files changed, 123 insertions(+), 1 deletion(-)
+ create mode 100755 tests/generic/812
+ create mode 100644 tests/generic/812.out
+
+
+base-commit: 71641219a506ac62bfa231592394265ca812670e
 -- 
 2.43.0
 
