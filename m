@@ -1,56 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431743;
-	b=1Qqoisdip8fROmM9Q7Id1hq4jASyQ2Okcp3drxGh3MRqCxgz/xGlQRRzSuUNlT9urCE+
-	 xpjmzOw3KkmKihehOvhauV/CU4v4v7A1cqaLoFir1gblSTkS/RXxALKDQ91yWid6KaooZ
-	 J/DQQw8mt4nkaY6f3ztYtgOUDs2OAUNe9lgJuOvZvZOa9jxnG4IcTCbH7lsn29ZbLAHTc
-	 W2KQvSi5SeFC19GkaRnlQMvsyi+W4JHwbHepUNK5RW0ZhDYYGbDL5JnmIukFsTd863Jic
-	 GFTYA16C2h/myEcb0ZPyY4Cwi8N3olGtjM7LyxcxAJui6wqzuXH5C9Fp2t57Em8nhqQ==
+	t=1797433774;
+	b=Zm2ZMbXJt5hTbZPZ+sDIS/KetiVU20sURLj0zjVQNKVQSxMaA7IyWQRpdjuJ9b4ZhXGh
+	 hhObQqTurdbsARo9eaTRdy34WcFEL4nswTWoc5edoAAaWpW9LB2BiQVAwPh9+j0dlVAoX
+	 zU05+VZW3hEeApCPCR5TDHmKUv9HWomxFSnvbXK+Oj1RG16MYAHb2Ns5+p3Ew10q4xGwX
+	 t7bUoxsE73nW0FNsuwfRuAcTFR5/FjDZNJsBQkvJjBTNzOvxeZ9KW70p4Qa0BbeHbnbFz
+	 pDhEIjJ2dQP8iztBaW1ePkYny4oZr9ofAWJ+1BQUeaiZCie9aRdgZ1aWBOmkMYl/MEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431743;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PMRZcLREjblBl8u8VdTaySAoWv5BghpUnWKp1k9CAdg=;
-	b=HUHQZF21HZ3iqA561kkitgvjD2Ngq4ucM0K1FmNG0gzcqk4J0OnR0uwnnvrdiqoGJHg7
-	 gNToo8C2M9hH2eIJ/B6BqUIiCnr6cngrOSaLpj6IaBswXTJCnpTcBhpOCbc3B1XGaQJdO
-	 KeE+wrdC6LKX08nUyObqQLoX3fpqwrB8s/Vdb9ZgDNb8KlaTrj580XFQM97Dx29HQQCls
-	 ZGKh0Byw3Efl+9koOOYtG1JEwG8SpKc8uNwVDE9sVRwTtJs6OjIsghsdJSQq7ebG6HuU7
-	 tqCjuJULupURtjRBm26ewWwO/3HBNRrdWvNEM3nS8sVCuTXXUlzP8nqoWm0Ib7NVISw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433774;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9zVnAsQtruJapTMqHki7DvXWGh0bMwDxLhdQyzimtVI=;
+	b=isg17X0/vkB/YEBNJnoMZWW88FkzJ5syjOttYlmyBEMz7mdx7YQ6k5F2WKHoySdYNxAg
+	 BrFWQU1HX1yhlQv7/D6npcv40lVLtNFDnItIN96ab3x1DeGnlROMYBU/Y/0WIXOh89gpR
+	 uZlUqagtHxTcCsB0RNPyHZz5bRjdoO7IvqhmaMio8khfji+dYby3FKZ5aUQA6SIQBzmt1
+	 uLhBNJyIboZqenbNteUy/hQA/J2qykxaZnbkYKsq+IJ5pSuTFYL+z+Qsd9W86Muc3UCcO
+	 r2eJO5bPpMNrw1tOgvFaSpXGa+bA4VFBZT4d3SLkkSZSVZZuz9jTJJ3tC7VhWJkXYSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWp2Kmuc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Hg8dlwxN;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Wwx7Gcqi;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954CA606A31D
-	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 14:35:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46E7606A31D
+	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 15:09:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D46E7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWp2Kmuc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB141F00936;
-	Wed, 16 Dec 2026 14:35:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431743;
-	bh=PMRZcLREjblBl8u8VdTaySAoWv5BghpUnWKp1k9CAdg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KWp2KmucR57s6L1DAF195Vfac0dYRDHPJgF5fmPZSCrQdINgx2UcZAniAonJm194E
-	 GyIL7Tqx1rdN38mdC2Cl5wE7CwzxbqPoVlu3RoI+8O+Odm6yehWUPzoaSAQSUcwBLl
-	 Q9onnqBBQUiEkJnqhkZKW6d7Mkw8KZFp7VsABwy77HOAgMQeikpD1jhc1n3FYzKApN
-	 KWdvKjxgIKkT2mrdm7mM8bWQLaOrk31dHSxQDsHu7a+l6zgeL2Ny6XTDdaJgBp9NUW
-	 OmZl2KQyTCncPDPevBR64kf4+trVkNXjp2HXLmALOgqvBd0K+t0zVR8yM0ZFjtFoNA
-	 5FBasY9iaDYaw==
-Message-ID: <sashiko-outbox-273231@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] xfs: reuse the refcount cursor in getbmap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shida Zhang" <zhangshida@kylinos.cn>
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20261216141454.1903868-2-zhangshida@kylinos.cn>
-References: <20261216141454.1903868-1-zhangshida@kylinos.cn>
- <20261216141454.1903868-2-zhangshida@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Hg8dlwxN;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Wwx7Gcqi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797433772;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9zVnAsQtruJapTMqHki7DvXWGh0bMwDxLhdQyzimtVI=;
+	b=Hg8dlwxN1N6ji8b7CJlR2m76yMQFcZzHJFm7VN+aLCAz4BvrIoBySrv+BrsueEjkrCdbG0
+	xlWC5o2PSA60tcyldIamsKXzppcJ2f39YAH5EQw2TW5ATdjqlbAEhOzSVw/rh/DC8ffIeK
+	7SIh1J1/IgxNvBsD7QA0RFcQXdS/cC4=
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com
+ [209.85.221.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-558-nFM46RiePeOXZs_SbPEL-g-1; Wed, 16 Dec 2026 15:09:30 +0000
+X-MC-Unique: nFM46RiePeOXZs_SbPEL-g-1
+X-Mimecast-MFC-AGG-ID: nFM46RiePeOXZs_SbPEL-g_1797433769
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f016f59024so582402e0c.3
+        for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 07:09:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797433769; x=1798038569; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9zVnAsQtruJapTMqHki7DvXWGh0bMwDxLhdQyzimtVI=;
+        b=Wwx7Gcqi2tOUr81ZM9fawraPEAmAQD0sSuE7lDw+gXrWk5jH7+A7B+N2Ci2SMMhnv/
+         II8REkh/IvMQ+87ZHUOW9QyhzXIxn8BLhnfG1r0y/Htnc3Rm5hjrg6eYNeGOJiArnZiX
+         PF53+Pbzq6nG69r+qcALNK3aIfcUbYret+rVPdzaH8SH+yUJABTiXdEVkZrgqjugn3RU
+         X+w/iMxw70s7OdpG+I8EFM7T6jWeBQ936IH1axw7iDXKzDPmckDu7nxbVv8n4q/krpcp
+         03MJ8pZdduWNJcCgkzW3Mbiw1CXVUDrZMdXxDOCSCKXUSY5eFQ/Ae8Zw71eLJfVDp4ck
+         TkQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797433769; x=1798038569;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9zVnAsQtruJapTMqHki7DvXWGh0bMwDxLhdQyzimtVI=;
+        b=Scd74Z6op5bMMaRVo+YV408tUGK/30aE118mdmZx0LW8WgoqigeXM4GzqCgOGrHnrB
+         Pem0nN+NT3oXQrJyX92NfzIkBtmOy3ulY0gy3L26khhDzvyv3a3Kc2E75Q8KXwEMrx00
+         SdGe8aPu84nzqvQq7KYxJFe7X595bCRRUYDkHzxUsP0YmJ1UL/ua97s+WTswIXFl9ZEz
+         7twfNEPbvCgcssoqO2X1PV27bThaRVDXLpPdZKQpPW5PqaUAV8kzpOVkh7i2pR2I5hXK
+         FzxFuk3J9sbLwGdfKTBz068TY8D/TRVI8zoClylQXuWm+a3Wi4citoWEZgx1xKr8fbgn
+         eW1g==
+X-Gm-Message-State: AB4q+uErXJjCzb4dvpluG/D4wJUlLx85RWBZGzs5hpfyoTgXZKJA8EJa
+	NOnOWUhBsmfcwUSN8+ZGIsb2llFYX/Aa0gYw2Z8OhR1Fe/BEbSXvUBiBw2L7yBWCKF2zywTATIx
+	GxxN3pBjTdHdSFh3ykeryRunifQb4WZ3umxIm8EgLkuDRnJ8/KbcqxfKqZaUreKDAApvS5xCJ2H
+	T1xiMDZvLOpfIuIXDtKfliVvDGGP4Zdq9nT4/i9Z9bs9de4yc=
+X-Gm-Gg: AZFdTZfDLvhXeU8gs+6glDMcM9HdmZLA9S8O2mzAH0H2UxrFH3lpPRXc0G7sfUvKXZI
+	JM0FwwO3grqHUbwop8lM6mEZ+QUJAYJyh2TBGD/0vzjX7iql/2BKSkUe6+T6WhZMSL4OXOiC/Q/
+	ivSd3tKUDYf4GnIE7Uw9oLGMsOfMLm8Aez1si/qBrGOrQ87PLZjBjlpIYuOzF47dskIcz97uZKg
+	/AiYNveVTjr7YRXMbDIn5mg1eWO28hgUxbf9o+MkoUPbJUMZtNfLEZv987IRy3g4q1eenUr7QsK
+	54EklfHCxycokTEPRXR4lQvUiAAmrs3MNkQauiga7d6nqHrS0sjVOW0QQHBuwhDki8x8UZJt/TT
+	VnsO3jkC95O6KgAnPR8K0t0pwL18PDsoC93HGR4RU9jxizyo2wFR/J6FOMvSPNvF2ms/iFGiGdW
+	TjAokb9LhOMtJa8FH/4VIqDUBz
+X-Received: by 2002:a05:6122:2223:b0:5f0:4b0b:d822 with SMTP id 71dfb90a1353d-5f1adce7aeemr890001e0c.4.1797433768671;
+        Wed, 16 Dec 2026 07:09:28 -0800 (PST)
+X-Received: by 2002:a05:6122:2223:b0:5f0:4b0b:d822 with SMTP id 71dfb90a1353d-5f1adce7aeemr889962e0c.4.1797433768046;
+        Wed, 16 Dec 2026 07:09:28 -0800 (PST)
+Received: from [10.0.4.228] (75-168-236-4.mpls.qwest.net. [75.168.236.4])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa9f0sm20761146d6.20.2026.12.16.07.09.27
+        for <linux-xfs@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 07:09:27 -0800 (PST)
+Message-ID: <c68268b3-b340-457c-b26c-4535e8b977f9@redhat.com>
+Date: Wed, 16 Dec 2026 09:09:27 -0600
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -60,170 +111,51 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:35:42 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] xfs: optimize getbmap with a cached refcount cursor
+To: linux-xfs@vger.kernel.org
+References: <20261208084307.33860-1-zhangshida@kylinos.cn>
+ <20261215140236.1182707-1-zhangshida@kylinos.cn>
+ <9d14ce6c-63ef-48c5-ae29-662a1c375af6@redhat.com>
+ <20261216025825.1566940-1-zhangshida@kylinos.cn>
+Content-Language: en-US
+From: Eric Sandeen <sandeen@redhat.com>
+In-Reply-To: <20261216025825.1566940-1-zhangshida@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] xfs: out-of-bounds read on reused refcount cursor in
-  xfs_reflink_find_shared()
-- [Medium] xfs: use_cache gate in xfs_getbmap() defeats caching on
-  single-extent reflinks
-- [Low] xfs: xfs_getbmap() allocates unused empty transaction on
-  non-cached paths
---
+On 12/15/26 8:58 PM, Shida Zhang wrote:
+> On 12/15/26 8:02 AM, Shida Zhang wrote:
+>> GETBMAPX reports a file's extent map: filefrag, xfs_fsr defrag and
+>> imaging/backup tools call it, and on a reflinked file it must mark which
+>> extents are shared.
+> 
+> The "filefrag" and "imaging/backup tools" wording was wrong on my part:
+> filefrag uses FIEMAP, not GETBMAPX, and I shouldn't have named backup
+> tools without a concrete user.  The callers I can actually point to in
+> xfsprogs are io/bmap.c, fsr/xfs_fsr.c, scrub/filemap.c and
+> libfrog/clearspace.c.  You're also right that no mapping snapshot is
+> atomic, and nothing here should be read as blessing backup tools that
+> depend on that for correctness.
+> 
+>> Is there a real-world application that showed this problem?
+> 
+> No production report, and I don't want to imply one.  The workload is a
+> whole-map walk over a large reflinked file -- what xfs_fsr does on files
+> with thousands of extents -- where each extent currently pays a fresh
+> cursor and a fresh descent.  If that doesn't clear the bar for an ioctl
+> used this way, that's a fair thing to weigh.
 
-commit 8e2057b3af92beee4c652e4e4835d7c537c5a81a
-Author: Shida Zhang <zhangshida@kylinos.cn>
+Who will weigh it? I was asking what motivated this work. Why this
+optimization - which comes with some complexity and other side-effects -
+is worth it.
 
-xfs: reuse the refcount cursor in getbmap
+<snip>
 
-This commit caches the refcount btree cursor, AGF buffer, and an empty
-transaction across extents in xfs_getbmap() to avoid per-extent cursor
-setup on reflinked files.
+> Thanks for the detailed pass; I'll hold v3 for any further comments
+> before sending it out.
+FWIW, my bot had 8 points at the bottom of my email, most of which your
+bot has not addressed in this reply, and I guess that's how we're doing
+this now...
 
-> diff --git a/fs/xfs/xfs_bmap_util.c b/fs/xfs/xfs_bmap_util.c
-> index 4808bb728a95c..613ee2e044c18 100644
-> --- a/fs/xfs/xfs_bmap_util.c
-> +++ b/fs/xfs/xfs_bmap_util.c
-
-[ ... ]
-
-> @@ -329,6 +336,14 @@ xfs_getbmap(
->  		else
->  			max_len =3D XFS_ISIZE(ip);
-> =20
-> +		/*
-> +		 * Allocate the empty transaction before taking ILOCK: the
-> +		 * transaction alloc is GFP_KERNEL without __GFP_NOLOCKDEP,
-> +		 * unlike the btree cursor alloc, and would otherwise record
-> +		 * an ILOCK -> fs_reclaim dependency under lockdep.
-> +		 */
-> +		cache.tp =3D xfs_trans_alloc_empty(mp);
-> +
->  		lock =3D xfs_ilock_data_map_shared(ip);
->  		break;
->  	}
-
-[Severity: Low]
-Does this allocate and cancel cache.tp on every data-fork getbmap call even
-when cursor caching cannot be used?
-
-xfs_trans_alloc_empty() allocates from xfs_trans_cache and activates
-PF_MEMALLOC_NOFS across xfs_iread_extents() and the entire walk, then runs
-xfs_trans_cancel() on exit.  That work is wasted on non-reflink filesystems,
-non-reflinked inodes, realtime inodes (which bypass the cache in
-__xfs_reflink_trim_around_shared()), and single-entry queries where
-bmv->bmv_count =3D=3D 2.
-
-Under XFS_IOLOCK_SHARED, guarding this with xfs_has_reflink(mp) &&
-xfs_is_reflink_inode(ip) && !XFS_IS_REALTIME_INODE(ip) && bmv->bmv_count > 2
-and gating use_cache on cache.tp !=3D NULL would avoid the unused transacti=
-on.
-
-> @@ -347,6 +362,13 @@ xfs_getbmap(
->  		goto out_unlock_ilock;
->  	}
-> =20
-> +	/*
-> +	 * Only the data fork of a reflinked inode can have shared extents, and
-> +	 * a walk with a single extent has nothing to amortize the cached
-> +	 * cursor over.
-> +	 */
-> +	use_cache =3D (whichfork =3D=3D XFS_DATA_FORK && ifp->if_nextents > 1);
-> +
->  	if (bmv->bmv_length =3D=3D -1) {
->  		max_len =3D XFS_FSB_TO_BB(mp, XFS_B_TO_FSB(mp, max_len));
->  		bmv->bmv_length =3D max(0LL, max_len - bmv->bmv_offset);
-
-[Severity: Medium]
-Does gating use_cache on ifp->if_nextents > 1 defeat cursor caching on
-single-extent reflinked files?
-
-The inner xfs_getbmap_next_rec() loop calls xfs_getbmap_report_one() once
-per shared/unshared boundary within a single data-fork extent.  When a large
-single-extent file is cloned and the clone takes random CoW writes, the
-original inode keeps ifp->if_nextents =3D=3D 1 while its refcount btree spl=
-its
-that extent into thousands of alternating shared and unshared runs in the
-same AG, so this check disables caching on a workload that would otherwise
-benefit most.
-
-Conversely, when bmv->bmv_count =3D=3D 2, xfs_getbmap_full() stops after one
-entry, so enabling use_cache on a multi-extent file adds transaction buffer
-overhead with no possible reuse.  Gating on bmv->bmv_count > 2 instead of
-ifp->if_nextents > 1 would handle both cases.
-
-> diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
-> index 466415a2fec1c..10e28fafbc0d5 100644
-> --- a/fs/xfs/xfs_reflink.c
-> +++ b/fs/xfs/xfs_reflink.c
-
-[ ... ]
-
-> @@ -152,15 +174,37 @@ xfs_reflink_find_shared(
->  	pag =3D xfs_perag_get(mp, XFS_FSB_TO_AGNO(mp, irec->br_startblock));
->  	orig_bno =3D XFS_FSB_TO_AGBNO(mp, irec->br_startblock);
-> =20
-> -	error =3D xfs_alloc_read_agf(pag, tp, 0, &agbp);
-> -	if (error)
-> -		goto out;
-> +	if (cache) {
-> +		/* Reuse the cached cursor while the extent stays in this AG. */
-> +		if (cache->pag !=3D pag) {
-> +			xfs_reflink_shared_cache_done(cache, 0);
-> +			error =3D xfs_alloc_read_agf(pag, cache->tp, 0, &agbp);
-> +			if (error)
-> +				goto out;
-> +			cache->cur =3D xfs_refcountbt_init_cursor(mp, cache->tp,
-> +					agbp, pag);
-> +			cache->agf_bp =3D agbp;
-> +			cache->pag =3D pag;
-> +		}
-> =20
-> -	cur =3D xfs_refcountbt_init_cursor(mp, tp, agbp, pag);
-> -	error =3D xfs_refcount_find_shared(cur, orig_bno, irec->br_blockcount,
-> -			&found_bno, shared_len, find_end_of_shared);
-> -	xfs_btree_del_cursor(cur, error);
-> -	xfs_trans_brelse(tp, agbp);
-> +		error =3D xfs_refcount_find_shared(cache->cur, orig_bno,
-> +				irec->br_blockcount, &found_bno, shared_len,
-> +				find_end_of_shared);
-> +		if (error)
-> +			xfs_reflink_shared_cache_done(cache, error);
-> +		else if (++cache->nr_queries >=3D XFS_REFLINK_SHARED_BATCH)
-> +			xfs_reflink_shared_cache_done(cache, 0);
-
-[Severity: Medium]
-Can reusing cache->cur with cache->tp cause an out-of-bounds read on a
-corrupt refcount btree instead of returning -EFSCORRUPTED?
-
-When xfs_refcount_find_shared() calls xfs_btree_increment(), the descent
-installs the child block into cur->bc_levels[0].bp without checking
-be16_to_cpu(block->bb_level) =3D=3D lev.  Because cache->tp is non-NULL, a
-level-1 node pointing to itself (or to another level-1 node) succeeds via
-recursive buffer locking and remains cached in cache->cur->bc_levels[0].bp
-if its first 12 bytes pass xfs_refcount_check_irec() and do not overlap the
-queried range.
-
-On the next query in the same AG, xfs_btree_lookup_get_block() hits its
-cached-daddr fast path before validating bb_level:
-
-fs/xfs/libxfs/xfs_btree.c:xfs_btree_lookup_get_block() {
-	...
-	if (bp && xfs_buf_daddr(bp) =3D=3D daddr) {
-		*blkp =3D XFS_BUF_TO_BLOCK(bp);
-		return 0;
-	}
-	...
-	if (be16_to_cpu((*blkp)->bb_level) !=3D level)
-		goto out_bad;
-}
-
-xfs_btree_lookup() then binary-searches that level-1 node as a leaf using
-bb_numrecs.  On a 4 KB block, a level-1 node can hold up to 505 8-byte
-entries while a leaf holds at most 336 12-byte records, so
-xfs_btree_rec_addr() reads past the end of the btree block buffer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216141454.1903=
-868-1-zhangshida@kylinos.cn?part=3D1
+-Eric
