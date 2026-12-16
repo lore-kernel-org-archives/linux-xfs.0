@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455674;
-	b=elc/FYlucVvRXFcUDw5XRKkhYtPdeM+ARdOm1n6tes6Tz04Devfgodl5ued7gfWwDGCb
-	 rbSM9pUS+aa6utlo8suTXHc0rxdK6ffEaBXgN9Zlc7iAM71fBwRJTUTC2YpVi+LdP6aOb
-	 4xYw05W67oKG8UsyVGPiIOrzxfkgphG+7N/PfBDXeTXYQS2fd4g7uvB7Cs8fV9wGvAEAp
-	 pytjDyPLWMywZEBvqmavF97+e3AZrhyvUrEMw8gBKqK2Ax0s6t4aQfy++t/FmR1/Mtlh8
-	 tr/c7wssCDHaLBOWgdujCuvIvovwFykssGmccAs607hZl1t0w00JHKgSrFDNhUrsO/g==
+	t=1797456293;
+	b=jPvquHg69s8gwZfMZZDNDkWLd5aAQ2+UjCipmLglokAXEHW3htQmSH1BR4d4FdSUy+eZ
+	 WDCqwkg/2ld/bY6gzbfObZrHEhz01j5mJEAA/p3t0jaqCx2hhi6PHkQikYcwAe5QEr0Cb
+	 uhf/dy0WIKlbFn3hihMMppqF6IhnuIeSpScjuNmXhUMJ7OEQOuhvinuf4Z37GeYjOQ7Vy
+	 +A0bVPRMkrIXob7zC7RbNNQUE+d86YwFc7QxHrRGQAYEHNa3r0tXl42Q08wKl+KqFkjVd
+	 8/IqIDt2EagnraX4bSd/AqPRHSHiPXKbWRCWFD8M4Gzte1iAo9G115gXBmIVj9DLEDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455674;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=901JUpQZbRAefhFG7evN43KhvkQrH41XRNh/gnZmwqA=;
-	b=LA3zEaqR8zPBCBYANupRdZ5DVbHPvb78AULzu4cOICNp7MfJIbqfEXjPAwlhz8j8Dyfi
-	 slQVqRa+lVo+r5qA7Fqzftof3ehVoD4O0cedJ4lnigF/U5IR8pR2kaR/JF1alaWLao/fu
-	 L0ulO3Tn8BeusZ701moqSml8vnOXkfdKVqB2zZmiNC/n1IiHVUH/ROmarkcP1odCvBk9k
-	 gbEcBJUBJFs292bJ/TS0m3CO8rxNHwQXaXVW/N9RHN+k/3OVO1IDtEm5YEFaufGHLkidc
-	 08RFA3IC55g7s3IbBVacFwMIIHg5dsEZ2CKK1y6eAqr2rMsaAtsVCitOPPla+zNMo7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456293;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QcCVIlDZD5stPwO9QW2uIF9Pw3vJA45o0kKNoKBTg1s=;
+	b=ubi5AzbdlWcWxHAoLj+VTflc4ch1Ocap2/yszz4Re6qxWVxMETQjc+ABe1vTB93tytAr
+	 jrUFWjvaPDpiC4b3De7yVSshYXbLwUlePLsm/GYQQe2HTw4qfZTYbYOxKjoUi74xD4nJE
+	 2Mu5BRpSv40f8Cs//QHs1Kovyn66M0YS4nD+UYBmuOsWE77jvTLUreSISp6dWHgCzMkyM
+	 pRWmJCUEUJx3qtLdxsiBRjko1AgPqezno7/hg6u8BtO3d5YkKZh1lrOY5RpZYgpmALjrR
+	 rwj89ipH8JIM2Vq8XNfoSChCmN7Dq5TXszqNjNW5FvWE+0qTLv40IFPYMtE0kcdSSjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lbVZcAYO;
-	arc=none smtp.remote-ip=209.85.167.182
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTAwD1qn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC639606A324
-	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 21:14:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC639606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015E5606A32C
+	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 21:24:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lbVZcAYO
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-58041c193fcso28545b6e.2
-        for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 13:14:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797455673; x=1798060473; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=901JUpQZbRAefhFG7evN43KhvkQrH41XRNh/gnZmwqA=;
-        b=lbVZcAYOVssicwZDXPf1XwSUNDgzp5wrq7zOE3q8EO7VNEstbRmyc0L/X901Ss/jhS
-         6XO2x3024LUpzfvEUn/kieDRK6MB3jFjl3wqmNsGE4GR+I7lskiLqc1cRuDURVEvlbph
-         pobdGUsdOhQduQN3/KZ04aDdLs7CP1hRomyll/lWCUm+SwCyEK8ukGkMkI9XKP3EwOYg
-         HZHGjtiBh4Gkx31mM+c3xIG/pfFcOi+Q3daaqLX2IknPwciWXceGGXMIIxYcwbiEchby
-         ziVNGkTCup1CT1EreC8IpSGQh3gnVClidYMMTXs/eJHCMpOrmWJYZ/ynkh8hjDNBUVYy
-         h4Ow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797455673; x=1798060473;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=901JUpQZbRAefhFG7evN43KhvkQrH41XRNh/gnZmwqA=;
-        b=ts1KgtPrDmK3m2rBnjdnAmxOHebiiIptchOoq/O7DOhaqDgYAZVIhGEqGsLNAbCrGD
-         755kufDXcPwGOWzUpN1tOmNmVlmJMV+0tyz/ev6Cc+hx/7MMwDn0nXVTQxuhSKtf+QoR
-         +KjjV7GYgoZGymfJlvozhnuIwvw/obrwENSbdqkZH4xcR/OMaSkuc4zrccuDJnE4eyco
-         xz71jkRZOfCoX/tNIQgy4Z6X/gKxX5/wk2ux0iMe25rlUpDcMH0MJHpeESTzPLvsR31j
-         /C9oG9jwNNKkBJZ/6aVCFj++tRXFIyvRJPXsB6oqQ/Wl/ejkBdauSj1njacG5sTgiWiI
-         /phQ==
-X-Forwarded-Encrypted: i=1; AL+hErHoASzrXEdQrK+CW7egGo2x9bq52u2mD2P9e/OxcX3feYujoZ64BohKfaUJON1YNQ7RhB5Pd9nsJ0E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnVqBcpGvpEcLf3nS7DOOixJFWFfyRFWor6vtqZ5Nc7UwIvqel
-	k64mKQWiZbPRHW5vAGmlmi0JRJXqWKjdSHMM236kRdWMVoOL+fJ2kyiY0dRG25lGzBM=
-X-Gm-Gg: AZFdTZf2Gjb+2bRQmbRuoym/pAgek92xwRxScF4RFzeHGCSkx5dUqOTVtjYUHMcTqs4
-	82dK/jAbaPZVCg6E3eX7+c3s7PbBNnH/Z1f+q21uTUmgbXVvzM8R9lsr3RjcDHEJeAj4vKgPHpp
-	3LY4UMV1uG61+zovUbkIKNCa05SadSzw+t2PbTQ6EsMIPOLQVRkLi/ryUuv41Hl4PKZCuXeJGBx
-	yal5JkluNJs3lG8iJ+6bnV4VcaGc5WOdJS1xavuvbHeog++HiNXfIJvPjmIozxvNwwyD+diMH6U
-	pjjNlFugPe1eLZGNmjZwoIYP+LfH+kZ/60JERcBhMrpFGihVNBBa4Opkz5CnV2XrhYrGdhRmgKA
-	Ez8mvy5P0mWIL9IL+U5tAUgSeOsCGL+83pzcR+rLwNI+eVLr/53rsjxLe7BbpsKzKxIWqq5KQzh
-	2Ss5oAOI7JCHIDIfJ2zenlSP3Y9PRaSmZS11ZvbD94Pz5+yi0jI+/hH9PFodvQEsJ5MFJQsqqOt
-	Z8QfEQViAF7gNxWDa4RuI58J60kZ5F69qkhlT59BnZidyxRx348QSDHjkARH6yG2kQdR4Op5K+I
-	IVNmN96i9mfmnxYUtzA4zxY7rWT8IHcb8BIx3qlG1CAwEdAEk3hSSNcqBneTLqk3ktmmkzr+TkX
-	K6KHs/w9EbDBfzBp/NHOruEkfVKi+Esp1PYDTql3l+oDaMEdQboy9IQ1YzTzs4YwLge45
-X-Received: by 2002:a05:6808:1b29:b0:57e:b7c8:b14 with SMTP id 5614622812f47-5824260868emr3007393b6e.34.1797455672642;
-        Wed, 16 Dec 2026 13:14:32 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043d496c0sm4945357b6e.7.2026.12.16.13.14.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:14:32 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Christoph Hellwig <hch@lst.de>, Ming Lei <tom.leiming@gmail.com>, 
- Damien Le Moal <dlemoal@kernel.org>, linux-block@vger.kernel.org, 
- Chris Mason <mason@kernel.org>
-Cc: Carlos Maiolino <cem@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, 
- linux-xfs@vger.kernel.org
-In-Reply-To: <20261216185153.1409-1-mason@kernel.org>
-References: <20261216185153.1409-1-mason@kernel.org>
-Subject: Re: [PATCH v2 0/3] loop, zloop, ublk: don't return BLK_STS_AGAIN
-Message-Id: <179745567107.392978.5060655846824914466.b4-ty@b4>
-Date: Wed, 16 Dec 2026 14:14:31 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTAwD1qn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62F121F01565;
+	Wed, 16 Dec 2026 21:24:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797456292;
+	bh=QcCVIlDZD5stPwO9QW2uIF9Pw3vJA45o0kKNoKBTg1s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TTAwD1qnwUjT/f0m3mWMSz7KX6o1M91siZen8BuYquO8wJ+jbIx+pxgBOyyUrtOv9
+	 op7icrXoFBbgqftEoHE47nZoqypA21qUU0+kX5U6F4mn0TrIMHx5wScSuUEVzQWz6k
+	 OS1aC7MfswaHpqouCOjgyuXB6ZBBweo9Xvkuaucjc3TtkJ6+IGfD1HbcO+7feVz6LW
+	 X2gSYCvflmtUjMVINlP27gQeK7/LSuUOsL7szyuMi199K3HWVczl0l11rpw3wnAKru
+	 mRABIiruIlydAl3Ljz2suGnfe0zbiFs6HWJegB2PWWM6ZxGqHZ1MvhSQrCTObf/jTi
+	 rDq1yLL+OpNmQ==
+Date: Thu, 17 Dec 2026 08:24:44 +1100
+From: Dave Chinner <dgc@kernel.org>
+To: Patrick Boettcher <p@yai.se>
+Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	=?iso-8859-1?B?Suly9G1l?= Bertorelle <jerome.bertorelle@vsora.com>
+Subject: Re: [PATCH] xfs: attach dquots before joining the inode in
+ xfs_trans_alloc_inode
+Message-ID: <ayMBnPsnd4OFkgTd@dread>
+References: <20261215231734.1290225-1-p@yai.se>
+ <ayImjmQbNGW_TE0R@dread>
+ <20261216085459.6d2a864a@yaise-pc1>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -100,33 +59,61 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216085459.6d2a864a@yaise-pc1>
 
-On Wed, 16 Dec 2026 15:46:41 -0500, Chris Mason wrote:
-> This is v2 of the AI generated fix for blocking I/O that ends in
-> BLK_STS_AGAIN.
+On Wed, Dec 16, 2026 at 08:54:59AM +0100, Patrick Boettcher wrote:
+> On Wed, 16 Dec 2026 16:50:06 +1100
+> Dave Chinner <dgc@kernel.org> wrote:
+> >>  	}
+> >>  
+> >> +	xfs_trans_ijoin(tp, ip, 0);  
+> >
+> >This addresses only one of four identical occurrences of this issue
+> >in xfs_trans.c. The same pattern occurs in these functions:
+> >
+> >	xfs_trans_alloc_inode()
+> >	xfs_trans_alloc_ichange()
+> >	xfs_trans_alloc_dir() (twice because two inodes)
+> >
+> >The same pattern also occurs in xrep_tempfile_remove_metadir(), and
+> >I suspect xrep_tempfile_adjust_directory_tree() is buggy because it
+> >doesn't attach dquots before calling xfs_trans_mod_dquot_byino()
+> >(i.e. should follow the same pattern but doesn't).
+> >
+> >When you find a bug like this, please do at least a cursory search
+> >for similar instances of the same buggy pattern...
 > 
-> The bug first showed up in XFS, which corrupts data when it retries a
-> direct write after a stray -EAGAIN.  Christoph pointed out that
-> BLK_STS_AGAIN is only valid with REQ_NOWAIT [1], but loop and ublk
-> return it without that flag.
+> We found it during a high level file system comparison benchmark and
+> stress test. 
 > 
-> [...]
+> Just to be clear, without agents doing this work, I wouldn't be writing
+> this.
 
-Applied to for-7.5/block, thanks!
+I assumed you used an LLM, which is why I called it out.  It is
+trivial to ask an agent to look for similar bugs once one has been
+found. There is no excuse for not doing this when you are using an
+LLM - it does not require any extra special skills or knowlege from
+the developer side, just a couple of extra minutes waitng for the
+LLM to scan the code.
 
-[1/3] loop: stop using errno_to_blk_status()
-      commit: 85845dd5074652a5777b8e3c6901b50b91f90077
-[2/3] zloop: stop using errno_to_blk_status()
-      commit: 254289ad68da4ac347e9164f740352f4419226c1
-[3/3] ublk: don't complete requests with BLK_STS_AGAIN
-      commit: f8d8fbc25e945a5aa4aaeabe828fd28fbe86b4f7
+IOWs, my review is essentially saying "learn how to use your LLM
+tools better before posting naive fixes to random software", not so
+much a comment on the code fix itself...
 
-Best regards,
+> What I can do: I can feed my agent with your information to widen the
+> search. (already running for the sake of curiosity) But it won't do a
+> rewrite of anything (I haven't asked, not our job), only drive-by fixes
+> and reproducers will come out of it - if any.
+
+The fixes for all instances of the problematic pattern that was
+uncovered is all that I'm asking for - the underlying issue of
+detecting and failing on unlocking a joined inode or adding an inode
+to two transactions at once is something us XFS developers need to
+do separately.
+
+-Dave
 -- 
-Jens Axboe
-
-
-
+Dave Chinner
+dgc@kernel.org
