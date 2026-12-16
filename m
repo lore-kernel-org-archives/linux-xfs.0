@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430857;
-	b=fBACLga/YczFTM1VoMYviFlTg2FnzCgU01skZOioKotlYzhndJ4VK+K9NS/ILzVeYrdX
-	 IOIYazuwYju+U/uY5jxnU2IGHXmhWNyjJsV6fQyrnk9o0CydpgbXhr1QnmeKwrRZg7Ofj
-	 7TJtFhLq318GDC+IQ13LmzqUXqvyeUa9YfSnVi8PFQ0KVrOz2LAqyzUGEKLiqYobQw/Ih
-	 gnGsIvBOEyh6oMcEa4RHy8JKMRfLx7PdnN/JyJ6rIpTZj545ad/+iOX2jehddXOppV0XI
-	 guzFaw87cNAHXvkFEgiW2W/+Kcq5zPJp4FPb6MxYteikJiTLpE+FA/7/d2GhcoWpiUw==
+	t=1797431413;
+	b=RKMDNb0dWMCwzRydUdNdSnlERgQCfJL8ht+btqmsb73qqx4TAVUJHhA+hpaUehW3Aexb
+	 Exk7ZhOJfBWj4rmy7nZxGVmRiFdQo1agIEh55UEyFHZkZpNjt9ZyvWDp6oa+hCx5+w5et
+	 RRxcWZd8a6ao8wmEnz1kCWc04dWVYJQ3nK4eu4Ltkt7hu820WEP78+K6NU5XafGUeww1B
+	 bvIs/xio3nvjbYrUSqxN09oqTkzx38SbP8c0I5iFUXdD7ypvdP1RIUpuI85mv5hsdLbLF
+	 zAeRM5SmWLgdcoVSA6djB6g9+ZgckZn2uLQBxAQxSnf8gVx3w91qiNbY7qMazpbGCLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430857;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Date:From:To:Subject:Cc:
-	 In-Reply-To:References:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=zrCcKiFS4oaxpZqZ07YHDOPdL6C18aPiZry01eW0nAk=;
-	b=wU1bA6F84JCyN/WNxRz7+GmaAgRdfaDr9XpzZYztNnDqWzRSbXYX4VRuYvFQ55DdVViI
-	 AYSx2ZKSnV/irY6HJacxyJyznKmK8u6TG+DgCPg9HmwoUBLp22I/ipRaTuQS1ykhMYWj6
-	 PKd96rTX/3dtOlW+17Pb5rEzxUsUFNnGK3fb9lpdUPiqYY9/AyKbsIRUzdlE9Tn8Ot4zR
-	 9WJF5AtnkpJmxm5KOKCQ/L3uDqIdWfRg0XlODYH9tV9hkb1KmmPE0R0CPa9ioOKVxVudP
-	 tOO0ed+6jG+sVmPDzUFEU4exZKSNwrCn7ynDY1trNBEXIxLNyAQ5AplZD9CIseZn8qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431413;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xJ8Ahaqqdnjqv89zdIYCA20gq3skfNBiP3m0bnDX1IU=;
+	b=Zxx5UdxL+7suWofEB5L4EA/p0ow8vnGKHp4CjvFVTd3+BTWV+ubASyGlrWWF28mI1XTE
+	 I4qCL2ZWX6U9vI4mXaVmPSmVN+yAONtEMoFRgBS2CSM4EnIdQIQeFI4qCZYlefE7HgZXm
+	 7uko7fLal5vzsyrkMgdHYk5ReYPPp0bP31RVkfvu2Z6YTio3WbyraJFapXrr3TV5ZBRtl
+	 dIw8miB1Q4Fgdej04AsZD+zZTAo0hvtVbffQHyJKDiOCWaGhSYrz7NU2SnGlcjhpnRcDH
+	 zZUPIWrx7mB4OrCJdakewnklqhcUtR8VMOXh5PCdFZo/6i4ddxAHGchm4BIeaD/QjJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=e16-tech.com;
-	spf=pass smtp.mailfrom=e16-tech.com;
-	arc=none smtp.remote-ip=115.124.28.86
-Received: from out28-86.mail.aliyun.com (out28-86.mail.aliyun.com [115.124.28.86])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dOePAB+F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AF48606A31D
-	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 14:20:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AF48606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=e16-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e16-tech.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04436271|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00488582-0.000355992-0.994758;FP=572375268198041340|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=wangyugui@e16-tech.com;NM=1;PH=DS;RN=2;RT=2;SR=0;TI=SMTPD_---.kPO6DC-_1797430843;
-Received: from 192.168.2.112(mailfrom:wangyugui@e16-tech.com fp:SMTPD_---.kPO6DC-_1797430843 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 22:20:44 +0800
-Date: Wed, 16 Dec 2026 22:20:45 +0800
-From: Wang Yugui <wangyugui@e16-tech.com>
-To: Christoph Hellwig <hch@infradead.org>
-Subject: Re: xfstests generic/323 failed on xfs of 7.4.0-rc7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E8B606A324
+	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 14:30:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dOePAB+F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC721F00936;
+	Wed, 16 Dec 2026 14:30:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797431412;
+	bh=xJ8Ahaqqdnjqv89zdIYCA20gq3skfNBiP3m0bnDX1IU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dOePAB+Fkf6n6xu6vhz4inmRKyX1JFZaCsg6A8kB1kHLLniO78WXQg+yNHAnRY4Vp
+	 wsb65LyBbCb6yIulG95jVUHEo6t5YaMkiTroiwPBOtfZmUJkHU2RJnAuNNYBRXN+fe
+	 9k6BtwCwrj0wWhIdLlysdtVII4Wo0CCpwkojDkkGe9ttacedA3XHd1qpqzAeWbasIE
+	 pHl5vXEYZg2nKGN9aocFbNQ5bUC2JkHZQ3LMjAMS+Mvxvg1VfPabDZgsOK2edseT91
+	 ajp2hGQbwwBrC2OZRjCKCxKo/4qVqOhINMymv/qzEfmgh61WOoFDd3Q7N3v2lWAMuu
+	 aTYgw8sk/ZwCQ==
+Message-ID: <sashiko-outbox-273221@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] xfs: step the getbmap refcount cursor forward
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shida Zhang" <zhangshida@kylinos.cn>
 Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <ayKK52lqtKLn3fpt@infradead.org>
-References: <20261216130616.7B19.409509F4@e16-tech.com> <ayKK52lqtKLn3fpt@infradead.org>
-Message-Id: <20261216222044.E1FA.409509F4@e16-tech.com>
+In-Reply-To: <20261216141454.1903868-3-zhangshida@kylinos.cn>
+References: <20261216141454.1903868-1-zhangshida@kylinos.cn>
+ <20261216141454.1903868-3-zhangshida@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -51,106 +60,196 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
-Content-Transfer-Encoding: 7bit
-X-Mailer: Becky! ver. 2.85.02 [en]
+Date: Wed, 16 Dec 2026 14:30:12 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] xfs: xfs_refcount_find_shared_walk() raises consumed_end while
+  eof_shared is set
+- [Low] xfs: misplaced doc comment for xfs_refcount_find_shared_walk()
+- [Low] xfs: xfs_refcount_find_shared() breaks find_end_of_shared doc
+  contract
+--
 
-> On Wed, Dec 16, 2026 at 01:06:16PM +0800, Wang Yugui wrote:
-> >      filename: 'aio-testfile'
-> >      All threads spawned
-> >     +140508024268352: Failed to open file '/mnt/test/aio-testfile'
-> >     +140513277638208: Failed to open file '/mnt/test/aio-testfile'
-> >     +140508024268352: Failed to open file '/mnt/test/aio-testfile'
-> >     +140513277638208: Failed to open file '/mnt/test/aio-testfile'
-> >     ...
-> >     (Run 'diff -u /usr/hpc-bio/xfstests/tests/generic/323.out /usr/hpc-bio/xfstests/results//generic/323.out.bad'  to see the entire diff)
-> > check: possible mount failures (see /usr/hpc-bio/xfstests/results//generic/323.mountfail)
-> > Ran: generic/323
-> > Failures: generic/323
-> > Failed 1 of 1 tests
-> 
-> I do not see this with the current mainline kernel, which has a few 
-> more commits than -rc7.
+commit a2d5b1fe307b30bfc248ec2b3ce7256b02516e5d
+Author: Shida Zhang <zhangshida@kylinos.cn>
 
-Thanks for the reply.
+xfs: step the getbmap refcount cursor forward
 
-It seems that  the error of '_scsih_ublock_io_device_wait: device_offlined'
-happed before xfs error.
+This commit introduces xfs_refcount_find_shared_walk() to cache the
+refcount btree cursor position and step forward across sequential getbmap
+shared-extent queries instead of re-descending from the root on every
+lookup.
 
-[13965.464520] XFS (sdb1): blocksize=4096 blocks=3145472 rtblocks=0 rtextsize=1
-[13971.258668] sd 0:0:1:0: device_block, handle(0x000a)
-[13972.755799] TEST_UNIT_READY: handle(0x000a) lun(0)
-[13972.758665] sd 0:0:1:0: _scsih_ublock_io_device_wait: device_offlined, handle(0x000a)
-[13972.761427] sd 0:0:1:0: enclosure logical id (0x5f8b1560bbb82900), slot(3)
-[13972.771237] sd 0:0:1:0: rejecting I/O to offline device
-[13972.773912] I/O error, dev sdb, sector 3712 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13972.776634] I/O error, dev sdb, sector 3840 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13972.779337] I/O error, dev sdb, sector 3968 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13972.782036] I/O error, dev sdb, sector 4096 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13972.784726] I/O error, dev sdb, sector 4224 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13972.787395] I/O error, dev sdb, sector 4480 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13972.790041] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13972.792664] I/O error, dev sdb, sector 2688 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13972.795245] I/O error, dev sdb, sector 2816 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13972.797757] I/O error, dev sdb, sector 2944 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13972.805767] sdb1: writeback error on inode 67, offset 1048576, sector 2560
-[13977.775317] blk_print_req_error: 276919 callbacks suppressed
-[13977.775319] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13977.775321] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13977.775389] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13977.775408] I/O error, dev sdb, sector 2688 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13977.775420] I/O error, dev sdb, sector 2816 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13977.775422] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13977.775431] I/O error, dev sdb, sector 2944 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13977.775430] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13977.775441] I/O error, dev sdb, sector 2688 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13977.775443] I/O error, dev sdb, sector 3072 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13982.781300] blk_print_req_error: 240550 callbacks suppressed
-[13982.781305] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13982.781318] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13982.781339] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13982.781375] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13982.781396] I/O error, dev sdb, sector 2688 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13982.781415] I/O error, dev sdb, sector 2688 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13982.781435] I/O error, dev sdb, sector 2816 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13982.781451] I/O error, dev sdb, sector 2816 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13982.781467] I/O error, dev sdb, sector 2944 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13982.781485] I/O error, dev sdb, sector 2944 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13987.784314] blk_print_req_error: 268038 callbacks suppressed
-[13987.784318] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13987.784371] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13987.784373] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13987.784377] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13987.784378] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13987.784390] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13987.784394] I/O error, dev sdb, sector 2688 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13987.784405] I/O error, dev sdb, sector 2816 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13987.784405] I/O error, dev sdb, sector 2688 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13987.784407] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13992.785330] blk_print_req_error: 283686 callbacks suppressed
-[13992.785334] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13992.785652] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13992.786281] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13992.786284] I/O error, dev sdb, sector 2560 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13992.786297] I/O error, dev sdb, sector 2688 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13992.786308] I/O error, dev sdb, sector 2816 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13992.786309] I/O error, dev sdb, sector 2688 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13992.786320] I/O error, dev sdb, sector 2944 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13992.786327] I/O error, dev sdb, sector 2816 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13992.786329] I/O error, dev sdb, sector 3072 op 0x0:(READ) flags 0x8800 phys_seg 16 prio class 2
-[13995.873330] XFS (sdb1): log I/O error -5
-[13995.874614] XFS (sdb1): Filesystem has been shut down due to log error (0x2).
-[13995.875875] XFS (sdb1): Please unmount the filesystem and rectify the problem(s).
-[14025.632137] XFS (sdb1): Unmounting Filesystem 5cda5872-d25f-4f88-8326-51fcd07ad245
-[14025.664156] /dev/sdb1: Can't open blockdev
-[14025.704162] /dev/sdb1: Can't open blockdev
+> diff --git a/fs/xfs/libxfs/xfs_refcount.c b/fs/xfs/libxfs/xfs_refcount.c
+> index 6a15a1afed1a8..d6bac8899b344 100644
+> --- a/fs/xfs/libxfs/xfs_refcount.c
+> +++ b/fs/xfs/libxfs/xfs_refcount.c
+> @@ -1574,23 +1574,42 @@ xfs_refcount_decrease_extent(
+>  }
+> =20
+>  /*
+> - * Given an AG extent, find the lowest-numbered run of shared blocks
+> - * within that range and return the range in fbno/flen.  If
+> - * find_end_of_shared is set, return the longest contiguous extent of
+> - * shared blocks; if not, just return the first extent we find.  If no
+> - * shared blocks are found, fbno and flen will be set to NULLAGBLOCK
+> - * and 0, respectively.
+> + * Given an AG extent, find the lowest-numbered run of shared blocks wit=
+hin
+> + * that range, starting from the walk state's cursor position.  The state
+> + * caches the record under the cursor and the end of the consumed shared=
+ range
+> + * between calls, so a caller that walks a file's extents can step forwa=
+rd
+> + * instead of re-descending from the root every time.
+> + *
+> + * A zeroed state (positioned =3D=3D false) performs one full lookup, wh=
+ich is
+> + * exactly the one-shot xfs_refcount_find_shared() behavior.
+>   */
+> -int
+> -xfs_refcount_find_shared(
+> +/*
+> + * Check a btree record returned by xfs_refcount_get_rec() and mark the =
+btree
+> + * sick if it is malformed.
+> + */
+> +static int
+> +xfs_refcount_check_rec(
+>  	struct xfs_btree_cur		*cur,
+> +	int				stat)
+> +{
+> +	if (XFS_IS_CORRUPT(cur->bc_mp, stat !=3D 1)) {
+> +		xfs_btree_mark_sick(cur);
+> +		return -EFSCORRUPTED;
+> +	}
+> +	return 0;
+> +}
+> +
+> +int
+> +xfs_refcount_find_shared_walk(
 
+[Severity: Low]
+The doc comment for xfs_refcount_find_shared_walk() ended up stacked above
+xfs_refcount_check_rec() instead of its own function definition.
 
-I will test it with other disk on other server.
+[ ... ]
 
-Best Regards
-Wang Yugui (wangyugui@e16-tech.com)
-2026/12/16
+> +	if (walk->eof_shared && agbno >=3D walk->consumed_end)
+> +		goto done;
+> +
+> +	/*
+> +	 * Reposition with a full lookup on the first query and whenever the
+> +	 * caller cleared ->positioned (a backward or far-forward jump).  The
+> +	 * lookup lands on the greatest SHARED start <=3D agbno and records do
+> +	 * not overlap, so every record before the cursor ends at or below
+> +	 * agbno.
+> +	 */
+> +	if (!walk->positioned) {
+> +		error =3D xfs_refcount_lookup_le(cur, XFS_REFC_DOMAIN_SHARED,
+> +				agbno, &have);
+>  		if (error)
+>  			goto out_error;
+> -		if (!have)
+> -			goto done;
+> -	}
+> -	error =3D xfs_refcount_get_rec(cur, &tmp, &i);
+> -	if (error)
+> -		goto out_error;
+> -	if (XFS_IS_CORRUPT(cur->bc_mp, i !=3D 1)) {
+> -		xfs_btree_mark_sick(cur);
+> -		error =3D -EFSCORRUPTED;
+> -		goto out_error;
+> +		if (!have) {
+> +			/* No left extent, look at the next one */
+> +			error =3D xfs_btree_increment(cur, 0, &have);
+> +			if (error)
+> +				goto out_error;
+> +			if (!have) {
+> +				walk->eof_shared =3D true;
+> +				goto done;
+> +			}
+> +		}
 
+[ ... ]
+
+>  done:
+> +	if (*flen && *fbno > agbno)
+> +		walk->consumed_end =3D *fbno;
+> +	else if (*flen)
+> +		walk->consumed_end =3D *fbno + *flen;
+> +	else if (walk->consumed_end < agbno)
+> +		walk->consumed_end =3D agbno;
+>  	trace_xfs_refcount_find_shared_result(cur, *fbno, *flen);
+> +	return 0;
+
+[Severity: Low]
+Does jumping to done: while walk->eof_shared is set shrink the cached EOF
+range by raising walk->consumed_end?
+
+On the eof_shared fast path, a query at a higher agbno falls through to
+done: and overwrites walk->consumed_end with agbno.  A later query at a
+lower agbno still past the last shared record then misses the fast path
+and pays a full btree descent.
+
+Similarly, on an empty refcount btree when !have sets walk->eof_shared,
+done: raises walk->consumed_end from 0 to agbno instead of keeping 0 to
+cover the entire AG.
+
+Returning directly after trace_xfs_refcount_find_shared_result() on the
+eof_shared fast path and skipping the consumed_end update on the empty-tree
+path would preserve the full cached EOF suffix.
+
+[ ... ]
+
+> +/*
+> + * Given an AG extent, find the lowest-numbered run of shared blocks
+> + * within that range and return the range in fbno/flen.  If
+> + * find_end_of_shared is set, return the longest contiguous extent of
+> + * shared blocks; if not, just return the first extent we find.  If no
+> + * shared blocks are found, fbno and flen will be set to NULLAGBLOCK
+> + * and 0, respectively.
+> + */
+> +int
+> +xfs_refcount_find_shared(
+> +	struct xfs_btree_cur		*cur,
+> +	xfs_agblock_t			agbno,
+> +	xfs_extlen_t			aglen,
+> +	xfs_agblock_t			*fbno,
+> +	xfs_extlen_t			*flen,
+> +	bool				find_end_of_shared)
+> +{
+> +	struct xfs_refcount_walk	walk =3D {
+> +		.cur			=3D cur,
+> +	};
+> +
+> +	return xfs_refcount_find_shared_walk(&walk, agbno, aglen, fbno,
+> +			flen, find_end_of_shared);
+> +}
+
+[Severity: Low]
+As reported by Eric Sandeen on v2 [1], does routing
+xfs_refcount_find_shared() through xfs_refcount_find_shared_walk() break
+its documented find_end_of_shared contract?
+
+Because xfs_refcount_find_shared_walk() exits early when *fbno > agbno,
+queries whose shared run starts after agbno now return only the first
+record's overlap in *flen instead of the longest contiguous shared extent.
+
+That contradicts the doc comments on xfs_refcount_find_shared(),
+xfs_reflink_find_shared(), and xfs_reflink_find_rtshared(), leaving a trap
+in shared libxfs code for future callers even though current in-tree
+callers ignore *flen when *fbno > agbno.
+
+Updating the doc comments to state that find_end_of_shared only merges when
+*fbno =3D=3D agbno, or scoping the early exit to walk callers, would keep t=
+he
+API contract consistent.
+
+[1] https://lore.kernel.org/r/9d14ce6c-63ef-48c5-ae29-662a1c375af6@redhat.c=
+om
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216141454.1903=
+868-1-zhangshida@kylinos.cn?part=3D2
