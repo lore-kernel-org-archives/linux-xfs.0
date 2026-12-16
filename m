@@ -1,44 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397587;
-	b=XHApbRpaLrs3TBwTLsQvG4XgEzkKBZMvSbV64mntUfS2SWX4eS/MnR1c2zfGHBWECD5k
-	 PGUb/3/6bwXAAB16a0kZ4ufdgpe+pqAcdv5E0bTVpOdYMNQ5GtGQPNI6s9lSeYCyL776C
-	 TaXPG2oBzjMiaVUMLiLKdTGwgdLgK+uIx3OYWbh//Yxy6i9/45ePequa/b9q53wxW5gof
-	 sLlw87i9EiyByt3uuYeO2V93tXLn+UWqJmlpnQwuajKuz1W86IVWQj9T0ViK6KVpyX2Ko
-	 BDblAnghiCM4c5jhtFoZ8h56PImBj+5HZ/511JzOtioImq+F5OHTROfxUlmPOEn9X0Q==
+	t=1797400215;
+	b=Ee9u2zqXR9oj1AmHJigLZbVJ/61WMDa4YqW/pVDlIL4mp6RQ+JuaoNtoC3OqPZ4pyv80
+	 OTBqDHd3dTz3iKzLDkJOXi/e3GJ/h99Pi9KbfIOpBUc77RIYjYM6sGbmt2taRRDiIRJek
+	 ibCZRvXvuoLhUjicE2REogjzAt29BZjjgqvXXoN4vTBUFcFNhNpWRSMYpOJFktTFRN2CE
+	 2xPszGKuEHAQcBUDbouoTn7438m+jFjdOJmCOstrXA+TVJ9AWCuRw+RUUQDzWuCf4DFSC
+	 yInfsbh7hJRNlFhgY8YXYf0fU/ZYjoaYqtdOa6zHWOqAz9NGTOMLfSoYQiPTPZjYOmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397587;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Date:From:To:Subject:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=mm5d5EEcCXq6cBsE7dCD+o9eFAsseeib2FgS3iv7EIE=;
-	b=Bo1L0HOipmS2y7xnWTAbym3N1C561a+HIXw1k/4+iTnbpRbIzvsFmHRDQJfq+RD3ogcP
-	 bgM0lizN4tzUUJ64wRW2UlJJYrdFFDrDU6BGT03PmefKIr1hNgCor0ipkzx4eC6kNwZRy
-	 yoKTUG24Bc4r8kUF3MCa1gUghhmSuiG9LO4JmmQcZoSVK70D9oEA+baMJqNrVrRaQYNtl
-	 6/8Jpl0DCyHOdjFTr3Pm2HnK/76g5XQlP98I6YWXrACROoKOOGS9/N4YGxgwevzKMCohd
-	 itaIGAoxqOD15585VVxR7EoGuiqJpFT0SimZ2TfwKIdEPak9X7u9RscQbBteSIgIH8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400215;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iU2Go/z/wphACAJCezziqEsHYQyMoDn2APvDLV6MPJo=;
+	b=4wciK5Cp5aKzp1eozkobmY49ogoTK475yu8JEOtrXBnd30Ys9tVxJCnRxQzNBa0n8cpz
+	 wXg0dOK/hFN5WO/FjkcseDCBJAz3k/pyXztcQ33w1pqLbAl1EmxpHiZZhv824Spzd6CcE
+	 KTvdX0ABSm4GCBn4AM1tmc5cvlMZZkYZeMKyQ4cueOQ9ZpktZlm6Aho4hnjvrNWTyJndw
+	 MBhQrvJ6C4YzM5htgAoNTPHBIgNz33hxClwikcE6UKVQJdvLIAcFyL85ouprTviYf0DhX
+	 KrHvhlV3e0693O7pJWsrnQkreQjcBqtgWfglg+XGhn4f+xAotfpaxPRLij+19wfzNmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=e16-tech.com;
-	spf=pass smtp.mailfrom=e16-tech.com;
-	arc=none smtp.remote-ip=115.124.28.57
-Received: from out28-57.mail.aliyun.com (out28-57.mail.aliyun.com [115.124.28.57])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhRomW83;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C9F606A31D
-	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 05:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0C9F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=e16-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e16-tech.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.016575-0.000731481-0.982693;FP=5080144759297214140|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=wangyugui@e16-tech.com;NM=1;PH=DS;RN=1;RT=1;SR=0;TI=SMTPD_---.kP5h4hR_1797397575;
-Received: from 192.168.2.112(mailfrom:wangyugui@e16-tech.com fp:SMTPD_---.kP5h4hR_1797397575 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 13:06:15 +0800
-Date: Wed, 16 Dec 2026 13:06:16 +0800
-From: Wang Yugui <wangyugui@e16-tech.com>
-To: linux-xfs@vger.kernel.org
-Subject: xfstests generic/323 failed on xfs of 7.4.0-rc7
-Message-Id: <20261216130616.7B19.409509F4@e16-tech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E1C606A31D
+	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 05:50:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhRomW83
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3A681F00936;
+	Wed, 16 Dec 2026 05:50:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797400214;
+	bh=iU2Go/z/wphACAJCezziqEsHYQyMoDn2APvDLV6MPJo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PhRomW83kSL0IftikGRQO6AO0mD+9znr1Q7z9t6x5416/sWJVT7oVKWWk19JWrg52
+	 M3tzOdBWczTZV8P3RQ356Yl6Hne/AkICyy6RJ+imGFF9zqqRfmGYZc88Umo9TwfhpS
+	 exR9ZCEuPYbYrHTNyeRcwhjr9UaMfsCbBJ4NgJRphZjl/qk3mEUBshXXl1nFa2K7ex
+	 DTixk6hwhAbgq3PJiFXj+n13KwwV+hg4FW635BRy32sLtz86U+ImV2d2IxsLOKiOoY
+	 aDGilNYc9CQAvVuKQNR44R6E+244S1pbQZHg6vwtDZii+P3rAaag0F+wXpb/Nvbeyl
+	 /d7eoGOvwa6lA==
+Date: Wed, 16 Dec 2026 16:50:06 +1100
+From: Dave Chinner <dgc@kernel.org>
+To: Patrick Boettcher <p@yai.se>
+Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	=?iso-8859-1?B?Suly9G1l?= Bertorelle <jerome.bertorelle@vsora.com>
+Subject: Re: [PATCH] xfs: attach dquots before joining the inode in
+ xfs_trans_alloc_inode
+Message-ID: <ayImjmQbNGW_TE0R@dread>
+References: <20261215231734.1290225-1-p@yai.se>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -48,100 +57,68 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
-Content-Transfer-Encoding: 7bit
-X-Mailer: Becky! ver. 2.85.02 [en]
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215231734.1290225-1-p@yai.se>
 
-Hi,
+On Wed, Dec 16, 2026 at 12:17:34AM +0100, Patrick Boettcher wrote:
+> xfs_trans_alloc_inode() takes the ILOCK, joins the inode to the new
+> transaction and only then calls xfs_qm_dqattach_locked().  On a dquot
+> cache miss, xfs_qm_dqget_inode() drops the ILOCK around
+> xfs_qm_dqread().  In that window another thread can take the ILOCK and
+> join the same inode to its own transaction.
 
-xfstests generic/323 failed on xfs of 7.4.0-rc7, but works well on 6.18.y.
-Is this a known issue?
+Well, that's the general bug that needs to be addressed. Joining the
+same inode to two different transactions at the same time will never
+end well.
 
-# ./check tests/generic/323
-FSTYP         -- xfs (non-debug)
-PLATFORM      -- Linux/x86_64 T7610-el9 7.4.0-1.el9.x86_64 #1 SMP PREEMPT_DYNAMIC Wed Dec 16 10:44:36 CST 2026
-MKFS_OPTIONS  -- -f /dev/sdb2
-MOUNT_OPTIONS -- /dev/sdb2 /mnt/scratch
+This needs to be addressed regardless of the cause - likely we need
+debug guards in xfs_trans_ijoin() that catches this situation, so
+that we know when it occurs during dev/test cycles....
 
-generic/323  123s ... [failed, exit status 1]_check_xfs_filesystem: filesystem on /dev/sdb1 has dirty log
-(see /usr/hpc-bio/xfstests/results//generic/323.full for details)
-_check_xfs_filesystem: filesystem on /dev/sdb1 is inconsistent (r)
-(see /usr/hpc-bio/xfstests/results//generic/323.full for details)
-Trying to repair broken TEST_DEV file system
-mount: /mnt/test: /dev/sdb1 is not a valid block device.
-_repair_test_fs: failed, err=1
-(see /usr/hpc-bio/xfstests/results//generic/323.full for details)
-mount: /mnt/test: /dev/sdb1 is not a valid block device.
-- output mismatch (see /usr/hpc-bio/xfstests/results//generic/323.out.bad)
-    --- /usr/hpc-bio/xfstests/tests/generic/323.out     2025-03-03 13:38:52.092713488 +0800
-    +++ /usr/hpc-bio/xfstests/results//generic/323.out.bad      2026-12-16 13:02:17.970624658 +0800
-    @@ -5,7 +5,9762326 @@
-     num_threads: 100
-     filename: 'aio-testfile'
-     All threads spawned
-    +140508024268352: Failed to open file '/mnt/test/aio-testfile'
-    +140513277638208: Failed to open file '/mnt/test/aio-testfile'
-    +140508024268352: Failed to open file '/mnt/test/aio-testfile'
-    +140513277638208: Failed to open file '/mnt/test/aio-testfile'
-    ...
-    (Run 'diff -u /usr/hpc-bio/xfstests/tests/generic/323.out /usr/hpc-bio/xfstests/results//generic/323.out.bad'  to see the entire diff)
-check: possible mount failures (see /usr/hpc-bio/xfstests/results//generic/323.mountfail)
-Ran: generic/323
-Failures: generic/323
-Failed 1 of 1 tests
+As to the propsoed fix:
 
-# cat /usr/hpc-bio/xfstests/results//generic/323.full
-umount: /dev/sdb2: not mounted.
-_check_xfs_filesystem: filesystem on /dev/sdb1 has dirty log
-*** xfs_logprint -t output ***
-xfs_logprint: cannot open /dev/sdb1: No such device or address
-xfs_logprint:
-*** end xfs_logprint output
-_check_xfs_filesystem: filesystem on /dev/sdb1 is inconsistent (r)
-*** xfs_repair -n output ***
-xfs_repair: cannot open /dev/sdb1: No such device or address
-*** end xfs_repair output
-*** mount output ***
-proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
-sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,relatime)
-devtmpfs on /dev type devtmpfs (rw,nosuid,size=4096k,nr_inodes=16401765,mode=755,inode64)
-securityfs on /sys/kernel/security type securityfs (rw,nosuid,nodev,noexec,relatime)
-tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev,inode64)
-devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000)
-tmpfs on /run type tmpfs (rw,nosuid,nodev,size=26278668k,nr_inodes=819200,mode=755,inode64)
-cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot)
-none on /sys/fs/pstore type pstore (rw,nosuid,nodev,noexec,relatime)
-efivarfs on /sys/firmware/efi/efivars type efivarfs (rw,nosuid,nodev,noexec,relatime)
-bpf on /sys/fs/bpf type bpf (rw,nosuid,nodev,noexec,relatime,mode=700)
-configfs on /sys/kernel/config type configfs (rw,nosuid,nodev,noexec,relatime)
-/dev/sda2 on / type xfs (rw,relatime,inode64,logbufs=8,logbsize=64k,noquota)
-rpc_pipefs on /var/lib/nfs/rpc_pipefs type rpc_pipefs (rw,relatime)
-systemd-1 on /proc/sys/fs/binfmt_misc type autofs (rw,relatime,fd=28,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=9859)
-mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
-hugetlbfs on /dev/hugepages type hugetlbfs (rw,relatime,pagesize=2M)
-debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
-tracefs on /sys/kernel/tracing type tracefs (rw,nosuid,nodev,noexec,relatime)
-ramfs on /run/credentials/systemd-sysctl.service type ramfs (ro,nosuid,nodev,noexec,relatime,mode=700)
-ramfs on /run/credentials/systemd-tmpfiles-setup-dev.service type ramfs (ro,nosuid,nodev,noexec,relatime,mode=700)
-fusectl on /sys/fs/fuse/connections type fusectl (rw,nosuid,nodev,noexec,relatime)
-nfsd on /proc/fs/nfsd type nfsd (rw,relatime)
-/dev/sda1 on /boot/efi type vfat (rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro)
-ramfs on /run/credentials/systemd-tmpfiles-setup.service type ramfs (ro,nosuid,nodev,noexec,relatime,mode=700)
-tmpfs on /run/user/0 type tmpfs (rw,nosuid,nodev,relatime,size=13139332k,nr_inodes=3284833,mode=700,inode64)
-*** end mount output
-_repair_test_fs: failed, err=1
-*** fsck.xfs output ***
-xfs_repair: cannot open /dev/sdb1: No such device or address
-xfs_repair returns 1; replay log?
-mount returns 32; zap log?
-xfs_repair: cannot open /dev/sdb1: No such device or address
-log zap returns 1
-xfs_repair: cannot open /dev/sdb1: No such device or address
-*** end fsck.xfs output
-umount: /dev/sdb2: not mounted.
-#
+> diff --git a/fs/xfs/xfs_trans.c b/fs/xfs/xfs_trans.c
+> index 973e82e1e..57b900601 100644
+> --- a/fs/xfs/xfs_trans.c
+> +++ b/fs/xfs/xfs_trans.c
+> @@ -1092,8 +1092,13 @@ retry:
+>  		return error;
+>  
+>  	xfs_ilock(ip, XFS_ILOCK_EXCL);
+> -	xfs_trans_ijoin(tp, ip, 0);
+>  
+> +	/*
+> +	 * Attach the dquots before joining the inode to the transaction: on a
+> +	 * dquot cache miss xfs_qm_dqget_inode() drops the ILOCK while it reads
+> +	 * the dquot, and another thread can then join the inode to its own
+> +	 * transaction, which moves the inode log item off our t_items list.
+> +	 */
+>  	error = xfs_qm_dqattach_locked(ip, false);
+>  	if (error) {
+>  		/* Caller should have allocated the dquots! */
+> @@ -1101,6 +1106,8 @@ retry:
+>  		goto out_cancel;
+>  	}
+>  
+> +	xfs_trans_ijoin(tp, ip, 0);
 
-Best Regards
-Wang Yugui (wangyugui@e16-tech.com)
-2026/12/16
+This addresses only one of four identical occurrences of this issue
+in xfs_trans.c. The same pattern occurs in these functions:
 
+	xfs_trans_alloc_inode()
+	xfs_trans_alloc_ichange()
+	xfs_trans_alloc_dir() (twice because two inodes)
+
+The same pattern also occurs in xrep_tempfile_remove_metadir(), and
+I suspect xrep_tempfile_adjust_directory_tree() is buggy because it
+doesn't attach dquots before calling xfs_trans_mod_dquot_byino()
+(i.e. should follow the same pattern but doesn't).
+
+When you find a bug like this, please do at least a cursory search
+for similar instances of the same buggy pattern...
+
+-Dave.
+-- 
+Dave Chinner
+dgc@kernel.org
