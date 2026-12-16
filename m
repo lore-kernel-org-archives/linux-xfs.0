@@ -1,73 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457360;
-	b=DBlRgphkehIns6tUl+9k7tBeTZk/LbpUuhn/23JI0q6kUp2nsDgkKb/BVfimqp4yAcG2
-	 WpITEStJjgk98uiSz1D5YDOACbXKk6bF9Sn3jTbmlEX80yC6r1fTKDk617yugEqjcnmrP
-	 BHG8Q76ZwL/K8HPoYO+U7LSeciyqfmH92ghoIb4yyjxK12HTK+bMJUo30rEmjl/iFfKAg
-	 E9pJy4H0sHCqyNVpzAHALq8ZQitOMcV1PsZPrZug4AnMmMbkuKzFiU02oYJ5gIvPZGVky
-	 j7KgqmAPj0/hOMf9e3+TDtt79A+NBSCQWcqY/VG3gq9tVWTlK4C6RyrwvpD+GkKvi+w==
+	t=1797457484;
+	b=neCDCL3g7U6CjJwQuprw8BOK3S3oxYSgSvkatTI1+hZQESMtrm+P6QQ0SgCbZj6ZuDUC
+	 n2/+eCi2nDrlXTGDuFNDg5cXAiHCMIGixLRTDQ8mrvzwY1ItEUGMS8UAfKfphgWe9xYDE
+	 N2w5IB8Ax7edknmYc1wWhglgucXzwpfUyPJwx047gshTnrnY3Gf2HRnsVZCx8kp+mH8Ai
+	 qDOIMiNkSyUKXz9+DYpkM2Z244MCDvvka+P8c+AX2C4XbnYnSibZNPs52EPdYPMD+7lv3
+	 sKK6YJWa6qcgYwckSRpDDyuAQs8NG2YQ4x6Ga0DiCxUMtpKQOrG06fBTzjgiw5/z4uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457360;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=MXX4mOW6D8lDqMvyB0qS821cfHkzq8rBt8EB4QGjSKs=;
-	b=u+DX6BaXEaARHqYwh0t+jgzaan9Vo2+TkJQe2JDOrK75vaKAbzF7cd+3P99deKMfuSV+
-	 qNPl4bkmimQmkZkedmxU1q4DtUDagYTyrca2A307qrcWUo6UzDXOVlX3lqsGZjSDswUOO
-	 CZ1QtUCsbBdi69sjBlssJDYHgzZ3rXIbLO1pqLzRXGG0LJQZ1T9aB3+MCcnuCcKLyaJMo
-	 dsyicwonSx2SWpRW4rhOW1K9uVGqSUKNYc1t6O8V7BF92FCQRXCJNh3x05tuex/J4DvvM
-	 zM1PELK4zwbDjB/aGq53LXzNURlBRDnwLukyK4nRBUwycaxQ8hNBbBvba/4YvukCw+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457484;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E9aE7X1VYa7bgLsnou3j3DilsxMrvSvzOdW2xL1sOyM=;
+	b=euAEYCNh5OwVIKBENcKO5N5svqyLNqFFl/mG78GvndReinU0H2vDqvDNhiMDSbBb6mXS
+	 kHbO0y6iuXfnTWL3qbSPTqThqb+HUwNf+jqXQhnEQSo53lVYSvH5YswKFCVfe9JqDD/Wb
+	 q3NX0J3J8Csq7nd3kDeQ1Kn5wFajKx3cLEJBf14wW/npD9Jt5YbEcgRQ9+7O3CDvWFkSz
+	 HEO0JJ+ZgmCl2oKFdC2DM1objZJT0v00rkuFY8oM2ooTkXSUA/qU9NegDUsCYVixPucWa
+	 UM48VCvQIYkcuFcfyN65UurO5BrYDEorqoq4jk6xke893lR8cIRUOIry3jVcAOeBVTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezeRWv6X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIz00n7v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF79606A68B
-	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 21:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD47606A329
+	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 21:44:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezeRWv6X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C25371F01566
-	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 21:42:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIz00n7v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E26A1F00936;
+	Wed, 16 Dec 2026 21:44:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457359;
-	bh=MXX4mOW6D8lDqMvyB0qS821cfHkzq8rBt8EB4QGjSKs=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ezeRWv6Xnx6GZE3msk2mzL3sdjfbcGjR74RPQfUW9bUHQjehXO4wvck7rjhmqzDZS
-	 Z63zhRGiNsztoKBW0zkH90Om7t2rG7l7NG9A5299EU5Z+08IOtKmwY44yJbVlBNR/3
-	 vBxsyeaVcWCeikYk08Li8Q9Vr0fmVeknebLL27mtFhPeO9GKu1mwuoMJGqXrG2CaOu
-	 qVANrWViNl+UH7r0vQlDYJeIWUHwv31F9Fn7d0oABl7XMRkeDUlMX4+9RKIj5VyhpY
-	 xQX+NDSGFvfEOJgjXQeODcM/s22mBowIz/XMgZgdVIK9+soV5vhKRkS8rk8Wv1DD7V
-	 EL2GxiY7LmVSA==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 2A298780043;
-	Wed, 16 Dec 2026 16:42:39 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 16:42:39 -0500
-X-ME-Sender: <xms:zgUja-yuoDvxb2qs1CLB6EZYg75NSRUyqVXv4qidI14ZkocEkuVLFQ>
-    <xme:zgUja1FWsYUz8FWKx5bNPBLxKfYIuB4wLLcPVsBb9xHHotGNexpITKSUi8PnPnjKJ
-    Su9dyBjt7X1y1BpLCc0kZEWwp5rrQ6upx1nlxzCI1TtcnP57XYcl08>
-X-ME-Proxy-Cause: dmFkZTFud2Fe2FHOqIE/RXDeC/HqbDuA5yyV38205rKF2TT8WlTSJIGYOV52gOBpKhkea/
-    GcWIyOmW8wZjJmgiId7Tz2cz5TFgAC932ZTuqOGE6VAYT2C3Yj4Q5O0P3cw0bYr/zjba74
-    eCJdOfTQfnEqDqIdEs+i4Cwc/NrDQiffuIDfMZsL/Llw+E+hwxXzpCLog7bhzjQ7mmXHB/
-    Y+i4yD9cvnEvgPIKxWqPcwd0fb7vnDAhJUOzcXppHYgAGFgndt2ykU3/LhCoeoIgsp/BCM
-    8mPGwQ3MPMdv8O8T0p81DCh2RjQYPm6Xn9PbIYY/EJSrro+tmnVcZOF3/cjRqNipchgkUw
-    UEfG9saB7pHxtcQ6MgIeG8GZraLvwpqsE3ADm+W6JtIM65eOwp0zGCOPArgpuds9qZjsh8
-    zxT5rok8Y9P8tmUwmwQnuRgwnjpJNBcVh4B5F2YCYebfM4tOOJdMr/t5282blU4fkyUWr8
-    S93a6E5lotQWsyyTZwMXBwfaISs1fo+eibZEpTe/9gOWv3Tm0+5dwLWR3yUksYjCvDt82f
-    +cQP69zWCzVkNTqDAPOMLhwo0EbSI9jVh6IdrRC4hRWTD9dyOzr9G+aqdiZ7DR0krZ2SLK
-    bjgWxZnrPt/jo7udSh7Ty1BWhNLFx2QwSQ7Oo58sjc2EdhI21J9yV1Tpv0NQ
-X-ME-Proxy: <xmx:zwUja0WvZ0iBcoIjakWuCzlqSibryt6WKwmn67vV_fr5zSbgS5G9iQ>
-    <xmx:zwUja_leaMj-sN0YQZIiqJBkbM-47y-J8O3Daw2gPDwKTSbnxYPoNQ>
-    <xmx:zwUja9YzOgPjsKdyoMv1KGq5H-FWLI81I2euQtBfX0gFoNGQ56KKhw>
-    <xmx:zwUjayNkwuAX0r_ssAr5ZHnGVtMNj-Ic6eUsyfSu4kvs7jEp046ioQ>
-    <xmx:zwUja6ZKQbA6LwNLz4AsPzYqpbj4iv9LooB-JEqO9ZwnGw9CATDoe_GG>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id C65E3F6008E; Wed, 16 Dec 2026 16:42:38 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797457483;
+	bh=E9aE7X1VYa7bgLsnou3j3DilsxMrvSvzOdW2xL1sOyM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MIz00n7vbrNGFUCLby5hdlqM7rH48lSiQ8jsq7UwlV97EflzQidjHQXdbwlJQ40qY
+	 aiOZtmtt+2F/bErG/GQfraIC+dDcN2HGjLkrCFBip0pS5YHN9jltTXjCNnmT4yqQ2X
+	 qTQjPBNu+KhLaz3W7voNHNbodY7EB8UzijYz4NOQk6+K7vVeVjFiuba/MQQMOv03Ms
+	 OdeymnxfJ3hIevQeKQ692dIn1alZFvFbrbapgDD+NH91Mfz68Qhz9HWNq4WdXuMhK6
+	 yFjovE8pp55pGCn9+5DNVf5tqtmvXX5wS1feXOtAWMu50y7sCnsOuHCH/RRQsI+KPj
+	 03kOoodED2KoA==
+Date: Thu, 17 Dec 2026 08:44:35 +1100
+From: Dave Chinner <dgc@kernel.org>
+To: Brian Foster <bfoster@redhat.com>
+Cc: Patrick Boettcher <p@yai.se>, Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org,
+	=?iso-8859-1?B?Suly9G1l?= Bertorelle <jerome.bertorelle@vsora.com>
+Subject: Re: [PATCH] xfs: attach dquots before joining the inode in
+ xfs_trans_alloc_inode
+Message-ID: <ayMGQ9x3vqOwCWbO@dread>
+References: <20261215231734.1290225-1-p@yai.se>
+ <ayImjmQbNGW_TE0R@dread>
+ <ayKc0uAH_-p9Tvy2@bfoster>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -77,35 +60,67 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AeQfIwlc7SuZ
-Date: Wed, 16 Dec 2026 16:42:18 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-xfs@vger.kernel.org, exfat@lists.linux.dev
-Message-Id: <1797455263.1.2.0@kernel.org>
-In-Reply-To: <sashiko-outbox-273874@kernel.org>
-References: <20261216185153.1450-1-mason@kernel.org>
- <20261216185153.1450-3-mason@kernel.org> <sashiko-outbox-273874@kernel.org>
-Subject: Re: [PATCH v2 2/2] iomap, xfs: don't retry unaligned direct writes on -EAGAIN
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayKc0uAH_-p9Tvy2@bfoster>
 
-On Wed, Dec 16, 2026, at 4:00 PM, sashiko-bot@kernel.org wrote:
-> This fixes a data-corruption and livelock bug on blocking unaligned direct
-> writes.  Should it include:
+On Wed, Dec 16, 2026 at 09:14:42AM -0500, Brian Foster wrote:
+> On Wed, Dec 16, 2026 at 04:50:06PM +1100, Dave Chinner wrote:
+> > On Wed, Dec 16, 2026 at 12:17:34AM +0100, Patrick Boettcher wrote:
+> > > xfs_trans_alloc_inode() takes the ILOCK, joins the inode to the new
+> > > transaction and only then calls xfs_qm_dqattach_locked().  On a dquot
+> > > cache miss, xfs_qm_dqget_inode() drops the ILOCK around
+> > > xfs_qm_dqread().  In that window another thread can take the ILOCK and
+> > > join the same inode to its own transaction.
+> > 
+> > Well, that's the general bug that needs to be addressed. Joining the
+> > same inode to two different transactions at the same time will never
+> > end well.
+> > 
+> > This needs to be addressed regardless of the cause - likely we need
+> > debug guards in xfs_trans_ijoin() that catches this situation, so
+> > that we know when it occurs during dev/test cycles....
+> > 
+> 
+> Agreed.. but I wonder if we could be more aggressive and for example,
+> also warn if we ever unlock an inode with an associated ili present in a
+> transaction..? If so, I suspect that would have detected the problematic
+> condition much sooner than the particular race that produces functional
+> problems.
 >
->   Fixes: ed1128c2d0c8 ("xfs: reduce exclusive locking on unaligned dio")
->   Fixes: 213f627104da ("iomap: add a IOMAP_DIO_OVERWRITE_ONLY flag")
+> That needs more thought/analysis I suspect, but a quick LLM check
+> suggests it's at least functionally valid.
 
-v1 had the first one, but Christoph said the real issue is b2a72dff85fa,
-so the Fixes tag is on the gup patch instead.
+Possibly, though my initial concern with adding checks to the unlock
+path is that it is pure overhead for the vast majority of inode
+unlock operations. Maybe that's not an issue for a debug kernel
+build...
 
-> Should the IOMAP_OVERWRITE_ONLY entry under fsdax Writes later in this file
-> also be updated?  It still states that a rejected mapping must fail with
-> -EAGAIN, which contradicts the Direct Writes section above and
-> xfs_direct_write_iomap_begin() (also used by xfs_dax_write_iomap_next()),
-> which now returns -ENOTBLK when IOMAP_NOWAIT is not set.
+That said, this is a general log item problem and not just an inode
+log item issue. It is worth noting that xfs_trans_bjoin() has:
 
-fsdax never sets IOMAP_OVERWRITE_ONLY, so it can't get the new -ENOTBLK.
+	ASSERT(bp->b_transp == NULL);
 
--chris
+so if we try to join a buffer to a second transaction it will
+immediately throw an ASSERT failure. That's kind of guard I was
+thinking for xfs_trans_ijoin() as well.
+
+However, looking further into xfs_trans_add_item() I found this:
+
+	ASSERT(list_empty(&lip->li_trans));
+
+which means we already have a generic debug-kernel log item guard
+that will catch adding any log item to multiple transactions. That
+means a debug kernel would have caught the reported bug in
+xfs_trans_add_item(). Perhaps we need to turn that into a
+corrupt-incore shutdown error so runtime fails a little more
+gracefully on such a code bug.
+
+I also suspect we lack is a test case that exercises the dquot
+attachment paths that exposes this specific inode log item related
+issue. Hence I'm now curious as to how this was reproduced...
+
+-Dave.
+-- 
+Dave Chinner
+dgc@kernel.org
