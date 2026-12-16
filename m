@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389944;
-	b=W59KYvRwGLD+xvxU+buqeQiPtBJh1U6iUKvolGFti3AViM8nAidPNsg1rKzaEA8lBsuC
-	 Qnkz2EoBh9U082kfMtct3IIGQImfmuUXZP88MQobz97evxrEs+H1GLternyX+Fok5m36K
-	 Zkh+uU9rSopc/T8hVFWAn9HIe5pl/oxYNmWOUzHWLgUDWmxKa4ZhQX6VeriH4rP9WRhOY
-	 1lFPUvT7EgEwuQ29ke4C5UHKDVUFOHWAUgLBavigv9uT0f52mIIk7WYH2NiU8eTxl3Ply
-	 5sdGYCMpJsiOg9SKaRUBXk3HnWisT+1AzXwvr/o5M8l5/nbjMmou7iA4PHr76bWY3/g==
+	t=1797389965;
+	b=UCdtRCVseSJqjR5UmQV2kZl51+8gDVEk7qi5MbqbdS4IMf3AM+G+xQKhkl3/mZA0dSGb
+	 qOE1bjPjSeSufv7VoMd1YoOKQ4vHVfXIbwrR6O9fudXni6LjooaM5wMUSiBA82OLdEJ7i
+	 rQj7xxjqJtMqGO/hZep2CZkmdGWX0ru9htWu2yIO3bjJEAYjbHs6unS52oqsznFr2n46/
+	 /x3K8oXKhk3vutKRrr3w6BjdIe1wkv6VD+771Rkb8ogTgvXNTvjboGuOZGJryFsGN995s
+	 xRvCCtHn4EdjOcf5Evke9d+8Ix/j7li4tk2k8rqVVFPj/vPibee0IwTFO9p79REOSqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389965;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
 	 X-CM-SenderInfo;
-	bh=cl9560x5OhUhRIfGIS+nqRbP2S+H/Rth/HyrYngP8mQ=;
-	b=DDbvT1v1LK+YIzmRI+1gwVZAJ+37meNVOU+L5uBNykn6iTTrHT4cfCn9erue5yPlEsnF
-	 74jHP6HXzsvFLL+ix8fCDqsDYN55bZE5CYxfw0Q8Wp+oDsz+dkTohE3t8GtlvTC0IuTqZ
-	 hc01jt3Gm9nBKM5Ih3c+GWzUn9/XOSefWRMjuJeSW+37vyTx4GGvPSpIIHuShdyIh8jlm
-	 CfZVLFlXJbPmrZyGoJwe50dwXsQRe2Upj/aJK20FBt33bwCYZy307zLN+AbvC/UWXrT0v
-	 EUXcccdufXAYH3QNTMo7DCRyNe6BIbtVO0Yg7mVVfe/fCaKSo98Fpr1YL6UByxDhRmg==
+	bh=6fQBNn7zhRiqKb2Gnz/wsyJ98BraFPo+kkouATsINF0=;
+	b=PppRK2Cgpi153peaVnS+s5v7DlVd1JNAx5pPx09zJ1R8IYUuEjT1EukGi1K6uk/ezr/z
+	 cOHOvJKzzvYe8O2wLZtF0P5aDU+Tb9LUXroex/le44wI9CVLtNyLxyaNW3zzYkqPGwBao
+	 bJfyBoxRLZfNZqSrJ6GVOQjZx/SjkFaA6J3i4J37i04iuC6LjJjyPxAn59VmUFOrluBwc
+	 vMVyuMwGo1BheOfCBfY+8abntWQvAApt3ih8IWYJNdxXdz9EViYOxdKGH+mM5GgeB/7OP
+	 opl3N/B56xm4L8ZO73wAqNg9DvzC4j6J81ouL8EjHdVDZpIEJYCuO6lIzQ6I2UIoFKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NLyC6XQ6;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BEfH88hP;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A9A606A31D;
-	Wed, 16 Dec 2026 02:59:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8A9A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C6C606A31D;
+	Wed, 16 Dec 2026 02:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C6C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NLyC6XQ6
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BEfH88hP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version:
-	Content-Type; bh=cl9560x5OhUhRIfGIS+nqRbP2S+H/Rth/HyrYngP8mQ=;
-	b=NLyC6XQ62pkMoMW1aMicQQT6whmHH27u8kdg+/tt+4lnrT/pY+GwxEJsEByvzi
-	CokebDVnpBQ9GIHr4jxC4WOVsYRZYwLgL7Ap95299Sym7+jAyRuPGvViY6N7x/HR
-	DEEuVoDOGdSUrxIzctm5DcsC16IGiBA3bL8drHkH5KWy0=
+	Content-Type; bh=6fQBNn7zhRiqKb2Gnz/wsyJ98BraFPo+kkouATsINF0=;
+	b=BEfH88hP6nVfySRC/QnBlH37V49kTu8d1sqI/5tDfpwKQiGfXkpzzZjRoouUbG
+	3RWUSj/p7db0qdMr0imRHr+TfpnftR6rWtEdaRa9PQ3jObQPq4Hgsc/RBxYITk/k
+	0YoHH9xvyIUkixK3KOkMm5E4EjYtUgDboqjo4TT1Kh7Nc=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgA3faRP_iFrkXMwMA--.9553S2;
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDHI2xR_iFrpjAaPQ--.36796S2;
 	Wed, 16 Dec 2026 10:58:25 +0800 (CST)
 From: Shida Zhang <zhangshida@kylinos.cn>
-To: Brian Foster <bfoster@redhat.com>
+To: Eric Sandeen <sandeen@redhat.com>
 Cc: Shida Zhang <zhangshida@kylinos.cn>,
 	Carlos Maiolino <cem@kernel.org>,
 	linux-xfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Christoph Hellwig <hch@infradead.org>,
 	"Darrick J. Wong" <djwong@kernel.org>,
-	Eric Sandeen <sandeen@redhat.com>,
+	Brian Foster <bfoster@redhat.com>,
 	zhangshida2026@163.com
 Subject: Re: [PATCH v2] xfs: optimize getbmap with a cached refcount cursor
-Date: Wed, 16 Dec 2026 10:58:23 +0800
-Message-Id: <20261216025823.1566848-1-zhangshida@kylinos.cn>
+Date: Wed, 16 Dec 2026 10:58:25 +0800
+Message-Id: <20261216025825.1566940-1-zhangshida@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <ayGNYmsX3G9hVrOQ@bfoster>
-References: <20261208084307.33860-1-zhangshida@kylinos.cn> <20261215140236.1182707-1-zhangshida@kylinos.cn> <ayGNYmsX3G9hVrOQ@bfoster>
+In-Reply-To: <9d14ce6c-63ef-48c5-ae29-662a1c375af6@redhat.com>
+References: <20261208084307.33860-1-zhangshida@kylinos.cn> <20261215140236.1182707-1-zhangshida@kylinos.cn> <9d14ce6c-63ef-48c5-ae29-662a1c375af6@redhat.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -70,59 +70,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgA3faRP_iFrkXMwMA--.9553S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJr48JFyUCrWUWw47tFykuFg_yoW5JF15pF
-	Wftr18Ka1kKasa93s2gw47Kryag34kGrWUW3s0g34UA3Z8tr92yr18tw4Yqa4fur1kKFyj
-	qw4Fg34Yqa98A3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UY0PhUUUUU=
+X-CM-TRANSID:_____wDHI2xR_iFrpjAaPQ--.36796S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFyrtFyDtrWkZF43uryfJFb_yoW8uF48pF
+	W3Kr47Gr4DK3ZIg39Fqw1UGF18Wrs5JrZxGa4kW34q93Z8tr1Skws5tryYq3srAws2gFyj
+	yrWS934Fka4rZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UeMKtUUUUU=
 Sender: zhangshida2026@163.com
-X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC6BH2A2sh-lHoxgAA3H
+X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC5xH2A2sh-lHd0gAA3p
 
-On Tue, Dec 15, 2026 at 01:56:34PM -0500, Brian Foster wrote:
-> Interesting optimization.. is the motivation purely fiemap performance
-> or is there a higher level use case?
+On 12/15/26 8:02 AM, Shida Zhang wrote:
+> GETBMAPX reports a file's extent map: filefrag, xfs_fsr defrag and
+> imaging/backup tools call it, and on a reflinked file it must mark which
+> extents are shared.
 
-It is XFS_IOC_GETBMAPX, not FIEMAP: xfs_fsr's defrag walk, xfs_io -c
-bmap, and xfsprogs' scrub/filemap.c and libfrog/clearspace.c.  The
-workload that motivated it is a whole-map walk over a large reflinked
-file -- what xfs_fsr does on a file with thousands of shared extents.
+The "filefrag" and "imaging/backup tools" wording was wrong on my part:
+filefrag uses FIEMAP, not GETBMAPX, and I shouldn't have named backup
+tools without a concrete user.  The callers I can actually point to in
+xfsprogs are io/bmap.c, fsr/xfs_fsr.c, scrub/filemap.c and
+libfrog/clearspace.c.  You're also right that no mapping snapshot is
+atomic, and nothing here should be read as blessing backup tools that
+depend on that for correctness.
 
-There is no production report behind this, and I don't want to imply
-one: it is an opportunistic optimization of an ioctl whose per-extent
-cost is dominated by cursor setup and root-to-leaf descents.  If that
-doesn't clear the bar for an ioctl used this way, that's a fair thing
-to weigh.
+> Is there a real-world application that showed this problem?
 
-> One thing that stands out to me on a first pass is how much high level
-> logic this function seems to duplicate from xfs_refcount_find_shared().
-> That makes me wonder whether it's worth having two such implementations,
-> or whether we instead could have this as a core implementation and let
-> the oneshot use case wrap it. Hm?
+No production report, and I don't want to imply one.  The workload is a
+whole-map walk over a large reflinked file -- what xfs_fsr does on files
+with thousands of extents -- where each extent currently pays a fresh
+cursor and a fresh descent.  If that doesn't clear the bar for an ioctl
+used this way, that's a fair thing to weigh.
 
-Agreed, and done.  There is now a single implementation,
-xfs_refcount_find_shared_walk(), with a small state struct holding the
-cursor, the cached record and the consumed/eof position.
-xfs_refcount_find_shared() is a one-shot wrapper that passes a fresh
-state, so its existing callers keep their behavior, and the getbmap
-policy (advance bound, when to reposition) stays in xfs_reflink.c.
-There is no second implementation left, and the diff got smaller, not
-bigger.
+> It does hold it longer, though - have those effects been considered
+> or measured?
 
-Eric also suggested splitting off the cursor hoist as its own patch, so
-the series is now two patches: 0001 reuses the cursor/AGF/empty
-transaction across the walk (3.0x contiguous, 1.7x scattered), and 0002
-adds the incremental advance on top of the shared core.  Measured on the
-series tip: 6.6x on a 10000-extent contiguous file, 2.3x on a scattered
-3000-extent file, bmap output byte-identical, and single- or two-extent
-walks at parity with the base kernel.
+Measured now, since you asked.  Single-AG filesystem, an
+allocation-churn writer (create/write/unlink 4K files) in the same AG
+as the walk:
 
-On the lock-hold side, which the batch size alone didn't answer: I also
-measured an allocation-churn writer in the same AG while a getbmap loop
-runs.  The writer's p99 is unchanged at batch 16, 128 and 1024, and the
-tail is present in the control as well -- i.e. the hold is below the
-workload's own noise floor.  That is what lets me keep 128.
+  control      p99 209-244us, p99.9 1.6-2.7ms
+  batch 16     p99 219-225us
+  batch 128    p99 216-256us
+  batch 1024   p99 215-260us
 
-Thanks for the careful read; I'll hold v3 for any further comments
+p99 doesn't move at any batch, including 1024, and the tail is present
+in the control as well.  Happy to rerun it against a different writer
+if you have one in mind.
+
+> I think that "cursor hoist" should probably be proposed as its own patch
+
+Done -- split exactly that way: 0001 reuses the cursor/AGF/empty
+transaction across the walk (3.0x contiguous, 1.7x scattered), 0002 adds
+the incremental advance on top.  The incremental walk is also no longer
+a second implementation: it's the shared core, with
+xfs_refcount_find_shared() as a one-shot wrapper, which is what Brian
+asked for.  The diff got smaller, not bigger.
+
+Thanks for the detailed pass; I'll hold v3 for any further comments
 before sending it out.
 
 Thanks,
