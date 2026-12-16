@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797454836;
-	b=I5H+uAfKpNZCbmuq2jBiFHDvidAgmTipeAEilufQJejTXSFIhiubCSM2j7QcGrefAnZ/
-	 Ec1r4/uLLddupW/Urt9sY3fAX6lhI/FNnmK01LjODy3ELtxCNDQ1+cYYY4G/YnNyT+Jic
-	 mD6QW7SBa0n+ZuWGnHP5cr4/T4wDBBcHf+Ypmu0qDbImBW3h2cX4ImZehLxGI1auEG/4A
-	 Ljrny5H221JjIoOHSw30+opbek2f00cAHl4OOM1ohYjmfdufoO+h8lsb1qoG6VatAl7ce
-	 oresQ5U0An93h1NGwjnNR7nR/DlJJl/tk2teZ7RPZGyx+peylv1G7CdmFhHn4HIT8Gw==
+	b=uZCuXryhviXBdV+q7Hpt1fwiUvItd3vWIYygQRldIJokYnCNr9j3QSHbd4eZsQFOdjXE
+	 am2CFHefZCr0lLbqaD8r5Op3e6KmPVfJwuTROlURwUs4/h6HdH2tbyDAjqojB36ZBDOYo
+	 W6T36qQLFm6qI+l1nydBG3XcHAZmhdByDxa/xwW9Si5ys2b1zFRtuMa2DKD6fHn0JsuYt
+	 u78ouHN9SXTxHtH3tRp7DFgnRZExEB8si5wTWWDkjfyzV5O0CBgiXlrueDuLgTK0eTPwe
+	 JZZGomB2rUWuxY79CJeyfryDE9XoBvwfO9sJjN7kSVUFy9p9kQREj8L+u02yTI0Ph2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797454836;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2Ho5j4CIXr0Ex5wYEh4QNir0BOe/tk1V29O6FN2//y4=;
-	b=BbHsE8ToZw4Ci9xR2vFX8k/CpC/X34KyfBj6RzLXazctI8E8lEm7MIm+TSyb2vBXC1wq
-	 PE9vo+WSNVl3m2f01t5DuJUCntsq51G+PuL5oxePUwcHV1az2WIFEXfik/VrrZkOsHzZV
-	 hEEZsy9G991DgQPg9qF7nmpCD+oRQEybWlX3Sxk4SO7RW/WrKdRTWLcXDmICQwQiBJ5y9
-	 cUzCpmo8HWIRyt40vtbu1lAZogRGBDjPrT8cbnNmlDaZO4KemdzJYB1YARR9jdM0w6MNG
-	 Gip6rJeQrSU6zPsgqpLHCUkEl/MnEn7E1XerBUMYmaeJIYuIdt51EUWMpRmOrttAJOQ==
+	bh=v6IRs75SiHsDQ8xwRr9t1PdIPDPknEbZOKk4YxRHdhQ=;
+	b=nULMXJjUjBlPwKFcA7bxJOcSfCmlUZITE/vUov/OM3WcjKEiMj5qsEacnxSlgquCcSfu
+	 eCJ+7bYiPOAiTOzDbaQ4Xa6b7y33unjV0DdK1vbVkxqIcdTs4wz//mNan5qeNyYUJ7Ab1
+	 SGhlHKcz+iY1tNRLefGUkjwRYN0Fdu4pyIDYZm3FRYiSfE9YNRLGn+bRzeS2T/1VFlb4z
+	 0BbleA2LjH/3s0XxsYbu0vClOU261geCPTLz0B4ZJK4w9waxKW1wuxJQd7kdrj0flLxWQ
+	 HoekYgfzJUeUIfwo7VAElNY9fe6XbYKk1OBuCUeUV6o80jP5TKyNV7StEiLxmpWW5rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6P2YGVZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJylON7o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C07F606A339;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8871606A6BC;
 	Wed, 16 Dec 2026 21:00:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6P2YGVZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36661F00936;
-	Wed, 16 Dec 2026 21:00:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJylON7o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76C431F01565;
+	Wed, 16 Dec 2026 21:00:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797454836;
-	bh=2Ho5j4CIXr0Ex5wYEh4QNir0BOe/tk1V29O6FN2//y4=;
+	bh=v6IRs75SiHsDQ8xwRr9t1PdIPDPknEbZOKk4YxRHdhQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j6P2YGVZMM5RqRRiTWbj77iRLFa68RiQoEWepYgEPz2mP6cSDmLeWl5udMOjLCyqb
-	 KpzCMnGSLltaa0aP66l+UMgQptGb1XkgO132i4IW+MMZUy6UQNykDxaEBYTdQRxvEX
-	 fOT4vl6bvbAZwlLmIX+wZu+SjR1oSQ91yqnZOGBuLHc9lq/mKwC1gHdb8cmabHbA8D
-	 ed6OrYHWl3OCAnpXBeAhyhSE1Teh6yywo98/D6D+9KHUl1oBPRr8Kh8a81ObGJmulD
-	 42vW6gWtlCPVLxqumzON6hdXiqQ2n4bP7xW5AIev6haYVkDJBzS8K06wUGElYYpJnq
-	 wBWpYn3ltbjeg==
-Message-ID: <sashiko-outbox-273874@kernel.org>
+	b=hJylON7ohVZsEOOPhhVNjPq7QjFKewfR2Ja4r85MRHeJzH2JhsjORuztFywryfafQ
+	 dV17aOfOvs3vWPqSNn40Axj5hn2U0j/JrjwdWXJ+5AW74hFF85SP9M+HDMBgjKY34N
+	 HfqIQV/iCCnnmbq/keg4k1r14CSC4vi0dqt2C8FHi01B0cqjXlD/HkqvTCsp4MHBRA
+	 9mFCwLQifM+DqRxg79If9vnuJm4ZtlmIbimAm/2y5OAc1t7fnwb66tCE/oCx/dx8yw
+	 gvWq0UP0DCtS9ij2k+CyrjSi9Wtbl3UmgK6RYVQeOARLUKFAVmblrXayst96Y5iOAY
+	 Lg4M+Zfceg4RQ==
+Message-ID: <sashiko-outbox-273875@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] iomap, xfs: don't retry unaligned direct writes
- on -EAGAIN
+Subject: Re: [PATCH v2 0/2] xfs: fix direct write retries after -EAGAIN
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Mason" <mason@kernel.org>, linux-xfs@vger.kernel.org
 Cc: exfat@lists.linux.dev
-In-Reply-To: <20261216185153.1450-3-mason@kernel.org>
+In-Reply-To: <20261216185153.1450-1-mason@kernel.org>
 References: <20261216185153.1450-1-mason@kernel.org>
- <20261216185153.1450-3-mason@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
@@ -61,84 +59,16 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:00:35 +0000
+Date: Wed, 16 Dec 2026 21:00:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] iomap, xfs: missing Fixes trailer on unaligned DIO bug-fix
-  commit
-- [Low] iomap: contradictory IOMAP_OVERWRITE_ONLY contract in
-  operations.rst
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit 56c6d02fe128989eab21bf2ee2b9834df271c486
-Author: Chris Mason <mason@kernel.org>
+- Patch 1: no issues found.
+- Patch 2 ("iomap, xfs: don't retry unaligned direct writes on -..."): 2
+  potential issues (2 Low)
 
-> iomap, xfs: don't retry unaligned direct writes on -EAGAIN
->
-> XFS also overloads -EAGAIN for unaligned direct writes. If a lower layer
-> fails a blocking one with that errno, XFS corrupts file data, livelocks
-> or loses the error.
->
-> XFS and iomap reject an IOMAP_DIO_OVERWRITE_ONLY write with -EAGAIN to
-> ask for a retry under the exclusive lock. A stray -EAGAIN causes the
-> same retry:
->
->     iomap_dio_rw()
->       submits part of the data        /* advances the iov_iter */
->       returns the stray -EAGAIN
->     iomap_dio_rw()                    /* retry at the same ki_pos */
->       writes the rest to the wrong offset
->
-> If all of the data was submitted, the retry writes nothing and the error
-> is lost. If none was, XFS can loop for as long as the error repeats,
-> because the exclusive attempt retries on -EAGAIN too.
->
-> The fix used here is to ask for this retry by returning 0 bytes written
-> as well, so that -EAGAIN goes back to the caller like any other error.
->
-> xfs_direct_write_iomap_begin() can't return a byte count, so it asks
-> with -ENOTBLK. iomap already turns that into a byte count, so XFS
-> doesn't fall back to buffered I/O. IOCB_NOWAIT writes still get -EAGAIN.
->
-> iomap also returns 0 now for a blocking IOMAP_DIO_OVERWRITE_ONLY write
-> past EOF. Only XFS sets that flag in mainline so far.
->
-> Signed-off-by: Chris Mason <mason@kernel.org>
-
-[Severity: Low]
-This fixes a data-corruption and livelock bug on blocking unaligned direct
-writes.  Should it include:
-
-  Fixes: ed1128c2d0c8 ("xfs: reduce exclusive locking on unaligned dio")
-  Fixes: 213f627104da ("iomap: add a IOMAP_DIO_OVERWRITE_ONLY flag")
-
-> diff --git a/Documentation/filesystems/iomap/operations.rst b/Documentati=
-on/filesystems/iomap/operations.rst
-> index a5784dee08509..d2dfd9aff69c6 100644
-> --- a/Documentation/filesystems/iomap/operations.rst
-> +++ b/Documentation/filesystems/iomap/operations.rst
-
-[ ... ]
-
-> @@ -560,6 +565,8 @@ IOMAP_WRITE`` with any combination of the following e=
-nhancements:
->     The file I/O range must be aligned to the filesystem block size
->     if the mapping is unwritten and the filesystem cannot handle zeroing
->     the unaligned regions without exposing stale contents.
-> +   To reject the write, return ``-ENOTBLK``, or ``-EAGAIN`` if
-> +   ``IOMAP_NOWAIT`` is set.
-> =20
->   * ``IOMAP_ATOMIC``: This write is being issued with torn-write
->     protection.
-
-[Severity: Low]
-Should the IOMAP_OVERWRITE_ONLY entry under fsdax Writes later in this file
-also be updated?  It still states that a rejected mapping must fail with
--EAGAIN, which contradicts the Direct Writes section above and
-xfs_direct_write_iomap_begin() (also used by xfs_dax_write_iomap_next()),
-which now returns -ENOTBLK when IOMAP_NOWAIT is not set.
+A detailed review has been sent as a separate reply to patch 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216185153.1450=
--1-mason@kernel.org?part=3D2
+-1-mason@kernel.org
