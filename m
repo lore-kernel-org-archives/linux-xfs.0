@@ -1,59 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425993;
-	b=RGZY+TA3pl/br/x/lUYmuc12BjnyFRWH2Xz10oPrf3tGOblgcAjLYaySbF9raAGtAxg9
-	 EgyxO9cz48VKoRPY5BL0m6qLaybf0ZuJnYNrWIKVtpkBDI9x7q+wsekivAfzn7hSnDzlA
-	 ND15KFh7Fn7tCfUit30X3wgswLjUEWSGVfeWJphQMkr29sWLPxyMD9M3UQahGUxSB+oUU
-	 3nYBREUh/odje+w4j3SJSPTUfjk216hv+UWcyaa9wASz5WAhqgaaOaQtwJqOa8ozj7qtl
-	 /wC/gpauUK55I40EfNlu0n0KYEFGj2ylQ4sbh855XB74BC1grHaRFkAmuZh50JOg+Hw==
+	t=1797427730;
+	b=icTiIsRzd+ZBmUk9Nx6Teh1nPyjcOqh2sddzkVduMfiSoeN8yZz9IrrCW2OdF0k+xEGJ
+	 qXyVWkWHDXiLLZnumB4rRPJw7aGdB1TSmU8lm3vdZVvWyOE8IVa6PgpWVYmhNN37SF1WY
+	 tt81FY8SFrGbLv0yGfEDLjP3uZX/51+PtHUVTJX/VvVNq95CRZja31iqaBTT/QT7f/PW2
+	 eq0hD+4O43xrcBgurIb7uDfJUSFW8YhFtKplSIKmdX73n9tEyJr2aj5Fxg+PeDsE46v8H
+	 9PmMtRU88g8hDBhQ9MU/dc9vPVyk4GFJy7IUjNHGri+DcqUUJmxgJNE2iqVzNm+NBQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425993;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427730;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=AgjOWhK14zukVmGdbromRgWd6F3arEpkap4IpcfGBkM=;
-	b=VrCMolOKwfNcB+RHQkpUvBcLfsst4a9Pe0dOan22/jz+y8fbga/hWemKv9maXAisYOvG
-	 TFHDoKCwhGrlV9d89MF4HP3BlNL2Kvv0rSTIZ06BXKkAD0nVd7CSPbrwAmw/OAms5K/wd
-	 ZYlWTUiDw9KpAPoDGoQR1FYH2586fWM63K9rviOYC8jtGWmLJAo8xfek9pj7+XavJ+Pqi
-	 TmEOkl8dkgWmvAkHV9tgRZBOASWmnd6Xp95hXkKHup9rc0/ZfZug6Vt6/VYuCNknUftT9
-	 SNKt3hSiA8MARQKaWcy2GqmyuNXme5ohqTusN8Apgnf9iST5O97plz0D7vKvcBDPxMw==
+	 In-Reply-To:X-Scanned-By;
+	bh=60oha+mTF1VT0qSRuOK+NiCXquc2V0cpJfnVLjXase4=;
+	b=AAai5H6mDOn6d1WbKVsQ8X0mFBbwPy01PC+9w+xEnWql9Ol1jyyNRT/KAsQ71g1kCEeY
+	 v2oGLQnj8pkWTkQhduGYP1A9JZ6XEwcGl82RAAwmbSZL+boTyA+x4MYfaMkrOj5C7yYdR
+	 Tp+sgm9XcDvw2W5vaWu/Uox8P02OezvuMmtSnfeCT4P/pa2lphT9bik2JIOZIeR6PkuWG
+	 Bh5URaxJmVZDoCV7Up1s73ztwBGJ0/SBuNA/9G9QFhGQdWTKmbVIUbvVwNXT5usPgOR7b
+	 bUYcHQknhXXp7s0weOAhyW4L2eVXKXTsSVIxl7w3ZnXn7uivg2R/DXYe5YIbQlan3iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q2E+RniU;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QViDSeev;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E5E7606A31D;
-	Wed, 16 Dec 2026 12:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E5E7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35275606A321
+	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 13:28:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35275606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q2E+RniU
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=AgjOWhK14zukVmGdbromRgWd6F3arEpkap4IpcfGBkM=; b=Q2E+RniU9a8BtLUavSlCY1EOze
-	QOmgpimXgLwdO/icPZpRL9P6DsQqL+R12tHxnRNsG5yveDfpJdVH8qRWs/i2kFCNYmfCS8Vxl1GY8
-	loYS52Ku8t/T2vMdQysF5Jm+JV3xC9AzWD5FO+kz8c2ofz+kbMX8U7ECpq0MBRbvLitBeHF8ShwX7
-	7a1b5PuRaPZPGlOL5PTv4ZGFyh+jw/vSGkZ78dMGyMWOEc1fU4MR8pNMNhuKLkLRrWinEOax3MpS3
-	GSQsS3CW5sF1GAoLk/hi7DZfLYtFChTHko5EVEKRQK/VaNaZk2C1JKCTr0JLJahpcfeLwBtfZHbzb
-	xb3ibeHg==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdobl-0000000DnS0-1Ior;
-	Wed, 16 Dec 2026 12:59:49 +0000
-Date: Wed, 16 Dec 2026 04:59:49 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: shao.mingyin@zte.com.cn
-Cc: cem@kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] xfs: clamp XFS_IOC_FSCOUNTS freedata to zero
-Message-ID: <ayKLRbbR-WkBauwG@infradead.org>
-References: <20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QViDSeev
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797427729;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=60oha+mTF1VT0qSRuOK+NiCXquc2V0cpJfnVLjXase4=;
+	b=QViDSeevSBdy/SKrlEO9wkpemeNWjm/lEQGC6eAYEzH5VpkkiixjXEyfg7hAPY7G6LhYAp
+	RdyBsPqaFewTUDquP5vJ9gx+8wJdDJgs0wGDkdnhp0Jv4FnecJZyZV/0hHLaKtY/hDGR9g
+	kBLb/iMg75FsS7uj4EnYs+R3tl9qEn4=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-190-hG_HRDMdOJOYmup_z9lkjg-1; Wed,
+ 16 Dec 2026 13:28:44 +0000
+X-MC-Unique: hG_HRDMdOJOYmup_z9lkjg-1
+X-Mimecast-MFC-AGG-ID: hG_HRDMdOJOYmup_z9lkjg_1797427724
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CC80D195608E;
+	Wed, 16 Dec 2026 13:28:43 +0000 (UTC)
+Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 10E9A3000707;
+	Wed, 16 Dec 2026 13:28:42 +0000 (UTC)
+Date: Wed, 16 Dec 2026 08:28:40 -0500
+From: Brian Foster <bfoster@redhat.com>
+To: Kunhai Dai <daikunhai@didiglobal.com>
+Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	Dave Chinner <dchinner@redhat.com>
+Subject: Re: [PATCH] xfs: make synchronous blockgc walks killable
+Message-ID: <ayKSCOBRR5wUOyOc@bfoster>
+References: <ayEwGDlBxQSheUR3@bfoster>
+ <20261216073501.20881-1-daikunhai@didiglobal.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -65,17 +79,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <20261216073501.20881-1-daikunhai@didiglobal.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Tue, Dec 15, 2026 at 08:23:21PM +0800, shao.mingyin@zte.com.cn wrote:
-> -				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS),
-> +		.freedata = max_t(int64_t, 0,
-> +				xfs_estimate_freecounter(mp, XC_FREE_BLOCKS) -
-> +				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS)),
+On Wed, Dec 16, 2026 at 03:35:01PM +0800, Kunhai Dai wrote:
+> On Tue, Dec 15, 2026 at 07:18:32AM -0500, Brian Foster wrote:
+> > Unless there's a good reason for that, I'd suggest we remove it entirely
+> > and allow the remount to fail more gracefully.
+> 
+> I traced this back to 10ddf64e420f ("xfs: remove leftover CoW
+> reservations when remounting ro"). We need to finish the cleanup
+> before going read-only. I agree we can just restart blockgc and
+> return the error if an ordinary remount fails and the filesystem
+> is still live.
+> 
+> One case gives me pause. On an emergency remount (SysRq-u), the VFS
+> passes SB_FORCE. If ->reconfigure() fails, reconfigure_super() warns
+> but sets SB_RDONLY anyway. At the point where blockgc fails, we
+> haven't called xfs_set_readonly() yet. Restarting blockgc here would
+> leave XFS running background cleanup on a filesystem the VFS now
+> considers read-only.
+> 
+> This can happen on a scan error independently of the signal handling.
+> For v2 I'd keep the shutdown only for SB_FORCE, make all synchronous
+> blockgc walks killable and drop the new flag.
+> 
+> Does that sound reasonable to you?
+> 
 
-Overly long line.  But I think it would be good to factor this into a
-single helper that also brings over the comments from the statfs side.
+Hmm.. I think so, but do we handle that case correctly today? What
+happens if we run into this force remount case and the writeback fails
+for whatever reason? ISTM we return error and still leave blockgc (or
+inodegc, etc.) running..
 
-Also can you wire up your reproducer for xfstests?
+Perhaps there's no real great answer other than to shutdown in the case
+of "force read-only but sync/cleanup fails," but I wonder if we should
+consider that an initial cleanup patch to handle it consistently for all
+errors..?
+
+Brian
+
+> Thanks,
+> Kunhai
+> 
 
