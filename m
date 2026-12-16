@@ -1,74 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435455;
-	b=PqXTAUn9pBaK0ZasGfAbwusSEr/8xQjx+Lfiy8nH/8mM/Auh7lqmLPwsOgy/3AZGCHCN
-	 5wO05NkQBdDp1oj6lsj67YPXvd24ce/eXDlPrPXTL+f8F39CPX2AmGOD27f70bjo3hUyj
-	 FTS5srQ6S65mK6TEoIQ+bmkwl/av4xNT0nVkCZmW20S5k0L2o0rwYuAS8q5ai0a+5hkkX
-	 Fgw62c+FXvMdLPPDTIYTTMHjzdBmk627vOurqn+MpY+c2joK9DlgRIwI3h6yT1ISomud2
-	 j3z2hYe8asAeRJvJpNp0/7lI8ZSihYXu7kNEH1VMI4uAEShG2j3g61oHD01ca8WV1VA==
+	t=1797435534;
+	b=l/beGUqEk87WjSBXIenjd9Pnfaz/rUkJouEF4q7A7ZfLUZJr4bGBY7nyq7A7eg1v/iJQ
+	 4gmv9LpVgJxXIoe5P0/0IoRlTIrWl8BeH6fJ/UuwBd8sHtDTp1Ybt++kWvpc43Dss3O+I
+	 trdWMq/T9kimXqIwIhNAT6+EvfYCkDaWiB9o1T/3u9yWqSxbh4wCVhlXbXY7AKEhMzmzD
+	 nwwFLyiVEKULlygGG1MpCn7dK54yz2NzU/XXeGDw1cwTeqGhqWL8KycX9sQJ1ld4rPZNr
+	 eFvuptlZwCvFCH+IqXjPWJ1we998mG50XAIF2t1mH1AjxJJLYBImx93vWfKNgIC+waQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435534;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-Scanned-By;
-	bh=cUqvx2m0F7lZNd2ArWWgtmObGwAGo0NMq6itk37QVPg=;
-	b=kNUJYCmx7LCCuhaMBDE7KxBTLLsj7LwTkBR9mZKBcHJNNvCxY4ROJIW+8Y8ghrlmaIMJ
-	 epH5s/ZyN8edDaPxvqpz/9YzzPbbsZHq0frxYZU3YvKbtslGHZh9bYD3gRsXbC+S2G/q9
-	 3Qms939jn2X9ozTg6cLRphLZ/G5rPu8NB5gRAsEdI1GFvlx0F5lC3Kn+/Pvx5cQu8sO1p
-	 nuRCDcHHerZs0AKenFIxVQKojmhI+VYx5I2MGg1DUiXaopzdGBSVKpa052/AJ94d/H0Rn
-	 NXMgF59+mNzHgMrBUfFjuqX7XxXrwlL7dF4SdhFJpAKnt50eQrGmq2EavMbmNkj1wag==
+	bh=4epeED+FTya3qcs3NtVghLyst+nlghe9WNh9vHSiOQs=;
+	b=dEMO0dP4gmR2fk3oHjiNcTJRv0vZB2QuzgJMdzi4qwbHJuPlOsLr1kUkDKoSJ9iAlyl4
+	 w9rIQynRUiqSwHbZviu2vnvVjurRuNZAJUI7Yy8FbZZ/m1pzx/2Bx9+UfQcoIpCQcY2By
+	 zFz2Sp1MTJf8pfEH6K7R77+tpyv8Hl0G9powgVTpGC6B2zwRBJXqtrWRAeSSCOilVGH89
+	 CbROCjlP7hzFozeg8t0IbbGadwSOmtMGhkDyDbe8h7HU16e5kOoj33H5VcfHMB+K2+n3u
+	 hFWaJaCGXZH1K2reH+AReuxM0+dQWLqPzkOOINkImr61WFjviY47BGBfy95WNZwaMiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gyrGTE2x;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=O08cXi0N;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27946606A687
-	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 15:37:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27946606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3A7606A31D
+	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 15:38:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A3A7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gyrGTE2x
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=O08cXi0N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797435454;
+	s=mimecast20190719; t=1797435532;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=cUqvx2m0F7lZNd2ArWWgtmObGwAGo0NMq6itk37QVPg=;
-	b=gyrGTE2x9I20LuUr9HpaSnpq9InVe2AfR6UKl2N5yG6DJz5phM+8ODkmlvamrItfCEgBR/
-	ljY4yyFxfeC07WPbVJrauolFlhaK7iU2mUl29cW6oIOnqNf/EbBWHVrZLAHF44jfO7r832
-	kxZR9xyMMVsQw1jKP6w7mPlUTgG+6i4=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+	bh=4epeED+FTya3qcs3NtVghLyst+nlghe9WNh9vHSiOQs=;
+	b=O08cXi0NSc8g7ssAk4MA7+bkGqx1kmppXR8kYDBQQWM+oPC+PDNr8lr3SBqRCQG5VThc6y
+	oOp7DetsVes1sUy0GglAsueoAO9Y+D//KeoKYPqXxs1si1mLqb0dkr0yU3tiYBbCPmhhoO
+	swk7H81eN8vBAYhHRs4A90RbKin3b1Y=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-383-xqScmiqLOdy0qwkvPnXzpg-1; Wed,
- 16 Dec 2026 15:37:29 +0000
-X-MC-Unique: xqScmiqLOdy0qwkvPnXzpg-1
-X-Mimecast-MFC-AGG-ID: xqScmiqLOdy0qwkvPnXzpg_1797435448
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-609-LxzFvPrjNx-JWjOAkvrEng-1; Wed,
+ 16 Dec 2026 15:38:48 +0000
+X-MC-Unique: LxzFvPrjNx-JWjOAkvrEng-1
+X-Mimecast-MFC-AGG-ID: LxzFvPrjNx-JWjOAkvrEng_1797435526
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 443051800365;
-	Wed, 16 Dec 2026 15:37:28 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5460E180035F;
+	Wed, 16 Dec 2026 15:38:45 +0000 (UTC)
 Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D5B531800257;
-	Wed, 16 Dec 2026 15:37:26 +0000 (UTC)
-Date: Wed, 16 Dec 2026 10:37:24 -0500
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2F8C41956086;
+	Wed, 16 Dec 2026 15:38:40 +0000 (UTC)
+Date: Wed, 16 Dec 2026 10:38:38 -0500
 From: Brian Foster <bfoster@redhat.com>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Carlos Maiolino <cem@kernel.org>,
-	Joanne Koong <joannelkoong@gmail.com>, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: always initialize ioends in the core iomap code v3
-Message-ID: <ayKwNHlGgpl4iKi-@bfoster>
-References: <20261216061820.783762-1-hch@lst.de>
+To: Zhang Yi <yi.zhang@huaweicloud.com>
+Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	agruenba@redhat.com, tytso@mit.edu, adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org,
+	yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
+	yangerkun@huawei.com, yukuai@fnnas.com
+Subject: Re: [PATCH 1/3] iomap: materialize ifs when partially invalidating a
+ dirty folio
+Message-ID: <ayKwfpyMcsDNTVHx@bfoster>
+References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+ <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -80,41 +85,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216061820.783762-1-hch@lst.de>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+In-Reply-To: <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-On Wed, Dec 16, 2026 at 07:18:12AM +0100, Christoph Hellwig wrote:
-> Hi all,
+On Wed, Dec 16, 2026 at 06:39:09PM +0800, Zhang Yi wrote:
+> From: Zhang Yi <yi.zhang@huawei.com>
 > 
-> this series moves initialization of optional ioends from file systems
-> code (currently only XFS) into the core iomap code.  This prepares
-> for supporting file data checksums in iomap which will be implemented
-> in XFS soon, but I think it also generally improves the architecture
-> by having a more clear layering.
+> A folio dirtied by a buffered write that covered the whole folio may
+> have no iomap_folio_state (ifs) attached. Partially invalidating such a
+> folio, for example when punching a hole, cannot clear the dirty bits of
+> the invalidated blocks because iomap_clear_range_dirty() has no
+> per-block state to update.
 > 
-> Changes since v2:
->  - trivial rebase to vfs iomap-7.5
+> When the folio is written back afterwards, iomap_writeback_folio()
+> allocates an ifs and marks the whole folio dirty, so it submits
+> writeback for the blocks that the punch hole is about to free. If the
+> I/O completes after those blocks have been freed and reallocated, it
+> silently corrupts the data of another file. Most filesystems drain
+> writeback before punching a hole to avoid this race. ext4 originally
+> did not do so, but adopted the same approach as a temporary measure in
+> commit 3c612a5720942 ("ext4: drain writeback before removing extents on
+> the iomap path") when converting its I/O path to iomap.
 > 
-> Changes since v1:
->  - send out based on linux-next as both mainline and the vfs iomap-7.5
->    branch miss critical dependencies
+> Materialize the ifs in iomap_invalidate_folio() before clearing the
+> range, preparing for ext4 to drop the writeback drain in
+> ext4_punch_hole().
 > 
+> Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
+> Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
+> Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
+> ---
 
-Looks reasonable to me:
+Personally I'm not sure we should try as hard as Sashiko suggests to
+avoid the ifs alloc, so FWIW:
 
 Reviewed-by: Brian Foster <bfoster@redhat.com>
 
-> Diffstat:
->  fs/iomap/bio.c         |    3 +--
->  fs/iomap/buffered-io.c |   19 +++++++++++++++----
->  fs/iomap/direct-io.c   |   13 ++++++++++---
->  fs/iomap/internal.h    |    5 +++++
->  fs/iomap/ioend.c       |    1 -
->  fs/xfs/xfs_aops.c      |    5 ++---
->  fs/xfs/xfs_file.c      |   10 ++++------
->  fs/xfs/xfs_ioend.c     |   14 +++++---------
->  fs/xfs/xfs_ioend.h     |    3 +--
->  include/linux/iomap.h  |   22 ++++++++++++++++++++--
->  10 files changed, 63 insertions(+), 32 deletions(-)
+>  fs/iomap/buffered-io.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+> index 5d789655b8600..883b2afda1247 100644
+> --- a/fs/iomap/buffered-io.c
+> +++ b/fs/iomap/buffered-io.c
+> @@ -830,8 +830,9 @@ EXPORT_SYMBOL_GPL(iomap_release_folio);
+>  
+>  void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+>  {
+> -	trace_iomap_invalidate_folio(folio->mapping->host,
+> -					folio_pos(folio) + offset, len);
+> +	struct inode *inode = folio->mapping->host;
+> +
+> +	trace_iomap_invalidate_folio(inode, folio_pos(folio) + offset, len);
+>  
+>  	/*
+>  	 * If we're invalidating the entire folio, clear the dirty state
+> @@ -842,6 +843,8 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+>  		folio_cancel_dirty(folio);
+>  		ifs_free(folio);
+>  	} else {
+> +		if (folio_test_dirty(folio))
+> +			ifs_alloc(inode, folio, 0);
+>  		iomap_clear_range_dirty(folio, offset, len);
+>  	}
+>  }
+> -- 
+> 2.52.0
+> 
 > 
 
