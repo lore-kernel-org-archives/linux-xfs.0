@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418201;
-	b=M9O+XEj0fSahoZXH6sitCUc38t/TiSDDRWBAU7eMXQrCovOJ82vGBOUCU7ESWNw1nPhy
-	 +6iYL3jeJd4yrt2R20YFeQhsWTJTcPKtmYSXib2EWvseOSlOyJB0kSJsUYLhFnRNC8OB/
-	 SlNpxalRtsrKY2rYMKOQ+gxNFQqdSmyhoj72dz4DKmg5ieuI6rV2nyONKpEATY62A5xT8
-	 59efUnXj6w65w3n0DB00oxTEfO6ODLvQ/cBwMe1SFbjTI0xYKyO2Tvv8f7FcyOLXBlq3N
-	 BbJpMCuuqVLzx4abX+h3iBlVn51ojif9JZcGrjj5WeEJrDsbRQ3qpK82k8SNRmeGxew==
+	t=1797418202;
+	b=wSvvfHhYps9hUtRUZ1uZq1ee44hsBwxnsfQ30bWU6DmNQdd0SGe6yiHyPxvmHyhbONJp
+	 dGOEJ3RuOe4HBhKAYXAbG1woFDq/Zq+mHnc0o9AVjhGIFwlsPCqfmMD7QptFm0TMUdfdD
+	 gc1jffQx188KIbGMPz1zdufV0m6ewlbCsZYSTD/XaJXi8t13wkvR1Xy+aKt/YQTbBayYD
+	 Zk27TtkaJu8tMSv7nwf+I9FEGs/lvHuwpmf6V7ZsYGLHn2usO2Tg8owNBlN77Eld8vsKh
+	 IAEJS8Vt6zKKzE1IhEpnWql9UUunvBGx0zmOPjKu8YWJumLLqnR46RsfV06g9YfcnXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418202;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=vmsaK6PQWNxHt6m/1aczjx+f6XkgvD5EyaNVImTp3F8=;
-	b=cq6xWIPRDtA2KzNt5KIEYNlj8Kbvp3KfWOZ1IdSZunEf/W3LeGmPfRE/0rK7KgB7Q6uX
-	 qLJTt77rpG0MpfsmujHu0kdrxykI66IIT9fUgpam0Y+HfkpKBYUgt6nSyGzqDgrBZQXJA
-	 BUhXjWiLbQ64qxGdKCHjEO3gM+3YVzyHu5NVB3GIo6CtpLASKyHui5c0yZIFYHUGG6yuX
-	 ZZA4iiU7y5nH0eBv5y0FNfTThsbrrVv5i6TQjlMYlpi6inAFj0VzaqBVjWw9TWxS6a3xk
-	 4Q6VquOzXikTVCXTcTig9lAvhrZJZeNJtc/3twCpcztrI+Ly30VQyDPN9lNG1V+h5LQ==
+	bh=42kbr2GVwDiqc/oJGiMJBest7Pb4IBJFGZjBmRGwLnE=;
+	b=2qOnZMCqQK310XFSIQkQilcLvQBM2pRfuW+DgWMDpIYAFzCk5m/BNrlK/2/BIaDTK/YI
+	 /WOyNQL4w2Y/UaQ2r4+LrHMWhkzOIz+Mic71ZuTiEqLnkOTgMACkwb+MiUuE5vQ+wOyQA
+	 CiObo2a6cqZdBS9ZS2L1uEOJnxP+9PtNYWPMUt0iENMgcyNOslJFiqz8CCdklnX4IUv9r
+	 MRTFkLcq8b1LWgyIlm7FFJaQBt0btLs2mQKhPToh9voA1o7Hb0sSt11hPii834YtNmk3z
+	 +NSY6BJjX73TP7wgiA6XmSLyeRVNzGBTCdnXrzKm4cq3MjhV2Tg+pfMSdwlR1+5g2PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
@@ -26,19 +26,19 @@ Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFA2606A32C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB02606A324;
 	Wed, 16 Dec 2026 10:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EFA2606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AB02606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jq9df47LYz20S5;
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jq9df55Mmz20RF;
 	Wed, 16 Dec 2026 18:49:10 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id E5D2B4056B;
-	Wed, 16 Dec 2026 18:49:51 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id 13CE040561;
+	Wed, 16 Dec 2026 18:49:52 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.85.155])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnUZjHbCJr3LYtBQ--.8987S6;
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnUZjHbCJr3LYtBQ--.8987S7;
 	Wed, 16 Dec 2026 18:49:51 +0800 (CST)
 From: Zhang Yi <yi.zhang@huaweicloud.com>
 To: linux-ext4@vger.kernel.org,
@@ -60,9 +60,9 @@ Cc: linux-xfs@vger.kernel.org,
 	chengzhihao1@huawei.com,
 	yangerkun@huawei.com,
 	yukuai@fnnas.com
-Subject: [PATCH 2/3] ext4: use AS_RELEASE_ALWAYS for the iomap buffered path
-Date: Wed, 16 Dec 2026 18:39:10 +0800
-Message-ID: <20261216103911.3301249-3-yi.zhang@huaweicloud.com>
+Subject: [PATCH 3/3] ext4: drop the punch hole writeback drain on the iomap path
+Date: Wed, 16 Dec 2026 18:39:11 +0800
+Message-ID: <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
 References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
@@ -76,12 +76,12 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgBnUZjHbCJr3LYtBQ--.8987S6
-X-Coremail-Antispam: 1UD129KBjvJXoWxZr1fJr4DGry5XFW3ArW8WFg_yoW5XFy8pF
-	98Kw45GrWDX3s09r1xXw1xXr1YyayxJ3y5Ca4fG3ZxCrW5G34a9F4UK3WjyFsxJrZ3Xa4I
-	qF4j9F4UW3W5C3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:cCh0CgBnUZjHbCJr3LYtBQ--.8987S7
+X-Coremail-Antispam: 1UD129KBjvJXoW7ArykJrW8JFW7ZryUZw45Awb_yoW8uFykp3
+	sxK348GrWUuFyUCrs7CFW7Xr18Kw4UGFWUWFW3Gw13uF95Cw13KFWUK3W0va13Jr4fArW0
+	vF48Cry7WF15AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUmY14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JrWl82xGYIkIc2
 	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
 	Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
 	8EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS
@@ -93,70 +93,55 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxZr1fJr4DGry5XFW3ArW8WFg_yoW5XFy8pF
 	kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY
 	6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
 	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjTRNiSHDUUUU
+	Ja73UjIFyTuYvjTRM6wCDUUUU
 X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
 From: Zhang Yi <yi.zhang@huawei.com>
 
-iomap can now materialize the ifs when partially invalidating a dirty
-folio, but a folio without private data is skipped by
-truncate_inode_partial_folio() before ->invalidate_folio() is called.
+The drain was needed because a partial invalidation of a dirty folio
+without an ifs could not clear the dirty bits of the punched blocks, so
+writeback could still submit I/O for blocks that were about to be freed.
 
-Set AS_RELEASE_ALWAYS on mappings that use the iomap buffered I/O path
-so that iomap_invalidate_folio() is invoked and can clear the invalidated
-range. Clear the flag in ext4_disable_buffered_iomap() when the inode
-leaves the iomap path.
+This is fixed by the two preceding changes. ext4 now sets
+AS_RELEASE_ALWAYS in ext4_enable_buffered_iomap(), so
+folio_needs_release() is true even for a dirty folio without an ifs and
+truncate_inode_partial_folio() calls folio_invalidate(), which reaches
+iomap_invalidate_folio(). It materializes the ifs and clears the dirty
+bits of the invalidated range. This happens under the folio lock, which
+also serializes with iomap_writeback_folio(), and
+truncate_inode_partial_folio() has already waited for any earlier
+writeback before invalidating the folio, so writeback can no longer pick
+up the punched blocks. There is no in-flight I/O left to drain.
 
-Note that the flag is mapping-wide, so folio_needs_release() now returns
-true for every folio of the mapping and filemap_release_folio() no
-longer short-circuits to true for a folio without an ifs. Instead, it
-reaches iomap_release_folio(), which returns false while the folio is
-dirty and calls ifs_free() otherwise. One side effect is that a dirty
-folio without an ifs can therefore no longer be split, though this is
-also consistent with the traditional buffer_head path, so it should not
-be much of a problem. Most of the other paths that could be affected
-already test for dirty folios themselves, so there is no practical
-impact there. Clean folios are unaffected since ifs_free() is safe with
-or without an ifs.
+Drop the unconditional filemap_write_and_wait_range() added as a
+workaround in commit 3c612a5720942 ("ext4: drain writeback before
+removing extents on the iomap path").
 
-Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
-Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
 Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
 ---
- fs/ext4/inode.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ fs/ext4/inode.c | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d31..0a4793c7f71b9 100644
+index 0a4793c7f71b9..24bffa6534995 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -6260,6 +6260,16 @@ void ext4_enable_buffered_iomap(struct inode *inode)
- 
- 	ext4_set_inode_state(inode, EXT4_STATE_BUFFERED_IOMAP);
- 
-+	/*
-+	 * Let partial invalidation of a dirty folio without an ifs reach
-+	 * iomap_invalidate_folio(), which can create the ifs and clear the
-+	 * dirty bits of the invalidated range, and avoid the race between
-+	 * partial punch and writeback, which could otherwise write to freed
-+	 * and reused blocks and corrupt data.  DAX doesn't use that path.
-+	 */
-+	if (!IS_DAX(inode))
-+		mapping_set_release_always(inode->i_mapping);
-+
- 	/*
- 	 * Install the iomap end_io handler on the shared conversion
- 	 * work.  This is safe at inode initialization and during the
-@@ -6274,6 +6284,9 @@ static void ext4_disable_buffered_iomap(struct inode *inode)
- {
- 	ext4_clear_inode_state(inode, EXT4_STATE_BUFFERED_IOMAP);
- 
-+	/* AS_RELEASE_ALWAYS is only needed while the iomap path is used. */
-+	mapping_clear_release_always(inode->i_mapping);
-+
- 	/*
- 	 * Reinstall the buffer_head end_io handler on the shared
- 	 * conversion work.  This is safe during the buffered I/O path
+@@ -5397,14 +5397,7 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
+ 	ret = ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed);
+ 	if (ret)
+ 		return ret;
+-	/*
+-	 * On the iomap path, partial invalidate of a folio without an ifs
+-	 * leaves sub-block dirty bits uncleared.  Drain writeback before
+-	 * removing extents so that any bio in flight on a partial folio
+-	 * completes against blocks still owned by this inode.
+-	 */
+-	if (ext4_inode_buffered_iomap(inode) ||
+-	    (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed)) {
++	if (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed) {
+ 		ret = filemap_write_and_wait_range(inode->i_mapping, offset,
+ 						   end - 1);
+ 		if (ret)
 -- 
 2.52.0
 
