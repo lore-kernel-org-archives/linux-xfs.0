@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454168;
-	b=L/37mmeO5hXv17VJPD+kwd2ZkiDBB7/66mV2fkxy+Vyk6POC+0EbSIjYCUcTMho5sTLv
-	 yfrC4x3nXwNN6bnmwpaLdxGVrEfaNbMUVOwfNB3OHaLOn/9pwfx1EGOvSXGj/jH8yzK5X
-	 BrUluLPQr0jUtb7TLZt5kotpyGxU5F3usvsVi23T/hNTEgV87WWI+Cz46PGoYDuJV4oxN
-	 AIGBpfZ/QQZRNNF5gaoothlky8FDlOxPhoH9OJpAhW1KJmg2TtM+XafHH7T8lJaUfCb8B
-	 6l6ElOAtR/LiIy7grPapMCo/Z0jHVuGKRn5h8pWBiZStSM88unw9vvDTA/DqqFE0BzQ==
+	t=1797454207;
+	b=DzQW2BKKdGy6G6+yrEAuurvygpZ/TdI2sXvJKKE3JOjXoWyLZPNYmZuGND4wgtdukDev
+	 HFPCB8+C5GqnfZTUeDEg8xv/LI3dSHzeYJY4vD4egQelKRPY87jKveYsGUQIPJQggjJZx
+	 vZjb28d7DAXbnRVg39HN4JDIFm1VSVExsFqb1PXyPwKaVYCOGgW85/FGKezoFPdBiNPqH
+	 YgMIUdL1g77cw61geNudi3a/yMrf8yRM8JdhBVIk685eWo8JN/obn9N0iY8VphG310h9q
+	 ow0cxOkYI/sXfho7rL3DODTlU2B4Iji8fTjqSyJ9Mq+ooR9DRhRobRPEBriuA6jE2AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454207;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=diKXNFpAOiNwGxArARkNgFkyZcWxH0qjhY8nvt5WQII=;
-	b=CdLHq4C2n1Y7vc22LzCgKgoDAYQj1cP63CHY0qgODWraxZzF6ISHeluRaLyRCLjB4T1N
-	 tt+9wPbQpFkT16taSjVAfwAPNMYPIhiHlzobFY51toCqPIoasYwSX/A4xHpVCMf1xoeaz
-	 KGjoPLAtqq/4nNxO7ab4vEN3vV2kWa7XbSDxpLbiScFmD4nTNC6JE0JvREVMhcLSUdbhx
-	 +ohoVyYErLek165t2d9RB0WixFNbxweb9+XPSZVAodoe1ODL8R23JKrTTY6LodcmW/Sc6
-	 HsXS3nWSQ1QFO53l9xk8pag8LdBBGr6VmNUe1I6cDx1bIkCb4x2TWUoF1lnq3YsKEgw==
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aD7H12JSWhpfgcbTIlERbkM+RPbiR3e8Hl1BPpE19og=;
+	b=gMoAkWDXHdBzxQZL8+UimX6+zXIYyZbDyJgzOObIN6E7yeqN5cka04CXRWUy980YErrB
+	 RB4cwPpOtenx6n8LbLTLyQQRis4EQklvcwdiC1MwS0D64REtd5xdV+kOp3I9TdXofKm3y
+	 lLTKfbSDEMEyKhJJPYnrbKjAm17cYQHKBlTeSs/I+cBiNdV02qHdflhW/fa0WvsyMgntG
+	 97pxY1F8hBJHLi0ZL9htltu5lpzZa2rmc69rUMPyP2oxzJpMzDb0NUi6KDPFYxTd2KzSn
+	 4u9bnd4vAnoEa+QUmxojDAuVfZRiK05qXhaUlAtaH2Km3F4qF4T72SKA9jvamLyjHlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+dEXqFQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9x3DOuX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A9A606A33E;
-	Wed, 16 Dec 2026 20:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0236B606A33C;
+	Wed, 16 Dec 2026 20:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+dEXqFQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8D51F01562;
-	Wed, 16 Dec 2026 20:49:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9x3DOuX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 577C91F01562;
+	Wed, 16 Dec 2026 20:50:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454168;
-	bh=diKXNFpAOiNwGxArARkNgFkyZcWxH0qjhY8nvt5WQII=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=i+dEXqFQGHBnMfK6McPDS1AInmC9qHv2X6kNPeln1Aj5c8kRw1NMMRPBcKprkp1bz
-	 2v4J8IV35nIl2YCUkyHpM4i2euWrd1B+IAieGuGjxOrqR7uggaaHzsj3R/23lgBXVf
-	 g6Wjf7DKRrD1AmUyIXBkGptK2Sc/WU1n/tnsgveTDKdP+TpnassX4DtJQ/bD/3FVo9
-	 x1R+15S7qnhyFBzrEarNYRPtA2VaGKcUK6Fw/TVt/dSiXkIVjluoVrJfFA/XX37uGj
-	 dBtmz7MSvQpOPj4z5UXnlBSxQBQKJDpbozfOWvjarzTrqbBZDaeHjLctRkMlmVOQb1
-	 AUPEx0ZgLGWpw==
+	s=k20260515; t=1797454206;
+	bh=aD7H12JSWhpfgcbTIlERbkM+RPbiR3e8Hl1BPpE19og=;
+	h=Date:From:To:Cc:Subject;
+	b=P9x3DOuXL9udeu6mZGv/ObRYDWBtb9HW+FLsX6fi70mNC8EGywz/4GW8q9qWF5Xhu
+	 f01VhOAknVa0rKcaQsXOrRJIcsjIcr2veZJ9eOrdHJLkWqT/fzPIvpppRZmAYdTx5P
+	 05nj7ALrR7VULH7r7QrdTGD5D1z/nx1FUuKPaqrFFoRyP7loIU4cwYX653XTU0U94y
+	 4LRBW/3YGKlHX1d73HhHxNmU/Zej8DpYQLCipVOVqb72f0o4u+ePX8dPp106HmMZb3
+	 3dHj45B/obM2FDi+xf9FKyL6CWYvQsxZm8Y7tySf3ln1COkXOamvqwVWqYv2GnsEh5
+	 xwsLIQRExV+Nw==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 807AF780043;
-	Wed, 16 Dec 2026 15:49:27 -0500 (EST)
+	by mailfauth.stl.internal (Postfix) with ESMTP id D9F40780043;
+	Wed, 16 Dec 2026 15:50:05 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 15:49:27 -0500
-X-ME-Sender: <xms:V_kiayjPyaf3Ztu8PhR3xYoOHPK9TeWPHoTSrNIPqcrrueTNm9zWAQ>
-    <xme:V_kia933eUUCvF6Kt6479JGKes3zDvqBxfZIft5IBYfFy8EiNdRxzjL8EvgauQ25i
-    otAAPnyyxXvoQTsMJpc7sSgP5UuoBfNb0Jvoj8g21F0PBvVQ0lsR8k>
-X-ME-Proxy-Cause: dmFkZTETvsIq0GHzHRPzOp/fzd3qi3Qw+Wx0acpRC6ADlVmliN7apatCVyGXRQJU/hWZGw
-    3bUbtpKPM57gLTUbJWsn70XeJt4IvW5PEFvtALYsNd9bFEKUwUieM+61ZSaArckCE/NRbo
-    BWLKNSKSTqpPV1kv81C6MxoAQEkTR/otngpcKQPOGLPaTtvPE2NZp2FJjEmpHTt4IYPg8a
-    sTx9sFaZ8K1Uo2s8j5RNynStBqQQ7xqFzFH0g6yyBO2ZRiAdY62tTQsyEtFS2FUiZpuSjs
-    fTBw5DWsSP/575ptgFY7Un07Zqziw/xn+SPZ0+6uml4cmVuO/cUvoGUmBDuPvh58DnISpb
-    Lcu6oatMKqNehSB3oP/X4oXYKfHdqH6K2iVW3YF2e+U7dwqYe6OKecFEAjxK1AnnPVoc5d
-    kUI0spKj/rfNTbMZL4egEXttAxgh6OrHSB62uno1LDuT5OJa2xpMaSbixtNpWi+Ab/zjQQ
-    49X7Wme+Hferd45uO1vbZsamgLQeUgPWSacaTHXVRfvImShlFMfC1W2uL5VYr3Z17Z8uzY
-    pGuzs2htmrdgdgQNrHD/GP64q4Oz0huo5nHt2vkhiKNoCs+0K1mf1iCv2PMriAwVUc0e7+
-    S/apTgqO05XYFl69IkHeWhxz8LWdnDoE5/U2JDjhTI4m/nAqcBkkIoxxUAyg
-X-ME-Proxy: <xmx:V_kia7ij0iqlifwLGwurzyR26ygEoMtrWYspBehsP7vjpkAieMu5yg>
-    <xmx:V_kia0ADH9lJlRHQ3vewyT36DmJi3CFiFota2SiNCkzCbzym535F4g>
-    <xmx:V_kia9Qy41CIARDCThpj9ULjdezT7DYxPKmGgvql9b94Hp7LHDWSzA>
-    <xmx:V_kia5X8inY_D-7RreGj5rkD1-WXeBAdwBV2JsggfbE2GOmpybdOdw>
-    <xmx:V_kia2c-le5OZnsfYHTVzBADUPfSW4tvGNKpovHTl6IAjLlkuUU9eQgV>
+  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 15:50:05 -0500
+X-ME-Sender: <xms:ffkia-MAJHEVjWnadt3PRtC7i_uuouNnimwUldmRuki8fIChd1hWDg>
+    <xme:ffkia3wm8wsnGlD8I1fnFNvV9OTiov__LP4n8Db7AZUh_34M72WKF587bMkRMxcUM
+    j7m7ENAWiklw5WWhxTkqJ5mzXQZE_DQxQ5qGAKfJCqZoe_vY-vbR3s>
+X-ME-Proxy-Cause: dmFkZTF8eiOijoU8OWzvaoj1GmNZAas+yAJpw1zFAsOBSRNbijERURLMdrnNWM2YkYiC6f
+    zwQaQ85mTTB1gLLSKBB00JPGPbDxobkmK8yhRNGPDAENQjojqvTH3nA4UX3B2dr6v5WO2b
+    G6sBRZpmsne3do3Z2XVJWDGtJLbIYR6L1j4oIN92yoDlTUpOEk3oF2F3m4RSYYyALvPOEk
+    iT74TVefnPAtsYAB4YbYD70OeEPvfN2HEDUU1AaqfPzd5Egc3MZx2+5d61gQsBsbG+Sz2V
+    Y1FpieG4/imMVp7cbn6Z5v1bkNfEnWtJezvNQr9LeIUgvtOrW0FuXhOkpf5rtWFV9NOtKZ
+    /tq+zLZFEDIj93VRAayusJw44fn12BQ0hHWqpi+J3tV1CO49qxOLMeQaHcLMY/sN3VibOm
+    IxVVqxjNsblP6yhiEvaZLKIJLpmEK75FdG1n3dXVEIbNrVWKMnwYzU2pZ01TnS8AVhM+rg
+    jLBV4DUb59kQJoOdygUv4G+w898lqvwcxr5YomwTGbTjCoT/Q9o624siJxlvuh/pJBOqdC
+    FcOM2CCgqd67oM/ZqDxXu+zPeWlfbYVSqqChLGva5acyFut5HSDhGgCcYICAghVhvaTEOf
+    u7fev+wrewJ0c07LaSzoPYdZcRCk9+PIGsAbx9s62Na25wSQost8zKA3YmRA
+X-ME-Proxy: <xmx:ffkia-LLDcpxHYFSuyncJkekLpY4zSTMNwNdxe6rVPQobCuYr4GlKQ>
+    <xmx:ffkia8hZz6_aof1GL0uD7BpzhiFm3sH4zNhrsz6s6jfPeEArMt4nBA>
+    <xmx:ffkia68LQ9exxwligMEsXgXwbzqatRIhwedFRw5IDDN3vKxbCfOh_g>
+    <xmx:ffkiaxPTzNCgDjDTW5i2kaIAQN9x_EFgqk39xy7jkJVbMxMVna6aNQ>
+    <xmx:ffkia-D7RpUAtcUPU_oUbqxt7HoxfITxCvvGH_sAKO9ci10oCAcUnoB8>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 55323F6008F; Wed, 16 Dec 2026 15:49:27 -0500 (EST)
+	id 93CE6F6008E; Wed, 16 Dec 2026 15:50:05 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
@@ -77,49 +77,85 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ADl4otzht0SN
-Date: Wed, 16 Dec 2026 15:49:06 -0500
+X-ThreadId: A3Rb3oC_hpxV
+Date: Wed, 16 Dec 2026 15:49:45 -0500
 From: "Chris Mason" <mason@kernel.org>
-To: "Jens Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>,
- "Ming Lei" <tom.leiming@gmail.com>, "Damien Le Moal" <dlemoal@kernel.org>,
- linux-block@vger.kernel.org
-Cc: "Carlos Maiolino" <cem@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>,
+To: "Carlos Maiolino" <cem@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
  linux-xfs@vger.kernel.org
-Message-Id: <20261216202328.1409-3-mason@kernel.org>
-In-Reply-To: <20261216185153.1409-1-mason@kernel.org>
-References: <20261216185153.1409-1-mason@kernel.org>
-Subject: [PATCH v2 2/3] zloop: stop using errno_to_blk_status()
+Cc: "Christian Brauner" <brauner@kernel.org>,
+ "Darrick J. Wong" <djwong@kernel.org>, "Dave Chinner" <david@fromorbit.com>,
+ "John Hubbard" <jhubbard@nvidia.com>, "Namjae Jeon" <linkinjeon@kernel.org>,
+ "Sungjong Seo" <sj1557.seo@samsung.com>,
+ "Yuezhang Mo" <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org
+Message-Id: <20261216185153.1450-1-mason@kernel.org>
+Subject: [PATCH v2 0/2] xfs: fix direct write retries after -EAGAIN
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Blocking I/O on a zloop device fails with -EAGAIN if a zone file returns
-that error.
+Hi everyone,
 
-zloop_complete_rq() passes the file's errno to errno_to_blk_status(),
-which turns -EAGAIN into BLK_STS_AGAIN. That status is only valid with
-REQ_NOWAIT.
+This is v2 of the AI generated fixes for XFS's direct write retries.  v1
+still retried on -EAGAIN, and v2 stops overloading that errno.
 
-The fix used here is to report every error except -EOPNOTSUPP as an I/O
-error. Unlike loop, zloop doesn't keep -EINVAL, because raid1 and
-dm-mirror don't support zoned devices.
+Patch 1 is for aligned writes, where my 3779fe1637ab added this bug in
+v7.4-rc6.  v1 needed both patches to fix that regression, because it
+could still retry those writes on the unaligned path.  v2 doesn't, so
+the aligned patch is enough, and it now comes first.
 
-Fixes: eb0570c7df23 ("block: new zoned loop block device driver")
-Signed-off-by: Chris Mason <mason@kernel.org>
----
- drivers/block/zloop.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Patch 2 is for the unaligned path, where the retry goes back to v5.12.
+Since -rc6, that path also gets writes that O_APPEND or RLIMIT_FSIZE
+made unaligned.  This patch changes iomap too.
 
-diff --git a/drivers/block/zloop.c b/drivers/block/zloop.c
-index 03fe6f74962a5..623e27119f703 100644
---- a/drivers/block/zloop.c
-+++ b/drivers/block/zloop.c
-@@ -1033,7 +1033,7 @@ static void zloop_complete_rq(struct request *rq)
- 	}
- 
- 	if (cmd->ret < 0)
--		sts = errno_to_blk_status(cmd->ret);
-+		sts = cmd->ret == -EOPNOTSUPP ? BLK_STS_NOTSUPP : BLK_STS_IOERR;
- 	blk_mq_end_request(rq, sts);
- }
- 
+Here's what came of Christoph's comments on v1:
 
+- XFS's overloading of -EAGAIN needs fixing [1].  That's this series.
+
+- GUP shouldn't return -EAGAIN to a killed task [1].  John wrote the
+  fix [2], and Christian has applied the iomap patch that keeps its
+  -EINTR out of fserror.
+
+- The real issue is GUP's b2a72dff85fa, and not the commit that v1
+  blamed for unaligned writes [1].  So [2] has that Fixes tag, and
+  patch 2 has none.
+
+- A driver's BLK_STS_AGAIN is only valid with REQ_NOWAIT [3].  loop,
+  zloop and ublk returned it anyway, and [4] fixes them.
+
+- iomap shouldn't return a spurious -EAGAIN, even if GUP can't be
+  fixed [5].  [2] and [4] fix that for GUP and those three drivers.
+  iomap still passes one on from other drivers, like rnbd, and I can add
+  a check if you want one.
+
+Where v1 gave up with -EIO, v2 passes the -EAGAIN back to the caller.
+Aligned writes did that before -rc6 too, but it's new for unaligned
+ones.  Without [2] and [4], that includes the -EAGAIN from GUP and those
+three drivers.
+
+I've cc'd exfat because it sets IOMAP_DIO_OVERWRITE_ONLY in linux-next.
+It looks like exfat only gets patch 2's new 0 after a failed truncate
+with errors=continue, where that write fails with -EAGAIN today.
+
+This is on top of v7.4-rc7.  The bots tested patch 1 alone and both
+together, with reproducers and fstests.
+
+v1: https://lore.kernel.org/all/20261210190441.31702-1-mason@kernel.org/
+
+[1] https://lore.kernel.org/all/20261211065803.GA27134@lst.de/
+[2] https://lore.kernel.org/all/20261216185153.1391-1-mason@kernel.org/
+[3] https://lore.kernel.org/all/20261214065427.GB7743@lst.de/
+[4] https://lore.kernel.org/all/20261216185153.1409-1-mason@kernel.org/
+[5] https://lore.kernel.org/all/20261211070000.GB27134@lst.de/
+
+Chris Mason (2):
+      xfs: don't retry aligned direct writes on -EAGAIN
+      iomap, xfs: don't retry unaligned direct writes on -EAGAIN
+
+ Documentation/filesystems/iomap/operations.rst |  9 ++++++++-
+ fs/iomap/direct-io.c                           |  4 ++--
+ fs/xfs/xfs_file.c                              | 19 +++++++++----------
+ fs/xfs/xfs_iomap.c                             | 16 ++++++++--------
+ include/linux/iomap.h                          |  5 +++--
+ 5 files changed, 30 insertions(+), 23 deletions(-)
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
