@@ -1,101 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797447030;
-	b=1UCqDSrfY9CTiBPayB/oq5uZJnFOleXkmqL3HnqaBgxYzDVOUf1cXqETMg/gsysT3yH7
-	 ANJILnYPqhf/UGIR3zmLW8cqdwe60EJv20z+JJqBjvhcwwWh4E/nWp+99Ha9UHUJdUFkt
-	 YzJRa5RUxg/QvFFwR7tJ5UO7YXWCxIKtNcNgE8ZXdFZK0vkomI/T2qjZGSxJps31286oa
-	 xIRKW+bWDvmoAopmblsj7ZaNVMVe4M4jIpxX8sAEQ83CFd6WWM9A1b7KYKutUFMj6BpJx
-	 wb0ZLq70EQ/JDzasTQP4JHEkXmZU+uOJFWhaD5Fpe1fw5/YbHm84/6Tt8/5VabxwROg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447030;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4IRTZ0KBz3CadTCGS/e9KneSqMrfZ8vhZJdtu+g5Chs=;
-	b=L/f6uvsbUddy4oCRIkl4zo2FIAWv0WQTTd0ZjBdwo8EmXa5IKdgdd/iZE/uYbuZclUNT
-	 Mik+wKCitdxK4X2hUmCOZxT1syeSxiHdALNaoEfNTLnxBDXyqtqukWPPLDNnbA7oHbO7t
-	 QaZmpsI9hGcfLT5Dg2zVkDYaeKFql8+uU/BtP6hpGZpdNoQKJCAuFI/mfTdQGrKFNxPE4
-	 4b5AK7+s9LNeS3wTd7sBrh3dt4pxPZwrSpaoh9CmDmPFYNvw8y+tJkqU7zEr2UPZ0InQi
-	 pJu3vPaR6MfhVHjFM9Adqokpbba/B8emwlUYytYgfr/CLparVntG4fxKyCZjord9yMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kv2FvVwl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797448405;
+	b=1H4DcaMOQsanwrhcRTjZsNu8R17NwSBipy9zluafyYw+rYltvD033Vv7zZhIqc4mtTqK
+	 JjizVlAMRaK6fx5ak/akiiRl9e10yFVB9xc9pFMppZsAgxZTxWpIuZ6KPDGQlKrqBE6/0
+	 GWFKo/oD4+N3K6ozgv2z2ZrXcOFN7IIuyzRqfuCtImLXHID5ySKGFBsvqfCoOLRgTEKbM
+	 JFIcJ0CnCGOfAhRCppjyfWZqYBPxiVl/oglsrfRYJgW7x2KWEeOoE39gj+iM8ojLfz91t
+	 ZC1pYvLzkoZUPaQjhCuHjCGTrwT1u98OG5Gz08T52yVHGAJ8BXhiqW4lvyYNKIz1GJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448405;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=O+d+3WGvFykzzJcL4mvMFbOMhw3z45sYuP+e0kP5j7s=;
+	b=5kp9U9OVRVFviHrvtKxd5GckBU4NfZ+xw3HYt2EiAWYFwWu/h61MCzycEbm57qGdUClh
+	 BZ800UgPTopRHx7ADb9QcPBfo+emiancPwvkG5FAThih+drF0X9QbeYPxP7GPa5YSDNj6
+	 RTbTjBFmLxp/r/NFpfVAVRvciY3NSl/RMAbsjOcHS50WysAGETgXSsg6B7mJXrXWN3zBK
+	 VhhYSOHPJALvEGOBStq86OPSkXldV0bSENSXEbHfjcJHXlnx8N7qPugHh62ijZkIBpFUo
+	 GIKQlpgM4nOn1h87zl11c3YhrUosvYhaiT/kctZyfRk8fx5CQhP1sDXeCtI1Cn2YQ+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiWSQRYy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D144606A322
-	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 18:50:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D144606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9C5606A31D;
+	Wed, 16 Dec 2026 19:13:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kv2FvVwl
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so3299962a12.3
-        for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 10:50:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797447028; cv=none;
-        d=google.com; s=arc-20260327;
-        b=A28jRKHjIeRJg8K1JFi7OvSuhYs2n0lRQZh1hil2KIE7rSeffIpDqIR7+4L2N7I0lj
-         MV5QI/Bmn/i49br/HRxMSeXlnY0rnYBfVP9AHAjbcR0d1pDH6TvC5zMi7GD9ZYGfYTCu
-         UOMgXEcBPd20Nop0FpGUl9537iux5lvIZBS5ULBbdPS3Ne5zRM+5LrZg3l5KQ9X1/eHK
-         KA4ompL5IHoFnjRt9mYtTYOsf1APFZr0ZhgKpxh9EBAfoK5u4gKaNdYOoCvCefWVo3cc
-         ObeADMFLDsx17NcR3zbHEkmmPZkBdK30TvHtP07fBPB96KHkaM6Dr+S5tTKQFPDBbltq
-         ZxRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4IRTZ0KBz3CadTCGS/e9KneSqMrfZ8vhZJdtu+g5Chs=;
-        fh=XwLU9fUDjdOz27x748kpI0dNQfZvQ1jJ+HiEZ48wb00=;
-        b=YeNaSpll/73idbPEVZNsMTZP2K44AN/z1dzn0YORKJ1NZjhRoM/yReZd9ICVEYFKcK
-         /5e8RFnTnWUmtq8ZXCGihMxNOxJFKLV78tmlnuqBdY3xX4tyzQcXg+wSfJJ5HlXqh6fJ
-         60ZdfP96ZHTNkCvVh3w7ATSrHixt7iar9A+4oxggRC+bzWXyzucxaB6iOd8bvvDoo8WX
-         eT2AK6FYb+lNlMmqhT0vJSgRICOT+6wfjgwr2QpaiHgM+WhPCHwaFksydGCcBKujk0sY
-         jsxDx6DTvAYSkaurQHinLsruf4byDJPzE2RMxXcS3HREEkmxwe8btJ6SzPK8Cx/iUddV
-         CoyA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797447028; x=1798051828; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4IRTZ0KBz3CadTCGS/e9KneSqMrfZ8vhZJdtu+g5Chs=;
-        b=kv2FvVwlfSsilcN89X1YCdEqEPwp4zNMHqkW308o4PDmdT9Qukwzde7wC/OjcP4HQA
-         MXDRgQI1UH/AC8kLGRIiK6WOXiLRCmHESo8e4qXE1DTs0+k9Bi3JH7p75OMnnOO+/R1d
-         UQoQpaWtV7oW8jrePBr6n5uUTr9kvWLMPPyrGBfpy9UjUO/jH2tYhOmoRT40wQRx4yn6
-         rkZXK27XWfbArco/O4wZXnGz60h76J6PoYHZyxKS33we//bh0VJGOSbngJuEv52WBf4a
-         QsSdRYXsVfBzNYAnPmkQdTEzBsce4amxbDeHVr29p6DU1V0A59PNJQHmGUlu3rhyRYpv
-         4cvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797447028; x=1798051828;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4IRTZ0KBz3CadTCGS/e9KneSqMrfZ8vhZJdtu+g5Chs=;
-        b=VDeFPgMx4bn2X+08ZUmdyLn0GMJ4Tcw3dkQGxXCY/tx0dfrrNpmQuXpQRh5LZUVGqz
-         QtqvmJahNoepRnOYvLGZckKAipKMGx3J2dcnxaMYi79Osvn5BQSoHUftbupqgaYMcN2Y
-         o89oWwtXrkgb2akof4Zf3S77YxKeR5tZbGZCnX+38tjN06JbTAjBClUJ2arh0+svbi2S
-         wJD/ww7i76bAY+7NKKGGc8w2giX9tbiMg0nI8BHwIuiZhsmp04XzaU8HKJ8D45uEdBx1
-         7F7OdPgKi2dSbnPoLGcBOMB1dcuNOI8kBZeEDWJQUji6wQkIRqBGjS0sOO8kc+H8qGVs
-         NRfA==
-X-Forwarded-Encrypted: i=1; AL+hErG/NaaAQwrGL2YA6QtF4PbNXo4IMNzNhq00Wrq12JPliPj4FSbOrv40tXzlDCaTD1/zgfDhzkBnZ1E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFM7na/+6Xglojmdh2DnowC7c8ZXLl3PHNQStBrnk+r2/bSUNph
-	FvatUwEMYA8+1n9MxWsrB/bStGwqKNwvBvEsC12G4lL/LP06ZVfyJ/4rF6AWJd5C+C+uR7+XwL6
-	HdEinPFlqrBAv+YRcBUPUMiV0fRDba3s=
-X-Gm-Gg: AZFdTZcWLUfxarURMLuF9iW4tDeHPfCqSj+CLd+oVE2ZBpyfy99BPzhHSsYuXZHdXRu
-	wNwwk5SblIk9f8GvBd6GoRAA+A33uhsiIIN1EBR9kI+itEwu8KADo8fAfZwZgwlRmiLjKhGg/dE
-	wEAqi8N2iwr+TVV4Jygo04JtfEOD8sYn8B2UI7ZQ71VGTRjtiJ0SWYayZEgHnpm7bzEmlhOeCda
-	RNZtQORA8G+Cg+74FLzdDPoyKJjLcZ+gjQ1K4ku5hf12aLys4yIZOgINfLZnP+DniL5M/yZwVaH
-	6atwj4mc4NWmmc7HRIpZ3P4uXM9YUki0cAKRvi2QCEWOevbqwLPhDbyfUN6jIkYgkfylDD98c+/
-	kEAdJGeKzMsmoOXdZwymrmp9YZDWMMkHtxY3Cyivpj6FvY0GMqXWaAvB7reQ+rZd6X/NGZ7jASK
-	GSrLla/joIkbn42Po=
-X-Received: by 2002:a05:6402:e96:b0:6bb:20c0:48f1 with SMTP id
- 4fb4d7f45d1cf-6c96256028bmr2253835a12.31.1797447028095; Wed, 16 Dec 2026
- 10:50:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiWSQRYy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1D5D1F00936;
+	Wed, 16 Dec 2026 19:13:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797448405;
+	bh=O+d+3WGvFykzzJcL4mvMFbOMhw3z45sYuP+e0kP5j7s=;
+	h=Date:From:To:Cc:Subject;
+	b=NiWSQRYyaL09IzQEaDrHAXN5Ls94GrihfBdUxHuLujwlikhS8cif3ZV2CZzMqJCGo
+	 NK3rUIKG6PoNuZSpQeQK+OWLWPiDJW6A1mJvbnAmyv5JCpQeyjlQy4mfQxuRDBkrXS
+	 HKmlyz1Z83/lJd5Xd8cBfJWVJBOq8qMfS+204TsXz+VZ6elb+5cXJjaTFDQiWL+fd9
+	 gojqHNvnDvdvKlQpZoKvHAGKVxitkc2Gx3p9UAjynq1cV04kGNoy9LxFPAevBCFBqe
+	 25ryaanbqEc7DIYn0mAcYlO3J5MRrMnaKMJVeCE3joHRfIu1LQdd36EvZps0ETX7po
+	 dUsKpazX5H+cw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 88F18780043;
+	Wed, 16 Dec 2026 14:13:24 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 14:13:24 -0500
+X-ME-Sender: <xms:1OIiayCiD01THtt_4LyNXRmY14FeQJIBihgRuhLWGBaZCTFIUi8FkQ>
+    <xme:1OIia3WbX-zX2-46xkHXVLDj61C-0Nnx3XhK_ErlGemw4hiIX6sAdckognnBRK9JS
+    4M_3fy3ewTCTKbrkFpQJRZNaQoP-vnPxEumUqoVuJdIZhAJBJiEDi8>
+X-ME-Proxy-Cause: dmFkZTF1ofUeTWkPREwbJkIgGjhtYU9NVZmobmZUzRMd9Rrw3Xrw8fW4PR3qTS9SoaqQ0F
+    iN3z3XseNiu6hh5+kPcn0nYWq5BKLEyPiHJw2J4UWoAJN12NyO+BsYrtv2sr1b89HIKNnl
+    wpGLXOrAA1llfIAoYrtQ/q9jVC1F2geuoAwaqLzNksdk/yXPdyudBizRHttH3+nzJCNWDI
+    pvSDZr+a+pD69wObjR7RnC3oG0Bzek8j/Xxp5/sOhK44EkyEwFN89sCpWUYZvMxw0BUkk/
+    S6Cpi4XnXxGebyCBATkYl5MTNnXhXHq31DIsz+lvD0krocWgBIdiIE67lkjpgG+X1J87Fg
+    /AQFTzzo470omYYPgRUSEWnXQxx8B2f9LkLUOlKHpumAsa3cNrY+DJj1f+otilSwcY8v3P
+    8ZvLuKwlC2c7AKMIAvgxl+fG+FseMFvxNtfzG95SkkW+kjFdA2qaxjdVvdWonNca8IoyTA
+    JiJFJlYecousryjP8u35o/SeWt1cFBLmOVNXQwgDLF+SIlysES7idUFOe8bVooaXlW6upM
+    Us8HM+pX7odTGVi0ab4E57IRGssGSvRaaQFgw3EqoY5jSXtckx62+j8fAYOIFDN4gfcAJC
+    YhpdUDSfPlad1QiJhMdJXhmb4Hs8ZQqMRBm4beoOc74bcbClUNguCXe6AjLg
+X-ME-Proxy: <xmx:1OIia_5YvolHCer1I2ade-k5-AvqCB7EDj41ezHmJ4MsKl65YC-JXg>
+    <xmx:1OIia9DpJiNvkA-zEYnhqnsqhc3ZyO1WuemXbtA0dsjJBV21TRUcdA>
+    <xmx:1OIia197-6KihDI_fagvnGetg8U4HcQb2cAP4BbWxXbKJpjr0jsvNA>
+    <xmx:1OIiawFg6cWvUe_Sz1r9_5RQnl18Qah1vfyzZ00W5JbODYdo35w7QA>
+    <xmx:1OIia_TnesyNSthHRaydxhxMN24s6QvCHPuIqbagy8CE0zW1PKLQfhX3>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 2FEAAF6008E; Wed, 16 Dec 2026 14:13:24 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -105,62 +77,90 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214052929.3854084-0-zlang@kernel.org>
-In-Reply-To: <20261214052929.3854084-0-zlang@kernel.org>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Wed, 16 Dec 2026 19:50:17 +0100
-X-Gm-Features: Aa3M54qV3hicwXsrvsJu7lj6c49x5bDQn8AhZZM9cqf0ZG6xJQIVRLx5y4A63j4
-Message-ID: <CAOQ4uxgf8wR+kvPNPoDy2mmXREqc2CsPKsc7tnhqeTaKjneOcA@mail.gmail.com>
-Subject: Re: [PATCHSET 0/3] fstests: generalize overlay base fs architecture
- and add nfs support
-To: Zorro Lang <zlang@kernel.org>
-Cc: fstests@vger.kernel.org, linux-nfs@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: ASwDAVbeNHj7
+Date: Wed, 16 Dec 2026 14:13:03 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "David Hildenbrand" <david@kernel.org>,
+ "John Hubbard" <jhubbard@nvidia.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>,
+ "Matthew Wilcox" <willy@infradead.org>, "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Peter Xu" <peterx@redhat.com>, "Mike Rapoport" <rppt@kernel.org>,
+ "Christoph Hellwig" <hch@lst.de>, "Carlos Maiolino" <cem@kernel.org>,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Message-Id: <20261216185153.1391-1-mason@kernel.org>
+Subject: [PATCH v2] mm/gup: don't return -EAGAIN to a killed task
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 10:29=E2=80=AFPM Zorro Lang <zlang@kernel.org> wrot=
-e:
->
-> fstests currently supports managing an underlying base fs only for
-> overlayfs, hardcoded around OVL_BASE_* (OVL_BASE_FSTYP, etc.) and
-> FSTYP=3Doverlay checks.  This patchset upgrades that overlayfs-only
-> mechanism into a generic upper/base fs architecture and uses it to
-> add managed nfs support ('check --fs nfs').
+XFS writes data to the wrong offset or spins a CPU if a task is killed
+while its direct write waits for the mmap_lock.
 
-Zorro,
+__get_user_pages_locked() returns -EAGAIN if a fatal signal interrupts
+its initial wait for the lock. XFS retries a blocking write on -EAGAIN, and
+if part of the buffer was already written, the retry may land the rest in the
+wrong place (the original file offset).
 
-I like this very much.
-The generalization is so much nicer than all the scattered if overlay
-conditions.
+The fix used here is to pass on the lock's own error. Today that's
+always -EINTR, which GUP already returns elsewhere for a fatal signal.
 
-I won't really be able to review the patches one by one, but I skimmed
-over the diffs of each patch set and they look very nice.
+Without "iomap: don't report -EINTR from direct I/O to fserror", iomap
+reports this -EINTR to fanotify, as it already does with GUP's others.
 
-I also ran a quick overlay run and found no regressions compared
-to the baseline, so feel free to add Test-by and/or Acked-by for the
-overlayfs parts.
+Fixes: b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
+Suggested-by: John Hubbard <jhubbard@nvidia.com>
+Link: https://lore.kernel.org/all/9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com/
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+Thanks John, here's the v2 with your diff, retested this on v7.4-rc7.
 
+Changes since v1:
+- Use John's diff, which forwards the error instead of hardcoding
+  -EINTR.  Matthew suggested the same, and David agreed.
 
->
-> The work is split into three series:
->
-> - Part 1 (patches 1-8): Generalize the base fs config model.
->   Rename OVL_BASE_* to BASE_*, introduce a (FSTYP, BASE_FSTYP)
->   state machine (none/legacy/modern), and replace overlayfs-specific
+v1: https://lore.kernel.org/all/20261214091555.2661-1-mason@kernel.org/
 
-nit:
+David wanted the other callers checked, and it looks like none of them
+needs the -EAGAIN.  For example, KVM handles both errors the same way,
+and io_uring now fails the request instead of queueing it again.
 
-#   upper fs     local fs       modern    fstests manages the base fs,
+XFS used to only retry unaligned writes like this, but my 3779fe1637ab
+added aligned ones in v7.4-rc6.  Christoph also wanted XFS to stop
+overloading -EAGAIN.  I'm sending that separately, and this patch
+doesn't depend on it.
 
-_is_base_fs_managed()
-{
-       [ "$(_base_fs_mode)" =3D=3D "modern" ]
-}
+Christian has applied the iomap patch:
+https://lore.kernel.org/all/20261214091555.2643-1-mason@kernel.org/
 
-Why not call it "managed" mode?
+ mm/gup.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Up to you.
+diff --git a/mm/gup.c b/mm/gup.c
+index 7605da0e06d8d..76dcef484597f 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -1678,8 +1678,9 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
+ 	 * lock must be released when this returns.
+ 	 */
+ 	if (!*locked) {
+-		if (mmap_read_lock_killable(mm))
+-			return -EAGAIN;
++		ret = mmap_read_lock_killable(mm);
++		if (ret)
++			return ret;
+ 		must_unlock = true;
+ 		*locked = 1;
+ 	}
+@@ -2012,8 +2013,9 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
+ 	 * lock must be released when this returns.
+ 	 */
+ 	if (!*locked) {
+-		if (mmap_read_lock_killable(mm))
+-			return -EAGAIN;
++		ret = mmap_read_lock_killable(mm);
++		if (ret)
++			return ret;
+ 		must_unlock = true;
+ 		*locked = 1;
+ 	}
 
-Thanks,
-Amir.
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
