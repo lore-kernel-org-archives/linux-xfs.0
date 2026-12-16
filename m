@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420529;
-	b=2I6EoSCnGqmm6TVpOTwpmIz2YnohQjvZZpOfSDQG6gVLrN+hBa5v3GHJ+S6k5wOYYrEe
-	 dji4Bx8D/9OhEXkR+9z1RgmShwJylQk8aTk4Mu1bwPzHuxG+CAcywXD0Jw+cldbnX2ZAQ
-	 X1vkFA8fpp9JqSLRowjxLrbMvSwEnn/W68uOXz4HCnPPc9pPHsskUvjXiSmDNz+xkHvgP
-	 4BFUK93PSXQXrjEhblLIeUn4dSp8f415hntGl0u4RDOilac2jXRX3i9qsgNijw7KKUOCs
-	 D55s4yeg/5uQJWGEM3qm/BDdKQW6kZJvt+H6+STU5Aah6UMHRIk9v45RxtHB9kvehGA==
+	t=1797424778;
+	b=nIwMLpf+rKSuQISAeaNOfCUKJDYWukH9Xmjw46VVeRkRALUHopjBJcIBrpGiCNifkbvS
+	 aBunLCNtpWwOFB1MHHKfbq/dnCzl4lYI0x8EOFs37IAny+A2agyKKZ6cnHXePPYPxn/sr
+	 78KdWkg1w4hUPpMelrQSxshqX8LDwRbh9zQYjnbXsiODQV+BimoujfbeNojCI63tGBAA7
+	 9dDRPTta8+oR8eMWBV9193+2I4ViZyrl3Re/Igqxo4e+K9O1bj5CDqolnMPSgn5t/ttzP
+	 E6yOJBmMnQBb/BzszB2SXW6p8JtCceBu7O/TOUz6CLkMTJfdtdvXl64jX/1u+PdJNdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420529;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=b4ByAiAqMtXn/RPUpTLHxlsLuCOFjMO/mllXxx9D5bs=;
-	b=V7fdSFpkOsp/kAGMDRJycZud7xjjL1JrnFG5WDjQHwwGBKpZvdCXDpsLJtyouALEvJtP
-	 87XP533nPTmgsWsWcSFSB4ve41yPJdtapT+EOCbB7NooHkWq35GFFZOqQWVel4bzt9eEe
-	 GYH6bi4L8bw3+VkL2CYpgFVPtKpqcERne4tRhKMkh7Xp4RsqV3+oOMa3Laoyu4wDs7gZ/
-	 03OkTx/LrGATWHNZhC+sKLDE2OEBdbd9Rhqo1U/5msvKRLC0c0TsfHMlgWcYcuChfviY2
-	 UNoeuMVtEdcKt7U3JHeBZuiGHAd6uHtqkDY9L0mNbq40BDbfGfJCpKR42vSelJAXAwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424778;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:From:
+	 Content-Language:Disposition-Notification-To:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zmGtxa6M0P3H5O3FcPdAIec+Cqg35mz6lEF1ECYeNzM=;
+	b=RPRV+AkD2cCyZ+WoUJxLD96ZeUVkaa0yvD6u+IoPVPaJt+s5pBSo5GEuYAtKn1f/AwHZ
+	 CzJe9KjXEEkmYdpvYFL3qLwV/GIbDx0658zVMVBhAEczO/nX/i3rD0gwGirk3VvogCzvy
+	 QhsuhcC+L5GTt4MZmoJl9DtQXiZi6SdfUvL2cO/gl1OHtledi4zrH0a4QqX8ptR4iL1jT
+	 b0dkZuXGOpcpOiY7yR6V9FvWyVkvnZeL5pm6DYfLOfI20n0/hI18MlDNQiMBqCqJcEqoG
+	 6oZL3jE3uTu4AndQ4rpgFJf0dPr6JyiRk10kDYrlY1VWcBHMb5bwWVOceszDxHTlV0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9unwMnN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=we5cppnV;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583B7606A320;
-	Wed, 16 Dec 2026 11:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEDE606A320
+	for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 12:39:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EEDE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9unwMnN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF071F00936;
-	Wed, 16 Dec 2026 11:28:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797420529;
-	bh=b4ByAiAqMtXn/RPUpTLHxlsLuCOFjMO/mllXxx9D5bs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b9unwMnNGqni2moeWGsTXdNJDya236Kzvnq4P5joGrUEnhauKoMttXjGAe57+Dq2M
-	 oGtJUOIcm5ItO5mqnPwz2uK+WQzjavkrP/tQmVrgWFx7Yxt9Ma23lDgYyxiECXqeLF
-	 Yw5dGJck0GKIqYHHe9FEdNKgGirC2W2I59QDya68ScSzXuQzR2Z7DlN8cyM7N9QSqX
-	 1wILofxnW7b6NtFh8uaf9Aqc9XSZGQogMPFmH9SVOalygn5C7RsPvQitBr0f/Upt4H
-	 NJI3bEbN9+fyTjcu0LYhlc8IKb7X/cFEwheshtIBfcPYlpEyzpJp1xMsq2/VjNV2Dy
-	 gLblPLt4uJiWg==
-Message-ID: <sashiko-outbox-272893@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] ext4: drop the punch hole writeback drain on the
- iomap path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhang Yi" <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org
-Cc: linux-xfs@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=we5cppnV
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so16062955e9.3
+        for <linux-xfs@vger.kernel.org>; Wed, 16 Dec 2026 04:39:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797424776; x=1798029576; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to
+         :disposition-notification-to:content-language:from:subject
+         :references:cc:to:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zmGtxa6M0P3H5O3FcPdAIec+Cqg35mz6lEF1ECYeNzM=;
+        b=we5cppnVGZn/tVBsgP/KDJdfg90lcS9RoLYb+1vUn5skZCjDm44BCmVcxV4rAEjNkc
+         StKZkUUWraZEyhKKtTnXHTlfv84/y4kua+OhALNS3/mXKE4SwWWXPJhd5KegjRRfZyM6
+         ZVQSDn0K/cK1EbdPAGos16E+pn+8nYqXrAbWSR3imRSicLxzwZV32KA29cfUP4qxNa3M
+         xm8mTQ4hEp2F+gU1wld0n7IkTlk2VFsWS5dQLCEBElIPnLeeoGHQLxao+Frhy3aYIAH6
+         WA4OltIxoW1RPgXWLtH9AckBgxk7fZPUKcRcwcbtZuw+RT/ZCXuxzW1M+MApXTFYDWEi
+         2enA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797424776; x=1798029576;
+        h=content-transfer-encoding:content-type:in-reply-to
+         :disposition-notification-to:content-language:from:subject
+         :references:cc:to:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zmGtxa6M0P3H5O3FcPdAIec+Cqg35mz6lEF1ECYeNzM=;
+        b=0j97vlZbBMxw5kwDmaKtyjXM3I7yklMKcyw7iOG0pzYWdA18dI63e2b720/Ijxhjhp
+         9Xorn1lp5LU62hv8VT274PnonzNrS/zgmpLSuLQfc9QBX49GOSOW2AbXh4TejyYK5sle
+         X3bZDq8IVcpE23/NjVva7gbt0pg9RDV2dpjLIQWd60k0Gp5Fp5WhQkcL00uKrCC5aka7
+         WwxE8t/1BJWA5/vU9OHDcNHqMPUwytxgftxdEBbVuSt78tQmLEAk03Y/LA+7oPSlwrgg
+         zUaLDsRs/gXYRBaZr3zaHdgTgroaXkIz1YHol7nGKrKPwAYors5SfG6+ZDCPqXJaRWcQ
+         YKiQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+TrmeLkG8it1mbsaAn7flm28xS7eDyD6b3AxA0lYF7uIp+VAvFFA6kaNffj2AxByYBhV/cblkUAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFK9GIaWVfqpiD4jJHex/qDNM66YYlOZS8FscrZlqqNrYSdRa0O
+	s51RQ5PfqO573TvAv0JiFRu/F6DuhwC8LVk5SnYvU1ZX6XyRi1piZAT2
+X-Gm-Gg: AZFdTZdqqY4nq6dNbiDU4NAN3Rlt7tIBhnzE9qTicA2lIYfEIgVp+6a/VF5YBsLWzxh
+	Ile0U7NaEX86ZKvLoTEe31HTuoGr3jTbDuoqj0F/naiLYio2IvU//Y5opxnvrMiLpPrB88QaTqU
+	chhGSAbMZoPGYfw1ULgf+fO4i7uk91Gr6QMURz2EaREamKsIcnCY5YhuUnicfStIuhzdi2OXLl3
+	6iwJADzD7RO+B+A64qhMQt+UsJ4gJbDLpQZOhyewD9wEMT7hZxNpSkxsKqjqA4CJ5Eu4tNouTuK
+	DU9mXhd66Jmd2FKtkZEbgHMO/CWSlNMlptoRfpCbEZjQ3exsfGMbIZCnxJlwz5GPRi12pxLwzIq
+	EAbeAz+jOhSAc3QMz6biehJuKXeaSOnGlRVqH1dBzjH/ESnfqYNqDO7PYZ+kZ7dFS+Cz2BR8Q47
+	3TdAQnuAIOQ4odh2d64LTvWvKFjcCVanvrDAc5ie8gRXqpZ1ZGx13vlRyWCdaLce1lYBA2puY1i
+	Ibx7+38rBpqnvgNKJmr2fHIFdELWtWR0PQYfFVF5fhlWPXSjivsVXxc3d1DL7Ophg1gZJ3DxZhT
+	SHuWPa70OdBYOAPOl5HBHeVQIXmC++vL05dpJkrVPIIy9EOHIITkqWQ/MxIBvIyTXRQcPuUCrYr
+	+ZoHn/xQqWCuWI0k9rVcU8n9TDmjTy4XdGeCDYClc9qdDmFA0rxFAtO8msfdvwQP0QCYjYq3IQE
+	RKU18ZgAb+wSQ=
+X-Received: by 2002:a05:600c:3acf:b0:4bd:9759:e14 with SMTP id 5b1f17b1804b1-4bd97590e96mr15625635e9.4.1797424775619;
+        Wed, 16 Dec 2026 04:39:35 -0800 (PST)
+Received: from ?IPV6:2003:104:8f02:f300:cbce:f0eb:131a:feb0? (p200301048f02f300cbcef0eb131afeb0.dip0.t-ipconnect.de. [2003:104:8f02:f300:cbce:f0eb:131a:feb0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm5614172f8f.40.2026.12.16.04.39.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 04:39:35 -0800 (PST)
+Message-ID: <27491206-55b1-4181-a5fe-cd52e12e081f@gmail.com>
+Date: Wed, 16 Dec 2026 13:39:34 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -61,86 +95,36 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:28:48 +0000
+User-Agent: Mozilla Thunderbird
+To: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Cc: wqu@suse.com, linux-btrfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-xfs@vger.kernel.org
+References: <cover.1796980162.git.wqu@suse.com>
+ <44f8a0e51ade16834e057e2a2bda78873f023177.1796980162.git.wqu@suse.com>
+ <30e14803-02d1-4426-b620-6ecf3451387d@gmail.com>
+ <ac2ca687-55d6-4066-bb41-46be0a3d3be8@gmx.com>
+ <ac2ca687-55d6-4066-bb41-46be0a3d3be8@gmx.com>
+Subject: Re: [PATCH v4 2/2] btrfs: always bounce direct reads for inodes with
+ data checksum
+From: "Saverio M." <saverio.pub2@gmail.com>
+Content-Language: en-US
+In-Reply-To: <ac2ca687-55d6-4066-bb41-46be0a3d3be8@gmx.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] ext4: dropping punch-hole drain in ext4_punch_hole()
-  corrupts freed blocks
---
+Hi Qu,
 
-commit b961dc46e1ed725d2e5140aca2eff14586a97ddf
-Author: Zhang Yi <yi.zhang@huawei.com>
+I tested both v4 patches on top of btrfs-devel 6fdc6382d96f in a QEMU
+guest, using the reproducer from my original report (RAID1 on plain
+loop devices and on dm-crypt, with and without workqueues).
 
-ext4: drop the punch hole writeback drain on the iomap path
+Without the series, every shared-buffer mode returned EIO, and
+follow-up direct reads found bad copies that Btrfs then repaired.
+With the series applied, all modes completed with no EIO, no checksum
+failures, no repairs and zero corruption counters, and both scrub and
+a full-file verify were clean.
 
-This commit removes the unconditional filemap_write_and_wait_range() call in
-ext4_punch_hole() on the buffered iomap path, relying on AS_RELEASE_ALWAYS
-and iomap_invalidate_folio() to clear the dirty bits of punched blocks.
+Tested-by: Saverio Miroddi <saverio.pub2@gmail.com>
 
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 0a4793c7f71b9..24bffa6534995 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -5397,14 +5397,7 @@ int ext4_punch_hole(struct file *file, loff_t offs=
-et, loff_t length)
->  	ret =3D ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed=
-);
->  	if (ret)
->  		return ret;
-> -	/*
-> -	 * On the iomap path, partial invalidate of a folio without an ifs
-> -	 * leaves sub-block dirty bits uncleared.  Drain writeback before
-> -	 * removing extents so that any bio in flight on a partial folio
-> -	 * completes against blocks still owned by this inode.
-> -	 */
-> -	if (ext4_inode_buffered_iomap(inode) ||
-> -	    (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed)) {
-> +	if (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed) {
->  		ret =3D filemap_write_and_wait_range(inode->i_mapping, offset,
->  						   end - 1);
->  		if (ret)
-
-[Severity: Critical]
-Can dropping this writeback drain allow writeback to corrupt freed blocks
-when a partially punched large folio is writably mapped?
-
-When a dirty large folio has a dirty PTE on an unpunched subpage and a
-page-aligned subpage is punched, truncate_pagecache_range() leaves that PTE
-mapped.  truncate_inode_partial_folio() clears the punched block's dirty bit
-in iomap_invalidate_folio(), then immediately calls folio_split_or_unmap().
-
-Because iomap_release_folio() returns false for dirty folios, folio_split()
-fails with -EBUSY and falls back to try_to_unmap().  try_to_unmap_one() sees
-the dirty PTE and calls folio_mark_dirty() -> iomap_dirty_folio(), which
-sets dirty bits across the entire folio and re-dirties the punched block:
-
-CPU0                                CPU1
-ext4_punch_hole()
-  truncate_inode_partial_folio()
-    iomap_invalidate_folio()
-      clear punched block dirty
-    folio_split_or_unmap()
-      folio_split() -> -EBUSY
-      try_to_unmap()
-        iomap_dirty_folio()
-          re-dirties entire folio
-  folio_unlock()
-                                    ext4_iomap_writepages()
-                                      ext4_map_blocks() -> extent valid
-                                      submit bio for punched block
-  down_write(&i_data_sem)
-  ext4_ext_remove_space()
-    frees physical block
-  [block reallocated]
-                                    [bio writes to reallocated block]
-                                      <-- silent data corruption
-
-Because ext4_iomap_writepages() takes neither i_rwsem nor invalidate_lock,
-it can submit a bio for the re-dirtied block before ext4_punch_hole() takes
-i_data_sem and removes the extent.  If the freed block is reallocated before
-the bio completes, writeback silently overwrites another file or metadata.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216103911.3301=
-249-1-yi.zhang@huaweicloud.com?part=3D3
+Thanks,
+Saverio
