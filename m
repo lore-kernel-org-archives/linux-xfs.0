@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516463;
-	b=DwvcqUq0si/4sXK96coBbQrfrkvDgjR7i9woXJMBnA99I2F8gbb1rwAWSO0UA24sSoFO
-	 1ElmEI2SRuzuK/xbcVOxDe6kAyOxqCaBydu222pxyXxDo0nyImG9H/kyv4RlW36dB9i3W
-	 h44Sz6ze9XuZln4YjY/Dl+zRw0blkniKXhceRvDnFOa21vMvEWyfsLd4ivX7XZqGRO5Fh
-	 IxMfcb6XTST7dnpVjBHYKmNS2sYGSuD2xyZ953+KEk1sS5+T9C4Qu1a5Bjfvqnm9YPF3b
-	 Nb/HWP/ShB9Dz9cxPj2GqbJhEu7Opk8iOA6Ypi+UI3VGrn61WbZOIlg1Jkwo25HvhCQ==
+	t=1797517663;
+	b=Enh2cKbupTyDbjUCzppkiigDAze7QxISF8RWRruZ44p5s+NG1s2wTn+yq8BIZ96lTTIp
+	 6HW+0KJbiWIGSefHQyk+LqvIFDO0Ua+4IQjhITv+2wg/v6OX0UuP3QfXQetwp10ErGe3D
+	 7nE0UAJ1x5WLKdmpT04ZzG1mIgLtqnx/8+DwjbgoH7MqOE26EroHPmjvQmFfq10ZOB3k6
+	 B5tcOz/BR9T5P42saJOAfJFGdg3MAPzk2GcjLfZUqeVWV5gjtoZoxMDd+0gOaK2VUkqiA
+	 Lp+UN1I61qA+ZXgL3xg7T5EjLaACQ65GF0VR5J18Ac87vyLMzhDc6q1tUupdr6g9m+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516463;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lEbxMK3iFwqBXa4G8tTzzfmzHC5XN3YrJ4qePrP/F4M=;
-	b=0LlyF4ZXPVsftX6/VnL1H5Y9CzcxSaOgoQY5zsifr2LbsjqCCHXxSdrW1or/u4MoC3E6
-	 qsoKyLOWGNNLbsnZ/5JiD7iqCkWgtCUXbpPTdoCOZQhAASwUrsx1xQJEIha4zOCvGxfv3
-	 eGnWaOA0w6YD3Jm3pDR5FvxPg0oaSYmjOvkfhY3/lNvRM+EhOvQje1NM51h4dVCVwfaMV
-	 tvIInNvZBnQa5uum2Q4Zn3F3M3VWWTy4nBi6TRuw22aDlIDr9hftTAbVIky1YO3kSssPW
-	 KkrtgFBdduohTNDYdmpYXsIy6foSV7MI1hshGByKyrP62XtrYWuL22lvb/LMBPdKC9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517663;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=4bShRnlsZUQA3r/eLEmGr401phKJsP0JAXVs2hGpTB8=;
+	b=08Y/c9UxP5yTGApyXYjgUtjGmIbExLTdtssMExUUqKAf42nq5llzzCKAGG27kLTZ7QJx
+	 eEbyNHdIyh21YZwKyDgI+IzF/RZ8DMUjgrr1DM3oycj5RTSXLFJ3nJFKx5ObyF8Sucp91
+	 j1JMP2gegPymkNu07lDP4aO7rp8sd1ycPMgghsNFUz00v98XNdyvsEAF70GnPLvxOB/aG
+	 btlXrAB4PwjbAlARmoih2Cji4kwEj9AVGB5bUjLa3LSarG+KMY7itdYG2aEmcnuNpVCzg
+	 BmKC01dtANkzPu2fY9JmvAyNkrVZJS8hWgZZ7Sghyy++FO+jTcqLRfoy5sB2ymD33ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZasYCrUI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnKYbWOY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5412606A323;
-	Thu, 17 Dec 2026 14:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8527606A31D;
+	Thu, 17 Dec 2026 14:27:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZasYCrUI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C5811F00936;
-	Thu, 17 Dec 2026 14:07:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnKYbWOY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4881F00936;
+	Thu, 17 Dec 2026 14:27:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516463;
-	bh=lEbxMK3iFwqBXa4G8tTzzfmzHC5XN3YrJ4qePrP/F4M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZasYCrUIPkDSRRZ+2iyAC4Eoh7KG2vY58RvtBBCe0l1C3bTNkNyvSLhd2z6Y0SFhM
-	 hCKyOhZSFG/gTalbJv66RMtG+vdEmC3zTVJE+n0K1c3T1qNXjRIniJcCRXkX3dHCsd
-	 xqhv3zDfOyUqCNSDb4obnwoVmzbTa0aoWVGOROpdBYbeJBclRDVQjA8yoJ8hWTRHRI
-	 po9tB8ZiGH80EO24dvdtBKhhMIJu1rCHRih4sBE24QfbPsAlMWjylRdvpt0WcrnaAJ
-	 h7lxOdnTG2DPEST+aTg9BRYSWahriOQOggjqdoBZK9fCDpm+SnSaMWNHOcUKgGxR/B
-	 nwubgPS1ZFUSA==
-Message-ID: <sashiko-outbox-275443@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] generic: kill a truncate just before it zeroes the
- EOF block
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christopher Lusk" <clusk@northecho.dev>
-Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261217-generic-kill-zeroing-v2-1-8e36ac7899f5@northecho.dev>
-References: <20261217-generic-kill-zeroing-v2-1-8e36ac7899f5@northecho.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797517663;
+	bh=4bShRnlsZUQA3r/eLEmGr401phKJsP0JAXVs2hGpTB8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PnKYbWOYzdz9Y8KxWVycyMoUZuT4RcGuWWywqc54N4DyLn8i48uWXAKhpWHNh+LdT
+	 oV7Lrx4Qj9XsCKaLtjZNXYEAG6B1quS1s8Rovoa3Tb3XbVp0paA5HJF2ChHzdfBBTx
+	 U1tKRf7x1+Z9RYhIyGKfZHDJvDzVhnxYoINZI0Fj0ft2KJzH6Y5dvzY1712DmZ2b0r
+	 06TuFwJfH92MVujDZIdhAf54SnQwbhxhW+/oa1F/OdQC7cyIb2rS118gRHhy0pDKHQ
+	 bPsTb4klLmNIEC97cZzOmmOBMJvZeOAO19OR0DJBn6Mog2QutdgjQtg6ySgD/QjY08
+	 Gcv03Ww4vJJPQ==
+Date: Thu, 17 Dec 2026 22:27:34 +0800
+From: Zorro Lang <zlang@kernel.org>
+To: Amir Goldstein <amir73il@gmail.com>
+Cc: fstests@vger.kernel.org, linux-nfs@vger.kernel.org, 
+	linux-xfs@vger.kernel.org, linux-unionfs@vger.kernel.org, Theodore Tso <tytso@mit.edu>, 
+	Luis Chamberlain <mcgrof@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>
+Subject: Re: [PATCHSET 0/3] fstests: generalize overlay base fs architecture
+ and add nfs support
+Message-ID: <ayPoZ5Jvn0nySuEc@zlang-mailbox>
+Mail-Followup-To: Amir Goldstein <amir73il@gmail.com>, 
+	fstests@vger.kernel.org, linux-nfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-unionfs@vger.kernel.org, Theodore Tso <tytso@mit.edu>, 
+	Luis Chamberlain <mcgrof@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>
+References: <20261214052929.3854084-0-zlang@kernel.org>
+ <CAOQ4uxgf8wR+kvPNPoDy2mmXREqc2CsPKsc7tnhqeTaKjneOcA@mail.gmail.com>
+ <ayPKWRLsooCE3HGs@zlang-mailbox>
+ <CAOQ4uxgpWSEmBS=VTg+psVLowv9oXuc-=A9mByGBnoSR1_G-Rg@mail.gmail.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -60,167 +66,138 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 14:07:42 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAOQ4uxgpWSEmBS=VTg+psVLowv9oXuc-=A9mByGBnoSR1_G-Rg@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] fstests: foreground sync_range -w can deadlock on suspended
-  dm-delay
-- [Low] generic/816: missing sync mount option exclusion causes spurious
-  failure
-- [Low] fstests: stale PID kill in _cleanup() and polling timeout in
-  generic/816
-- [Low] fstests: writeback race between pwrite and dmsetup suspend in
-  generic/816
-- [Low] fstests: generic D-state poll and unchecked wait allow false
-  pass
---
+On Thu, Dec 17, 2026 at 02:30:23PM +0100, Amir Goldstein wrote:
+> On Thu, Dec 17, 2026 at 1:04 PM Zorro Lang <zlang@kernel.org> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 07:50:17PM +0100, Amir Goldstein wrote:
+> > > On Sun, Dec 13, 2026 at 10:29 PM Zorro Lang <zlang@kernel.org> wrote:
+> > > >
+> > > > fstests currently supports managing an underlying base fs only for
+> > > > overlayfs, hardcoded around OVL_BASE_* (OVL_BASE_FSTYP, etc.) and
+> > > > FSTYP=overlay checks.  This patchset upgrades that overlayfs-only
+> > > > mechanism into a generic upper/base fs architecture and uses it to
+> > > > add managed nfs support ('check --fs nfs').
+> > >
+> > > Zorro,
+> > >
+> > > I like this very much.
+> > > The generalization is so much nicer than all the scattered if overlay
+> > > conditions.
+> > >
+> > > I won't really be able to review the patches one by one, but I skimmed
+> > > over the diffs of each patch set and they look very nice.
+> > >
+> > > I also ran a quick overlay run and found no regressions compared
+> > > to the baseline, so feel free to add Test-by and/or Acked-by for the
+> > > overlayfs parts.
+> >
+> > Hi Amir,
+> >
+> > Thanks a lot! Generalizing the base fstype is something I've been wanting to
+> > do for a while. Initially, I planned to fully abstract out the base fstype
+> > layer with BASE_FSTYP, BASE_*_OPTIONS, and corresponding helpers, completely
+> > symmetrical to FSTYP, *_OPTIONS, etc. However, during development, I realized
+> > that approach was overly complex, had too wide of a blast radius, and would
+> > break a lot of existing usage.
+> >
+> > So for now, I'm trying to preserve existing behavior as much as possible and
+> > keep the changes manageable, and we can revisit further refactoring later.
+> > Since overlay is the most affected by this change (followed by tmpfs), getting
+> > your confirmation is a huge help.
+> >
+> > I'll wait a bit to see if there are any review points from the NFS side or
+> > others, and if not, I'll look into merging this into mainline with your
+> > "Acked-by".
+> >
+> 
+> One thing to note about the blast radius.
+> 
+> This change also affects test runners which are built around fstest,
+> such as Ted's fstests-bld.
+> 
+> I had to apply this minor patch below to fix it.
+> 
+> I imagine other test runners such as kdevops might need minor adjustments,
+> but this is worth it.
+> 
+> FWIW, both fstests-bld and kdevops already have their own support
+> for testing with local nfs server and AFAIK the nfsd maintainers are using
+> kdevops for CI nowadays.
 
-commit a2d2fc1485ca55a364114795bc6a6ec8d0819335
-Author: Christopher Lusk <clusk@northecho.dev>
+Thanks! As far as I remember, I haven't changed my previous workflow yet.
+Still specifying localfs in the local.config file, e.g.
 
-generic: kill a truncate just before it zeroes the EOF block
+FSTYP=xfs
+TEST_DEV=/dev/sdb
+TEST_DIR=/mnt/test
+SCRATCH_DEV=/dev/sdc
+SCRATCH_MNT=/mnt/scratch
+MKFS_OPTIONS="$localfs_mkfs_options"
+MOUNT_OPTIONS="$localfs_mount_options"
+...
 
-This commit adds generic/816 to test killing a shrinking truncate while
-it waits on writeback of the EOF block, verifying that the filesystem
-stays writable and data below the new size stays intact.
+They are then automatically substituted into the BASE_FSTYP transparent layer.
 
-> diff --git a/tests/generic/816 b/tests/generic/816
-> new file mode 100755
-> index 0000000000000..b26e2b0052081
-> --- /dev/null
-> +++ b/tests/generic/816
-> @@ -0,0 +1,117 @@
 
-[ ... ]
+If NFS wants to use or develop "modern" mode test cases, it can leverage this
+framework. However, NFS can involve more complex multi-server architectures
+like pNFS. Since I haven't implemented a mode for cross-system server-side
+operations yet (which I plan to look into later), I'd suggest keeping the
+original legacy mode tests for NFS, while considering adding modern mode tests
+for broader test coverage.
 
-> +_cleanup()
-> +{
-> +	# Only wait for the truncate if its writeback can complete.
-> +	if $DMSETUP_PROG resume $DELAY_NAME > /dev/null 2>&1 &&
-> +	   [ -n "$pid" ]; then
-> +		kill -KILL $pid > /dev/null 2>&1
-> +		wait > /dev/null 2>&1
-> +	fi
-> +	cd /
-> +	rm -f $tmp.*
-> +	_cleanup_delay > /dev/null 2>&1
-> +}
+By the way, I have a quick question for you. While working on this patchset, I
+noticed that overlay has legacy mode, but the related code has bit-rotted
+and no longer works properly. I left that part untouched in this patchset
+since I'm not sure whether we should remove it or fix it. Does overlay still
+need testing for legacy mode?
 
-[Severity: Low]
-Can _cleanup() send SIGKILL to a stale PID here?
+Thanks,
+Zorro
 
-Because $DMSETUP_PROG resume runs before kill -KILL $pid, the resumed
-writeback can unblock the background xfs_io, letting it exit and be
-reaped by bash while dmsetup is still running.  Running kill -KILL $pid
-before resuming $DELAY_NAME, as the normal path does, avoids this.
 
-There is a related window in the polling loop below: the last iteration
-sleeps 0.1s without re-reading /proc/$pid/stat, so if $pid exits during
-that final sleep, $state stays stale and the Z|"" check fails to clear
-$pid before _fail invokes _cleanup().
 
-[ ... ]
-
-> +# With data=3Djournal, sync_range starts no writeback for journalled dat=
-a.
-> +_exclude_scratch_mount_option "data=3Djournal"
-
-[Severity: Low]
-Should this also exclude the sync mount option?
-
-When the scratch filesystem is mounted with -o sync, generic_write_sync()
-flushes and waits for I/O completion during pwrite before dmsetup suspend
-runs.  sync_range -w then finds no dirty folios to submit, so the
-truncate finishes without blocking and the test fails spuriously.
-
-[ ... ]
-
-> +# Dirty the file again and start its writeback with the device suspended=
-, so
-> +# that the writeback stays in flight until the device is resumed.
-> +$XFS_IO_PROG -c "pwrite -S 0x59 0 $len" $file >> $seqres.full
-> +$DMSETUP_PROG suspend --nolockfs $DELAY_NAME || _fail "suspend failed"
-
-[Severity: Low]
-Can background writeback flush the freshly dirtied folios before
-$DELAY_NAME is suspended?
-
-test script                       background writeback
-pwrite -S 0x59 0 $len
-                                  wb_workfn()
-                                    submit_bio()
-dmsetup suspend --nolockfs
-  __dm_suspend()
-    dm_wait_for_completion()      <-- drains bio, cleans folios
-sync_range -w 0 $len              <-- no dirty folios left
-
-If writeback starts in the gap between pwrite and dmsetup suspend,
-__dm_suspend() drains the in-flight bios before returning, leaving no
-dirty folios for sync_range -w and causing a spurious test failure.
-
-> +$XFS_IO_PROG -c "sync_range -w 0 $len" $file || _fail "sync_range failed"
-
-[Severity: Medium]
-Can running sync_range -w in the foreground while $DELAY_NAME is
-suspended deadlock the test runner?
-
-While $DELAY_NAME is suspended, dm_submit_bio() defers all regular bios
-until dmsetup resume runs.  On copy-on-write filesystems such as btrfs,
-sync_range -w enters btrfs_run_delalloc_range() -> cow_file_range() ->
-btrfs_reserve_extent() -> find_free_extent(), which can block
-uninterruptibly waiting on block group cache or zone finish I/O.
-
-Once the foreground xfs_io sleeps in D state, bash blocks waiting for it
-and never reaches dmsetup resume or _cleanup(), hanging the test suite
-indefinitely.
-
-[ ... ]
-
-> +for ((i =3D 0; i < 100; i++)); do
-> +	state=3D$($AWK_PROG '{ print $3 }' /proc/$pid/stat 2> /dev/null)
-> +	case "$state" in
-> +	D|Z|"") break ;;
-> +	esac
-> +	sleep 0.1
-> +done
-
-[ ... ]
-
-> +# bash reports the killed job when it reaps it, so keep that in $seqres.=
-full.
-> +{
-> +	kill -KILL $pid
-> +	killed=3D$?
-> +	$DMSETUP_PROG resume $DELAY_NAME
-> +	resumed=3D$?
-> +	[ $resumed =3D 0 ] && wait $pid
-> +} >> $seqres.full 2>&1
-> +[ $resumed =3D 0 ] || _fail "resume failed"
-> +pid=3D
-> +[ $killed =3D 0 ] || _fail "kill failed"
-> +
-> +size=3D$(stat -c %s $file)
-> +echo "size after the killed truncate: $size" >> $seqres.full
-> +case $size in
-> +100|$len) ;;
-> +*) echo "unexpected size $size" ;;
-> +esac
-
-[Severity: Low]
-Can polling for any D state without checking the wait status allow a
-silent false pass?
-
-If the poll catches a transient non-writeback D state during execve or
-open(), kill -KILL can terminate xfs_io before ftruncate() runs, leaving
-the file at $len, which the size check accepts.  Conversely, if xfs_io
-finishes truncate 100 and becomes an unreaped zombie before kill -KILL,
-kill still returns 0, wait $pid discards the normal exit status, and
-size 100 also passes.
-
-Checking /proc/$pid/wchan for writeback wait and verifying that wait $pid
-reports termination by SIGKILL would close both gaps.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-generic-ki=
-ll-zeroing-v2-1-8e36ac7899f5@northecho.dev?part=3D1
+> 
+> Thanks,
+> Amir.
+> 
+> commit 0a2d0d6045949399aa39739df9893f126ed9370e
+> Author: Amir Goldstein <amir73il@gmail.com>
+> Date:   Wed Dec 16 19:03:47 2026 +0100
+> 
+>     test-appliance: export BASE_FSTYP for overlay
+> 
+>     fstests is generalizing the overlay base fs config into a generic
+>     upper/base fs model and renames OVL_BASE_* to BASE_*, without
+>     transitional aliases. Such fstests ignores OVL_BASE_FSTYP and only
+>     finds the base fs type by probing TEST_DEV with blkid.
+> 
+>     Export BASE_FSTYP as well, so the base fs type stays explicit with
+>     the new fstests. Keep exporting OVL_BASE_FSTYP for older fstests,
+>     which never read a plain BASE_FSTYP.
+> 
+> diff --git a/test-appliance/files/root/fs/overlay/config
+> b/test-appliance/files/root/fs/overlay/config
+> index f252a70..422f78e 100644
+> --- a/test-appliance/files/root/fs/overlay/config
+> +++ b/test-appliance/files/root/fs/overlay/config
+> @@ -100,6 +100,7 @@ function setup_mount_opts()
+>      fi
+>      export OVERLAY=true
+>      export OVL_BASE_FSTYP=$BASE_FSTYPE
+> +    export BASE_FSTYP=$BASE_FSTYPE
+>  }
+> 
+>  function get_mkfs_opts()
+> @@ -136,4 +137,5 @@ function reset_vars()
+>      unset OVL_BASE_SCRATCH_MNT
+>      unset OVL_BASE_TEST_DEV
+>      unset OVL_BASE_TEST_DIR
+> +    unset BASE_FSTYP
+>  }
+> 
