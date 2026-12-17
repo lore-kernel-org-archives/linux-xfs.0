@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514507;
-	b=mTtCNKSQJOe3Uds2w7Q3nFwpdIqg9m464yjcqfD7eI0Ss1QF4/3WBj0OYgShGvXg8Q8v
-	 rcxug724OKMstb2Ovbex5rXxxwBKRvD2pYyXM307SW7vIOUhT9oR15cfwUZLKDQVMINfC
-	 V21VqMJV6hdjDRS+uiHtqCWHVnWSTpcvVkE6ZOMf+jSO9sdSyJJQrePs3PxNkZpJ7Ot+u
-	 cWkvETPLlYb9oyuoqzlSkTUnl8GMdb9qqd6LJiRt57wz+ZrNcbUVCgPEPTREdtL4k6ain
-	 EN2lk5f2V92Cz7cyZEoDmmYDAu1pGq6PlmaURp5LjLgr48cJ5pPLyY9W/aJjzgumh/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514507;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=psUBrHvIm+JK9tD3SxBl4YYY8j4Fl/7nj4Lcc54v3E0=;
-	b=vo0ucVLsegBUNwIzXx9eEIlHwuy6zapR+khuvFhX8QCcEMoJbtVP6NN2MCI1UzgTTNxi
-	 6dyy/RXps1+FrGl3kz7oCt5DHzGW5Ai5j44pBce6Ej7RWMsuVUOCcsSn+3JSS9IkcJi2U
-	 MP594eDNeWoI8HpBh21XQ68TEwGQbgOTwpnv/OYl5cbknZF9TvoZ6efRdQ19vgK30vsqv
-	 Zj4e1jf9+CQcM2giLe6tbFzovWRap55YeeSEiOPpqy4jln4Oqahhcj8m9DzrUXZhsZ19g
-	 13OCg3DOiQEodpnkk7xglZevsdqh94HcYtESgplcdV/JY1U1WE3Iqbn9xthNEgHj2xw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BypgECU3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE483606A334;
-	Thu, 17 Dec 2026 13:35:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BypgECU3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797514507;
-	b=TmGt8PFyvG9ENWvh/xMkP9Ei16hMTmRuEjHqzais8cnSCNKKsWKga+xlkjRxALbtWRj0
-	 QWMGyou9GM96zOPu9jfU79c2jJz2SVlZ10pqwl7JvlVlC2JsgxmrGTfyve4LU3J8XryXp
-	 0eUFpffowR4URmP7igUR2dD22nON0b+6Wpy7Ck6xmquSX0zFdGCA4lelIEY7jYo6twIQH
-	 LGhrUUPtejKdXbOBZ/RslQ27qC/3lWiX+CtPADnbdX3qO9P0IOIRocqQuP9t6sAgwCAEU
-	 F/20B4XwpjPCXhqSlBKrquIQMmgAc4aAIIwmsitssmTXM17eilp+Oqg2wT3mjWVMw3A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514507;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=psUBrHvIm+JK9tD3SxBl4YYY8j4Fl/7nj4Lcc54v3E0=;
-	b=ZC/R50V0wA0Dfnb3k8W5R4J9PEc00dcVYG48SZnDc4TXPZ6/TVBNjk21gaWus6yTATqt
-	 Bl5GNdZ2I7Rg9/otIB6Wp5HPbsxu+Mo0lZgOicZDHzzqIJJLTtnIFFdi8mInf802BAA/m
-	 9001OBgQwp6RkpfP0vHs/0eEoYNUilQFcttoaHQlP3Tw1fguvxSBhry92QkCL90VeVPuS
-	 In9IB3A1Qd2FJd9d2ygSRk7oYr5e86KCjl1KDUHRAF3mwggO2CofM4Nj5zy036hc7I83W
-	 l0NhlXRX8ZwedLam6xdLI7GCZb7cPyZenadyBbADTJigNVlErPA8emYTGwe9jw7bDdg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797514760;
+	b=SnJiudhdjk2C6UhjYkVNJ0xiD2+ZGr1n++JfFg/E5jNU2pCIe43ykqr19eoGwYChMdi7
+	 DikSF0w6AztRItJBd/Q6lfGdLD1s5NBnUQBz/yMFds9JSxFcg+lX3h3SmIW+dWoGHRZAe
+	 aehpKOqjbzGkbBcMLBduy0YDD3fjxJ5oOM+9hQ+8YcHUQQMfTTJjaGXc+I2oyLU1BtqM2
+	 kmWRASJmjlgsXVMgqKL0G1lycUO+qS4dS3tMleMUnnb7ZbOt5u+ySd0estRfBK5maPDLJ
+	 5kF0VtHjabZbzLPp+0wXL+9clli4EDNiCNM0ug2bF2fuoJY3Th+vjGlUbM+tUQ76efQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514760;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=Am+nNl12QUkXTJ9bhlVZY+MEdnENfIz395FdwuaxzWc=;
+	b=iX2mLY7dxUooV4gwSiLEC1zi2yMXVf1IJsblJxGrzAPSZLygyNIAf6i9RAxi/3QkL7hh
+	 XqnW6Lpyayfq5YqeriqSwe+gqCGzbGNFz3KTRZHHU8gcdYCJ4ceC/jEgy0akrIHz+sI3d
+	 0bYABneBwSY+bBt5vx9aFFJyJQzbtcCX0ghDc4XbLPYkmhQox4baCBu5pclIP5pwvz4cU
+	 yyApR7dDdRM1ih8rPLK9EepIAhba+7UUW9TRaEMgMqJ5fTvVkbsBR9qfa3MtczBSdpZog
+	 TUxEI8dmsEWwYO9Bvv54It3MD/Ovs0qG0b58d1feQ5r1kM2qCgjfLV5jU50cAVIR+TA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Awbgtijs;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0EC171F01564;
-	Thu, 17 Dec 2026 13:35:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514507;
-	bh=psUBrHvIm+JK9tD3SxBl4YYY8j4Fl/7nj4Lcc54v3E0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BypgECU36voF5dyxvFGu1yEGUXPAxHDEiR3E6JdCFTKW3iC2yGt6MMeljQXAqMyA8
-	 IJpcmHN6hbHxOtpdz8vuV6SWuLOwvf58C+EI3tV+g4YBvXo28lhrqW77ht72YEgA7z
-	 iLQG8YQBy+CSryTru1rzAojG2OBT6sNrjauB/FsOVs/5Fp2zfIDkg4gaFhUUc2//1W
-	 xlz262lAi83iBQC8mPaGf0E7jr3ODowhgrmD/e/XSQ5Jjx1MSJTyFTquZI3oBcnJEq
-	 +dER0NJB4AFlWtFUgjklIV1jeAZwkZeoc8ZvF0fQd56lP2tdZVLmnhDTz7yFGHkx5S
-	 EiYLMr9rd7SKg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8E47854CD9;
-	Thu, 17 Dec 2026 13:35:05 +0000 (UTC)
-From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
-Date: Thu, 17 Dec 2026 08:34:58 -0500
-Subject: [PATCH v6 4/4] iomap: don't stop zeroing for a fatal signal unless
- requested
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9531606A31D
+	for <linux-xfs@vger.kernel.org>; Thu, 17 Dec 2026 13:39:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9531606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Awbgtijs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797514758;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Am+nNl12QUkXTJ9bhlVZY+MEdnENfIz395FdwuaxzWc=;
+	b=Awbgtijs3Img3QZxJ8iAFvK+xfqLZuF5BV1wI1fkX5QbhXsU73KEEYNuEZPjhBObpD4XyH
+	XLxW003S80IJhu4VRsNkf8LZunA51gUD6edQAgw9hM9QwxhUV8OYI0XNl8j9yu0tyG46ta
+	6YvNU8WNl+QWUqygyouJCscqmc2cDnA=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-507-MjJLO9c8M9CixuKF5Dxz5g-1; Thu,
+ 17 Dec 2026 13:39:14 +0000
+X-MC-Unique: MjJLO9c8M9CixuKF5Dxz5g-1
+X-Mimecast-MFC-AGG-ID: MjJLO9c8M9CixuKF5Dxz5g_1797514753
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6DC761956054;
+	Thu, 17 Dec 2026 13:39:13 +0000 (UTC)
+Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6574018001FD;
+	Thu, 17 Dec 2026 13:39:12 +0000 (UTC)
+Date: Thu, 17 Dec 2026 08:39:10 -0500
+From: Brian Foster <bfoster@redhat.com>
+To: Dave Chinner <dgc@kernel.org>
+Cc: Patrick Boettcher <p@yai.se>, Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org,
+	=?iso-8859-1?B?Suly9G1l?= Bertorelle <jerome.bertorelle@vsora.com>
+Subject: Re: [PATCH] xfs: attach dquots before joining the inode in
+ xfs_trans_alloc_inode
+Message-ID: <ayPl_mEI2KP8j_qr@bfoster>
+References: <20261215231734.1290225-1-p@yai.se>
+ <ayImjmQbNGW_TE0R@dread>
+ <ayKc0uAH_-p9Tvy2@bfoster>
+ <ayMGQ9x3vqOwCWbO@dread>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -83,80 +81,89 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-b4-ext4-eintr-v6-4-f54730d2cbb5@northecho.dev>
-References: <20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev>
-In-Reply-To: <20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev>
-To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
- Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
- Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
- Andreas Gruenbacher <agruenba@redhat.com>, 
- Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
- Zhan Xusheng <zhanxusheng1024@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
- linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- linux-doc@vger.kernel.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
- ntfs@lists.linux.dev, exfat@lists.linux.dev, 
- Christopher Lusk <clusk@northecho.dev>, Christoph Hellwig <hch@lst.de>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514504; l=1400;
- i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
- bh=/zGHP0lfsQZvo9Ko45H9a1zVcxL/9ZkHSwz/zbdudo4=;
- b=Tt6YToQgHuEa5AIQreYNgp+URND+dO1/nWVcIjVidSgeUWdjEPOI8m6pOC6U+ADS6UiJrdoWv
- 42eYumANiByC/sga36oSeDj962fTLohZ06tjH9U8ag41fUC0MrXvvEx
-X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
- pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
-X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
- auth_id=1681
-X-Original-From: Christopher Lusk <clusk@northecho.dev>
-Reply-To: clusk@northecho.dev
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayMGQ9x3vqOwCWbO@dread>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-From: Christopher Lusk <clusk@northecho.dev>
+On Thu, Dec 17, 2026 at 08:44:35AM +1100, Dave Chinner wrote:
+> On Wed, Dec 16, 2026 at 09:14:42AM -0500, Brian Foster wrote:
+> > On Wed, Dec 16, 2026 at 04:50:06PM +1100, Dave Chinner wrote:
+> > > On Wed, Dec 16, 2026 at 12:17:34AM +0100, Patrick Boettcher wrote:
+> > > > xfs_trans_alloc_inode() takes the ILOCK, joins the inode to the new
+> > > > transaction and only then calls xfs_qm_dqattach_locked().  On a dquot
+> > > > cache miss, xfs_qm_dqget_inode() drops the ILOCK around
+> > > > xfs_qm_dqread().  In that window another thread can take the ILOCK and
+> > > > join the same inode to its own transaction.
+> > > 
+> > > Well, that's the general bug that needs to be addressed. Joining the
+> > > same inode to two different transactions at the same time will never
+> > > end well.
+> > > 
+> > > This needs to be addressed regardless of the cause - likely we need
+> > > debug guards in xfs_trans_ijoin() that catches this situation, so
+> > > that we know when it occurs during dev/test cycles....
+> > > 
+> > 
+> > Agreed.. but I wonder if we could be more aggressive and for example,
+> > also warn if we ever unlock an inode with an associated ili present in a
+> > transaction..? If so, I suspect that would have detected the problematic
+> > condition much sooner than the particular race that produces functional
+> > problems.
+> >
+> > That needs more thought/analysis I suspect, but a quick LLM check
+> > suggests it's at least functionally valid.
+> 
+> Possibly, though my initial concern with adding checks to the unlock
+> path is that it is pure overhead for the vast majority of inode
+> unlock operations. Maybe that's not an issue for a debug kernel
+> build...
+> 
 
-iomap_write_begin() returns -EINTR when a fatal signal is pending.
-Commit d1908f52557b ("fs: break out of iomap_file_buffered_write on
-fatal signals") added this for large buffered writes, but it also
-stops zeroing.
+I figured at minimum a DEBUG only ASSERT() would be beneficial.
 
-With buffered_iomap, an ext4 truncate-down zeroes the EOF block after
-recording the new size, and the -EINTR is reported through
-ext4_std_error(), which can remount the filesystem read-only.
+> That said, this is a general log item problem and not just an inode
+> log item issue. It is worth noting that xfs_trans_bjoin() has:
+> 
+> 	ASSERT(bp->b_transp == NULL);
+> 
+> so if we try to join a buffer to a second transaction it will
+> immediately throw an ASSERT failure. That's kind of guard I was
+> thinking for xfs_trans_ijoin() as well.
+> 
+> However, looking further into xfs_trans_add_item() I found this:
+> 
+> 	ASSERT(list_empty(&lip->li_trans));
+> 
+> which means we already have a generic debug-kernel log item guard
+> that will catch adding any log item to multiple transactions. That
+> means a debug kernel would have caught the reported bug in
+> xfs_trans_add_item(). Perhaps we need to turn that into a
+> corrupt-incore shutdown error so runtime fails a little more
+> gracefully on such a code bug.
+> 
 
-Only stop when IOMAP_KILLABLE is set. Zeroing that doesn't pass it,
-including all XFS zeroing, no longer stops for a fatal signal.
+Agreed. Even a shutdown is probably more graceful than borking the
+system.
 
-Found by LLM-driven ext4 concurrency testing.
+> I also suspect we lack is a test case that exercises the dquot
+> attachment paths that exposes this specific inode log item related
+> issue. Hence I'm now curious as to how this was reproduced...
+> 
 
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Fixes: 68738d77ce86 ("ext4: implement partial block zero range path using iomap")
-Signed-off-by: Christopher Lusk <clusk@northecho.dev>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
----
- fs/iomap/buffered-io.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'm going to assume this was via an LLM scan and subsequently LLM
+generated reproducer (top of thread says "reproducer sent to maintainer
+separately").
 
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index c736777d7ce2..203d11f3ffb9 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -1045,7 +1045,7 @@ static int iomap_write_begin(struct iomap_iter *iter,
- 	*foliop = NULL;
- 	*plen = 0;
- 
--	if (fatal_signal_pending(current))
-+	if ((iter->flags & IOMAP_KILLABLE) && fatal_signal_pending(current))
- 		return -EINTR;
- 
- 	folio = __iomap_get_folio(iter, write_ops, len);
+It would be good to see if that's something that can be incorporated
+into fstests. I'm also interested to see if unlock assert(s) would
+uncover the problematic code pattern with our existing tests...
 
--- 
-2.56.1
+Brian
 
+> -Dave.
+> -- 
+> Dave Chinner
+> dgc@kernel.org
+> 
 
