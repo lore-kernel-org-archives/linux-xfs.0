@@ -1,108 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515526;
-	b=JC1vEWr8QpzUuRZVxaTYPjPrzXjgZqS0UftV6xE3zmCmx6czljtxdeyZkYe7H9S4uXWU
-	 cGKS2iF3MeLRvK1jrUyCuuRA2twkx+sL4kkRXQjeopDwT1aFyQ6rcg7owo1FtpkhFB35o
-	 8+CzZOuoobzt4wcFB6MjE87VlJmOq8GV6Eockd19vjpIAu6B4vSyZOMQFoihZI8nvc0/1
-	 +OmnRyXKtgrP5+RPOgxNch74EDiJtJ/jNW355mEIliy7rP2ZxGptgjKIvW+/LnmauGKaW
-	 QjF8OTRjOAxB0x13ZEqiQAmsDUjZ9gL+j0XLJ+JtHkWopOYUpR0FxFtgF/NLOeZ8CUg==
+	t=1797515698;
+	b=GAWNv/ZWSzR9GbOUiXq9yDqcsJ28n9W3vnbKlWSmlTKMHdRXjFyMj5PEYz+HtvdKQweW
+	 KidXk6RStzpbmkYZkf7ZWDokhMhmk0S5wfMKMNmfqNRLmi3CtiiF0xrzXEHd9WVpNQoWB
+	 vdVRGcGpzn8rNIb9dC8hHsJ9NcYH7RcmVF6YTiKhKcwt5/djrBUS5JBzUaxKe9mZ6PteY
+	 pq3uF159sBpxxOSmuFZ/KDq/FcIVu8j2wcsunAjAzqzn9oSsUO1AXoA7TOjEFwFL34I4g
+	 Fc3Al8TVTAHTHIUxIxJok0T6oLn2o4VwC6FfrxenkMGPnrVsdlCVkZ7nuQbh9ADKRQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515526;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7onwAKwVQ7clkMh7na5JWunfLJ4LOH4mi1mKYQaCzKU=;
-	b=SNgtdlLwhg3tMvvcE1XxQdLoJnZTRtlA/MR46Uvc5h7KfTBkOqFw69Y9wxxGjeLz/8wn
-	 y+e1h+17XgiKPHAiThM/ae0ySsAL7MAWKyPzDdmiEd+s8vAWyBjQAbrQQ0//OKiFJvSkT
-	 vLCDW1FiowqLag/SYBT5IK5NsvMLKjO1uXWgdZg29vHXwa2E/HVyYBtWFbmzejtDDuqA8
-	 cu++8v2WSXNHnB3qf/OA8SywudcjJ1+FQilqvi25xMb12LzHfC22dJPpi2GaxzvNEL6Qk
-	 5Y8BRzks4GqEmMC4bjlBULsGrLia2zxKArzDcvbptJRbf0t5wegL84u2eI+w0GRXlVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515698;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
+	b=V4Ce/gS5/VGZgU7cRy8YjCedu5EePpN9bjRzE1e7VEtnPfPXAYrYYdNYaCo37S/oRU2Z
+	 UrF47fSAhdPMEzvkVhmLa2eCbDgje2SpNr0w/OWXBY1bvZxQcNEEnxJkx941BITHlF6RB
+	 JiNCxtxBOKM9tYcjVY5b93OgGM9ekRdeD8I9MPdOnXVY7kR+9n8ZMn/g+wy1Gu4L1BUd8
+	 NRNpvX7pLmd0JUl49dvXagnBqAeJzx7DGTHaJVk3aGZq6ZEiVxL71yQ/ID6bWV75JNAzU
+	 GpPLBThdnlVPK/1sL9mTY28Hs59VHx/SRPvAzEEVWLK3fP/frRYmxk52dCCdHpLo3Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="E1/OYZ+R";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=B243pLgG;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5D1606A31D
-	for <linux-xfs@vger.kernel.org>; Thu, 17 Dec 2026 13:52:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A5D1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836B3606A31D;
+	Thu, 17 Dec 2026 13:54:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 836B3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=E1/OYZ+R;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=B243pLgG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797515524;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dgqh2u2U;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=F3DKBJbV
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 7653222348;
+	Thu, 17 Dec 2026 13:54:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797515695; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7onwAKwVQ7clkMh7na5JWunfLJ4LOH4mi1mKYQaCzKU=;
-	b=E1/OYZ+RKK/SfvBPWY6ASGWUQF4eXJqLgJMpnRubewxfbavvx2kABJBJZQZcpggScM4Nbz
-	d0xB25ENRdyZ22NVvwOJZgp9n/3JZ0t35VTOZdCHcTiPn7kghkZv+YzEgRT+X5992ACWnN
-	dnWNhnXZDWtDJoSEg+WSilcbrSsyrZ4=
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-31-k3k_5ZfsPUasuj3Y07UprA-1; Thu, 17 Dec 2026 13:52:02 +0000
-X-MC-Unique: k3k_5ZfsPUasuj3Y07UprA-1
-X-Mimecast-MFC-AGG-ID: k3k_5ZfsPUasuj3Y07UprA_1797515522
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-5363b06bcb2so13824101cf.2
-        for <linux-xfs@vger.kernel.org>; Thu, 17 Dec 2026 05:52:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797515522; x=1798120322; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7onwAKwVQ7clkMh7na5JWunfLJ4LOH4mi1mKYQaCzKU=;
-        b=B243pLgGsQWuniqgcBZgiq97MC5YWwi+2iCKB9rgUYNaEgU2kV/r8h9YDHORpDx4wY
-         6RXfzDbnD6Rz/xHiiDsQTK4o4DX13S4PozK81g6gUtFL5J+164x7KloyYasXhGSKumRe
-         cpGPO4RoSo+llgfZB0fAUCnHrZKlWIZuc8OZi+lVCUxQbio3AI6SxK/Vv8fAeR3enu11
-         ExZicKKwIsBqmnXvYjJ6b64la2XACQ4HNOXcaQSV0WOPZe3vcxsa7bGWmHQFsoYLoYK+
-         MKCksFLdLdQVnfXAtvs/CefnwbjrJcYPsIxHRQ2CxMUBNtkexRiQBry5gO/w5PYcWm8C
-         5ceA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797515522; x=1798120322;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7onwAKwVQ7clkMh7na5JWunfLJ4LOH4mi1mKYQaCzKU=;
-        b=KAgRPIazal0I0uzF1ZSS4jStanUq9IeY/LLB9JjeFyFfHfhyPY1uV4zrtEcHojl6sq
-         1RY0g/lfdWlc/J3fDPLiGIjYrguU6nN2j8yNVhNBoCaKa2M9rEXYu4UqPBYkILaljwVE
-         SOf0b9RJkQbmlewAf6FD+EP8UfWryyfedcKScIlZBQA65WO2tp55ysg23VUFAjEH4CXx
-         2Tp6CfSsxMUb5ER96illY2wu/xLCdAldzh5Ce+3nhKmhy73rXLsoQuUHj+2uMNLXod14
-         aLgo2fBU+IkzDRzkP9IuNhsNbklNp1ajEtis28vtz3UoydfRSeAqElxqfFeuU/yW4hV0
-         JO2w==
-X-Forwarded-Encrypted: i=1; AL+hErFf+oE7p0NtcGhK1Yaj5l1YCvxI5NQCjKDw0AH+CLUNGUZ/ZazOxt0S74k0D10cUAahevWUaF7GvOM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6D9kPmxeLmAz0saf3vVjALRJuppiXqRqXuaFrsBxgE/jW82YS
-	NyXMB7jn+4erEL1Vq5K6wOJ8wFpM4kNrxfVYUhrj/+4kZCqa3uRUx+7f8ic7dB9VUFezXMCqhxc
-	Memr1n75YoTCJ+hMyYvnxhHzYZjWYPUIwxUVBtobTov3Jlq+4QCiAo6ZIscJdmA==
-X-Gm-Gg: AZFdTZe0yVtUO6+CWsLw2idL8Wt4NCLMhoQfaFJVK+koOlWVIUo6ddgJJb5yyEUXq11
-	Fu+IVjQyI5vIyB7jlvfLwvaUHaZOtfr2/KmCo679t1oTWyvVuq/UjRAVhS9t6pp8OPbhlonxgs1
-	LmEWYBj8BXE1dYf/d7WRiQOA4rkLYDojjNIawG8J8KedWb0k/30E4gsg5n6eo9fKWw4TDMQfyaT
-	t3H2I7Rkwzzoni+xOdRw3Tu5BP/pvgmzhXFo0dsyQoEQBmrVWNeAIdyEORi0u9NXdxZX7pLlrU2
-	5dLwOAfi+U+j+KKn4g2DrH53RWx6BEe6mhYYkBHJw6dgMokIe2A2oMy2ww6q7fy3wFRbigxWZEm
-	i7sRbcv1vXFzE9NNsfTJkZVsLXlqGF/BFAL7Rgt7yvcWoogu4suMu8cvQoYP1GrqX5y3/WpAeno
-	kMNIlmtSsZ+YuAPM0QQe4=
-X-Received: by 2002:a05:622a:4c11:b0:55f:5a25:99ea with SMTP id d75a77b69052e-560508fae35mr29517561cf.31.1797515521422;
-        Thu, 17 Dec 2026 05:52:01 -0800 (PST)
-X-Received: by 2002:a05:622a:4c11:b0:55f:5a25:99ea with SMTP id d75a77b69052e-560508fae35mr29516291cf.31.1797515520469;
-        Thu, 17 Dec 2026 05:52:00 -0800 (PST)
-Received: from [10.0.4.228] (75-168-236-4.mpls.qwest.net. [75.168.236.4])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0cb9c0sm44967661cf.23.2026.12.17.05.51.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 05:52:00 -0800 (PST)
-Message-ID: <b45cf75f-102c-4e53-9324-2985bb1c3fe5@redhat.com>
-Date: Thu, 17 Dec 2026 07:51:59 -0600
+	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
+	b=dgqh2u2UjqWQDnKWJU0+NnnDYvJbNbZodMnaNvtR5HRsLcYR2KAxSrFDB7aTJQduKd2ABI
+	NQCG3s+CVW1AdrrWZlWJ738IPNUf5vEzLEnuf0fUclguk+Jhd5Sm2/AWkG1BX+8Zbgicgh
+	sFAX5E7zICsFaIdRisHOJ9O5maOCDwk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797515695;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
+	b=F3DKBJbVpaalLoohu67xd6cK449j1Ezgvid3A+pxsF8kYAc0LWOoZq7F9IAmL7WyZlpGl9
+	bZtzPzzCuZAZzbBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=dgqh2u2U;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=F3DKBJbV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797515695; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
+	b=dgqh2u2UjqWQDnKWJU0+NnnDYvJbNbZodMnaNvtR5HRsLcYR2KAxSrFDB7aTJQduKd2ABI
+	NQCG3s+CVW1AdrrWZlWJ738IPNUf5vEzLEnuf0fUclguk+Jhd5Sm2/AWkG1BX+8Zbgicgh
+	sFAX5E7zICsFaIdRisHOJ9O5maOCDwk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797515695;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8Wn/dt5zsK2Pu3StebH6H8ygKxSBxjwGYd12baMSHCg=;
+	b=F3DKBJbVpaalLoohu67xd6cK449j1Ezgvid3A+pxsF8kYAc0LWOoZq7F9IAmL7WyZlpGl9
+	bZtzPzzCuZAZzbBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3F43613408;
+	Thu, 17 Dec 2026 13:54:55 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id RZbrDK/pI2sUeAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 13:54:55 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id DDE5A19093C; Thu, 17 Dec 2026 14:54:54 +0100 (CET)
+Date: Thu, 17 Dec 2026 14:54:54 +0100
+From: Jan Kara <jack@suse.cz>
+To: Zhang Yi <yi.zhang@huaweicloud.com>
+Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, agruenba@redhat.com, tytso@mit.edu, 
+	adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, 
+	ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org, yi.zhang@huawei.com, 
+	yizhang089@gmail.com, chengzhihao1@huawei.com, yangerkun@huawei.com, yukuai@fnnas.com
+Subject: Re: [PATCH 1/3] iomap: materialize ifs when partially invalidating a
+ dirty folio
+Message-ID: <3k3bbzy656rr45t3kxlautihjnkyixvqstej5sarej6hbp7m5q@nba6q3tnx7c2>
+References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+ <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -112,46 +116,112 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] xfs: optimize getbmap with a cached refcount cursor
-To: Shida Zhang <zhangshida@kylinos.cn>, Brian Foster <bfoster@redhat.com>
-Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
- Christoph Hellwig <hch@infradead.org>, "Darrick J . Wong"
- <djwong@kernel.org>, zhangshida2026@163.com
-References: <20261215140236.1182707-1-zhangshida@kylinos.cn>
- <9d14ce6c-63ef-48c5-ae29-662a1c375af6@redhat.com> <ayKTizc_aFDw40ai@bfoster>
- <20261217042150.2327083-2-zhangshida@kylinos.cn>
-Content-Language: en-US
-From: Eric Sandeen <sandeen@redhat.com>
-In-Reply-To: <20261217042150.2327083-2-zhangshida@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
+X-Rspamd-Queue-Id: 7653222348
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[19];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_CC(0.00)[vger.kernel.org,redhat.com,mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,infradead.org,kernel.org,huawei.com,fnnas.com];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
+	TAGGED_RCPT(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim,suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Spam-Level: 
+X-Spam-Score: -11.51
 
-On 12/16/26 10:21 PM, Shida Zhang wrote:
-> On Tue, Dec 16, 2026 at 09:35:07PM +0000, Brian Foster wrote:
->> Fair queston.. Personally I'm not opposed to it provided we can get to
->> some minimum level of elegance, have it reasonably documented, etc. What
->> I think is kind of interesting here is whether the general mechanism
->> could be used to benefit other cases outside of getbmap over time. If
->> not, at least it's fairly isolated use case and can be revisited if it
->> happens to be problematic, etc. Just my .02 though..
+On Wed 16-12-26 18:39:09, Zhang Yi wrote:
+> From: Zhang Yi <yi.zhang@huawei.com>
 > 
-> That's the interesting question, and I don't think it's a universal win.
-
-Please don't do this. If we wanted to talk to an LLM, we could do so
-directly without the latency induced by the mailing list.
-
-> The mechanism itself is general - v4 puts the walk in libxfs
-> (xfs_refcount_find_shared_walk) so any caller can use it, not just
-> getbmap.  But whether it pays off depends on the access pattern: the win
-> comes from queries arriving mostly in increasing physical order, so the
-> cursor steps forward instead of re-descending from the root.  getbmap has
-> that - file offset order is roughly physical for fresh or reflinked files.
-> A caller that queries in random or backward order would just reposition
-> every time and get nothing.
+> A folio dirtied by a buffered write that covered the whole folio may
+> have no iomap_folio_state (ifs) attached. Partially invalidating such a
+> folio, for example when punching a hole, cannot clear the dirty bits of
+> the invalidated blocks because iomap_clear_range_dirty() has no
+> per-block state to update.
 > 
-> So I'd expect it to help other forward-walking cases (other extent-map
-> ioctls, perhaps some scrub walks) but not be a win everywhere.  If you
-> have a specific case in mind, I'm happy to look at whether the locality
-> holds there.
+> When the folio is written back afterwards, iomap_writeback_folio()
+> allocates an ifs and marks the whole folio dirty, so it submits
+> writeback for the blocks that the punch hole is about to free. If the
+> I/O completes after those blocks have been freed and reallocated, it
+> silently corrupts the data of another file. Most filesystems drain
+> writeback before punching a hole to avoid this race. ext4 originally
+> did not do so, but adopted the same approach as a temporary measure in
+> commit 3c612a5720942 ("ext4: drain writeback before removing extents on
+> the iomap path") when converting its I/O path to iomap.
+> 
+> Materialize the ifs in iomap_invalidate_folio() before clearing the
+> range, preparing for ext4 to drop the writeback drain in
+> ext4_punch_hole().
+> 
+> Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
+> Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
+> Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
 
+Looks good to me. Feel free to add:
+
+Reviewed-by: Jan Kara <jack@suse.cz>
+
+								Honza
+
+> ---
+>  fs/iomap/buffered-io.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+> index 5d789655b8600..883b2afda1247 100644
+> --- a/fs/iomap/buffered-io.c
+> +++ b/fs/iomap/buffered-io.c
+> @@ -830,8 +830,9 @@ EXPORT_SYMBOL_GPL(iomap_release_folio);
+>  
+>  void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+>  {
+> -	trace_iomap_invalidate_folio(folio->mapping->host,
+> -					folio_pos(folio) + offset, len);
+> +	struct inode *inode = folio->mapping->host;
+> +
+> +	trace_iomap_invalidate_folio(inode, folio_pos(folio) + offset, len);
+>  
+>  	/*
+>  	 * If we're invalidating the entire folio, clear the dirty state
+> @@ -842,6 +843,8 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
+>  		folio_cancel_dirty(folio);
+>  		ifs_free(folio);
+>  	} else {
+> +		if (folio_test_dirty(folio))
+> +			ifs_alloc(inode, folio, 0);
+>  		iomap_clear_range_dirty(folio, offset, len);
+>  	}
+>  }
+> -- 
+> 2.52.0
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
