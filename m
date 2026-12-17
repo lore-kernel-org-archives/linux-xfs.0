@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514760;
-	b=SnJiudhdjk2C6UhjYkVNJ0xiD2+ZGr1n++JfFg/E5jNU2pCIe43ykqr19eoGwYChMdi7
-	 DikSF0w6AztRItJBd/Q6lfGdLD1s5NBnUQBz/yMFds9JSxFcg+lX3h3SmIW+dWoGHRZAe
-	 aehpKOqjbzGkbBcMLBduy0YDD3fjxJ5oOM+9hQ+8YcHUQQMfTTJjaGXc+I2oyLU1BtqM2
-	 kmWRASJmjlgsXVMgqKL0G1lycUO+qS4dS3tMleMUnnb7ZbOt5u+ySd0estRfBK5maPDLJ
-	 5kF0VtHjabZbzLPp+0wXL+9clli4EDNiCNM0ug2bF2fuoJY3Th+vjGlUbM+tUQ76efQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514760;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=Am+nNl12QUkXTJ9bhlVZY+MEdnENfIz395FdwuaxzWc=;
-	b=iX2mLY7dxUooV4gwSiLEC1zi2yMXVf1IJsblJxGrzAPSZLygyNIAf6i9RAxi/3QkL7hh
-	 XqnW6Lpyayfq5YqeriqSwe+gqCGzbGNFz3KTRZHHU8gcdYCJ4ceC/jEgy0akrIHz+sI3d
-	 0bYABneBwSY+bBt5vx9aFFJyJQzbtcCX0ghDc4XbLPYkmhQox4baCBu5pclIP5pwvz4cU
-	 yyApR7dDdRM1ih8rPLK9EepIAhba+7UUW9TRaEMgMqJ5fTvVkbsBR9qfa3MtczBSdpZog
-	 TUxEI8dmsEWwYO9Bvv54It3MD/Ovs0qG0b58d1feQ5r1kM2qCgjfLV5jU50cAVIR+TA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Awbgtijs;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797515009;
+	b=DmdQgCjDLO9M//CLEo0RUvRXb3PoUGO8JhNCtgHlsipDBNP7LBEIxB5LoeeNO6jSq3gv
+	 qxo2iqr+iyY6Dta8079v0QCVw3xQaC4OTY6L8V80p83YOTKEloNns3sNiezXKcjIHRN0g
+	 i2wyro/EE+9YLOAVyXQezU4QVOM9e71gttZVmL53HagNZ0rwnBqtJyox3of/4RmpOSALc
+	 mvsP2YWdDUiXHEts2K3694gDSVRUntavxmn36CCdO9maFS+wcLjl9ZVg8UW3cy1foWiXi
+	 P153bmxI6uaDUqGvy66v1hkxsGvFt4+U/pD+3Cb7cH7ax8TmuSdQnTyfhxxgDr4FkPw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515009;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=czpCV0bFFqEvIeVNNMfoQtYdejYbh5WKYjWiWcYs6S4=;
+	b=ZNB3c4pkokD+BLzMsQNXAo4+BNJxcNe+iUgIj6+jpZlxsr8wN3IWt2v/T9UiVj+pfS1Q
+	 YH4Y1znFbCd2qMGI+h2OL6I+pCidPrwNml7nT0IbL+fzXVfxLEOmWPlj6hVN0dEH/YhxZ
+	 5UWb/J4FSVg+g8uMBsdk+eBgiAx02Q42wIXAFGIvjd+FEGn5OTZhSEbWwseHNH4MCSSzi
+	 8rgh0Qg9KtJfYY+AdLQvNgE6b50NT/alFdUJQHGcaxcit9xuDFEKlqrep6aFuPbdrf0+a
+	 qRisa9mtvqCxhQPJkJZ58yfkc3tzS/UR3hS56uyAee5I18Zlf4OkkGtiQjs4OfaAw8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVJ7uyFv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6E8606A68B;
+	Thu, 17 Dec 2026 13:43:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVJ7uyFv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797515009;
+	b=LIAeAtEfNydCOkwtUpPnzbKeCqgP7yYUCnBqJEjfbDepTa/bU3G012k08Iasbj8Vm/Om
+	 NbgWVlsBDm9rkWFHCnyPy7oNO4peON3sY7iwFnpUejIvr/U/PnKlsXGb3b3LLqTrwIJEZ
+	 brmPOfeuHrvGrvW+c2gX874G/nSbgJdl/s+TracczhCDQDia3lq8TBqHO/couD1cH5mj2
+	 9mIR/C94N5Pds5OkbwkUxQIo2g8CS71ZPobW8gAJL3Bb2eYS3QXd3qm18dCYq+Om15uNF
+	 ZPIyUt3auV4uIZ7FnJOG10IZCmbbEhIzFy11/eYy/0G5g0zfNapJ0QzkQkOrAB0IEGQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797515009;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=czpCV0bFFqEvIeVNNMfoQtYdejYbh5WKYjWiWcYs6S4=;
+	b=kHar6XzTkGEdGXV9lqFGxrw1jiBzXfi4nVfHvy2Tv1VPGvMeKnAOOTA0VmzA4LREXg65
+	 ph72nFjp1qYATKrmYBP2ZbesPrCXfrb1tBTrXdfU5a4//qLLlzlvsdaxDCnRgI7rGGDkW
+	 lBu3F/vDx8uNVbZpIQAu6Ful1/wev07VzMWsidFYK/UEh4XWI9L0oz89LzkRkCKTEegsR
+	 ZCpUV5CmnMXMSeInl5YvAS2rB9aZtF+kAq0DCzHeivYnmTbr/DvKAFKHo18idkQGmN8q9
+	 ybi7oDzutfUn9zE6EBqf3JoCth6eja0hST1w814x+y0C4jAqVvRI+IaslwyFq3Jjr0w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9531606A31D
-	for <linux-xfs@vger.kernel.org>; Thu, 17 Dec 2026 13:39:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9531606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Awbgtijs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797514758;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Am+nNl12QUkXTJ9bhlVZY+MEdnENfIz395FdwuaxzWc=;
-	b=Awbgtijs3Img3QZxJ8iAFvK+xfqLZuF5BV1wI1fkX5QbhXsU73KEEYNuEZPjhBObpD4XyH
-	XLxW003S80IJhu4VRsNkf8LZunA51gUD6edQAgw9hM9QwxhUV8OYI0XNl8j9yu0tyG46ta
-	6YvNU8WNl+QWUqygyouJCscqmc2cDnA=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-507-MjJLO9c8M9CixuKF5Dxz5g-1; Thu,
- 17 Dec 2026 13:39:14 +0000
-X-MC-Unique: MjJLO9c8M9CixuKF5Dxz5g-1
-X-Mimecast-MFC-AGG-ID: MjJLO9c8M9CixuKF5Dxz5g_1797514753
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6DC761956054;
-	Thu, 17 Dec 2026 13:39:13 +0000 (UTC)
-Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6574018001FD;
-	Thu, 17 Dec 2026 13:39:12 +0000 (UTC)
-Date: Thu, 17 Dec 2026 08:39:10 -0500
-From: Brian Foster <bfoster@redhat.com>
-To: Dave Chinner <dgc@kernel.org>
-Cc: Patrick Boettcher <p@yai.se>, Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org,
-	=?iso-8859-1?B?Suly9G1l?= Bertorelle <jerome.bertorelle@vsora.com>
-Subject: Re: [PATCH] xfs: attach dquots before joining the inode in
- xfs_trans_alloc_inode
-Message-ID: <ayPl_mEI2KP8j_qr@bfoster>
-References: <20261215231734.1290225-1-p@yai.se>
- <ayImjmQbNGW_TE0R@dread>
- <ayKc0uAH_-p9Tvy2@bfoster>
- <ayMGQ9x3vqOwCWbO@dread>
+	by smtp.kernel.org (Postfix) with ESMTPS id D2F4A1F00936;
+	Thu, 17 Dec 2026 13:43:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515009;
+	bh=czpCV0bFFqEvIeVNNMfoQtYdejYbh5WKYjWiWcYs6S4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gVJ7uyFvT94O9giFdFZjHJgRAetu6NPXHn4JjtOMuCpL99FcJ/EtOSSJgXJP5NVV7
+	 Glj8AHAgTVNtY020pGNQtDYRkCY4UYWnRqsIH4CBrukKOKcV435jkaReAvLjjXwjct
+	 o0Ee2WrsBliXIxlyGHs4tCo4xVSfoGWpfCuftQLEx3JuWwL3rE4IPqhOMlZcsDsZaJ
+	 SFdUtHV/tIjiAYEb647fYUOMioQ/fQGH8Ia9SvH1ow2uk+9kbP+T1dzEaD5lSmtl9/
+	 P8fxREyvVzGBpfYHOSXtsiazw5Z+5CJfjSw0VFR3HUB/yXLUuaoYM+0pOcTRoV+MVn
+	 oubSppOVHh8Jg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6494954CB3;
+	Thu, 17 Dec 2026 13:43:28 +0000 (UTC)
+From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
+Date: Thu, 17 Dec 2026 08:43:27 -0500
+Subject: [PATCH v2] generic: kill a truncate just before it zeroes the EOF
+ block
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -81,89 +83,208 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayMGQ9x3vqOwCWbO@dread>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-generic-kill-zeroing-v2-1-8e36ac7899f5@northecho.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23NQQ7CIBBA0auQWRcDxCDtynuYLhDGMrEBMzREb
+ Xp3Y+PS7V+8v0JFJqwwiBUYG1UqGQZhOgEh+TyhpAiDAKOM1Ub1csKMTEHeaZ7lG7lQnqR1zvX
+ H/oTaWegEPBhv9NzZy9gJSFSXwq/90vS3/kBt/oNNSy1dVF6ZaKy/+nMuvCQMqRwiNhi3bfsAg
+ fXedLwAAAA=
+X-Change-ID: 20261209-generic-kill-zeroing-68889497e186
+To: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
+Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ Christoph Hellwig <hch@infradead.org>, Zhang Yi <yi.zhang@huawei.com>, 
+ Christopher Lusk <clusk@northecho.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797515008; l=6005;
+ i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
+ bh=tH4GwzvM1LVzooVTuqMvs/s2fEZA07HmL659ym29GRM=;
+ b=O4j5aRVVtLx+s4Hsk9hTyWaOV97XHGMbPrm7Nc0uJyCqCRmvNlEH2C9L33IKcG1GsHC8JBE48
+ 7XO9pSWZB2BDvRYbvpwLPqtoKbJVqdWLyOgTZjpW+rXOmNY1t75SIST
+X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
+ pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
+X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
+ auth_id=1681
+X-Original-From: Christopher Lusk <clusk@northecho.dev>
+Reply-To: clusk@northecho.dev
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 08:44:35AM +1100, Dave Chinner wrote:
-> On Wed, Dec 16, 2026 at 09:14:42AM -0500, Brian Foster wrote:
-> > On Wed, Dec 16, 2026 at 04:50:06PM +1100, Dave Chinner wrote:
-> > > On Wed, Dec 16, 2026 at 12:17:34AM +0100, Patrick Boettcher wrote:
-> > > > xfs_trans_alloc_inode() takes the ILOCK, joins the inode to the new
-> > > > transaction and only then calls xfs_qm_dqattach_locked().  On a dquot
-> > > > cache miss, xfs_qm_dqget_inode() drops the ILOCK around
-> > > > xfs_qm_dqread().  In that window another thread can take the ILOCK and
-> > > > join the same inode to its own transaction.
-> > > 
-> > > Well, that's the general bug that needs to be addressed. Joining the
-> > > same inode to two different transactions at the same time will never
-> > > end well.
-> > > 
-> > > This needs to be addressed regardless of the cause - likely we need
-> > > debug guards in xfs_trans_ijoin() that catches this situation, so
-> > > that we know when it occurs during dev/test cycles....
-> > > 
-> > 
-> > Agreed.. but I wonder if we could be more aggressive and for example,
-> > also warn if we ever unlock an inode with an associated ili present in a
-> > transaction..? If so, I suspect that would have detected the problematic
-> > condition much sooner than the particular race that produces functional
-> > problems.
-> >
-> > That needs more thought/analysis I suspect, but a quick LLM check
-> > suggests it's at least functionally valid.
-> 
-> Possibly, though my initial concern with adding checks to the unlock
-> path is that it is pure overhead for the vast majority of inode
-> unlock operations. Maybe that's not an issue for a debug kernel
-> build...
-> 
+From: Christopher Lusk <clusk@northecho.dev>
 
-I figured at minimum a DEBUG only ASSERT() would be beneficial.
+With -o buffered_iomap, ext4 zeroes the tail of the EOF block through
+iomap_zero_range(), which fails with -EINTR when a fatal signal is
+pending, and ext4_setattr() reports that as a filesystem error.
 
-> That said, this is a general log item problem and not just an inode
-> log item issue. It is worth noting that xfs_trans_bjoin() has:
-> 
-> 	ASSERT(bp->b_transp == NULL);
-> 
-> so if we try to join a buffer to a second transaction it will
-> immediately throw an ASSERT failure. That's kind of guard I was
-> thinking for xfs_trans_ijoin() as well.
-> 
-> However, looking further into xfs_trans_add_item() I found this:
-> 
-> 	ASSERT(list_empty(&lip->li_trans));
-> 
-> which means we already have a generic debug-kernel log item guard
-> that will catch adding any log item to multiple transactions. That
-> means a debug kernel would have caught the reported bug in
-> xfs_trans_add_item(). Perhaps we need to turn that into a
-> corrupt-incore shutdown error so runtime fails a little more
-> gracefully on such a code bug.
-> 
+Suspend the dm-delay device so the EOF block's writeback stays in
+flight, start a truncate into that block, and SIGKILL it while ext4
+waits for the writeback in truncate_pagecache(), just before it zeroes.
+The filesystem must stay writable, the data below the new size must be
+intact, and fsck must pass.
 
-Agreed. Even a shutdown is probably more graceful than borking the
-system.
+Without the fix, ext4 with buffered_iomap fails every run ("EXT4-fs
+error ... in ext4_setattr: error 4"); with it, it passes. ext4 without
+buffered_iomap and xfs pass either way.
 
-> I also suspect we lack is a test case that exercises the dquot
-> attachment paths that exposes this specific inode log item related
-> issue. Hence I'm now curious as to how this was reproduced...
-> 
+Signed-off-by: Christopher Lusk <clusk@northecho.dev>
+---
+Reproducer for "iomap: don't stop zeroing for a fatal signal unless
+requested" (v6):
+https://lore.kernel.org/r/20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev
 
-I'm going to assume this was via an LLM scan and subsequently LLM
-generated reproducer (top of thread says "reproducer sent to maintainer
-separately").
+The test and this message were drafted with LLM assistance; I reviewed,
+tested and edited them.
+---
+Changes in v2:
+- Exclude data=journal, where sync_range starts no writeback (Sashiko).
+- Size the file at two blocks or two pages, so it isn't stored inline
+  (Sashiko).
+- Check the length as well as the contents after the remount (Sashiko).
+- Stop polling when the truncate exits, and reap it before failing
+  (Sashiko).
+- _fixed_by_kernel_commit: the fix's subject gains "unless requested".
+- Link to v1: https://lore.kernel.org/r/20261212-generic-kill-zeroing-v1-1-8d0a02d26aba@northecho.dev
+---
+ tests/generic/816     | 117 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/816.out |   2 +
+ 2 files changed, 119 insertions(+)
 
-It would be good to see if that's something that can be incorporated
-into fstests. I'm also interested to see if unlock assert(s) would
-uncover the problematic code pattern with our existing tests...
+diff --git a/tests/generic/816 b/tests/generic/816
+new file mode 100755
+index 0000000..b26e2b0
+--- /dev/null
++++ b/tests/generic/816
+@@ -0,0 +1,117 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Christopher Lusk.  All Rights Reserved.
++#
++# FS QA Test 816
++#
++# Kill a shrinking truncate while it waits for the writeback of the EOF
++# block. ext4 waits there (in truncate_pagecache()) before it zeroes the
++# tail of that block, so the fatal signal is pending when it zeroes. The
++# truncate may fail or complete, but the filesystem must stay writable, the
++# data below the new size must be intact, and fsck must pass.
++#
++# ext4 mounted with -o buffered_iomap reported the -EINTR that
++# iomap_zero_range() returned for a pending fatal signal as a filesystem
++# error; other configurations are controls.
++#
++. ./common/preamble
++_begin_fstest auto quick rw
++
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"iomap: don't stop zeroing for a fatal signal unless requested"
++
++_cleanup()
++{
++	# Only wait for the truncate if its writeback can complete.
++	if $DMSETUP_PROG resume $DELAY_NAME > /dev/null 2>&1 &&
++	   [ -n "$pid" ]; then
++		kill -KILL $pid > /dev/null 2>&1
++		wait > /dev/null 2>&1
++	fi
++	cd /
++	rm -f $tmp.*
++	_cleanup_delay > /dev/null 2>&1
++}
++
++. ./common/dmdelay
++
++_require_scratch
++_require_dm_target delay
++_require_xfs_io_command "sync_range"
++# With data=journal, sync_range starts no writeback for journalled data.
++_exclude_scratch_mount_option "data=journal"
++
++echo "Silence is golden"
++
++_scratch_mkfs >> $seqres.full 2>&1
++_init_delay
++_mount_delay
++
++# Two blocks or two pages, whichever is larger, so that the file isn't
++# stored inline and its writeback goes to the device.
++len=$(_get_file_block_size $SCRATCH_MNT)
++[ $len -lt $(_get_page_size) ] && len=$(_get_page_size)
++len=$((2 * len))
++
++file=$SCRATCH_MNT/file
++$XFS_IO_PROG -f -c "pwrite -S 0x58 0 $len" -c fsync $file >> $seqres.full
++
++# Dirty the file again and start its writeback with the device suspended, so
++# that the writeback stays in flight until the device is resumed.
++$XFS_IO_PROG -c "pwrite -S 0x59 0 $len" $file >> $seqres.full
++$DMSETUP_PROG suspend --nolockfs $DELAY_NAME || _fail "suspend failed"
++$XFS_IO_PROG -c "sync_range -w 0 $len" $file || _fail "sync_range failed"
++
++# Shrink the file to a size inside the first block. The truncate waits for
++# that block's writeback; kill it while it waits.
++$XFS_IO_PROG -c "truncate 100" $file &
++pid=$!
++for ((i = 0; i < 100; i++)); do
++	state=$($AWK_PROG '{ print $3 }' /proc/$pid/stat 2> /dev/null)
++	case "$state" in
++	D|Z|"") break ;;
++	esac
++	sleep 0.1
++done
++echo "truncate state after $i polls: $state" >> $seqres.full
++if [ "$state" != D ]; then
++	# If the truncate has exited, reap it so _cleanup() doesn't kill its pid.
++	case "$state" in
++	Z|"") wait $pid; pid= ;;
++	esac
++	_fail "the truncate did not block on the writeback"
++fi
++# bash reports the killed job when it reaps it, so keep that in $seqres.full.
++{
++	kill -KILL $pid
++	killed=$?
++	$DMSETUP_PROG resume $DELAY_NAME
++	resumed=$?
++	[ $resumed = 0 ] && wait $pid
++} >> $seqres.full 2>&1
++[ $resumed = 0 ] || _fail "resume failed"
++pid=
++[ $killed = 0 ] || _fail "kill failed"
++
++size=$(stat -c %s $file)
++echo "size after the killed truncate: $size" >> $seqres.full
++case $size in
++100|$len) ;;
++*) echo "unexpected size $size" ;;
++esac
++
++# The filesystem must still take writes.
++$XFS_IO_PROG -f -c "pwrite -S 0x5a 0 4096" -c fsync $SCRATCH_MNT/after \
++	>> $seqres.full || echo "write after the killed truncate failed"
++
++# The data below the new size must be intact.
++_unmount_delay
++_mount_delay
++[ "$(head -c 100 $file | tr -cd Y | wc -c)" = 100 ] || \
++	echo "data below EOF changed"
++
++_unmount_delay
++_cleanup_delay
++
++status=0
++exit
+diff --git a/tests/generic/816.out b/tests/generic/816.out
+new file mode 100644
+index 0000000..a9d8f94
+--- /dev/null
++++ b/tests/generic/816.out
+@@ -0,0 +1,2 @@
++QA output created by 816
++Silence is golden
 
-Brian
+---
+base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
+change-id: 20261209-generic-kill-zeroing-68889497e186
 
-> -Dave.
-> -- 
-> Dave Chinner
-> dgc@kernel.org
-> 
+Best regards,
+-- 
+Christopher Lusk <clusk@northecho.dev>
+
 
