@@ -1,47 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507040;
-	b=IETJEjc+54kJN4RjiHK9f8pGAORSdKiTOVGNk/9gWP56/EeJCzhfm9cVepSfa5UacYHY
-	 1/GDqz79X1yBtaK3Ssz2Ii8v/cZ3PeqGUX2j6shaEvkNzgcDSc8FpmAOtwU7lW2YXcGow
-	 mJZodXind9ugKN2VJpB0bHVGaCbcClCfSghnedYLu27zmJOfzEFhrXUx5NuivRhA6Wn2T
-	 Z6R8jxOSeLu/6IITOku+zmkWCZ9Y9bjmVRBFRScRwh1305wPxKikxNc3PDg1PmFIqalPK
-	 dOOucuNR2C0J3J3pH/tNTu+4gZhe6nVaZXwSO3QQgL3ojCnAZ5noPssn+7KMvkkbSAA==
+	t=1797509096;
+	b=OmoxdukgWHhapebdmRze3stvpmVbdLvsg25PNw2lBaYcqMTU5ujiZgior8Pk6+h2vCV2
+	 T+07gMEqxZf1ntJ7cXV1aJvq0VJS+Fp02RoD0sWjmfbZKJhti/vxFU4rq6cmg0bnJqu9P
+	 REzFrjdR9+V9Fnytt4ChDIGaM3CxChhG0QLU2eVhrc+aGUbzVK+iuXOAXNmKRtnTPBREG
+	 SWGjvy452H+nBwqOQTjBm4gyWH6gvVzsfUIQpQ2m7n8tJjEQ9kpZflfO/FwXrP/xr+Uc4
+	 LM6rLjLGaGDGb8Y2OIXhV9YwUA1P3R9s3YqGSQRVOFkXAfINdRR2kWfarsY1OpEjW/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507040;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Date:From:To:Subject:
-	 In-Reply-To:References:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=iVvtX/Av8n6F9VHNk/BfhfhacQv1FfXv8JMCKcBsOWk=;
-	b=3ruPSMuqxYoes0uXhy9ePgs7F4daRvgjZbuE12rFMKbetyh4i+UR2c0suk0Q6xzFByYj
-	 roptUmdoRhnS00/ndurjnX7PmnHiSh7wwNVZhAflSEbYvGoVAJyy105c3HWdtAsuBTp+W
-	 cG2vP+/VOLuvf0CrnNGFHOt0Zqst8X9z+KuXnd5k0WcdBQQzVL2T8IwjVbT7MNg1ythhu
-	 ZMs7qFcHK3ayKsP6iXMgNdCUi8fxHwc2ALlCTxPB5SKYcPF+WLY6bMuGVBfAQIqOhayCI
-	 kSdHs3XsthjjU+96vAiwZQ/v4ShSBBzFR+AxVh2yhScvoS8uhqw53XwBeKj4BRWgiHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509096;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=As4IU9M7nYxfsXuJz3D5JgAtG9q7VBXmdf+IvyahRZM=;
+	b=Wsv7vGIil6JQgUl4JpAw4vcRxcHVCs3AF3PnAiSK46Vlb6BQYIcNPW2P2TQ24zJT7b+N
+	 OQjhkxfEXTl1MRb2Dm2EbGU0HK7/I4qllBShjekmla9Q9KTJnVX+mBICEUG8ieU3KrJRk
+	 7OEIikTm/lo5CU9AFlDiN7Rdw7uGfGd2/dCkCCxOM3F3b1bKgpecfqCyE1459u4DsrTuT
+	 JFz+jxl5vlYzWzwBWLd1W5LQnVyn4FBVYJxSQss07GkUjcHfwVs2bwJFWczmTaF2gT4wh
+	 LStLbrzeWy/iKqIfTOSvXkTDJc+JjIv8JQwar/6HbKfIgPN+aEdTk6CkT+LVf6hiBjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=e16-tech.com;
-	spf=pass smtp.mailfrom=e16-tech.com;
-	arc=none smtp.remote-ip=115.124.28.56
-Received: from out28-56.mail.aliyun.com (out28-56.mail.aliyun.com [115.124.28.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLuYfqba;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBDF606A31D
-	for <linux-xfs@vger.kernel.org>; Thu, 17 Dec 2026 11:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDBDF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=e16-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e16-tech.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.05138238|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00309601-0.000161731-0.996742;FP=572037376678422204|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=wangyugui@e16-tech.com;NM=1;PH=DS;RN=2;RT=2;SR=0;TI=SMTPD_---.kQ3z13V_1797507025;
-Received: from 192.168.2.112(mailfrom:wangyugui@e16-tech.com fp:SMTPD_---.kQ3z13V_1797507025 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 19:30:25 +0800
-Date: Thu, 17 Dec 2026 19:30:26 +0800
-From: Wang Yugui <wangyugui@e16-tech.com>
-To: Christoph Hellwig <hch@infradead.org>,
- linux-xfs@vger.kernel.org
-Subject: Re: xfstests generic/323 failed on xfs of 7.4.0-rc7
-In-Reply-To: <20261216222044.E1FA.409509F4@e16-tech.com>
-References: <ayKK52lqtKLn3fpt@infradead.org> <20261216222044.E1FA.409509F4@e16-tech.com>
-Message-Id: <20261217193025.5279.409509F4@e16-tech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39869606A31D;
+	Thu, 17 Dec 2026 12:04:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLuYfqba
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551311F0156C;
+	Thu, 17 Dec 2026 12:04:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797509095;
+	bh=As4IU9M7nYxfsXuJz3D5JgAtG9q7VBXmdf+IvyahRZM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kLuYfqbaZyLlRJElvaCxODcyA2E8pgLf50MostZGotTRYJOSDtyogpTaeWsWbl8fR
+	 0KYF5THJKYX9Mj0j5LJkaoZD3UGS2rL7Ngjj56qeMR5VL9RJ9hobmy9r8GjG9LSFFk
+	 dxqv4DDrzIO2cEqI6RywADmeDg/VEyGz3+DXbX0nOCdrT78YI0Mxsi8mQxOq9lz9rB
+	 F4NTSIrAoVjYr2E25UFtxWJ4BpiCS7gGFiNx44KOIhUUl6TsxPQK39pylYGbKjard8
+	 YrlKbAj3ksahrWjDj2B1ijg1Uky5BP44fhZse5tKVuYv85NuNGRij/B2RE2rO5iLo5
+	 aeUAkLdzAP+tg==
+Date: Thu, 17 Dec 2026 20:04:51 +0800
+From: Zorro Lang <zlang@kernel.org>
+To: Amir Goldstein <amir73il@gmail.com>
+Cc: fstests@vger.kernel.org, linux-nfs@vger.kernel.org, 
+	linux-xfs@vger.kernel.org, linux-unionfs@vger.kernel.org
+Subject: Re: [PATCHSET 0/3] fstests: generalize overlay base fs architecture
+ and add nfs support
+Message-ID: <ayPKWRLsooCE3HGs@zlang-mailbox>
+Mail-Followup-To: Amir Goldstein <amir73il@gmail.com>, 
+	fstests@vger.kernel.org, linux-nfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-unionfs@vger.kernel.org
+References: <20261214052929.3854084-0-zlang@kernel.org>
+ <CAOQ4uxgf8wR+kvPNPoDy2mmXREqc2CsPKsc7tnhqeTaKjneOcA@mail.gmail.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -51,41 +62,75 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
-Content-Transfer-Encoding: 7bit
-X-Mailer: Becky! ver. 2.85.02 [en]
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAOQ4uxgf8wR+kvPNPoDy2mmXREqc2CsPKsc7tnhqeTaKjneOcA@mail.gmail.com>
 
-Hi,
-
-> Hi,
+On Wed, Dec 16, 2026 at 07:50:17PM +0100, Amir Goldstein wrote:
+> On Sun, Dec 13, 2026 at 10:29 PM Zorro Lang <zlang@kernel.org> wrote:
+> >
+> > fstests currently supports managing an underlying base fs only for
+> > overlayfs, hardcoded around OVL_BASE_* (OVL_BASE_FSTYP, etc.) and
+> > FSTYP=overlay checks.  This patchset upgrades that overlayfs-only
+> > mechanism into a generic upper/base fs architecture and uses it to
+> > add managed nfs support ('check --fs nfs').
 > 
-> > On Wed, Dec 16, 2026 at 01:06:16PM +0800, Wang Yugui wrote:
-> > >      filename: 'aio-testfile'
-> > >      All threads spawned
-> > >     +140508024268352: Failed to open file '/mnt/test/aio-testfile'
-> > >     +140513277638208: Failed to open file '/mnt/test/aio-testfile'
-> > >     +140508024268352: Failed to open file '/mnt/test/aio-testfile'
-> > >     +140513277638208: Failed to open file '/mnt/test/aio-testfile'
-> > >     ...
-> > >     (Run 'diff -u /usr/hpc-bio/xfstests/tests/generic/323.out /usr/hpc-bio/xfstests/results//generic/323.out.bad'  to see the entire diff)
-> > > check: possible mount failures (see /usr/hpc-bio/xfstests/results//generic/323.mountfail)
-> > > Ran: generic/323
-> > > Failures: generic/323
-> > > Failed 1 of 1 tests
-> > 
-> > I do not see this with the current mainline kernel, which has a few 
-> > more commits than -rc7.
+> Zorro,
 > 
-> Thanks for the reply.
+> I like this very much.
+> The generalization is so much nicer than all the scattered if overlay
+> conditions.
 > 
-> It seems that  the error of '_scsih_ublock_io_device_wait: device_offlined'
-> happed before xfs error.
+> I won't really be able to review the patches one by one, but I skimmed
+> over the diffs of each patch set and they look very nice.
+> 
+> I also ran a quick overlay run and found no regressions compared
+> to the baseline, so feel free to add Test-by and/or Acked-by for the
+> overlayfs parts.
 
-After a ssd firmware upgrade, this issue does not happen again.
+Hi Amir,
 
-so let's close this issue as a ssd firmware bug.
+Thanks a lot! Generalizing the base fstype is something I've been wanting to
+do for a while. Initially, I planned to fully abstract out the base fstype
+layer with BASE_FSTYP, BASE_*_OPTIONS, and corresponding helpers, completely
+symmetrical to FSTYP, *_OPTIONS, etc. However, during development, I realized
+that approach was overly complex, had too wide of a blast radius, and would
+break a lot of existing usage.
 
-Best Regards
-Wang Yugui (wangyugui@e16-tech.com)
-2026/12/17
+So for now, I'm trying to preserve existing behavior as much as possible and
+keep the changes manageable, and we can revisit further refactoring later.
+Since overlay is the most affected by this change (followed by tmpfs), getting
+your confirmation is a huge help.
 
+I'll wait a bit to see if there are any review points from the NFS side or
+others, and if not, I'll look into merging this into mainline with your
+"Acked-by".
+
+Thanks,
+Zorro
+
+> 
+> 
+> >
+> > The work is split into three series:
+> >
+> > - Part 1 (patches 1-8): Generalize the base fs config model.
+> >   Rename OVL_BASE_* to BASE_*, introduce a (FSTYP, BASE_FSTYP)
+> >   state machine (none/legacy/modern), and replace overlayfs-specific
+> 
+> nit:
+> 
+> #   upper fs     local fs       modern    fstests manages the base fs,
+> 
+> _is_base_fs_managed()
+> {
+>        [ "$(_base_fs_mode)" == "modern" ]
+> }
+> 
+> Why not call it "managed" mode?
+> 
+> Up to you.
+> 
+> Thanks,
+> Amir.
