@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514238;
-	b=FKqvNb9yz9bPF7tbp9L6McAAZ6jI+yMAjDe9hB8Lss4MhFB3MbSi/4Geu8iqj1yVh1xF
-	 vzbIgvYTUmfmO8Y0gVXDlIx4WMmXO7Mj6UUKEjNjO/y6WwHvWwKEGdM4lTACUuC4PeIIE
-	 QB6NiQHDszn8igbVoqevvolkam/y+maQIVopy78bJgB8Yw7BNQo8a+aru1MWpOcs+UshO
-	 Wc/oRdln29Fj8B6PFJvrs+DrfcTJPtcQwiMadD0nbtgLpaRCN3JTRVtvDujK0r0HWtqZC
-	 zToE/E+O/U5IxfGuanyAPLs6owxXWDdS/L2C600TstP1JMM2gC2FyawROc9za+TDqwg==
+	t=1797514506;
+	b=JweG/OAHPRHfkklg0kkJlxx4ycpy+7ouUsTHeFrsG9yACKusSbVh+VcvciWFi7/7L+cU
+	 /dW6c/cBYO0hesxwZjzmQEsZR9Uc8i5/IXABu3hNsPHhXgiGr1rL1Qw02kRoxa/kV6iYq
+	 5RUK4xxFjqwJbxA+peblffXym/iH4q9k+ChtHlXRGE3kHIqrd8ltR/AGtgh6goS1fFaOg
+	 tKpRKMFzKwVZJ7IjRv/0b2VFgjgTWW7383f6qAEkdHXVJ5ci1cRjrMoVtHPslXokYm5tI
+	 6TbK2XfGgAucLIRLmn+07fpyIxvv6/a3IYPKu7Xnbc71HosM0k6KKgt0PhVfuQd6zLA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514238;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NZ4PlmiiwGng7T6L2kVea37UED7tjcoKUvH8iXy5bTE=;
-	b=VyJJ37euVJcWkqGbTzxg5of45r5XxtCQ/NYoiAsWI0IUmjQ8G/r2jIih5pTO5Wzl+18A
-	 3K2GSJEAs//avJojKOns1/6+Xev4As7UKjF2KZGUqWkf6XtyDzPu+w11OWolkjXeXMmFx
-	 Q3o+jh9DDQiIG0zh2x8m7o5KiCo6+1HkgHGnZzDGtcGt285+E2CayFarXDlYES1pes5yi
-	 pK10cj0Lozwwme40ws4x3uzfpt6pzk4dOW71j1fSCNxIJcjQIJaCOcBGeKHtYsZ018jht
-	 SYKecONSE36adqul1GD5PRQxxUuK0L7QWwJR6xcwZ+5oWbCseX7jL1HwN37DTAx5ykA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514506;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=7XxsQ4gMhYn4KExwRJ9SaWZe69Sqm0pCb64pp/S7gnk=;
+	b=2VDIQGZO+jQWl40arViJ+aJFauMm/Hdg2H5w8etRrlswMM7weP2LXQ2zPG0kZKUrW88B
+	 wkbz2UcDt9eIx0Coz7POaX2oo1entykgjX7H2P56HsVb3dp8AdNn+5z4TXZkDvoimtAIh
+	 ocHd3QJ3PqtQmBlFxdEm5DL/a/dIOycpogF1J1I5jfUrywRzZvutULNuM4+dodVvYAD/z
+	 dzhTlKcQs+ILkfyzA01DuxeOi6zJfFRInraA3cY1W1SwnavdlepYdv+baSVHYiwfEenu+
+	 DXrh10n6pqq/PYOWqCpBJwEi977jWR8bnFmfK3vjAKX2/6MD++Gad/JqO0kb/HN/SEA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J/iFSt5D";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjfcuTfp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7691606A32D;
+	Thu, 17 Dec 2026 13:35:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjfcuTfp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797514505;
+	b=2kOG0P8tAAcK/NfO6A2yhTAyt3soX4fAj61GvpSjx74BWvYAwRXUo2q97S9oaWtaDgaV
+	 zZmsnLVB5gjC+C6WDQezn9+fsNdeZrESlxgaeK8DpL5QA6FvPH8YbEOqXPAmfnTc2wm6J
+	 kBybQHGYrmHU+XptkN7iLijF0kdQBxzGEozL0tk9nAOQQ3MXyfETqnzGZl1xdyiOPLmpK
+	 QVCsBGvNlTwcbmCzmOEejkFXwI1IYnFVSOGHwqTE01qdNrlP2hV33p5Tjl7J7QJ63iUsw
+	 1jQU7lTMo9uPS4gYS9BbddwgUt0Bl70YyNwCsDOTbZnCXnVjyWs6d/vV3BGwlZiCcdQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797514505;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=7XxsQ4gMhYn4KExwRJ9SaWZe69Sqm0pCb64pp/S7gnk=;
+	b=UGcDhEGoEEbaHMU50mrDCdIItdrksQ60ze5pZRyfaTkPbun94JlwPS/6Lefh3UUNKxcp
+	 HvGX4m7zLyDPeUqyW/IoIZMFcXlcuOer7DXFW7hLT9OTG83HDPxBP+Y0wGmer+BU2SOc8
+	 ZBn7cWKCb787EBCJvvM24ebpRFwIhq8hw1VQSvgk7Mo0jDOIDIlaziaSIp5u9/16avRn1
+	 hdRTEUfCUtocX6Kd4w/nOZBbznNpHgUBHSiyhb7H6ZPn1Ci9ITrnK/pUhozMeltHkibV5
+	 7IhJJC8ccNMM9gcSEzrSStlG4j5DlCu8td9OAqhwx4cmG012/mkHR9lvOhOMhWrtx9Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65DA8606A31D
-	for <linux-xfs@vger.kernel.org>; Thu, 17 Dec 2026 13:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65DA8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J/iFSt5D
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6c92a83cbb1so1066572a12.1
-        for <linux-xfs@vger.kernel.org>; Thu, 17 Dec 2026 05:30:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797514236; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bEgIg8KbTBUlJcN01eka6SNFMAVpT5K1nupIBWEoY7Kh0T4TFZnvCPuDY0K3wWYUAW
-         pKxT9FmHFSiGwaIaZofB4vzUQB1iGTZ7gaTFCkUPHxZOo0h1Z9ZAYnfBBZb4KfVaTSuj
-         Io85fYBfejEaBa2+4Ul6VwRO3V243MIuAU2Xa57B/YovaoQPgWkGt0COiUEwi52ZYWLp
-         GRf91lxR6+fqRIp9/25jS8YtcOujMqR2LeuD5iMcKyqfvyCG3PhesN4t+7NDKF6yQYPn
-         INX8800uebTcbgmWNeVc6eG8qD90Dn5v1ug+XygZhgkbUWiQoFFA8JB0BBLW45l03Okd
-         AyHw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NZ4PlmiiwGng7T6L2kVea37UED7tjcoKUvH8iXy5bTE=;
-        fh=g7Rtee/xdgS6coJ5lgAb9QVSnGq9vypq9GAsxlSKnGA=;
-        b=GL/QyXZHEROpGnz6xY/8rKIgfKjk8ZTLDXfokPeYNGdK0+FKo8AR3tai0yG1M49mnl
-         2IobiYS7/5los3kXrFJolpzj0SOFlsDICndfxK9oQEEnnRovFnEAfpMsGiYqpR8jgkRS
-         w+c6m26u3cJqIKknmS4gQqwKkleAMRQntI9CFTQg95hNTyBXnsnCDcAaBQL5uxBkKGWD
-         EtJtqGQGF/yVUXRzg5Pci4+aMgnzEuQkq5bSinuo3CQrNaRx1Vu+Xafj7XksmRtHcN4Y
-         Ll17kDucCek4Q/mSFRwTrLf3vn22FKE7wbS/mJVG2RlUu8L3o9e85JYamN+JPQDZlXLZ
-         Qg/A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797514236; x=1798119036; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NZ4PlmiiwGng7T6L2kVea37UED7tjcoKUvH8iXy5bTE=;
-        b=J/iFSt5DoTOIBMEiHw4kAMG9Tk+A8zlyfFeVI8C/o7ItBbDfPkZc7V3Dj4HVz+LwNR
-         Xyc5B6SiRAZpcomU7FKD3KSP/ZkAiM2a9VavYrGVgj2teuXnRTv5gg+UpGWLsGV+zzgd
-         fBQcR0qOwGqwPXqtSdlQDMZwqZo35jGke/hoFdBuFtXt/r9ydEckWwzVzpYAwHc/baQ3
-         LAhd+/Nn+Szcz7rKq3MJRoZ1Y37CrIL+XTfB3N8Jk6tItf2X+YAGwYnFHd6EdNYT2LiT
-         JjG1IUTVaWEjy/ttg0ztl6123ozGOik9/+YLXfsbhnrZFL7faQdHpxbhIoeavxQwm2Qz
-         u7wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797514236; x=1798119036;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NZ4PlmiiwGng7T6L2kVea37UED7tjcoKUvH8iXy5bTE=;
-        b=D7htV2HewNG11w1OvnipQnQmKW8Cb3pU9d409KIHxcQRj8ntzqN0FUZ1MXRctMhekb
-         RSI2EXuWRhjndFayon2Fscygw3mgMHQ1V6JHu2t5D7WmyURVQXh3grxaB1Q2vUDbb15c
-         Fn4yuQEepCl2sIudvqvIsv1EnSEYs+rnyn6ZyTtU1i9PmICwPLINz1+il+8wjJ+IZ/Bl
-         151Bf4dh0k7oJWjFh/3noapMN0llTORrTNsVzRLrHabCrPgujjtvxfIFUCYlse0f36xL
-         QUubHkxoEcIKQ9TeuR8GwvTKJsrN7p50oLqi7R/wiUqj7voDGmFwmjeJglvLCZnC4WmW
-         wDpw==
-X-Forwarded-Encrypted: i=1; AL+hErFEeMOgT3oAI2dFMZLDEsDwF0ed6Uwstu80DZetY//G1TdrUmwSv4B2R6Ij7mYr6XLDmFuxec8VaUU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHT7ZWbr7rs2OCe1bX10Tfh90WmWWMCauXlMHSJKJyx6TtobxC+
-	4J5EHd/r44rPzB8wEZ06mKDBvhKLBGJPy0Buw7HlLUkmNBcSXpLqswH+CuD2wA3J9cRkENLENx5
-	4ryLrQX5buVdykdum6HTAAyn8UJ+CcBg=
-X-Gm-Gg: AZFdTZfkZx37ltXcusRMMIcKMiU989zbU+yRJMPjlKNxiYq34XmDo+eCUUNF0aDj9V2
-	/TnsHCATJQnKw9ieqjVh3vlomthLUM9cBXmgYLhYLMexmHkLsJIGgn2WezdWhvc5XdC6CthyHsF
-	OpyXuRi++3NjcVZOGin4ETPcm1FMYIBrscV7/vjXeOV1CmGnh7P9nvqB+MMl2+vOWdDR6y0jQlP
-	S9v8qB81heWFwNNo52yWodXpnOcbpiXdZ5AWFLvqKuBQh9x3OaKV9cRPylUN5pJD6S447iLGGtM
-	6nMzOCwOFdg9ICQ1MN8Xzm+0khyKduCYf2gJKOtD+tOSNdjSzR16i0ZlTpldsmNh3cU0tchH16Y
-	v88VAKvpqif4pztKwrSQY3Ymc+KSqzjrTmHv9gXKi7CPVxlUIlBnKWodT9lj8vvz9PudF9R3eFF
-	lWU+cSZmGXkiDZjEs=
-X-Received: by 2002:a05:6402:2489:b0:6ba:12e2:46f2 with SMTP id
- 4fb4d7f45d1cf-6cb339213aamr1276558a12.8.1797514235263; Thu, 17 Dec 2026
- 05:30:35 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2103D1F00936;
+	Thu, 17 Dec 2026 13:35:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797514505;
+	bh=7XxsQ4gMhYn4KExwRJ9SaWZe69Sqm0pCb64pp/S7gnk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JjfcuTfpOHgrgFSehHtrCfVtXoRZlza9qq4OXJX7uG6fynMyqIB8e1xs6qQON82oO
+	 Uc39kmVE8K625MhHvVodqk6hXpXQDYNJnW0RmMjA/J3hQPwB4pB7Yu1NSyyQ4tYkJa
+	 GSs1hzYPsp4Ohf3CIVv4awyCJkcQloVDV3BSYNGMbzHJyfJfw5x2WiPXvNpnJ8l9u7
+	 bZnsBqLgG/3JDzGOSxxMfA8322s965IvF771NgUR7FWUVbASj4iQYAVxY+In7HkDHk
+	 6Cum6i+k8and1DFB3J0sq+1r07TgVuSLh1W92rhpvo2sGb3pD11CZuk7aWokRX4LVF
+	 c/nyT/m3GNJnQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A35CF54CCA;
+	Thu, 17 Dec 2026 13:35:04 +0000 (UTC)
+From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
+Subject: [PATCH v6 0/4] iomap: don't stop zeroing for a fatal signal unless
+ requested
+Date: Thu, 17 Dec 2026 08:34:54 -0500
+Message-Id: <20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -105,124 +84,149 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214052929.3854084-0-zlang@kernel.org> <CAOQ4uxgf8wR+kvPNPoDy2mmXREqc2CsPKsc7tnhqeTaKjneOcA@mail.gmail.com>
- <ayPKWRLsooCE3HGs@zlang-mailbox>
-In-Reply-To: <ayPKWRLsooCE3HGs@zlang-mailbox>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 17 Dec 2026 14:30:23 +0100
-X-Gm-Features: Aa3M54oyXVZga5Q65Jy79gw7OkY64_kKBsAXNU0ZjtFr2qukCFfWJUW0cvSRG2Q
-Message-ID: <CAOQ4uxgpWSEmBS=VTg+psVLowv9oXuc-=A9mByGBnoSR1_G-Rg@mail.gmail.com>
-Subject: Re: [PATCHSET 0/3] fstests: generalize overlay base fs architecture
- and add nfs support
-To: Amir Goldstein <amir73il@gmail.com>, fstests@vger.kernel.org, linux-nfs@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, linux-unionfs@vger.kernel.org
-Cc: Theodore Tso <tytso@mit.edu>, Luis Chamberlain <mcgrof@gmail.com>, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XMS2qEQBAA0Ks0tbZCV/XfVe4xZKF2GXujoNJMG
+ Lz7QDYRMQd47wWbrEU2aNULVqllK8sMrfKNgmHq5m/BkqFVwJo9EUfsLcpztyhl3lfMMficRhv
+ ZeWgUTGXbl/Xnt6sErXr8JyshYR5M7HqTMkn4nJd1n2SYlo8sFb4aBZX/BtbhOjBqdGSo653rj
+ Oa7wZyHdB0MEiZ2QXw2Q5TxbrCngfg6WNSoYz865hC09XeDOw/2OjjUGG3gHK1LlPJ1OI7jDY4
+ 9Cs6mAQAA
+X-Change-ID: 20261128-b4-ext4-eintr-d876d9f48256
+To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
+ Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
+ Andreas Gruenbacher <agruenba@redhat.com>, 
+ Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+ Zhan Xusheng <zhanxusheng1024@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+ linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-doc@vger.kernel.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
+ ntfs@lists.linux.dev, exfat@lists.linux.dev, 
+ Christopher Lusk <clusk@northecho.dev>, Christoph Hellwig <hch@lst.de>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514504; l=4901;
+ i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
+ bh=+2rgQR01b8EWNpnZ87WCmzwcO56XTfIt+c5A1F2Lslc=;
+ b=/Y3gHOwlpIfz7MCi4HlT/FjXHzBQCQ3QhK4fNsj2YP7X3CQHM8aAh6FbGGlwMqPniv0CH0VCM
+ OFqDAzPZFHqAmQwxKW5CR3h5z5+t5LS9EJj30iw4QobymIbYaAhG0PR
+X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
+ pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
+X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
+ auth_id=1681
+X-Original-From: Christopher Lusk <clusk@northecho.dev>
+Reply-To: clusk@northecho.dev
 
-On Thu, Dec 17, 2026 at 1:04=E2=80=AFPM Zorro Lang <zlang@kernel.org> wrote=
-:
->
-> On Wed, Dec 16, 2026 at 07:50:17PM +0100, Amir Goldstein wrote:
-> > On Sun, Dec 13, 2026 at 10:29=E2=80=AFPM Zorro Lang <zlang@kernel.org> =
-wrote:
-> > >
-> > > fstests currently supports managing an underlying base fs only for
-> > > overlayfs, hardcoded around OVL_BASE_* (OVL_BASE_FSTYP, etc.) and
-> > > FSTYP=3Doverlay checks.  This patchset upgrades that overlayfs-only
-> > > mechanism into a generic upper/base fs architecture and uses it to
-> > > add managed nfs support ('check --fs nfs').
-> >
-> > Zorro,
-> >
-> > I like this very much.
-> > The generalization is so much nicer than all the scattered if overlay
-> > conditions.
-> >
-> > I won't really be able to review the patches one by one, but I skimmed
-> > over the diffs of each patch set and they look very nice.
-> >
-> > I also ran a quick overlay run and found no regressions compared
-> > to the baseline, so feel free to add Test-by and/or Acked-by for the
-> > overlayfs parts.
->
-> Hi Amir,
->
-> Thanks a lot! Generalizing the base fstype is something I've been wanting=
- to
-> do for a while. Initially, I planned to fully abstract out the base fstyp=
-e
-> layer with BASE_FSTYP, BASE_*_OPTIONS, and corresponding helpers, complet=
-ely
-> symmetrical to FSTYP, *_OPTIONS, etc. However, during development, I real=
-ized
-> that approach was overly complex, had too wide of a blast radius, and wou=
-ld
-> break a lot of existing usage.
->
-> So for now, I'm trying to preserve existing behavior as much as possible =
-and
-> keep the changes manageable, and we can revisit further refactoring later=
-.
-> Since overlay is the most affected by this change (followed by tmpfs), ge=
-tting
-> your confirmation is a huge help.
->
-> I'll wait a bit to see if there are any review points from the NFS side o=
-r
-> others, and if not, I'll look into merging this into mainline with your
-> "Acked-by".
->
+With buffered_iomap, a SIGKILLed ext4 truncate can get -EINTR from
+iomap zeroing after the new size is recorded, and ext4 reports it as a
+filesystem error.
 
-One thing to note about the blast radius.
+iomap_zero_range() now takes a flags argument, and iomap_write_begin()
+stops for a fatal signal only when IOMAP_KILLABLE is set. Buffered
+writes and unshares always set it. Three zeroing callers pass it,
+because the user controls how much they zero: ntfs3's
+ntfs_extend_initialized_size() and punch head, and ntfs's
+__ntfs_extend_initialized_size(). All other zeroing, including XFS,
+becomes unkillable.
 
-This change also affects test runners which are built around fstest,
-such as Ted's fstests-bld.
+Michal Hocko, ntfs/ntfs3 maintainers: is opting in those three callers
+enough?
 
-I had to apply this minor patch below to fix it.
+linux-next (next-20261216) has three more iomap_zero_range() callers
+that need the new argument: two behind ntfs_zero_range_unkillable(),
+which can then drop its worker, and one in exfat_finish_dio_gap(). I'd
+pass 0 in all three. exfat maintainers: that zeroing runs after the
+direct write has completed, over a range the user controls. Should it
+stay unkillable?
 
-I imagine other test runners such as kdevops might need minor adjustments,
-but this is worth it.
+Patches 1 and 3 conflict with Zhan Xusheng's "ntfs: zero up to a page
+that a shared mapping makes writable" (v9) at one iomap_zero_range()
+call; keep both changes.
 
-FWIW, both fstests-bld and kdevops already have their own support
-for testing with local nfs server and AFAIK the nfsd maintainers are using
-kdevops for CI nowadays.
+Testing (KVM, ext4 dev aceadbccd428):
+- ext4 buffered_iomap: generic/816 fails 10/10 without the series and
+  passes 10/10 with it; killed truncates and punch leave e2fsck clean,
+  also under KASAN.
+- ntfs3: a killed punch that zeroes 640 MiB exits 3-7 ms after the
+  kill (v4: 152-160 ms). The killed write and mmap results match v4.
+- xfs: killed truncate, punch and zero range complete, xfs_repair
+  clean.
+- xfstests truncate lists and quick group (ext4 buffered_iomap, xfs):
+  same results as without the series.
 
-Thanks,
-Amir.
+The patches and tests were drafted with LLM assistance; I reviewed,
+tested and edited them.
 
-commit 0a2d0d6045949399aa39739df9893f126ed9370e
-Author: Amir Goldstein <amir73il@gmail.com>
-Date:   Wed Dec 16 19:03:47 2026 +0100
+---
+Changes in v6:
+- Patch 4: add "unless requested" to the subject (Christoph Hellwig).
+- Add Reviewed-by tags; drop RFC.
+- Link to v5: https://lore.kernel.org/r/20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev
 
-    test-appliance: export BASE_FSTYP for overlay
+Changes in v5:
+- iomap_zero_range() takes a flags argument, with a WARN_ON_ONCE() for
+  flags it doesn't allow; iomap_zero_range_killable() is gone
+  (Christoph Hellwig).
+- Writes and unshares set IOMAP_KILLABLE, so the check tests only that
+  flag (Christoph Hellwig).
+- ntfs3: the punch head passes IOMAP_KILLABLE (Sashiko).
+- Link to v4: https://lore.kernel.org/r/20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev
 
-    fstests is generalizing the overlay base fs config into a generic
-    upper/base fs model and renames OVL_BASE_* to BASE_*, without
-    transitional aliases. Such fstests ignores OVL_BASE_FSTYP and only
-    finds the base fs type by probing TEST_DEV with blkid.
+Changes in v4:
+- Add iomap_zero_range_killable() for ntfs3 and ntfs (Sashiko,
+  Christoph Hellwig).
+- Split into three patches; shorter commit messages.
+- Link to v3: https://lore.kernel.org/r/20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev
 
-    Export BASE_FSTYP as well, so the base fs type stays explicit with
-    the new fstests. Keep exporting OVL_BASE_FSTYP for older fstests,
-    which never read a plain BASE_FSTYP.
+Changes in v3:
+- Drop iomap_zero_range_nosigcheck() and the ext4 patch: zeroing no
+  longer stops at iomap_write_begin()'s fatal signal check, and writes
+  and unshares keep it (Christoph Hellwig, Zhang Yi). Now a single
+  iomap patch.
+- An fstests reproducer, posted separately.
+- Link to v2: https://lore.kernel.org/r/20261207-b4-ext4-eintr-v2-0-5131ab55a302@northecho.dev
 
-diff --git a/test-appliance/files/root/fs/overlay/config
-b/test-appliance/files/root/fs/overlay/config
-index f252a70..422f78e 100644
---- a/test-appliance/files/root/fs/overlay/config
-+++ b/test-appliance/files/root/fs/overlay/config
-@@ -100,6 +100,7 @@ function setup_mount_opts()
-     fi
-     export OVERLAY=3Dtrue
-     export OVL_BASE_FSTYP=3D$BASE_FSTYPE
-+    export BASE_FSTYP=3D$BASE_FSTYPE
- }
+Changes in v2:
+- Add iomap_zero_range_nosigcheck() and use it for ext4's EOF zeroing
+  after a truncate-down has committed, instead of hiding the error in
+  __ext4_std_error() (Sashiko review); a truncate-up or same-size
+  truncate that gets the -EINTR now returns it without reporting it. Now
+  a two-patch series with new recipients.
+- v1 described the interrupted path as truncate-up; a truncate in any
+  direction whose EOF isn't block-aligned is affected.
+- Link to v1: https://lore.kernel.org/r/20261128-b4-ext4-eintr-v1-1-dc38ab39d1e7@northecho.dev
 
- function get_mkfs_opts()
-@@ -136,4 +137,5 @@ function reset_vars()
-     unset OVL_BASE_SCRATCH_MNT
-     unset OVL_BASE_TEST_DEV
-     unset OVL_BASE_TEST_DIR
-+    unset BASE_FSTYP
- }
+---
+Christopher Lusk (4):
+      iomap: add a flags argument to iomap_zero_range()
+      iomap: add IOMAP_KILLABLE
+      ntfs3, ntfs: pass IOMAP_KILLABLE when zeroing from the initialized size
+      iomap: don't stop zeroing for a fatal signal unless requested
+
+ Documentation/filesystems/iomap/design.rst     |  6 ++++++
+ Documentation/filesystems/iomap/operations.rst | 10 +++++-----
+ fs/ext4/inode.c                                |  2 +-
+ fs/gfs2/bmap.c                                 |  2 +-
+ fs/iomap/buffered-io.c                         | 16 ++++++++++------
+ fs/iomap/trace.h                               |  3 ++-
+ fs/ntfs/file.c                                 |  4 ++--
+ fs/ntfs/inode.c                                |  3 ++-
+ fs/ntfs/iomap.c                                |  2 +-
+ fs/ntfs3/file.c                                |  8 +++++---
+ fs/xfs/xfs_iomap.c                             |  2 +-
+ include/linux/iomap.h                          |  4 +++-
+ 12 files changed, 39 insertions(+), 23 deletions(-)
+---
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+change-id: 20261128-b4-ext4-eintr-d876d9f48256
+
+Best regards,
+-- 
+Christopher Lusk <clusk@northecho.dev>
+
+
