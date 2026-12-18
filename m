@@ -1,67 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619123;
-	b=D6tZ4mb0DsWBb0h7hQ1FOQu7DrAJqjlwuoKGnxSjRlqx5wWy6OTJ7boIuFXeBOaiXvPq
-	 wO62TQeqYSkBohHnU6sGIWG3aJq4bFNLb0XmYoa94aNcvTmpm2RQsz3/NzoAsJYV6XnOZ
-	 4RO5WZxPEnCjLWMdaM5d5qCmoiNbu5m0AV0j7vD4gk+tv/pgjv3UnGHsEfF7w4FmXEKPj
-	 TXxaTZh1ZLDgGy7oUF3rAve2Myqw6CfRbclYznA04Y5FYEEBjSTJNgrnhb2+vyLt0AHi8
-	 SooeByQt0IeSZ4Ic0QBGh7Ccav5vBjdH/i/+vZLpg74V96HCU5k5ZmgLyhln4arm3sw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619123;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xQ76l4vX36rie0iFigYiVGsk6rbGXL/wJiWCEJCRV5M=;
-	b=suG4QCfb73Uyyv/ym1ND9POiJ0nlqyEXAf0Jt6dRKAn4KUKTkt4mjoQ83uyKmYFb7TQU
-	 IaoEmDawQ4YX+Ri2o2c5adep8VuwpuOCxkoHbaQyBbn7xwhsfaQSqdDh6SVrGkAy1tiP1
-	 xPEwiVNliexFhChwzZuZwlCxsDiaEwjaWg5CNg83p98V0xB++HQp599gqmORQAEcV/JiW
-	 EJtE6E6IbfutdyoaT6VeeuT8nIYDJ5qy5jCXSJM36Z9zI7/q7vHd4JZGqrt9ov/lEJtUn
-	 x7jJ3QPbESohCcFY45aqWhPujb4AoKMOyjztLal2aiWDG0K+em1SZ6R8sEqtZ5u2WYQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRPZBp9E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797622256;
+	b=pOMsBg8xeCr4ZBY1XRCF02QqPg1P6bIT+gpNDczBk9nHJFQ4zZvE5AGj1tnNY6/+IUdx
+	 Y6oJYFGiw4q/PEgbVbhL+NTnqr1A2zPFkiAqMB3YVaOLI94VUdesVCwf2wTZSv/zM4QQy
+	 UYUc+9KKSymMcmyIfJcS9BqehX1Mpr5nywBIqYLPW5aYILD+CfEi6AVObzzuHut0Wxi0A
+	 ftJBE5eUhMBlhdq5cu0BNLM1ryUS45ouPugHcybzn1YgmDAUA1PF/JsTVPctwuNyPr522
+	 J/Gu4j/PTnsqokRKY1gc6o/XO51sXbUbYatWw+A2wbEqRzQwk4GJICZCONOkLckpoaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622256;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
+	b=JMpQeM/kNcuq33/9fOqhRpleO9pbJyiA4X/FEyQF7YNJ4rp3VwbULUhgzB9AtUjJJjt8
+	 Ij1/r/OrI+4mJGWZWGLYqjXtBGhu7cStKhUjaLVeQQDgkJKw4qFGRzOBwZUHWY8buBl+g
+	 orPaszn4AYthlbjEn2IMWWIEeJifJ/pAGsVZN8xp+T11z7Z3k9bg+ITNqfzCLsjqdfnhq
+	 SFGz3+h1J5Gwes9WTqljoo7cJXwqErIgHzADyv+BDmJQrXro4BgYqggQOorV2xyIF5NMU
+	 dH1s4C5369Ja+M+68pPgb/+GeirZFlDEMHFt3sE/6kKw5F7wHrS0jzfe+IY4sCmaNtg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="IWEmuvo/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ReHuBGq3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21705606A6A5;
-	Fri, 18 Dec 2026 18:38:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAC8606A683
+	for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 19:30:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DAC8606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRPZBp9E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A300D1F000D9;
-	Fri, 18 Dec 2026 18:38:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619122;
-	bh=xQ76l4vX36rie0iFigYiVGsk6rbGXL/wJiWCEJCRV5M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XRPZBp9E2HiK0BEiATNN1GHnOJYeniAo2vCpOIPr3K2hwE6hLMjNGDHnvTzYVYPzX
-	 PE1hbMBHLbbc0gNz39XiddbcTqJ3Srz9oAx8S6a/MYiN5bGoUrspoOk6nipxXRGQSd
-	 zW873wFjYzgXY9EILgFC87FdglbNeLIeqqH92q5gNek82WTb4thvaGRq9KX1lesIIr
-	 V6I7sxCdYLEFBCdCAGJBYWG6sPgrvrvAaItVTHGIb6uakBwWC3cnqdRyjx/zZnEWOs
-	 QH+G7sI5i54nlrj9ZGMzSjGmpTHnMIkrRSwGeYqg/Igh6dhwme87K+68a/wqwOW11H
-	 Nh41rEi+22S5w==
-Message-ID: <sashiko-outbox-278407@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] nfsd: grant timestamp delegations only where writes
- honor FMODE_NOCMTIME
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>, "Amir
- Goldstein" <amir73il@gmail.com>, NeilBrown <neil@brown.name>, "Olga
- Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom
- Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Anna
- Schumaker" <anna@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Andreas Dilger" <adilger.kernel@dilger.ca>, "Baokun
- Li" <libaokun@linux.alibaba.com>, "Jan Kara" <jack@suse.cz>, "Ojaswin Mujoo" <ojaswin@linux.ibm.com>,
- =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Zhang Yi" <yi.zhang@huawei.com>, "Carlos
- Maiolino" <cem@kernel.org>, "Hugh Dickins" <hughd@google.com>, "David
- Hildenbrand" <david@kernel.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, linux-mm@kvack.org
-In-Reply-To: <20261217-delegts-gate-v1-1-3de69649d638@kernel.org>
-References: <20261217-delegts-gate-v1-1-3de69649d638@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IWEmuvo/;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ReHuBGq3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797622254;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
+	b=IWEmuvo/4eKonoZr4Ofx1jG8j71RiYi3ftLlf0jb31qkVi6TlbtNBXhQJO/VyrKOfRjVAx
+	9O1JJcVWYFKo3qzJJvMu/PsZO7fGnTNvohquBnXek6zSLltWE/oiXA8QGJ9PNvhio9hOHj
+	w4EIYPXFX1fKelnHZsOefkVE5g4/x0A=
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
+ [209.85.128.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-394-sfeNIq7HNPyuvW2KYkVV-g-1; Fri, 18 Dec 2026 19:30:51 +0000
+X-MC-Unique: sfeNIq7HNPyuvW2KYkVV-g-1
+X-Mimecast-MFC-AGG-ID: sfeNIq7HNPyuvW2KYkVV-g_1797622251
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b0cfe694c3so34081817b3.2
+        for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 11:30:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797622251; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GA7zgLmp6stwoDhXmjrLSWsF8xhU/cOOcImXVMU03hn9llICYq2I+FxvQe6OLzGGrX
+         hD5HoMmQcjhu8OuuIQuysguXwYThIS9OLYvvyJJj5trRBd+QvZ1gSRL+8j0D9ZUNwYY8
+         3W+MkDgw77DQOqQEDgoXaAqiR22vuGAXKkTZ8XNgKpnH/B6hTgcpGtp8nId/YLaU1yie
+         CPgATMfZlhHWE+txMQQ8zCtHOEMpiYHncdEYvq6OmrJdj9/aqQ0ekubALOOHX+yYjzZT
+         fxwTtAiZugC5FfXxweOwqPiIuP3D7+rm3ESrNtnZqSKvzvIWbldAUcN8mjgsvHPyA4We
+         5aZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
+        fh=uMhkn5q3J4AHJNXUbg6x9bg+lSNPInHRtBOrrJBs/lg=;
+        b=ryrTfVPnhFhgmKrcTEnhhW+QSLlTnxvOTiZD8lSn5ZZ8mLRudzevwlOnSbJsQt0YmB
+         oyRsXLtbNPfLFGeZdBxNvG1mErFjGjipshmukf2eP+1JY7YmeztPDfbKyPDV3Xf/n3n/
+         ByPSNjaXf81YDunhI8IKnL3OUyuerMwnwpTlI9BWv6YN2kYKTPGiwpK0akfzd+YaknYb
+         THYW37yvvEajCA+169UR4M/qz62OjZ2d8ncSd3gw5l6J+XN79UxHKe3RuUsNTRugK7pf
+         BaYqe9vJgfogn5FP6s5c2oRJ7KgUhyIkHadYcbiDNw37KkGkaeFq/NGfndGyPeB0+K6S
+         Ac0Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797622251; x=1798227051; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
+        b=ReHuBGq3nrK8PxdUEXHY3TXCPMaDSA4HkysVigiHOfp02LnveD/JRq5Z0wYydvLP3Z
+         BXlmJUQi/sclCEMZlfLPfI/BqV2QojKFLCxIi8QW/hSI2EXbOPZj7cVf342NvvN5D18g
+         c71NP4kkoGjRE6TaKKIPepvvigze5V6cXnA5pQ9BLF+bjZ2cudNep+drfe2Lx784W30x
+         xf88oHRGfJwFFF7t5IpXBLuqIAWtBdffHANZjY/iHFXtmQtFLUNzrWAtWUMWkZDysQDj
+         9ofD8HwzeJ5wU6LNE8zvbWEjJ5xZ4Yoe53dcLGc9yWauOjBT0rvMtCM6vNtEa1TTfISa
+         68uA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797622251; x=1798227051;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
+        b=Xdwuu9d25jczFArvx7WvxnCPX7s9r5fJaO/+iXeQHoRosdk54s4lJuQjAzAtgcHCo6
+         LNi5H9gc7s/eXD/7uISM7Bo+fE0utWKPWF5OX9iFSOIQnIoqjupZjhVhNOpiznLZ5Yva
+         oyAYDDOCAd4iDCyJYSI7cmqBLeGIoFcWs06GCXAqk3njT5nAudd1tRIvbaWrKx9eiZV4
+         uLZDqFt7OOE8NgXXfNiN3+lWrllqnUfQKxUcEUb+bCW1ZCppquNOrjYNl38ExOex80Y2
+         qV9DTG5OoH+dmDdNUJHeubh3FZzJ5qGIC4aCsI8kV0B3WefdzA6a/qbYjrOMUInLS9Pa
+         jNlQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCtDZvx1uuHWYaPDiVKXvjV7rNGMFZ8vYpmqbreXNyUKUgUHJIXDpP51SLZb23x9KvHVaRrC0msRc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUslH7HSit9ptnTQph1djkcydxecB6Xkkr5vyVZ0F9v6Xlf6zv
+	cH3YSSJEYPh1ASg1QvPLyK0lBIyhEFVfnPjMJUhyFf7esVZmoG9vHaX/Vlx0rAhlsQ+iEMsw6KN
+	QdjpqP6acHNob/pBjI7KDvMRxrMox2vGh5/T3PVhmnWM+73FyMxjQAgfLynl0mcpUgsYhtYH4no
+	vp7xW0vLFQqwHjNzo1BrZ0N/XahkZ9JuX53D2+
+X-Gm-Gg: AZFdTZcxO4TJPmHRQe4IVo+ZUaDoPsxQrNJqXH0ie8M1G8dFGJVxffEPbQVDh7etJaz
+	d8y+hocpfojshpk+JxtAO2gsaz9W4CdLdePefQAJYESGbwb14iKyJEem4TNyQ+YjtgaUx8XLr6N
+	vx1FEDVL605aqIqiY5OgxXChwfoRNUITUm9gx6bOTmCBgRoxv3SWtpsJGm1Opmy2tmXm0QjRZ1i
+	oIrMU5uCOilBy6YhnvV+p8SK+6ol79eo/EVVgFXzZ9PICyozemJCAZdVnl3U9sfNV34ZgmYfc76
+	9hCx3ovRWMKb/ZQS
+X-Received: by 2002:a05:690e:12c8:b0:67d:b729:eee6 with SMTP id 956f58d0204a3-680cfa114bfmr1598166d50.85.1797622251262;
+        Fri, 18 Dec 2026 11:30:51 -0800 (PST)
+X-Received: by 2002:a05:690e:12c8:b0:67d:b729:eee6 with SMTP id
+ 956f58d0204a3-680cfa114bfmr1598150d50.85.1797622250835; Fri, 18 Dec 2026
+ 11:30:50 -0800 (PST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -71,123 +123,81 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:38:41 +0000
+References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+In-Reply-To: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Fri, 18 Dec 2026 20:30:39 +0100
+X-Gm-Features: Aa3M54rJYhleo8EWxRed_i2czOv8tH63anBCx6wiSivXpcEvH6vsGhu47Vo4jPk
+Message-ID: <CAHc6FU6VwsWZdLQ5rUqD7Y3hs9wLMTkYu4wLywTDcAHDcT7zqQ@mail.gmail.com>
+Subject: Re: [PATCH 0/3] iomap, ext4: avoid unnecessary writeback on punch hole
+To: Christian Brauner <brauner@kernel.org>
+Cc: Zhang Yi <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca, 
+	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, 
+	ritesh.list@gmail.com, hch@infradead.org, yizhang089@gmail.com, 
+	chengzhihao1@huawei.com, yangerkun@huawei.com, yukuai@fnnas.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ext4: ext4_truncate_failed_write() bypasses FMODE_NOCMTIME on
-  extending writes
-- [Medium] tmpfs: EXPORT_OP_HONOR_NOCMTIME bypassed by shmem_fallocate()
-  hole punch
-- [Medium] xfs: EXPORT_OP_HONOR_NOCMTIME bypassed by pNFS layout
-  map/commit updates
---
+Christian,
 
-commit 7ea145a185cc27b5f8034aa914b85e791982add4
-Author: Jeff Layton <jlayton@kernel.org>
+On Wed, 16 Dec 2026 at 11:50, Zhang Yi <yi.zhang@huaweicloud.com> wrote:
+> From: Zhang Yi <yi.zhang@huawei.com>
+>
+> Andreas Gruenbacher reported a concern that ext4's iomap writeback path
+> can race with a partial folio punch hole and corrupt data.
+>
+> When the block size is smaller than the folio size, punching a hole
+> that partially covers an already dirty folio first invalidates the
+> partial folio and then removes the file system mapping and frees the
+> blocks. However, the folio may not have an iomap_folio_state (ifs)
+> attached, for example when it was dirtied by a buffered write that
+> covered the whole folio. In that case iomap_invalidate_folio() cannot
+> clear the dirty state of the sub-blocks in the partial folio, so
+> writeback can submit I/O for the blocks that are about to be freed. If
+> those blocks are freed and reallocated to another inode before the I/O
+> completes, the writeback silently corrupts the data of the other file.
+>
+> This issue does not actually happen at the moment because of the
+> workaround I posted in '3c612a5720942 ("ext4: drain writeback before
+> removing extents on the iomap path")', which drains writeback before
+> punch hole frees the blocks.
+>
+> However, after discussion, we think it is better to create the ifs on
+> demand in iomap_invalidate_folio() so that the ifs is guaranteed
+> to exist when a partial folio is invalidated. Then
+> truncate_pagecache_range() clears the ifs dirty bits under the folio
+> lock, which is mutually exclusive with writeback, so ext4 can then keep
+> its previous behavior (before the iomap conversion) and stop doing
+> unnecessary writeback of the data that is about to be punched during
+> punch hole.
+>
+> One thing to note is that for a dirty folio without private data,
+> folio_needs_release() is false, so truncate_inode_partial_folio() does
+> not call ->invalidate_folio() at all. The ext4 mapping that uses the
+> iomap buffered path therefore needs AS_RELEASE_ALWAYS so that
+> iomap_invalidate_folio() is reached for such folios.
+>
+> - Patch 1 makes iomap_invalidate_folio() materialize the ifs for a dirty
+>   folio before clearing the invalidated range.
+> - Patch 2 sets AS_RELEASE_ALWAYS on ext4 mappings that use the iomap
+>   buffered I/O path, and clears the flag again when the inode leaves
+>   that path.
+> - Patch 3 drops the punch hole writeback drain workaround from ext4.
+>
+> Thanks,
+> Yi.
+>
+> Zhang Yi (3):
+>   iomap: materialize ifs when partially invalidating a dirty folio
+>   ext4: use AS_RELEASE_ALWAYS for the iomap buffered path
+>   ext4: drop the punch hole writeback drain on the iomap path
+>
+>  fs/ext4/inode.c        | 22 ++++++++++++++--------
+>  fs/iomap/buffered-io.c |  7 +++++--
+>  2 files changed, 19 insertions(+), 10 deletions(-)
 
-nfsd: grant timestamp delegations only where writes honor FMODE_NOCMTIME
+can this patch set go on a branch of yours for 7.6?
 
-This commit adds EXPORT_OP_HONOR_NOCMTIME so NFSD only grants timestamp
-delegations on filesystems whose writes respect FMODE_NOCMTIME, and enables
-the flag for ext4, xfs, and tmpfs.
-
-[ ... ]
-
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c04b..4a5ef30d0a10f 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-> @@ -1774,6 +1774,7 @@ static const struct export_operations ext4_export_o=
-ps =3D {
->  	.fh_to_parent =3D ext4_fh_to_parent,
->  	.get_parent =3D ext4_get_parent,
->  	.commit_metadata =3D ext4_nfs_commit_metadata,
-> +	.flags =3D EXPORT_OP_HONOR_NOCMTIME,
->  };
-> =20
->  enum {
-
-[Severity: Medium]
-Can ext4_truncate_failed_write() still stamp server timestamps during an
-extending write under FMODE_NOCMTIME?
-
-In ext4_da_write_begin() and ext4_write_begin(), a transient -ENOSPC or
--EAGAIN calls ext4_truncate_failed_write() before retrying, so even a write
-that succeeds can hit this path.
-
-ext4_truncate_failed_write() calls ext4_truncate(), which unconditionally
-stamps server mtime and ctime without checking FMODE_NOCMTIME or changing
-i_size.  Local observers would see timestamps jump forward and roll back wh=
-en
-the delegation is returned.
-
-[ ... ]
-
-> diff --git a/fs/xfs/xfs_export.c b/fs/xfs/xfs_export.c
-> index 9dd6dd8c27c88..127729bb1c21d 100644
-> --- a/fs/xfs/xfs_export.c
-> +++ b/fs/xfs/xfs_export.c
-> @@ -243,6 +243,7 @@ const struct export_operations xfs_export_operations =
-=3D {
->  	.fh_to_parent		=3D xfs_fs_fh_to_parent,
->  	.get_parent		=3D xfs_fs_get_parent,
->  	.commit_metadata	=3D xfs_fs_nfs_commit_metadata,
-> +	.flags			=3D EXPORT_OP_HONOR_NOCMTIME,
->  #ifdef CONFIG_EXPORTFS_BLOCK_OPS
->  	.block_ops		=3D &xfs_export_block_ops,
->  #endif
-
-[Severity: Medium]
-Do pNFS block and SCSI layout operations on XFS bypass FMODE_NOCMTIME?
-
-NFSD allows a client holding a timestamp delegation to write through an
-IOMODE_RW pNFS layout, and nfsd4_layoutcommit() marks the delegation written
-via nfsd4_file_mark_deleg_written().  Neither xfs_fs_map_blocks() nor
-xfs_fs_commit_blocks() receives a struct file or checks FMODE_NOCMTIME.
-
-During LAYOUTGET, xfs_fs_map_blocks() -> xfs_fs_map_update_inode() stamps
-mtime and ctime via xfs_trans_ichgtime() when allocating blocks for a hole.
-During LAYOUTCOMMIT, xfs_fs_commit_blocks() unconditionally stamps atime,
-mtime, and ctime even when update_isize is false.
-
-Server timestamps will therefore advance during pNFS writes and roll back
-when the delegation is returned.
-
-[ ... ]
-
-> diff --git a/mm/shmem.c b/mm/shmem.c
-> index a5713109c843c..021f200b674f1 100644
-> --- a/mm/shmem.c
-> +++ b/mm/shmem.c
-> @@ -4718,6 +4718,7 @@ static const struct export_operations shmem_export_=
-ops =3D {
->  	.get_parent     =3D shmem_get_parent,
->  	.encode_fh      =3D shmem_encode_fh,
->  	.fh_to_dentry	=3D shmem_fh_to_dentry,
-> +	.flags		=3D EXPORT_OP_HONOR_NOCMTIME,
->  };
-> =20
->  enum shmem_param {
-
-[Severity: Medium]
-Does shmem_fallocate() bypass FMODE_NOCMTIME when punching holes?
-
-When an NFSv4.2 client holding a timestamp delegation sends DEALLOCATE,
-nfsd4_deallocate() invokes shmem_fallocate() with FALLOC_FL_PUNCH_HOLE |
-FALLOC_FL_KEEP_SIZE through the delegation's FMODE_NOCMTIME file without
-breaking the delegation.
-
-shmem_fallocate() calls shmem_truncate_range() before jumping to
-file_modified(file), and shmem_truncate_range() unconditionally stamps mtime
-and ctime and bumps i_version without changing i_size.  This moves the file=
-'s
-timestamps to the server's clock until the delegation is returned.
-
-Calling shmem_undo_range() directly in shmem_fallocate() and letting the
-existing file_modified(file) handle the timestamps would honor
-FMODE_NOCMTIME.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-delegts-ga=
-te-v1-1-3de69649d638@kernel.org?part=3D1
+Thanks,
+Andreas
