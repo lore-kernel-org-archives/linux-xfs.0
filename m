@@ -1,108 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612039;
-	b=fb4chUGQr2pONomkCTaE56zHW0WWb25w/5BqnOATsRLhXN3Nw2NzivEN3a+3/rxb+gSn
-	 o6Zw+WpXzHO0MRuMiGA/yo1glEhOvgmzlouQiUqVO9YWcguV3DwpuEGyfJWsGKcqg7//6
-	 mPcjkiiF+67lUye8j8iJmSEyGt92I4ejZ+ns4O97Qa0sDz1p/o3USwBRGGHUz3ygSlDnC
-	 53tHOI0gZgbbqLTN3sSyOnSYL4n9Bu6L+V7oMkvvtJmIPkKTpXX/drOGCZ6jjwj68aPVf
-	 NpHzVC+1FzJ6Fx/nPFIWkqk51YDIKwSI5NaIFKtg/sG/yiLV8u5i/iIDUvxeMrGSN5g==
+	t=1797612456;
+	b=iX33WnmiuEP7eWd9qUnp8HztYyJ86NWfTRg/88ElknCLYEg7juPuWdA8e5hs3b/E0It4
+	 kUJ0K6NKfgoqd1OHMj9YwQiv9ve80II2JyMFlZDCHr1hUnUfX1i5jxj9UXOqLR9tp/VET
+	 yjRphgV+B9Yhsvy83wiAOIDOIKqKy+iSVIj4t/jvvbI9ZiQ+IseeP5Tbf0hDT5uzdWepl
+	 5EOBGbHrarUMs05P6jhtGah0McW6HSyj181jIQu8llbfPaNPfm/xQo+z2uMVAtqacJBps
+	 5Yr3CKJd3jdsA7Aq8lI7kQGIGLU+Sz6olrT8ADtiDJ5QVld5avxqyHMIAkgFmskjL+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612039;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=A1d3FoBYpE8k+u2gnFWBjH0+SrQeA3A2/rQKAJhbbAQ=;
-	b=5pp6v+TfL5FEFMNPhYpWrEUoeSiXY0GA135kF7U7pFbMEdKpborJCmWAc5SgPPtANaLy
-	 yyzfH/lSlsLlA6JRh1HZvu17FHq2TZ2s7FhDg1mTdtGhq/v1tPjm48dpxECrOcN8SWhO/
-	 7uKyDy+P1Rn9ATN/zOQYu9/gW4ln5oyanRJoOhiF4DCdnWSpctJ64Z5fXyiAyg9tfqZnN
-	 UezPH3RvqEUXJKBspFHDcIKzBZ37Ow4cwz7XAcIwZs34Z6rCjBNRm/iKe48iDiZSoZNag
-	 OH3nTQqBk40L2nI7VqGs0Vrr5HHmwlnNaIDvsupjpQ5nLoSkq0cmklhuthLZbTVEenw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612456;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7MsmTTwv02Jr3AcDObwHbXFC/nu3s447MHo1EBICszg=;
+	b=f3SPkz2TjyAoRv2mYbARTlYy/Cb3t0dk3J23xe6PTLTGyK4DIkAt9sYnygTwIte53vui
+	 jj1M6EPhXCAY5R23rEVsVULWm223EVYVul6oxSuh2sZwIHxbrwuw98gbYTmAXA5cmCMJH
+	 otcgSGWAlkY3mSXst35MbdxXN6YB8YUmKPYIYWAR/+dMO2OlSKieTgfrTwtv2FdyzIOO1
+	 f3nRhfLHQdD7QMuqqNYNsAfSWDgjFVnbl/E+7EgAhnTgaZAbuj2k6wLUDBqsPoqF1Eq9r
+	 f56lZ0lFISVl7jwXU3Bi5HW0+hyJx577DcgqhwtKUaUeqizNN/9PNpmF2IlVyzPCGyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uKub1Lz1;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UNVPEGvr;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uKub1Lz1;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UNVPEGvr;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYWetse+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAD4606A32D;
-	Fri, 18 Dec 2026 16:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFAD4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D402D606A6BD
+	for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 16:47:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uKub1Lz1;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UNVPEGvr;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uKub1Lz1;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UNVPEGvr
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id F3C51223CE;
-	Fri, 18 Dec 2026 16:40:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797612035; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=A1d3FoBYpE8k+u2gnFWBjH0+SrQeA3A2/rQKAJhbbAQ=;
-	b=uKub1Lz15MJtt6S4dd4EXRAeVBsdy0l3xecKMu1QnP+Ly1DLXGHxQ5/rAb26Qc6rBCaQWh
-	C05HpJArqoTbd/3MSfnJDha2U/sYEaOe6XyNt6+dfa04752egSHX1HxUuJAjw+70ZQQ3Rg
-	A2C7VpfSOWzN2gmoNqaTMNjspeCBhMg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797612035;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=A1d3FoBYpE8k+u2gnFWBjH0+SrQeA3A2/rQKAJhbbAQ=;
-	b=UNVPEGvrhEIQlPuO5vbJUwaO4pqy7jffWod35L0FP6zYNxfx8cay3dHgr6hajAKCTtSfYZ
-	vshRTirpe3QH1XCg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797612035; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=A1d3FoBYpE8k+u2gnFWBjH0+SrQeA3A2/rQKAJhbbAQ=;
-	b=uKub1Lz15MJtt6S4dd4EXRAeVBsdy0l3xecKMu1QnP+Ly1DLXGHxQ5/rAb26Qc6rBCaQWh
-	C05HpJArqoTbd/3MSfnJDha2U/sYEaOe6XyNt6+dfa04752egSHX1HxUuJAjw+70ZQQ3Rg
-	A2C7VpfSOWzN2gmoNqaTMNjspeCBhMg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797612035;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=A1d3FoBYpE8k+u2gnFWBjH0+SrQeA3A2/rQKAJhbbAQ=;
-	b=UNVPEGvrhEIQlPuO5vbJUwaO4pqy7jffWod35L0FP6zYNxfx8cay3dHgr6hajAKCTtSfYZ
-	vshRTirpe3QH1XCg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 17B7D134F4;
-	Fri, 18 Dec 2026 16:40:32 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id SbxlBABiJWsNAwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 16:40:32 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id A396519241E; Fri, 18 Dec 2026 17:40:27 +0100 (CET)
-Date: Fri, 18 Dec 2026 17:40:27 +0100
-From: Jan Kara <jack@suse.cz>
-To: Julian Sun <sunjunchao@bytedance.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca, 
-	jack@suse.cz, yi.zhang@huawei.com, brauner@kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org
-Subject: Re: [PATCH 3/3] ext4: clear dirty folios in ext4_iomap_writepages()
- on shutdown
-Message-ID: <ykr7kt57c25ztl52commukimwye34k3baiqzyqoe2d4dvomdai@rzy54auuiyez>
-References: <20261218102353.2641547-1-sunjunchao@bytedance.com>
- <20261218102353.2641547-4-sunjunchao@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYWetse+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 354C21F00AF0;
+	Fri, 18 Dec 2026 16:47:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797612456;
+	bh=7MsmTTwv02Jr3AcDObwHbXFC/nu3s447MHo1EBICszg=;
+	h=From:To:Cc:Subject:Date;
+	b=lYWetse+lUB9lDtUSAW4E9kpNUp0pAsM1MyCll6KQpxfehS5pBJeXkPCXTkzblCbx
+	 kjnxa3ozci5dRRDVP3PK4jODJmdb76emj5jvX37kS1JVq2dD7NvJ77jkyJYLC6NM5z
+	 GIViK7f9PYpkebJHicNFosPENlbNGUE5OuIsN5ilqV1gp9zKrD+Fp51cuuHdH8y6Vr
+	 I/64S7AZM0dm1k+mXR/zBL4QugZlMPImc4pDWUNr+JtDginnvpvwJwjvZE/Bm2tKxL
+	 179gWoEXkB3pNUTyMJLsCLdWDQVDlGujhptHnl2VhK9IkF8K3QF0ZF6Ot8dtwD2UWm
+	 ruMubNpXJjLvg==
+From: Sasha Levin <sashal@kernel.org>
+To: Carlos Maiolino <cem@kernel.org>
+Cc: "Darrick J. Wong" <djwong@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	linux-xfs@vger.kernel.org
+Subject: [PATCH] xfs: don't mark the AG sick under i_flags_lock in xfs_iget_cache_hit
+Date: Fri, 18 Dec 2026 11:47:35 -0500
+Message-ID: <20261218164735.3543909-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -112,100 +57,79 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218102353.2641547-4-sunjunchao@bytedance.com>
-X-Spam-Flag: NO
-X-Spam-Score: -9.30
-X-Spamd-Result: default: False [-9.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	SEM_URIBL(3.50)[bytedance.com:email];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[bytedance.com:email,suse.com:email,suse.cz:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
+Content-Transfer-Encoding: 8bit
 
-On Fri 18-12-26 18:23:53, Julian Sun wrote:
-> Like ext4_writepages(), ext4_iomap_writepages() currently returns -EIO
-> immediately on EXT4_FLAGS_SHUTDOWN without clearing pre-existing dirty
-> folios, bypassing iomap's standard writeback-failure cleanup.
-> 
-> On forced shutdown, only return early when the mapping has no dirty
-> folios, letting iomap_writepages() run its standard error path to
-> discard dirty state and delayed allocations (matching XFS).
-> EXT4_FLAGS_EMERGENCY_RO continues to return early without discarding
-> dirty folios.
-> 
-> Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+xfs_iget_cache_hit() calls xfs_iget_check_free_state() with i_flags_lock
+held inside an RCU read-side section. When a corrupted inobt makes a
+create pick a cached inode that is not actually free, the helper calls
+xfs_agno_mark_sick(), which does a GFP_NOFS mempool allocation in
+fserror_report() and can take the health monitor mutex, so it can sleep
+in atomic context:
 
-Fair. Feel free to add:
+  BUG: sleeping function called from invalid context at include/linux/sched/mm.h:322
+  Call Trace:
+   mempool_alloc_noprof+0x8b/0x1d0
+   fserror_report+0x139/0x500
+   xfs_group_mark_sick+0xe6/0x220
+   xfs_agno_mark_sick+0x22/0x40
+   xfs_iget_check_free_state+0x1f0/0x250
+   xfs_iget+0x81e/0x2310
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Only warn in xfs_iget_check_free_state() and mark the AG sick in its
+callers, after dropping the locks in the cache hit case.
 
-								Honza
+Found with slockdep.
 
-> ---
->  fs/ext4/inode.c | 17 ++++++++++++++---
->  1 file changed, 14 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index c1928102a492..0aa78edb3e37 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -4648,9 +4648,18 @@ static int ext4_iomap_writepages(struct address_space *mapping,
->  		.ops = &ext4_writeback_ops,
->  	};
->  
-> +	/*
-> +	 * On forced shutdown, reads already return -EIO so dirty folios cannot
-> +	 * be read out for backup; let iomap_writepages() discard them so they
-> +	 * can be reclaimed. Under EMERGENCY_RO, keep them pinned for recovery.
-> +	 */
->  	ret = ext4_emergency_state(sb);
-> -	if (unlikely(ret))
-> -		return ret;
-> +	if (unlikely(ret)) {
-> +		if (!ext4_forced_shutdown(sb) ||
-> +		    !mapping->nrpages ||
-> +		    !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
-> +			return ret;
-> +	}
->  
->  	/*
->  	 * Submit the pending zeroed EOF block range if the entire
-> @@ -4665,11 +4674,13 @@ static int ext4_iomap_writepages(struct address_space *mapping,
->  	 */
->  	if (!ext4_inode_buffered_iomap(inode)) {
->  		ext4_writepages_up_read(sb, alloc_ctx);
-> -		return 0;
-> +		return ret;
->  	}
->  
->  	trace_ext4_writepages(inode, wbc);
->  	ret = iomap_writepages(&wpc);
-> +	if (!ret)
-> +		ret = ext4_emergency_state(sb);
->  	trace_ext4_writepages_result(inode, wbc, ret, nr - wbc->nr_to_write);
->  	ext4_writepages_up_read(sb, alloc_ctx);
->  
-> -- 
-> 2.39.5
-> 
+Fixes: efd87a100729 ("xfs: report fs metadata errors via fsnotify")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/xfs/xfs_icache.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/fs/xfs/xfs_icache.c b/fs/xfs/xfs_icache.c
+index de8be344e987d..96815018c0f43 100644
+--- a/fs/xfs/xfs_icache.c
++++ b/fs/xfs/xfs_icache.c
+@@ -424,8 +424,6 @@ xfs_iget_check_free_state(
+ 			xfs_warn(ip->i_mount,
+ "Corruption detected! Free inode 0x%llx not marked free! (mode 0x%x)",
+ 				I_INO(ip), VFS_I(ip)->i_mode);
+-			xfs_agno_mark_sick(ip->i_mount, XFS_INODE_TO_AGNO(ip),
+-					XFS_SICK_AG_INOBT);
+ 			return -EFSCORRUPTED;
+ 		}
+ 
+@@ -433,8 +431,6 @@ xfs_iget_check_free_state(
+ 			xfs_warn(ip->i_mount,
+ "Corruption detected! Free inode 0x%llx has blocks allocated!",
+ 				I_INO(ip));
+-			xfs_agno_mark_sick(ip->i_mount, XFS_INODE_TO_AGNO(ip),
+-					XFS_SICK_AG_INOBT);
+ 			return -EFSCORRUPTED;
+ 		}
+ 		return 0;
+@@ -602,6 +598,8 @@ xfs_iget_cache_hit(
+ out_error:
+ 	spin_unlock(&ip->i_flags_lock);
+ 	rcu_read_unlock();
++	if (error == -EFSCORRUPTED)
++		xfs_ag_mark_sick(pag, XFS_SICK_AG_INOBT);
+ 	return error;
+ 
+ out_inodegc_flush:
+@@ -683,8 +681,11 @@ xfs_iget_cache_miss(
+ 	 * racing with unlinks.
+ 	 */
+ 	error = xfs_iget_check_free_state(ip, flags);
+-	if (error)
++	if (error) {
++		if (error == -EFSCORRUPTED)
++			xfs_ag_mark_sick(pag, XFS_SICK_AG_INOBT);
+ 		goto out_destroy;
++	}
+ 
+ 	/*
+ 	 * Preload the radix tree so we can insert safely under the
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.53.0
+
