@@ -1,51 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583237;
-	b=MOk29TvpNnztuvl8RC4fUwgD6WddDhyHbktfxLJKImrGFuIY2mJ+XqMLQKrJGkjmcey1
-	 MNfSEmxFQLfV11TuXF522KVmTNJER6Cq6nVwT2HilAkNFXf0KFjc4ZZWxwUG/+TKpsM0M
-	 8O1lr/mNQfK+JALTkagjbORM2e4KqeUmfLmeWJBhHTP7mzMW+TN7bTK2//o2CrqbV6Hfv
-	 n08s9eudCNlrvaOxovFUr0z0xsnMxDOdFXZRELh4vqY1TcBzjtn1ZG1LqVsAELD75LIZq
-	 y54qdIkveH3wPdchYmw5sMC9cWnzZ0bn/rSkAQShUSj+2+N6R8x6XgGElpcDiSHUpUg==
+	t=1797589442;
+	b=fezRYoGLf6qn50EyOqLfefQI0h10pzlZzAw5pYVFmTks2BjHkLqSczvfmNP1C5EIVr6a
+	 PJjZpHe2tltI2kp6hQAbK9QjW/3Xqoxxud+kkzLjpgcBJsiLpbHuIvzp/7CNX726oCxBp
+	 lfMYLh7oyRHuw1OkObzdXbXFzSPNjNZf/NCoSr7JjZxKjE0aR8ZYVYUnRiFu1fKwi8xCA
+	 TfGfDUsdhFHDHNzXX5uk5XR3T8DPy87EsoRSy9NtHuffnjIEpAlsQH4GkFakgVCMI19PW
+	 VIjZXFICtMSJt9p3q3ZaHl4hg9mLjhbTxmi9aC47A1d4jNfmKzsd3IfK8mVFCQBgr0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583237;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=EXRq9Nig6UlOFTUTloWCyanzGaJX0tmJZv6mnVXX4mY=;
-	b=HBcgAdbPqFU1tVI5neBB+f5qfA7rWJ1hhFriEPOk6OLJiP/mQDCdjIBInpckERtu7Bn9
-	 IKfT53qMtUiMcsFN2F5CAc8QhQ1k6INOgWnuPwtU6VWr39EhXXqcFLW9hs+J2BXr60Osh
-	 gceLxpOlvcBQ2rVfDkuD/6JWN29YDh4yA8VK5QbQdvyOLMd3HyLxwENc05F51e/8ZYHmF
-	 BkJXsRhu3ZDdcpuxBpAxz7Zs5auGY3PhrJRuAw05rNTJQ5/8k152HXBopbkW7OaPXbery
-	 PLjufOpkHR8R9qsb54FeTPtgk21jx2WzBjaRiK7IjlQmu8ZGLHcmzuWzfHIpe8AqKig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589442;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=afhFuJJObyg6OlhgJHlSjlbI9pLBVruWymzJJwdOdqU=;
+	b=OGnFEmEdWyE47AwDaX3b7aFu9EtcfYP5cYc6j7qqREemLvoSAadhmREeQhh25v6GkOv3
+	 RGKcDIYZR+CX/CPRhXNi2M36qD6KYCjtmBV1Ef34pMFNUtFK8uYpKGjwyaIRULkLIglvf
+	 PbbaZYKXA2FOadFwsJYcTgYJvW8fzPzbEvlRE+NoQ2a/iGzz9354eBHTu2gQUlWJVf+qt
+	 y36uo6MfvlzH8fzkiyc+OmgqIC7Fte8GuvwYYBK9C4ai1zX08Y4+7B7vIWzGuWGTB8Ocw
+	 9cNkV70wYk/o2cXl3K0g2doC3NwhM2NZYFmDc4J36rzoihdnvoydu+vneqqn2JVuCWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kp4d9jtS;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EADFE606A684;
-	Fri, 18 Dec 2026 08:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EADFE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id A99DF68D1C; Fri, 18 Dec 2026 09:40:30 +0100 (CET)
-Date: Fri, 18 Dec 2026 09:40:30 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Chris Mason <mason@kernel.org>
-Cc: Carlos Maiolino <cem@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	linux-xfs@vger.kernel.org, Christian Brauner <brauner@kernel.org>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Dave Chinner <david@fromorbit.com>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] iomap, xfs: don't retry unaligned direct writes
- on -EAGAIN
-Message-ID: <20261218084030.GC12640@lst.de>
-References: <20261216185153.1450-1-mason@kernel.org> <20261216185153.1450-3-mason@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9069606A33E
+	for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 10:24:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9069606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kp4d9jtS
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f04bea9a93so14249245ad.3
+        for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 02:24:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797589440; x=1798194240; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=afhFuJJObyg6OlhgJHlSjlbI9pLBVruWymzJJwdOdqU=;
+        b=kp4d9jtS9CpBPHgjwCoVKbwpFMuSoOgQ7DLfM6T4D7kHnnQFm5R0KKCdpphzmWji0H
+         BQSjpjP7hOCIRp3hL1tcm3h/SM2A6pAwIUPpS4oAx3tlIxa7sKRG0Ek83H9ZajFuVv+O
+         KvloVkKUwfg6c+Eq89oK2H6R3XEeJcNszBb9n8BDQwcF17Fik4KRPIT3zMYopFz2Fnxi
+         14tn6QVeWph+YQp/oUDEifQvwW3cYbN4OcL8iV5nWXDlzVU9jbwOr9vvKlsiODQEsxsz
+         RwT2505EuGp/r7N2IXX77JZQE+vQxMayuTHtrxSVPVwzldGUQlEYxzEJjfx27bOlDwgc
+         K+5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797589440; x=1798194240;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=afhFuJJObyg6OlhgJHlSjlbI9pLBVruWymzJJwdOdqU=;
+        b=ABIqGehOtvU58LllnyHxGCeF2SO3cAh6MzQV/iP5UDa6SlwoKzJiEs3D7x4mOePXrf
+         dHtv4M/xDI1yzy/iza5dCMY1FvZ+n2iYbg4Cn6DQAgz/ArgPnfbdk9MCqYgwFZFFyeSJ
+         Rcu9bpHT09SIRpGSKDUk2ivuvHp5P8Vd7HzLpXwCrgOP2SJ9ERu8K7Q6tkHnNSgN6C5n
+         bu/FdkXmbJTzTleGSRCFKN90WpZAkLfazu2rAB03l2gGAWYEszxILMom2HS6SUmK3xDD
+         wc3lSR9nocDiS33sx+APg7anNwKVRtnkmqllFdrStfNwlQq5V6F0AgnEsF9V+Krxx0lB
+         ewHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGXo4Obk0hgot9K8A6z7VwguezdCkKu64aLLlqnGtnfrM7eCBjOPGL5yELQ3QXVp/BwU0J7qJ7hMg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTEIqi9TVS7kHm1q97JfjubCx98Ne+GHbT9GpeQ9kV5x4+QI/v
+	FzjJso+UG6maF9v8M8KstoD8h6tGOcArxZ0MfiXgtGkXJP75BXnqBnFyCR16bBCxGXE=
+X-Gm-Gg: AZFdTZeM5rZq+FHPqkdG3FuFPVenwGrF1MzxdsQq3wjX+9FSLVedgkmasuiuQ6YhyG/
+	i+P4ciKWxdDbq/62C8rYZ1rN9IsQ2Zu93x6Bm9I2InNFMjws/1NZPFd/eROWrnP+yB2dBS/DFz6
+	J0+VfpNd9dh0V73yvjG+//ZZrdPbzGAwvZvfK1MrQrCTybnS4TBfa+cRURnW09R/+IUQ2VotulJ
+	ITGq00nKcQBe1AVZnL+auwjnMwS18ktH1OLzDwkzbNsoHR+0XIAFgnvO+ecltklmKyMVBGfCsBD
+	M2o9sIBS/6n5a20cTxYXA5QcS9K34qK21SWua3+O+dPFfGdA131I3YeGb2Pmj29vV1tPDN7S1w2
+	V7rezJYA0raJNVhzfgFqfh+91iX2RUdgdVRSXZ3AWnGPpRGVxPIBQTpkzEPoAy54Z3TwSRGL+xJ
+	QntYO/zxGAOMN/ZZbPO1SqROZTKk6i1Wc3P8Vk4atP5Sp40aU5Ma6UymBtxThF4iG+hB5hxOfvM
+	tME/Pq6oVX+4vb6BePFQmKFarDxcYSCKEiyk3TwKzb/SVt/zea9fdceEW5bgGT/iuZ9fy7NiDgl
+	Gtngmmo9QiYLyUz9Utsw2/7M5MI5fyIrXiG0FLRxcj05mP7rCipsGwDy
+X-Received: by 2002:a17:902:dacb:b0:2f3:fe85:1a2 with SMTP id d9443c01a7336-2f548c7792emr46201435ad.23.1797589439959;
+        Fri, 18 Dec 2026 02:23:59 -0800 (PST)
+Received: from localhost ([116.132.239.157])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509ba0d91sm96085765ad.53.2026.12.18.02.23.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:23:59 -0800 (PST)
+From: Julian Sun <sunjunchao@bytedance.com>
+To: linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu,
+	adilger.kernel@dilger.ca,
+	jack@suse.cz,
+	yi.zhang@huawei.com,
+	brauner@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-xfs@vger.kernel.org
+Subject: [PATCH 0/3] ext4: clear dirty folios during writeback on shutdown
+Date: Fri, 18 Dec 2026 18:23:50 +0800
+Message-Id: <20261218102353.2641547-1-sunjunchao@bytedance.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -55,87 +99,40 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216185153.1450-3-mason@kernel.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 03:49:54PM -0500, Chris Mason wrote:
-> XFS also overloads -EAGAIN for unaligned direct writes. If a lower layer
-> fails a blocking one with that errno, XFS corrupts file data, livelocks
-> or loses the error.
+Following the recent discussion with Jan and Yi, this series clears
+pre-existing dirty folios during writeback when the filesystem is in
+EXT4_FLAGS_SHUTDOWN state, while keeping EXT4_FLAGS_EMERGENCY_RO
+behavior unchanged so users can still read and back up dirty pagecache.
 
-Starting a sentence with "X also" reads really weird.  And the rest
-of the paragraph doesn't read any better.  Having a human try to describe
-what they try to make their tools do is usually very benefical, and this
-is no exeption.
+Patch 1 fixes a 32-bit signed/unsigned comparison bug in
+iomap_writeback_range() where a negative error from ->writeback_range()
+(such as -EIO on shutdown) spuriously triggers WARN_ON_ONCE() and
+bypasses the ret < 0 return path.
 
-> The fix used here is to ask for this retry by returning 0 bytes written
-> as well, so that -EAGAIN goes back to the caller like any other error.
-> 
-> xfs_direct_write_iomap_begin() can't return a byte count, so it asks
-> with -ENOTBLK. iomap already turns that into a byte count, so XFS
-> doesn't fall back to buffered I/O. IOCB_NOWAIT writes still get -EAGAIN.
-> 
-> iomap also returns 0 now for a blocking IOMAP_DIO_OVERWRITE_ONLY write
-> past EOF. Only XFS sets that flag in mainline so far.
+Patch 2 discards dirty folios on forced shutdown in the legacy
+buffer_head path (ext4_writepages()) so they become reclaimable.
 
-This is a lot of describing the mechanics in rather weird way.  Stating
-what is fixed and the rational for the way how would be a lot more
-useful.
+Patch 3 handles the buffered_iomap path (ext4_iomap_writepages()) by
+allowing shutdown writeback with dirty folios to run iomap_writepages(),
+matching XFS's behavior.
 
-> index 1326cb0af0d32..f12b07e003e8e 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -754,7 +754,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
->  		dio->flags |= IOMAP_DIO_WRITE;
->  
->  		if (dio_flags & IOMAP_DIO_OVERWRITE_ONLY) {
-> -			ret = -EAGAIN;
-> +			ret = (iocb->ki_flags & IOCB_NOWAIT) ? -EAGAIN : 0;
+Tested in KVM across default (delalloc and mapped overwrite),
+buffered_iomap, data=journal, and errors=remount-ro mounts (verifying
+that dirty folios are cleared and reclaimed on shutdown without memcg
+OOM, while remaining pinned and readable under EXT4_FLAGS_EMERGENCY_RO).
 
-Again I don't really see a downside and a lot of upside for removing
-the IOCB_NOWAIT special casing here.
+Julian Sun (3):
+  iomap: check ret < 0 before comparing with rlen in
+    iomap_writeback_range()
+  ext4: clear dirty folios in ext4_writepages() on shutdown
+  ext4: clear dirty folios in ext4_iomap_writepages() on shutdown
 
->  	/*
->  	 * Retry unaligned I/O with exclusive blocking semantics if the DIO
-> -	 * layer rejected it for mapping or locking reasons. If we are doing
-> -	 * nonblocking user I/O, propagate the error.
-> +	 * layer rejected it without writing anything.  Nonblocking user I/O
-> +	 * fails with -EAGAIN instead.
->  	 */
-> -	if (ret == -EAGAIN && !(iocb->ki_flags & IOCB_NOWAIT)) {
-> -		ASSERT(flags & IOMAP_DIO_OVERWRITE_ONLY);
-> +	if (!ret && (flags & IOMAP_DIO_OVERWRITE_ONLY)) {
+ fs/ext4/inode.c        | 94 +++++++++++++++++++++++++++++++++++++++---
+ fs/iomap/buffered-io.c |  4 +-
+ 2 files changed, 91 insertions(+), 7 deletions(-)
 
-Because we could still retry this non-blocking easily.
-
->  	 * when it is subsequently mapped and aborting the I/O.
->  	 */
->  	if (flags & (IOMAP_NOWAIT | IOMAP_OVERWRITE_ONLY)) {
-> -		error = -EAGAIN;
->  		if (!imap_spans_range(&imap, offset_fsb, end_fsb))
-> -			goto out_unlock;
-> +			goto out_reject;
->  	}
->  
->  	/*
->  	 * For overwrite only I/O, we cannot convert unwritten extents without
->  	 * requiring sub-block zeroing.  This can only be done under an
-> -	 * exclusive IOLOCK, hence return -EAGAIN if this is not a written
-> +	 * exclusive IOLOCK, hence reject the I/O if this is not a written
->  	 * extent to tell the caller to try again.
->  	 */
->  	if (flags & IOMAP_OVERWRITE_ONLY) {
-> -		error = -EAGAIN;
->  		if (imap.br_state != XFS_EXT_NORM &&
->  	            ((offset | length) & mp->m_blockmask))
-> -			goto out_unlock;
-> +			goto out_reject;
->  	}
-
-Similarly here, although the fix is a bit more complex and would
-either need duplicate imap_spans_range or a local variable as the
-!span needs to be a -EAGAIN one IOMAP_NOWAIT is specificed to avoid
-superflous work that would fail the NOWAIT write later anyway.
+-- 
+2.39.5
 
