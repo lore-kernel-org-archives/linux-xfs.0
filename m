@@ -1,119 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797622256;
-	b=pOMsBg8xeCr4ZBY1XRCF02QqPg1P6bIT+gpNDczBk9nHJFQ4zZvE5AGj1tnNY6/+IUdx
-	 Y6oJYFGiw4q/PEgbVbhL+NTnqr1A2zPFkiAqMB3YVaOLI94VUdesVCwf2wTZSv/zM4QQy
-	 UYUc+9KKSymMcmyIfJcS9BqehX1Mpr5nywBIqYLPW5aYILD+CfEi6AVObzzuHut0Wxi0A
-	 ftJBE5eUhMBlhdq5cu0BNLM1ryUS45ouPugHcybzn1YgmDAUA1PF/JsTVPctwuNyPr522
-	 J/Gu4j/PTnsqokRKY1gc6o/XO51sXbUbYatWw+A2wbEqRzQwk4GJICZCONOkLckpoaw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622256;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
-	b=JMpQeM/kNcuq33/9fOqhRpleO9pbJyiA4X/FEyQF7YNJ4rp3VwbULUhgzB9AtUjJJjt8
-	 Ij1/r/OrI+4mJGWZWGLYqjXtBGhu7cStKhUjaLVeQQDgkJKw4qFGRzOBwZUHWY8buBl+g
-	 orPaszn4AYthlbjEn2IMWWIEeJifJ/pAGsVZN8xp+T11z7Z3k9bg+ITNqfzCLsjqdfnhq
-	 SFGz3+h1J5Gwes9WTqljoo7cJXwqErIgHzADyv+BDmJQrXro4BgYqggQOorV2xyIF5NMU
-	 dH1s4C5369Ja+M+68pPgb/+GeirZFlDEMHFt3sE/6kKw5F7wHrS0jzfe+IY4sCmaNtg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="IWEmuvo/";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ReHuBGq3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.227.24
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797634753;
+	b=2AzQJDs860lbGossYks91i7WGmFs61+eo+QznwDhgRMFslLSIS6uuH+w8RG0sDFsVks3
+	 mTFsaCFU2I4L958Q1uwVGjs2tftxnMC1bifohigql0DdTx1tg3PQoe2gFxI+gWCkopybS
+	 DLuR98rFsuGZmpOgku6Nwg68Vm5Nhtx3y0B7E3gdPYL6EKmDYjuOuyDw6LYPBl9K1mrxf
+	 JHHy6e1/L2r+Y+KeHW8COVkUieAW+IV2McVRexRmFhGMs2gqNu/sRGyvV8e12lK4oFdSC
+	 xHpIYuMDovGhx4wL7boMbo80p3kguPPY8Kb9eT3rlpr3SOIzNsaSnFzo+h0gQ4fM+pA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634753;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:X-Mailer:In-Reply-To:MIME-Version:Content-Type:
+	 X-BlackCat-Spam-Score:X-Spam-Status;
+	bh=YHXES6vlej7z0w81ZPwEKhp6tVdliWzoLuzIKeCLh1Q=;
+	b=Ceuh2uFbcRF9CegdRrbW6gh/PduKBDODs4ioeGey/C75gOX8PfbbgDZZQCvXqwSS4+tV
+	 37Ztd4jvZeNCkHJ047oQMuGuAhvA6JEyxUFHstk8yuoduICuSTWQify7X3tl4yg8vQWia
+	 VzEdPBCyKJHoRuOfZ72f2vUSsr+h0KrsPif9cYnH2no11LwfEuOV3bn/S7oODxJpBowmI
+	 qPOBS8W87dT0lqn8TjMLcBrqkPPWNcl1ppcyFwRWm5hSyoSYQoT/55gHnb+c7ZQmOXzPX
+	 ijjySzuUUpLmcQ/0ygGeTNNDSDg4KTPu7bMQ/T6FG5Ul+andAW5PZK1iY2CaFAmMszg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=free-vortex.org;
+	spf=pass smtp.mailfrom=free-vortex.org;
+	dkim=pass header.d=free-vortex.org header.i=@free-vortex.org header.a=rsa-sha256 header.s=mythic-beasts-k1 header.b=BZxBl3bJ;
+	arc=none smtp.remote-ip=46.235.227.24
+Received: from mx2.mythic-beasts.com (mx2.mythic-beasts.com [46.235.227.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAC8606A683
-	for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 19:30:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DAC8606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE36606A32D
+	for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 22:59:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE36606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=free-vortex.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free-vortex.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IWEmuvo/;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ReHuBGq3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797622254;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
-	b=IWEmuvo/4eKonoZr4Ofx1jG8j71RiYi3ftLlf0jb31qkVi6TlbtNBXhQJO/VyrKOfRjVAx
-	9O1JJcVWYFKo3qzJJvMu/PsZO7fGnTNvohquBnXek6zSLltWE/oiXA8QGJ9PNvhio9hOHj
-	w4EIYPXFX1fKelnHZsOefkVE5g4/x0A=
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
- [209.85.128.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-394-sfeNIq7HNPyuvW2KYkVV-g-1; Fri, 18 Dec 2026 19:30:51 +0000
-X-MC-Unique: sfeNIq7HNPyuvW2KYkVV-g-1
-X-Mimecast-MFC-AGG-ID: sfeNIq7HNPyuvW2KYkVV-g_1797622251
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b0cfe694c3so34081817b3.2
-        for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 11:30:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797622251; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GA7zgLmp6stwoDhXmjrLSWsF8xhU/cOOcImXVMU03hn9llICYq2I+FxvQe6OLzGGrX
-         hD5HoMmQcjhu8OuuIQuysguXwYThIS9OLYvvyJJj5trRBd+QvZ1gSRL+8j0D9ZUNwYY8
-         3W+MkDgw77DQOqQEDgoXaAqiR22vuGAXKkTZ8XNgKpnH/B6hTgcpGtp8nId/YLaU1yie
-         CPgATMfZlhHWE+txMQQ8zCtHOEMpiYHncdEYvq6OmrJdj9/aqQ0ekubALOOHX+yYjzZT
-         fxwTtAiZugC5FfXxweOwqPiIuP3D7+rm3ESrNtnZqSKvzvIWbldAUcN8mjgsvHPyA4We
-         5aZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
-        fh=uMhkn5q3J4AHJNXUbg6x9bg+lSNPInHRtBOrrJBs/lg=;
-        b=ryrTfVPnhFhgmKrcTEnhhW+QSLlTnxvOTiZD8lSn5ZZ8mLRudzevwlOnSbJsQt0YmB
-         oyRsXLtbNPfLFGeZdBxNvG1mErFjGjipshmukf2eP+1JY7YmeztPDfbKyPDV3Xf/n3n/
-         ByPSNjaXf81YDunhI8IKnL3OUyuerMwnwpTlI9BWv6YN2kYKTPGiwpK0akfzd+YaknYb
-         THYW37yvvEajCA+169UR4M/qz62OjZ2d8ncSd3gw5l6J+XN79UxHKe3RuUsNTRugK7pf
-         BaYqe9vJgfogn5FP6s5c2oRJ7KgUhyIkHadYcbiDNw37KkGkaeFq/NGfndGyPeB0+K6S
-         Ac0Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797622251; x=1798227051; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
-        b=ReHuBGq3nrK8PxdUEXHY3TXCPMaDSA4HkysVigiHOfp02LnveD/JRq5Z0wYydvLP3Z
-         BXlmJUQi/sclCEMZlfLPfI/BqV2QojKFLCxIi8QW/hSI2EXbOPZj7cVf342NvvN5D18g
-         c71NP4kkoGjRE6TaKKIPepvvigze5V6cXnA5pQ9BLF+bjZ2cudNep+drfe2Lx784W30x
-         xf88oHRGfJwFFF7t5IpXBLuqIAWtBdffHANZjY/iHFXtmQtFLUNzrWAtWUMWkZDysQDj
-         9ofD8HwzeJ5wU6LNE8zvbWEjJ5xZ4Yoe53dcLGc9yWauOjBT0rvMtCM6vNtEa1TTfISa
-         68uA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797622251; x=1798227051;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
-        b=Xdwuu9d25jczFArvx7WvxnCPX7s9r5fJaO/+iXeQHoRosdk54s4lJuQjAzAtgcHCo6
-         LNi5H9gc7s/eXD/7uISM7Bo+fE0utWKPWF5OX9iFSOIQnIoqjupZjhVhNOpiznLZ5Yva
-         oyAYDDOCAd4iDCyJYSI7cmqBLeGIoFcWs06GCXAqk3njT5nAudd1tRIvbaWrKx9eiZV4
-         uLZDqFt7OOE8NgXXfNiN3+lWrllqnUfQKxUcEUb+bCW1ZCppquNOrjYNl38ExOex80Y2
-         qV9DTG5OoH+dmDdNUJHeubh3FZzJ5qGIC4aCsI8kV0B3WefdzA6a/qbYjrOMUInLS9Pa
-         jNlQ==
-X-Forwarded-Encrypted: i=1; AL+hErHCtDZvx1uuHWYaPDiVKXvjV7rNGMFZ8vYpmqbreXNyUKUgUHJIXDpP51SLZb23x9KvHVaRrC0msRc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUslH7HSit9ptnTQph1djkcydxecB6Xkkr5vyVZ0F9v6Xlf6zv
-	cH3YSSJEYPh1ASg1QvPLyK0lBIyhEFVfnPjMJUhyFf7esVZmoG9vHaX/Vlx0rAhlsQ+iEMsw6KN
-	QdjpqP6acHNob/pBjI7KDvMRxrMox2vGh5/T3PVhmnWM+73FyMxjQAgfLynl0mcpUgsYhtYH4no
-	vp7xW0vLFQqwHjNzo1BrZ0N/XahkZ9JuX53D2+
-X-Gm-Gg: AZFdTZcxO4TJPmHRQe4IVo+ZUaDoPsxQrNJqXH0ie8M1G8dFGJVxffEPbQVDh7etJaz
-	d8y+hocpfojshpk+JxtAO2gsaz9W4CdLdePefQAJYESGbwb14iKyJEem4TNyQ+YjtgaUx8XLr6N
-	vx1FEDVL605aqIqiY5OgxXChwfoRNUITUm9gx6bOTmCBgRoxv3SWtpsJGm1Opmy2tmXm0QjRZ1i
-	oIrMU5uCOilBy6YhnvV+p8SK+6ol79eo/EVVgFXzZ9PICyozemJCAZdVnl3U9sfNV34ZgmYfc76
-	9hCx3ovRWMKb/ZQS
-X-Received: by 2002:a05:690e:12c8:b0:67d:b729:eee6 with SMTP id 956f58d0204a3-680cfa114bfmr1598166d50.85.1797622251262;
-        Fri, 18 Dec 2026 11:30:51 -0800 (PST)
-X-Received: by 2002:a05:690e:12c8:b0:67d:b729:eee6 with SMTP id
- 956f58d0204a3-680cfa114bfmr1598150d50.85.1797622250835; Fri, 18 Dec 2026
- 11:30:50 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=free-vortex.org header.i=@free-vortex.org header.a=rsa-sha256 header.s=mythic-beasts-k1 header.b=BZxBl3bJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=free-vortex.org; s=mythic-beasts-k1; h=Subject:To:From:Date;
+	bh=YHXES6vlej7z0w81ZPwEKhp6tVdliWzoLuzIKeCLh1Q=; b=BZxBl3bJWJdIhD6TYq7MssXZhk
+	NqSeh5sQ+nUDe9m92ZISsszG6p+n71DYaQml9OIFrxsLZnhgsKZAbPBDWmSzuQ6KAUDmXaiIwHwoM
+	9J3D7Ue8wCKLj27Z/gnC7Gf2DJH9UPS5Gxxo9z1+d58baVhtOVMUtH9IDK8VSm6i7q0V2Xz1K9n9o
+	DrpjvpWSydiQiPcZCrmXqorskQ+Bqg+ve9Uk8bH3HtCB2mFX2OOIOggJU+gYs6k5P3wm61piGuUc0
+	yfA/JqIfq0byvr8/nb80zFkYbVmatCl7oObIcmnoiSHK/AdqKSwRO/ius/1A8jelmEWWkG0un9pG/
+	CB3ANXkw==;
+Received: by mailhub-hex-d.mythic-beasts.com with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <frx@free-vortex.org>)
+	id 1xegum-00A9Ln-0s;
+	Fri, 18 Dec 2026 22:59:04 +0000
+Date: Fri, 18 Dec 2026 23:58:24 +0100
+From: Francesco Poli <frx@free-vortex.org>
+To: 1149571@bugs.debian.org
+Cc: XFS Development Team <linux-xfs@vger.kernel.org>, Michael Biebl
+ <biebl@debian.org>
+Subject: Re: [ANNOUNCE] xfsprogs: v7.2.1 released
+Message-ID: <20261218235824.771b4822@crunch>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+In-Reply-To: <atXAJ7URtviMiU4g@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -123,81 +64,99 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
-In-Reply-To: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Fri, 18 Dec 2026 20:30:39 +0100
-X-Gm-Features: Aa3M54rJYhleo8EWxRed_i2czOv8tH63anBCx6wiSivXpcEvH6vsGhu47Vo4jPk
-Message-ID: <CAHc6FU6VwsWZdLQ5rUqD7Y3hs9wLMTkYu4wLywTDcAHDcT7zqQ@mail.gmail.com>
-Subject: Re: [PATCH 0/3] iomap, ext4: avoid unnecessary writeback on punch hole
-To: Christian Brauner <brauner@kernel.org>
-Cc: Zhang Yi <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca, 
-	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, 
-	ritesh.list@gmail.com, hch@infradead.org, yizhang089@gmail.com, 
-	chengzhihao1@huawei.com, yangerkun@huawei.com, yukuai@fnnas.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; boundary="Sig_/f+S=+N_l1yovRuiTh.P2jBV";
+ protocol="application/pgp-signature"; micalg=pgp-sha512
+X-BlackCat-Spam-Score: -16
 
-Christian,
+--Sig_/f+S=+N_l1yovRuiTh.P2jBV
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 16 Dec 2026 at 11:50, Zhang Yi <yi.zhang@huaweicloud.com> wrote:
-> From: Zhang Yi <yi.zhang@huawei.com>
->
-> Andreas Gruenbacher reported a concern that ext4's iomap writeback path
-> can race with a partial folio punch hole and corrupt data.
->
-> When the block size is smaller than the folio size, punching a hole
-> that partially covers an already dirty folio first invalidates the
-> partial folio and then removes the file system mapping and frees the
-> blocks. However, the folio may not have an iomap_folio_state (ifs)
-> attached, for example when it was dirtied by a buffered write that
-> covered the whole folio. In that case iomap_invalidate_folio() cannot
-> clear the dirty state of the sub-blocks in the partial folio, so
-> writeback can submit I/O for the blocks that are about to be freed. If
-> those blocks are freed and reallocated to another inode before the I/O
-> completes, the writeback silently corrupts the data of the other file.
->
-> This issue does not actually happen at the moment because of the
-> workaround I posted in '3c612a5720942 ("ext4: drain writeback before
-> removing extents on the iomap path")', which drains writeback before
-> punch hole frees the blocks.
->
-> However, after discussion, we think it is better to create the ifs on
-> demand in iomap_invalidate_folio() so that the ifs is guaranteed
-> to exist when a partial folio is invalidated. Then
-> truncate_pagecache_range() clears the ifs dirty bits under the folio
-> lock, which is mutually exclusive with writeback, so ext4 can then keep
-> its previous behavior (before the iomap conversion) and stop doing
-> unnecessary writeback of the data that is about to be punched during
-> punch hole.
->
-> One thing to note is that for a dirty folio without private data,
-> folio_needs_release() is false, so truncate_inode_partial_folio() does
-> not call ->invalidate_folio() at all. The ext4 mapping that uses the
-> iomap buffered path therefore needs AS_RELEASE_ALWAYS so that
-> iomap_invalidate_folio() is reached for such folios.
->
-> - Patch 1 makes iomap_invalidate_folio() materialize the ifs for a dirty
->   folio before clearing the invalidated range.
-> - Patch 2 sets AS_RELEASE_ALWAYS on ext4 mappings that use the iomap
->   buffered I/O path, and clears the flag again when the inode leaves
->   that path.
-> - Patch 3 drops the punch hole writeback drain workaround from ext4.
->
-> Thanks,
-> Yi.
->
-> Zhang Yi (3):
->   iomap: materialize ifs when partially invalidating a dirty folio
->   ext4: use AS_RELEASE_ALWAYS for the iomap buffered path
->   ext4: drop the punch hole writeback drain on the iomap path
->
->  fs/ext4/inode.c        | 22 ++++++++++++++--------
->  fs/iomap/buffered-io.c |  7 +++++--
->  2 files changed, 19 insertions(+), 10 deletions(-)
+On Mon, 19 Oct 2026 09:01:45 +0200 Andrey Albershteyn <aalbersh@kernel.org>=
+ wrote:
 
-can this patch set go on a branch of yours for 7.6?
+[...]
+> Andrey Albershteyn (1):
+>       [5b1b80646faa] xfsprogs: Release v7.2.1
+[...]
+> Darrick J. Wong (7):
+>       [d28edf8b3722] xfs_healer: correct xfd_ API usage
+>       [fde1eeed253a] xfs_healer: fail earlier on non-xfs filesystems
+[...]
 
-Thanks,
-Andreas
+Hello,
+could you please clarify the status of Debian bug [#1149571]?
+
+[#1149571]: <https://bugs.debian.org/1149571>
+
+Do I understand correctly that it is fixed by an upstream release?
+What is still missing to see it fixed in Debian, as well?
+Is it "just" a matter of packaging the latest upstream version?
+
+
+On one of my Debian boxes, I have package `xfsprogs` installed, but /
+(the root partition) does not use the XFS filesystem.
+
+I still see the bug (as the original bug report submitter Michael):
+
+```
+$ systemctl --failed
+  UNIT                 LOAD   ACTIVE SUB    DESCRIPTION                    =
+  =20
+=E2=97=8F xfs_healer@-.service loaded failed failed Self Healing of XFS Met=
+adata for /
+
+Legend: LOAD   =E2=86=92 Reflects whether the unit definition was properly =
+loaded.
+        ACTIVE =E2=86=92 The high-level unit activation state, i.e. general=
+ization of S>
+        SUB    =E2=86=92 The low-level unit activation state, values depend=
+ on unit typ>
+
+1 loaded units listed.
+$ dpkg -S xfs_healer@.service
+xfsprogs: /usr/lib/systemd/system/xfs_healer@.service
+$ apt policy xfsprogs | cat -
+xfsprogs:
+  Installed: 7.2.0-1
+  Candidate: 7.2.0-1
+  Version table:
+ *** 7.2.0-1 800
+        800 http://deb.debian.org/debian testing/main amd64 Packages
+        500 http://deb.debian.org/debian unstable/main amd64 Packages
+        100 /var/lib/dpkg/status
+```
+
+
+Please let me know, thank you so much for your time and dedication!
+
+
+
+--=20
+ https://www.free-vortex.org/
+ There's not a second to spare! To the laboratory!
+..................................................... Francesco Poli .
+ GnuPG key fpr =3D=3D CA01 1147 9CD2 EFDF FB82  3925 3E1C 27E1 1F69 BFFE
+
+--Sig_/f+S=+N_l1yovRuiTh.P2jBV
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEygERR5zS79/7gjklPhwn4R9pv/4FAmslupAACgkQPhwn4R9p
+v/47Gg/9GoRF1CNIwJmcxzZmjRKVqrT5w2fG4iRYxBCFspiz/Mic0z0QNpnCQ2KN
+WirpyiAGTjZ9zyCMT3YtDIc1nJMSnNqTc/vq657ARR9DK2LEgReui7F5So2dQ/6L
+mfbpr0HuVfOsYWMkN+ZBPBw1m3cweykFdL574YSrT9Ncs9rsKppTTYZYNJMCVZ6K
+R1hGZ9DliQrUPRThEGs3Ao93X/PNlmkn3ITGxWwNtM8pW7FMpSykqJA2R7Tte/2k
+XvxbcMpFwYsIhtfPY+2k9kip9AeYUF1jx2jz01VLtGSAFe/3OjUXqqV02fUoR5MU
+Z0ILJH9UB9bP+2Z82abNAtmoH2w37vDA8l8VFq36GgIznILJ/vjCeTuaxdwYS4Pv
+ieOEpQbd+vkp5Bq3ts6r6eYPyyf76xzBGDSLHImCLn8f1kcww5p0yqLVzfejJo34
+01RzH0UqxNlGanuX2Hm80Vc34apgS18msP8o5L8DbQ8Hjiwky75Y1l60nf8ZAI4v
++CcZw9D+VKcWfd8HXOqEVdRyNFter5SRmFqEZgnjf/1AWK+QFjvhI6jfFKF6kvDe
+I1KDMNhsByNNnQoy1s+X3uCtbwITCkqW++TzeW/RiKmcC5Mahqbwo459rh/cnyr1
+Jp0pauv5s6o0MPCHjqknxBTY6GYa1ArhEGtbROxjVP60qg6X6fk=
+=J7n+
+-----END PGP SIGNATURE-----
+
+--Sig_/f+S=+N_l1yovRuiTh.P2jBV--
