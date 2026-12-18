@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602060;
-	b=QJaUu11xca90RCxWEG84hviInX5w1t6U+tM9Opr4iK51BRlPksocedSolLkwX6gD7grz
-	 59Rpe7leXXCLaVObMAoCHZ+mn4aLfitFTrAUWZVIWqM/C7O3FMHnWTfQWHsGRVFP1rjr3
-	 FKrqEZjVezVoxGFPv3VqD7WfeWWYLL5jKf1nvBjFoAeG5FgtGvKNJkEm5Tlrn/498Ldzw
-	 EXf0EWxY3vgFiEo98aalabG1RJ7Ld+zmFondc6sbzm3sXv+TABufr9qvFYc3xarZF8uFs
-	 9RZWdJ8/ktNplVTpL7SR7VrCW8qsMFW9mD3ZakSUvMWqM5rwI3kOaNjuUqzJdWqfXZA==
+	t=1797602544;
+	b=PDKGEqgIcsTu8fugDLjiq3pxsubNdHh47r/Ae0jZLnd5LQR5i4LdoMbDjF3SjmyAc5Dw
+	 zwIv+3901CF6FCSL8OTtzfUvzqcwPZWxjMFzu/XCiKqUZ+J2JG9U0rvky48W0F9z/fPCn
+	 ix5GOvBsqj2P0lnHLTgbqWkNcRERy6659RlSpZSGarBa0sWm+/ko+/5czQFm1/XnlXIBO
+	 em49w62MsF3IpgZO2y8bA8NfvvTX0wE0mGwmWR60QClS6ovhbCJMBQUIiein+e6A817UA
+	 znjCeqA86yyZXhlAu6D8sk1jbY+c1A9mlXPB07C47/k6Vka5heTT1hQdg/uff83Bq8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602544;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Nk99h0uy9GXhN4JnwuDEtaNaagR5HcSfRTV8wUOG8bg=;
-	b=R8L9fm48i1qP1xqpn7SWBglMpafKKLeMVR85ndP8cHKoM7hfzGjCmCkVhHduohoz7a37
-	 yxXPxw/aBvEhTUJWLY7KgFtlSXn15ObAj3T5fLHue7tEB6jHTquPUWv/vYr1Q+UBcnC5E
-	 bQDYYGvGdF7NANdesa5mDC4FjMOQ3JUvSU47pROmo7wOVOEnjhBXu9AHTCVPKut4XR2ML
-	 Duk3AbiQEn2OTfkSYtIzxU19xj+IHcOwsd+RN9QOKH20mb+tSe8rtWsf5G/4B1MW4CRBh
-	 EBCtcjsx+/ARbM7KuuzqPHHZ+HSxxvQaqHFnaNH+5ntkJSSbFdGydVzjaTVQmNElk4A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lBU/rlxXbYb9e+hlNfRWnOs3Om7Vfdqh2OwkzOUdrSQ=;
+	b=Ld4s/HYLCmvhR8fIfbc9u7KzahVuERfxcerIFdcn6qN1+QZnAwE8+Llu9AXoj/6hwkXV
+	 jNxkx2F9lV/HTV+KAT84CaUlVyALe9rHUL172sM3AhVd/7C2S3IE+CE4nWOsI/5Atqr/z
+	 napbZrfyoKMgeu86QVkr55J/ZfTlN/0oKifp7CqYS6FfyWr9PZ5egFK0g9x/s84BI4lox
+	 EKVYWY334RmiKbeNGdlHzFB5/M1lmqPUILx00mz2e5Cjrpy8ie/i0YTdG/267R4SbSm+9
+	 06vlh+AIqbkoEM1iZESxYh2YGfM8S3uZfR6EsaDY+2iDTgyegn9l0bxAqW9kLAfflqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qz+sa8SH;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=It4fK9XU;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D352606A32E
-	for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 13:54:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D352606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9948A606A32D
+	for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 14:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9948A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qz+sa8SH
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f01f296937so17094785ad.3
-        for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 05:54:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=It4fK9XU
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc28257948so15001175e9.3
+        for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 06:02:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797602059; x=1798206859; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nk99h0uy9GXhN4JnwuDEtaNaagR5HcSfRTV8wUOG8bg=;
-        b=qz+sa8SHSl8Ygtb4hBJCUSl6bHHXFMuQpKkRzCC6ef0jlNMmE2mXzX7vRuC81ag6HK
-         NPvhYH2fksZ2WyK7mwWBwaHUa0Y3BwAkzvjZRkH13Xu98eVzVSQ3D+OfVVBAsnwmaSz9
-         ZZV24uwIzq2vIBb0AFpfMHYWLp550wPdRVTs6dbh+eEQXKVICbB/cga49bIpau4EZens
-         Cv6k+yQFDrkvD/Rw8XITFy2Zxm8sCmBCED8/8Ulg+lpN+kMNEFx87MQ3ngNNyXq1JlvD
-         oLnjSjyI4qAH559Zg6p6pEjhFa33Mokbe+eLyWMb7RtZPP+6EGstl3H1z9QzU7Vfkg9J
-         YHsA==
+        d=gmail.com; s=20260707; t=1797602542; x=1798207342; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lBU/rlxXbYb9e+hlNfRWnOs3Om7Vfdqh2OwkzOUdrSQ=;
+        b=It4fK9XUzawd1py9D9bTgjI3KVKfDjplNppD+Br6NstCUHEe0qnjQKkUwAmTiiPnIV
+         b1DmhW7jFKnG3Dfj3gCcPHIPCmGRZgT3qChurHSWF9tAlx936jBS6VBlzFJSAxBRblD3
+         hJ9i5kl+amI+xCWTqt+DvLNnHirnN8OpyQHgWtMqwhZQZfJ0r8obU1Nv52roh/szxjy4
+         whcVDIdZnnq/kn9xt5AITRgqrmfO0WhqUMKpy4g9ab2DrgC0hoDOxH5rU9mOpL1vLDHS
+         4A/SHp1Ig3E7g+5jVMBZYyJkznZtSI2W3EIZHhDoCVqYRHH/lO/xgKEdo0rWZiGdEdmK
+         aP1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602059; x=1798206859;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797602542; x=1798207342;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Nk99h0uy9GXhN4JnwuDEtaNaagR5HcSfRTV8wUOG8bg=;
-        b=qXhJw5dIAjQuor5Sf+x8VY43YdthRm/UPpw+fQceQc8lkwIUpbYUwP6ODIStAMPEhm
-         Y7paDC9CgxI+foo7NMtVS1Lmr3Y5hqSoKGLRf/ciZXdZ7Sy61Pjj/r2Lo3A6dKH0dwbk
-         dG+0Jqg4Wa4/mWqu+BfiGjWvx422x/CTT8a/EmAUtGN95ElFeU6k7BVXvvGQmGEYZ+3C
-         1Tf3N2uBZbPRENaur+wxP6qTw9320EsgCw3nquaJP55UHXvKlsI9E/9a+67ypH/GDd97
-         7MK5VJgTEG0tVQhDKvhFppQp9ucJn8ERRBWgDZhFItjycdh8CyJ5OdCyZR8hBC8C3n5H
-         2rlQ==
-X-Forwarded-Encrypted: i=1; AL+hErHAhAbSEoE4Yd9r0n151UdAhqpT7snR3IdSiUPcmJ2LaSl/+Cnif0Ujops1GIBJFzobvwbB3C1uEdE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMPmFabKe6y3k+70QgIagEZsS8n1PoiR+5SrOjPo3i855jfaKA
-	yaVi70ldcfPPYRcEgz0BxGDYxQrdbpHcI2G5jfFYmNcR3UPqjhws1w7S
-X-Gm-Gg: AZFdTZes4FUR52AK/RLcisPCrWc6R4DMTaNiYN3IrcmxPu6LMu27kNLrkMGgDkUWkcR
-	RB1UhIVY/ep/IeuVuXWG2vbfpH2o7M08eEwv7uH/+7pmJOXn/4OV2ciUnNzbvJRekEhuqdfPb5F
-	opyS/38JdFppg8PSWMD+/cma9eD5SC8ulDCKVchR7x3ZX9kIrUDQp7xC4ocxb07qvg1K26P9++D
-	MZCvsHtCcYQiBktfcBXCgoNKzqkuQF1wYYQLYw/CIAX3Exldgw8Nd/j009bOoPaFzTg0m+3Z8dx
-	5AzqnMQ3354dMKyGTU71lv5p5IzszONJMqtcjFkzQMND7RuJ7BniV4b08pKhxww02f3vA/4fy8g
-	rvByJpIHIygtV2scumJOB8+stJyIHh8687/b1S8bgTTHAL12HojitUR+U7RS7mjQhdXp6L6wJ3D
-	dqK9iro+21owMVv9Ym8d8+KRTRH1a3AAA6pkayupEdugRdOLPOhjubKjP+9aYFWDXEStmS7pWjb
-	5vlJItyNAg4q/TKzDja0JrsjqgsQQOV2W0Z/BhLEYEpHu77OYjejhKnl+OCvyMb1CJJpEnK1U1C
-	XPFfDtWaEwxP1eQ9BQQSFs4vdZpxU6jv95F8OvtGKAy1iQmJpdI8lh1QcrIyWkoy0/zlHw==
-X-Received: by 2002:a17:902:e5cf:b0:2f0:dbe8:bb7d with SMTP id d9443c01a7336-2f56b692d15mr26187035ad.53.1797602059267;
-        Fri, 18 Dec 2026 05:54:19 -0800 (PST)
-Received: from [192.168.50.131] ([101.71.39.207])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9adbdsm97525705ad.49.2026.12.18.05.54.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:54:18 -0800 (PST)
-Message-ID: <8487dd75-d1d4-493d-9a75-8b5ab3c1bc99@gmail.com>
-Date: Fri, 18 Dec 2026 21:54:06 +0800
+        bh=lBU/rlxXbYb9e+hlNfRWnOs3Om7Vfdqh2OwkzOUdrSQ=;
+        b=kakUXSIvaYPVldq6Vibedv3lpYOD13T/AsuPBCZs+vc8s32Z+bTUeW6lufrkWuXisy
+         t9wg9bQb6LBdNUcYG5p5T6SXXsYUIVRcjohYc7NBtoYZCoEqT+vuq7IGePQ/sM59TcUw
+         tqw0hXLHudxkh491eBlwyh6/9R2vqN43fB7Zft/pfx482oU2Eg18funs4i1CscVxL6lE
+         a8FABxbwOHWk0FGL0LvMJft+ufmpz3tFotOq1ZhCsm05LwvKeljuv2nbwJhmMzkXvaHj
+         LhjtDQpkqkVNUyvJIqOnUaucT/b4lVxp9zOHQJify8t7vovQMrZzwvyPM5JQYB8axnDX
+         rs0A==
+X-Gm-Message-State: AB4q+uFZcjgbqk6Mvr1xsxfqKS1j59iS2jFjMR7uvKB5gSozTa6nRLwI
+	CiV8u3caBq3zVSB6r86weylw1QXLToF1CoboUhXBwC+hwpuKOrnjqRa5DHDH5g==
+X-Gm-Gg: AZFdTZeSqzu9h8U8f5vI0ccPnFhdOTe7cXw/ALvfVmw78e7HSTwhjVWi/YA8hg+D9zD
+	LAEC25NY2DHw4F0sEjA8g2E6FLm48328LKAXiVaPOoywcD6tGBuwSieBroI8ZCIs7gEQLsMar4/
+	6JCw88ftJkT5nQc10r8xoy588Ep+HxYd9aEFzD3Dez5CcPExB1WijFKHIQf2B9E0xGWFEXb8fYF
+	4q+Hpza2etSE79o2valQ1jQEdT2jTRbuWQ+WHmhsT23BGGGvz6v/76GiGhTqefe2rglfUx35i2A
+	7NQWA08iz3S1dLvLz4ZQhMR5qo1SahpTvN6FKWuUtTCG1bAB7WdHKHuz06aL62unbIa49IWgBy5
+	6O4dEsjnuQSQ9lM0uA3vG700kzFjwxawGZj72zYkRd/evkm2tHOQFXFiHhKR+mxyrwb4/67lXPH
+	oEqvYSkrk8kpMwQYrwf8DdP+NP+3TJd9c8eVSkRl/qmHtbsEzomgpAlbjJfapBgnDDBa0XT0PFl
+	pRQqYiGKXuWHR0kkdRaHjWsCrEuwIR5oQ553MjMxVIqBsynHNu9Z4YrFWTmKyz1dlu80Hr+MTzI
+	Rby1uVRKXxlacLF4V49vM3fD51h5mCYV7MQJKEEpvfHDOT2FWnBeJXUJHUghKD0aKQaathfSL/I
+	6ZGlk93c4uesRS9PvE7frOUdQlXiUhdnbdAYg89OPKSGoSGX1dIDpiEY=
+X-Received: by 2002:a05:600c:1989:b0:4bd:92fa:2589 with SMTP id 5b1f17b1804b1-4bda5ee16a0mr40568315e9.3.1797602541657;
+        Fri, 18 Dec 2026 06:02:21 -0800 (PST)
+Received: from arch-btw.tailf950c7.ts.net ([2001:861:6694:f720:d072:fc40:ecbf:7b2d])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4adeeeasm31570665e9.3.2026.12.18.06.02.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 06:02:21 -0800 (PST)
+From: moha-bekh <moha.bekh.pro@gmail.com>
+To: linux-xfs@vger.kernel.org
+Cc: Andrey Albershteyn <aalbersh@kernel.org>,
+	"Darrick J . Wong" <djwong@kernel.org>
+Subject: [PATCH] xfs_db: fix rdump of remote xattr values
+Date: Fri, 18 Dec 2026 15:02:17 +0100
+Message-ID: <20261218140217.1182904-1-moha.bekh.pro@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -92,109 +93,81 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] ext4: drop the punch hole writeback drain on the
- iomap path
-To: sashiko-reviews@lists.linux.dev
-Cc: Zhang Yi <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org,
- linux-xfs@vger.kernel.org, tytso@mit.edu
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
- <sashiko-outbox-272893@kernel.org>
-Content-Language: en-US
-From: Zhang Yi <yizhang089@gmail.com>
-In-Reply-To: <sashiko-outbox-272893@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/16/2026 7:28 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Critical] ext4: dropping punch-hole drain in ext4_punch_hole()
->    corrupts freed blocks
-> --
-> 
-> commit b961dc46e1ed725d2e5140aca2eff14586a97ddf
-> Author: Zhang Yi <yi.zhang@huawei.com>
-> 
-> ext4: drop the punch hole writeback drain on the iomap path
-> 
-> This commit removes the unconditional filemap_write_and_wait_range() call in
-> ext4_punch_hole() on the buffered iomap path, relying on AS_RELEASE_ALWAYS
-> and iomap_invalidate_folio() to clear the dirty bits of punched blocks.
-> 
->> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
->> index 0a4793c7f71b9..24bffa6534995 100644
->> --- a/fs/ext4/inode.c
->> +++ b/fs/ext4/inode.c
->> @@ -5397,14 +5397,7 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
->>   	ret = ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed);
->>   	if (ret)
->>   		return ret;
->> -	/*
->> -	 * On the iomap path, partial invalidate of a folio without an ifs
->> -	 * leaves sub-block dirty bits uncleared.  Drain writeback before
->> -	 * removing extents so that any bio in flight on a partial folio
->> -	 * completes against blocks still owned by this inode.
->> -	 */
->> -	if (ext4_inode_buffered_iomap(inode) ||
->> -	    (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed)) {
->> +	if (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed) {
->>   		ret = filemap_write_and_wait_range(inode->i_mapping, offset,
->>   						   end - 1);
->>   		if (ret)
-> 
-> [Severity: Critical]
-> Can dropping this writeback drain allow writeback to corrupt freed blocks
-> when a partially punched large folio is writably mapped?
-> 
-> When a dirty large folio has a dirty PTE on an unpunched subpage and a
-> page-aligned subpage is punched, truncate_pagecache_range() leaves that PTE
-> mapped.  truncate_inode_partial_folio() clears the punched block's dirty bit
-> in iomap_invalidate_folio(), then immediately calls folio_split_or_unmap().
-> 
-> Because iomap_release_folio() returns false for dirty folios, folio_split()
-> fails with -EBUSY and falls back to try_to_unmap().  try_to_unmap_one() sees
-> the dirty PTE and calls folio_mark_dirty() -> iomap_dirty_folio(), which
-> sets dirty bits across the entire folio and re-dirties the punched block:
+rdump_xattr() calls libxfs_attr_rmtval_get() for xattrs whose value
+lives in remote value blocks, but the xfs_da_args it passes only has
+valuelen set: rmtblkno, rmtblkcnt and rmtvaluelen are all zero.
+xfs_attr_rmtval_get() copies args->rmtvaluelen bytes, so it reads
+nothing, returns success, and rdump then calls fsetxattr() with the
+untouched (zeroed) cx->value buffer.  Every remote xattr value is
+therefore restored as the right number of zero bytes, silently.
 
-This does look like a valid issue. It can be triggered when punching out
-part of a dirty large folio for pages that contain full blocks and then
-failing to split the folio, though the conditions are fairly strict.
+Look the attribute up with libxfs_attr_get() instead, which finds the
+leaf entry, fills out the remote value geometry and reads the value
+blocks into the caller's buffer, the same way the attr_list -v command
+already does.
 
-However, this should be a pre-existing issue, as the traditional ext4
-buffer_head path can also trigger it. I believe it should be a problem
-in truncate_inode_partial_folio() in mm/truncate that needs to be fixed
-separately.
+The bug was found, and this fix prepared and tested, with the help of
+Claude (Anthropic's AI coding assistant) while I was working on a
+personal project, a read-only filesystem reader that uses xfs_db rdump
+as a test oracle.
 
-Thanks,
-Yi.
+Fixes: 8c4e704f370e ("xfs_db: add command to copy directory trees out of filesystems")
+Signed-off-by: moha-bekh <moha.bekh.pro@gmail.com>
+---
+Tested on xfsprogs master e02d0a8efd81 and for-next 29ec67f10fc0 with
+4k and 1k block sizes: before the patch, remote xattr values (5000 and
+65536 bytes) come back as NUL bytes; after it, the restored values are
+byte-identical to the source. Leaf (local) values are unchanged.
 
-> 
-> CPU0                                CPU1
-> ext4_punch_hole()
->    truncate_inode_partial_folio()
->      iomap_invalidate_folio()
->        clear punched block dirty
->      folio_split_or_unmap()
->        folio_split() -> -EBUSY
->        try_to_unmap()
->          iomap_dirty_folio()
->            re-dirties entire folio
->    folio_unlock()
->                                      ext4_iomap_writepages()
->                                        ext4_map_blocks() -> extent valid
->                                        submit bio for punched block
->    down_write(&i_data_sem)
->    ext4_ext_remove_space()
->      frees physical block
->    [block reallocated]
->                                      [bio writes to reallocated block]
->                                        <-- silent data corruption
-> 
-> Because ext4_iomap_writepages() takes neither i_rwsem nor invalidate_lock,
-> it can submit a bio for the re-dirtied block before ext4_punch_hole() takes
-> i_data_sem and removes the extent.  If the freed block is reallocated before
-> the bio completes, writeback silently overwrites another file or metadata.
-> 
+Reproducer (no mount, no root; a filesystem that accepts 64k user
+xattrs, e.g. tmpfs on Linux >= 6.6):
+
+  mkdir src && echo data > src/f
+  seq 1 40000 | tr -d '\n' > pat
+  setfattr -n user.small      -v s                      src/f
+  setfattr -n user.remote_5k  -v "$(head -c 5000 pat)"  src/f
+  setfattr -n user.remote_64k -v "$(head -c 65536 pat)" src/f
+  truncate -s 400M x.img
+  mkfs.xfs -q -f -p file=src x.img
+  mkdir out && xfs_db -r -c "rdump /f out" x.img
+  for n in small remote_5k remote_64k; do
+    getfattr --only-values -n user.$n out/f | tr -d '\0' | wc -c
+  done
+
+Expected 1, 5000, 65536; without the patch: 1, 0, 0.
+
+ db/rdump.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/db/rdump.c b/db/rdump.c
+index a0177e5b..c2d26bf8 100644
+--- a/db/rdump.c
++++ b/db/rdump.c
+@@ -375,8 +375,6 @@ rdump_xattr(
+ 		struct xfs_da_args	args = {
+ 			.trans		= tp,
+ 			.dp		= ip,
+-			.geo		= mp->m_attr_geo,
+-			.owner		= I_INO(ip),
+ 			.attr_filter	= attr_flags & XFS_ATTR_NSP_ONDISK_MASK,
+ 			.namelen	= namelen,
+ 			.name		= name,
+@@ -384,7 +382,12 @@ rdump_xattr(
+ 			.valuelen	= valuelen,
+ 		};
+ 
+-		ret = -libxfs_attr_rmtval_get(&args);
++		/*
++		 * The xattr walk does not give us the location of the remote
++		 * value blocks, so look the attr up by name to fill out
++		 * rmtblkno/rmtblkcnt/rmtvaluelen before reading the value.
++		 */
++		ret = -libxfs_attr_get(&args);
+ 		if (ret) {
+ 			dbprintf(_("%s: reading xattr \"%s\" value %s\n"),
+ 					cx->pbuf->path, cx->name,
+-- 
+2.56.1
 
