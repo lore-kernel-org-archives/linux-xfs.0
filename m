@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.202.70.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603209;
-	b=SoYBXhI/yeyMLtWUvsilAS9RBTjFaRItCSb62QmxFIKnvwalKmSlHg/+ABMatBV/csSy
-	 9x5x0PEsygKOTph5oqZWd/MsE6Wj1jxDKI3KuGmTFQAnZAjqpIgJaG7WfIEZGWxx9y0lI
-	 ZrldYHBgmbmJPLanKkED3Vy/5bqj4jlKFzk81q+Te4EKhWxE4m60gM6GdD2ytU4zKKEQr
-	 QoOBl3FcFSDmKAPRJSN26TMtg4R+AaeSDe+wd+6nEOR3tXleCCba3XztqGhaQY5LhZb7Y
-	 XCr9SasW2yRWXz1p5H8KgjdmoFg5xi4skR0+yx2jnqopEZ2vaJLeOX4h0EYO6WGpQrQ==
+	t=1797603211;
+	b=hOHNjaCWi3PqVnv/DbGh8kF+HiamjxIcJnTZemklMWQN7rsO+wSyJp0FHzl/pTvZfcfp
+	 YGdbGkQl1+srtv8ZJV7W+58UlpW1IeyMWY8Or0DE/qZchbg0iNtNjtMncsaBFQzFz96oO
+	 LB+tCDwdsCsO4uHbv4OSx18bfiLWMUcVEg3O3I9ifJmkaCUFI9M1dUQOM3Z0GcNGqD9vk
+	 SQu8oilgy9zOMFlMnLlmewbnv/sy4T94rXht/hNr3b575rjR6LyW2EM25zupJPoFPr1e/
+	 aYNn/GFTqGgRH9gd41KfROhAAWGOf7TRPgM1XNYuUJPJ448VtW/sYCeaeFVnBKwRM/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603211;
 	h=DMARC-Filter:Received:Received:Received:X-MD-Sfrom:X-MD-SrcIP:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:DKIM-Signature;
-	bh=zx1iaZG/2ldGN1A3GDHPyXObKFGDWMxFQ1zmkvRG3sU=;
-	b=uj8XVJ9h1LGWeg5o1grC6XZkiK43p10yE395rMBG1T/dJnCnPcIo67DYV6jfhZw3pRxD
-	 vJ4j4yWjmdfHYRxia89jt9or37oNLm8wX5dfCBoPYTyLQ3JPu1sWmdJX0P2YXvANzQHaN
-	 N10Z5g9aQlIqb1+KfX+mmbRuCeSnEeoPjUduDkKvkHQufR2YQTyl30XW8ZEVBzF45NbZe
-	 P9j0KuvYiqmfyqLrNSNkoihf110FKNRSugBmU1QHhrvadVXu0h/x7eItfNV2znmoYt5sI
-	 mZQ+hNlzMY8GeOjTvOF/yjWQeGiY/X1nLW0Rh2qr6QaRAmuVZp1Fng/t6oMnyD2ftXw==
+	bh=lx008gpaI0pLjdH9QVdfKnYHjle2IwOp9VLtCw3V5Ck=;
+	b=Cb6WeIOslO4fcb/HaOkfNLO9Fl8mn+QEXSjak9CaOlU+uWodSm5BGHiC9jckTQPTfxR5
+	 HKYA6gJldULBreyWNMaqnrYj7jRjWaRnIBynAVpdbr3e+iSqmJ/7y3WGbUJpmNgIho37m
+	 kCCaYT6u7fE3lGso72CJW/tk/zeLcY3MffdaCF0hqwpn/2ERKyr3BPtNChvPu1ODKrJms
+	 gInaXCwbZl35iJcZ4JXVqRDugI3JUq0vkAxn8wTYhmU7tHNMQkg55dq/ag3vgOTdvuCVl
+	 /ziRuYWyC9x57nco/K16gWrhgKJfLySyp2A/B1xahE5EtA/u6prEJfzqOV3FBUc0m3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=didiglobal.com;
 	spf=pass smtp.mailfrom=didiglobal.com;
-	dkim=pass header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=KFKayYNg;
+	dkim=pass header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=HIoVeydX;
 	arc=none smtp.remote-ip=111.202.70.125
 Received: from mx10.didiglobal.com (mx10.didiglobal.com [111.202.70.125])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id 6DFC2606A33A
-	for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 14:13:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DFC2606A33A
+	by smtp.subspace.kernel.org (Postfix) with SMTP id CB993606A337
+	for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 14:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB993606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=didiglobal.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=didiglobal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=KFKayYNg
-Received: from mail.didiglobal.com (unknown [10.79.71.37])
-	by mx10.didiglobal.com (MailData Gateway V2.8.8) with ESMTPS id 48B0A1880AC141;
-	Fri, 18 Dec 2026 22:13:15 +0800 (CST)
+	dkim=pass (1024-bit key) header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=HIoVeydX
+Received: from mail.didiglobal.com (unknown [10.79.65.19])
+	by mx10.didiglobal.com (MailData Gateway V2.8.8) with ESMTPS id A131718804EA78;
+	Fri, 18 Dec 2026 22:13:26 +0800 (CST)
 Received: from BJ01-ACTMBX-05.didichuxing.com (10.79.64.32) by
- BJ03-ACTMBX-01.didichuxing.com (10.79.71.37) with Microsoft SMTP Server
+ BJ02-ACTMBX-01.didichuxing.com (10.79.65.19) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Fri, 18 Dec 2026 22:13:14 +0800
+ 15.2.2562.45; Fri, 18 Dec 2026 22:13:26 +0800
 Received: from localhost.localdomain (10.79.65.101) by
  BJ01-ACTMBX-05.didichuxing.com (10.79.64.32) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.45; Fri, 18 Dec 2026 22:13:14 +0800
+ 15.2.2562.45; Fri, 18 Dec 2026 22:13:25 +0800
 X-MD-Sfrom: daikunhai@didiglobal.com
-X-MD-SrcIP: 10.79.71.37
+X-MD-SrcIP: 10.79.65.19
 From: Kunhai Dai <daikunhai@didiglobal.com>
 To: Carlos Maiolino <cem@kernel.org>
 CC: <linux-xfs@vger.kernel.org>, Brian Foster <bfoster@redhat.com>, "Dave
  Chinner" <dchinner@redhat.com>
-Subject: [PATCH v2 0/2] xfs: make synchronous blockgc walks killable
-Date: Fri, 18 Dec 2026 22:12:46 +0800
-Message-ID: <20261218141248.69851-1-daikunhai@didiglobal.com>
+Subject: [PATCH v2 2/2] xfs: make synchronous blockgc walks killable
+Date: Fri, 18 Dec 2026 22:12:48 +0800
+Message-ID: <20261218141248.69851-3-daikunhai@didiglobal.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20261218141248.69851-1-daikunhai@didiglobal.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -66,60 +67,124 @@ Content-Type: text/plain
 X-ClientProxiedBy: BJ03-PUBMBX-01.didichuxing.com (10.79.71.11) To
  BJ01-ACTMBX-05.didichuxing.com (10.79.64.32)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=didiglobal.com;
-	s=2026; t=1797603197;
-	bh=zx1iaZG/2ldGN1A3GDHPyXObKFGDWMxFQ1zmkvRG3sU=;
+	s=2026; t=1797603208;
+	bh=lx008gpaI0pLjdH9QVdfKnYHjle2IwOp9VLtCw3V5Ck=;
 	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=KFKayYNgZIHfUV50Cx+pi1JEQVGc5cjKl61h4TEh+SF6pYqlUThi5tfNSoXwwHPgH
-	 tJw+yPOY3AFBszt8VUTNupbN6smWIhGlRM6TwkuCeQQzQimkBSOjhDSiYMyN2o2Ixi
-	 OzdHonF4B8PeljZ297sC02AEKMA++bDiIFX5sEcY=
+	b=HIoVeydXCLjEFgSDR+j2hSp6MB1qbocqIB1f8kGPIaefI7GRMpRYYZYu4h+SJG7C5
+	 O+HnIHYQ5mhNfcyAP1UPTlo0e8GOPVEK9Yvny/kbpJnV5DQN+2IEvlRjZJNe7H7ngj
+	 EfdJgyPgwImZk4S2yFRi/krIXsWvnDwTzUfzYbFI=
 
-A synchronous blockgc walk can keep retrying an allocation group
-after the caller receives SIGKILL.  On our container hosts, buffered
-writers stuck in these retries held overlayfs inode locks and blocked
-PID namespace teardown.
+A synchronous blockgc walk retries an entire allocation group if it
+cannot acquire the IOLOCK or MMAPLOCK of even one eligible inode.
+Under sustained contention, every pass can skip an inode.  The caller
+then keeps retrying without checking for fatal signals.
 
-Making the scan killable also affects read-only remounts.  An
-ordinary remount can fail and restart blockgc, but the VFS sets
-SB_RDONLY on a forced remount even if XFS returns an error.  Patch 1
-handles both sync and cleanup errors before patch 2 makes synchronous
-blockgc walks killable.
+On container hosts running overlayfs over XFS with project quotas,
+hundreds of buffered writers remained in this loop for days despite
+SIGKILL.  Freeing quota did not help because the writers could not
+return from the scan to retry the write.  They held overlayfs inode
+locks and blocked PID namespace teardown.
 
-Changes since v1
- - Handle read-only remount errors separately, as Brian suggested.
- - Use XFS_ICWALK_FLAG_SYNC for all synchronous blockgc callers,
-   including remount.  Drop the private flag and ioctl changes.
+Check for fatal signals before taking references to each batch and
+use a killable delay before retrying a synchronous blockgc scan.
+Preserve an earlier corruption error if a signal is pending.  On
+-EINTR, drop the per-AG reference, stop the walk and skip the
+buffered write retry.
 
-The series is based on next-20261217.  It depends on Christian
-Brauner's "xfs: allow remounting read-only after a shutdown".
+This also lets a caller interrupt a synchronous XFS_IOC_FREE_EOFBLOCKS
+request or a read-only remount.  Leave background blockgc and inode
+reclaim alone.
 
-Testing on x86-64 UML used v7.4-rc6 with that prerequisite applied.
-The series passed generic/224 and xfs/014, 017, 420, 421 and 440
-without fault injection.  After shutdown, remounting read-only
-succeeded and switching back to read-write failed.
+Fixes: dc06f398f000 ("xfs: run an eofblocks scan on ENOSPC/EDQUOT")
+Signed-off-by: Kunhai Dai <daikunhai@didiglobal.com>
+---
+In UML on v7.4-rc6 with the prerequisite and patch 1, both the ioctl
+and remount walks kept retrying for about nine seconds after SIGKILL.
+With this patch both walks returned -EINTR before the injected retries
+expired.  The interrupted remount left blockgc and inodegc enabled.
 
-With EIO injected at sync or cleanup, ordinary remounts failed and
-the filesystem remained writable.  With SB_FORCE set in the test
-kernel, both errors led to shutdown and a read-only mount with
-blockgc and inodegc disabled.  Neither case triggered the VFS warning.
-
-With repeated EAGAIN injected for ten seconds, SIGKILL interrupted
-both a synchronous XFS_IOC_FREE_EOFBLOCKS scan and a read-only
-remount.  With patch 1 alone, both scans ran until injection ended.
-The interrupted remount left the filesystem writable.
-
-Codex assisted with the patches, commit messages and test harness.
-
-v1: https://lore.kernel.org/linux-xfs/20261214062341.30489-1-daikunhai@didiglobal.com/
-Discussion: https://lore.kernel.org/linux-xfs/ayKSCOBRR5wUOyOc@bfoster/
-Prerequisite: https://lore.kernel.org/linux-xfs/20261113-work-fs-sb_rdonly-v3-33-0be92bb73709@kernel.org/
-
-Kunhai Dai (2):
-  xfs: handle errors on read-only remounts
-  xfs: make synchronous blockgc walks killable
+Separate tests simulated EDQUOT and ENOSPC on the first buffered
+write attempt and injected -EINTR from the respective blockgc calls.
+Both writes returned EINTR instead of retrying.
 
  fs/xfs/xfs_file.c   |  8 ++++++--
  fs/xfs/xfs_icache.c | 16 ++++++++++++++--
- fs/xfs/xfs_super.c  | 27 +++++++++++++++++++--------
- 3 files changed, 39 insertions(+), 12 deletions(-)
+ 2 files changed, 20 insertions(+), 4 deletions(-)
 
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index 5060e94cf9b0..b8e4e64fe08d 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -1117,7 +1117,9 @@ xfs_file_buffered_write(
+ 	 */
+ 	if (ret == -EDQUOT && !cleared_space) {
+ 		xfs_iunlock(ip, iolock);
+-		xfs_blockgc_free_quota(ip, XFS_ICWALK_FLAG_SYNC);
++		ret = xfs_blockgc_free_quota(ip, XFS_ICWALK_FLAG_SYNC);
++		if (ret == -EINTR)
++			return ret;
+ 		cleared_space = true;
+ 		goto write_retry;
+ 	} else if (ret == -ENOSPC && !cleared_space) {
+@@ -1128,7 +1130,9 @@ xfs_file_buffered_write(
+ 
+ 		xfs_iunlock(ip, iolock);
+ 		icw.icw_flags = XFS_ICWALK_FLAG_SYNC;
+-		xfs_blockgc_free_space(ip->i_mount, &icw);
++		ret = xfs_blockgc_free_space(ip->i_mount, &icw);
++		if (ret == -EINTR)
++			return ret;
+ 		goto write_retry;
+ 	}
+ 
+diff --git a/fs/xfs/xfs_icache.c b/fs/xfs/xfs_icache.c
+index de8be344e987..93bc07f8ca17 100644
+--- a/fs/xfs/xfs_icache.c
++++ b/fs/xfs/xfs_icache.c
+@@ -1752,9 +1752,12 @@ xfs_icwalk_ag(
+ 	uint32_t		first_index;
+ 	int			last_error = 0;
+ 	int			skipped;
++	bool			killable;
+ 	bool			done;
+ 	int			nr_found;
+ 
++	killable = goal == XFS_ICWALK_BLOCKGC && icw &&
++			(icw->icw_flags & XFS_ICWALK_FLAG_SYNC);
+ restart:
+ 	done = false;
+ 	skipped = 0;
+@@ -1768,6 +1771,12 @@ xfs_icwalk_ag(
+ 		int		error = 0;
+ 		int		i;
+ 
++		if (killable && fatal_signal_pending(current)) {
++			if (last_error == -EFSCORRUPTED)
++				return last_error;
++			return -EINTR;
++		}
++
+ 		rcu_read_lock();
+ 
+ 		nr_found = radix_tree_gang_lookup_tag(&pag->pag_ici_root,
+@@ -1844,7 +1853,10 @@ xfs_icwalk_ag(
+ 	}
+ 
+ 	if (skipped) {
+-		delay(1);
++		if (killable)
++			schedule_timeout_killable(1);
++		else
++			delay(1);
+ 		goto restart;
+ 	}
+ 	return last_error;
+@@ -1865,7 +1877,7 @@ xfs_icwalk(
+ 		error = xfs_icwalk_ag(pag, goal, icw);
+ 		if (error) {
+ 			last_error = error;
+-			if (error == -EFSCORRUPTED) {
++			if (error == -EFSCORRUPTED || error == -EINTR) {
+ 				xfs_perag_rele(pag);
+ 				break;
+ 			}
