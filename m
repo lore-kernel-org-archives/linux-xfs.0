@@ -1,66 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797704131;
-	b=rIhos8AzVa9xbDmSq6QbJI9PAUxxjV+KPFFOl0PdKvehoiK5vuWJLsCxvRP5SiFfltW9
-	 day4wwU/Th1vo2ctc1ti03Jhs7CsAcFAelxhMKMI+JBIZ+Nvn2KyEKBprKLiKLsspernT
-	 sGdZs9qo0NP9Nydzyw1dR+o7n5VXvmvzT8KEzL2SXAiOAWXIt+6+N1XsCIpnLOUnwff6P
-	 Do1WQoSkg7WhXRsaA3uGWc81e8Xel+a+vYal9LLqhfffNDOV3YSpkKsRpOlonxxkyxjhZ
-	 3ekC0cEFDEDfu3QMbKgw16IhOIy5aMj3kSIR/xV5cSe/dZa2GyVHnzZthrYypr38jmg==
+	t=1797704252;
+	b=ml3mlIcpYkdVvX7Cxrh2zCMB30v+qFywsFTDoFEcd2DA8TMJjg5b7jgA9I7P25C58wAr
+	 32391+C5iDWbPENllGLfzMjbTXrnSbAPSN7cIfQfPONp9eh1tFgZXhxjFoYWXCZuzBGwG
+	 X9zwdLsU9DPnB+faPjei+W1SwJQV+3ApzVTDkImiZ6cOZ015m0U5A4532GXYYPn4lUrtI
+	 3EGim44YtqddzSoGLFNUtcQSKrNvj2IAsAo/8tA8QRV4sQguoRyZ9NIHAG/IT8Kucb5WS
+	 vA9KAU+zKh85QZSpSjpT8mo8puTUozD7Gk8kK5iWgNcG0xrZkhvRqMcd5hVnKq1BjQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797704131;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:X-GND-Cause:
-	 X-GND-State;
-	bh=Z89AKToyZimOCVc6DkJ+D8N5f6Eat4R4cuhGqfMah8o=;
-	b=M6beqP5oOgIxyFfmy7uMaXxuGG5seCxh1B7vLUliR90D3Mt77d0tZ6H0Pf//2T5rmI86
-	 /kOJElCMuLIfx105Rxjl3obsXO9sZedkzunn0glXuXeV0XA7Vlf8vlAdivs4+iYt8vvyp
-	 PnOtBqOViYbRnPVal8kD01rQEhx442PLXl0ZbZrzfAOfXsI5hzxpvAXn4FuSAFZld/yzB
-	 3bvi/Bea/nj8ho/Vsq8TuggDMnFFj4EpUY18B3iOq5WoivxtLTiyxF6q362+16QMeGqPe
-	 vk8UsUP6FRQf0Tv55iGY6LknvsVRCxT/HZNkNqXI/T/1+oPt895rbevavaaHtdsNNSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797704252;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-GND-Sasl:X-GND-State:
+	 X-GND-Score:X-GND-Cause;
+	bh=K+pgio0xwqegoOeW42p9oRcoL9egCPAp+cFmZSrcgW0=;
+	b=0IWOETPRWeBu21TreP3X4XX59EqjETKnumHIPgjT2VP+TVmlcmmf0NP9AU1eJOeao4IC
+	 G0nFG3I+r21VeubtzygJ38ub8nYgeaNpN4lESBSktEGE4E8ytGDIjqapzIAf6yhzRLKhP
+	 8d0n4qioZJym0caaWcaRVf21idM64MjY4A8/HAAmp/iJnBGmrSdpsyh6rzKWo6qobpj2a
+	 vuTwHKdpaT077cYdKJiwpUEfrPelpRIuCQmsSgJRjSrocnEmsb1XwD9Ocnlow/B2NC+ef
+	 88Ib+/CiNiSZqjf9EV15L1Vn4fp4Wjtu5yQR0X7WxA8sld2Ey+YsryslRO2iQngx/oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yai.se;
 	spf=none smtp.mailfrom=yai.se;
-	dkim=pass header.d=yai.se header.i=@yai.se header.a=rsa-sha256 header.s=gm1 header.b=HSIOUHnQ;
-	arc=none smtp.remote-ip=217.70.183.195
-Received: from relay3-d.mail.gandi.net (relay3-d.mail.gandi.net [217.70.183.195])
+	dkim=pass header.d=yai.se header.i=@yai.se header.a=rsa-sha256 header.s=gm1 header.b=hMculWvk;
+	arc=none smtp.remote-ip=217.70.183.200
+Received: from relay7-d.mail.gandi.net (relay7-d.mail.gandi.net [217.70.183.200])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3636F606A338
-	for <linux-xfs@vger.kernel.org>; Sat, 19 Dec 2026 18:15:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3636F606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 187B1606A333
+	for <linux-xfs@vger.kernel.org>; Sat, 19 Dec 2026 18:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 187B1606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yai.se
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yai.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yai.se header.i=@yai.se header.a=rsa-sha256 header.s=gm1 header.b=HSIOUHnQ
-Received: by mail.gandi.net (Postfix) with ESMTPSA id DDAE322008;
-	Sat, 19 Dec 2026 18:15:23 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=yai.se header.i=@yai.se header.a=rsa-sha256 header.s=gm1 header.b=hMculWvk
+Received: by mail.gandi.net (Postfix) with ESMTPSA id C63FD3F471;
+	Sat, 19 Dec 2026 18:17:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yai.se; s=gm1;
-	t=1797704124;
+	t=1797704244;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Z89AKToyZimOCVc6DkJ+D8N5f6Eat4R4cuhGqfMah8o=;
-	b=HSIOUHnQrK3QlWqPOnTznCLxlIGqXdkPeXyotQkIsmIB8digJb7+qdQsUlN37oyGtbVr8W
-	qu9IPFqIje1P3obNQ1oTPltDH63Iu96cy9G2vksPVIgOObybM/rlLRBHUtlWRE+KZbEZkO
-	J34cGGOkkWmq+CaYz7/TSoc+MoEqraDcGCFgnB0jAMRVj04FqmjyRoDK1L7HAdn3I6fnST
-	Q05qzZOkfjC9w/e/SELlHIXNhW7HTys0K/RFVWGFU7N/J9+azDPIk7NCUkekmCcVOWnsms
-	oO3uGL5ntTteBt9D2O+fGTDdztaDZcaOVXJp6XYB2xoeHbwCd4sprUJ3opqivg==
+	bh=K+pgio0xwqegoOeW42p9oRcoL9egCPAp+cFmZSrcgW0=;
+	b=hMculWvk3l0Y73KN1Nc7Qpq9mVH0VZ1kiw/FdzfZGoYARYaLNdJkemYrL6cWortXnEljTm
+	4TMpkO9OlKa08aSVDHao+6lpKvcetQ0s8T9E3DnAxbLQshYg1EiVFsSB1yVBJIlcDp6QS+
+	lD82rYxMYid8MljT3eJ9QXiGF2nf0DaWdjFN3NtqiJpwisJhRghnap7j35BK0+4x56YC7b
+	meFpxLCgI9CoDxQ5WKiKSD8eWhKcKGdORk7YZzRpouCk70UU6EvCyFsZtUogK1CIPoh1Ic
+	cNSXvNIU2gwapNIZe9Dkn//8GI2p/ePcWIqeMXHcHh0lY2CZkBlnFk9LMGfGLA==
+Date: Sat, 19 Dec 2026 19:17:23 +0100
 From: Patrick Boettcher <p@yai.se>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: linux-xfs@vger.kernel.org,
-	Jerome Bertorelle <jerome.bertorelle@vsora.com>,
-	Dave Chinner <dgc@kernel.org>,
-	Brian Foster <bfoster@redhat.com>,
-	"Darrick J . Wong" <djwong@kernel.org>
-Subject: [PATCH v2 2/2] xfs: attach dquots before joining repair temporary files
-Date: Sat, 19 Dec 2026 19:15:05 +0100
-Message-ID: <30e0b6302a09338bf72f260f69e465a0bdb37955.1797702462.git.p@yai.se>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1797702462.git.p@yai.se>
-References: <20261215231734.1290225-1-p@yai.se> <cover.1797702462.git.p@yai.se>
+To: Brian Foster <bfoster@redhat.com>
+Cc: Dave Chinner <dgc@kernel.org>, Carlos Maiolino <cem@kernel.org>,
+ linux-xfs@vger.kernel.org, =?UTF-8?B?SsOpcsO0bWU=?= Bertorelle
+ <jerome.bertorelle@vsora.com>
+Subject: Re: [PATCH] xfs: attach dquots before joining the inode in
+ xfs_trans_alloc_inode
+Message-ID: <20261219191723.2228e602@lappi5>
+In-Reply-To: <ayPl_mEI2KP8j_qr@bfoster>
+References: <20261215231734.1290225-1-p@yai.se>
+	<ayImjmQbNGW_TE0R@dread>
+	<ayKc0uAH_-p9Tvy2@bfoster>
+	<ayMGQ9x3vqOwCWbO@dread>
+	<ayPl_mEI2KP8j_qr@bfoster>
+Organization: YAISE SASU
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -70,185 +74,77 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-GND-Sasl: p@yai.se
-X-GND-Score: -100
-X-GND-Cause: dmFkZTERIxCjxsBuip0uYY2Vfll8uN/DLJ/J1hG8gABFrTA7SODlTVpHkk1xF0PGHa1gUwoZD6FzP+SaHIfagOrzV09LetooqCDNteo3mYQH3hF1vApLSyh5WN/CeVdE++1Lm5O4OtQb32a2HhlPaztVmaLtLelF1bsvUtw8YmyzJtKosjrPe0UT1HfSMvuW/eXxPQI/Zf3v9lK06kpzrFJpWY5HQZiLUODvEmaRQSDX9zGpcRLsKYC8NS0tLJCIAsy82NhPL4407sRFDg8qOEEuNuPHxTuGc6ctBbNsvlsCCD4eEP2i0X+a+fxXAeZB5iKYEXW39UNl51ezQBvyhQOzQPIeRImub7k6512lB7mhpyAeI7IKc1oAGNjZ/sZ6l8uvLLKT8WWxFlDYlrJHFyK441wKjzztSXntVvmBRCfGx668Tif5TnG18bl/JA7up1gJX+XhSkxW/J94Rkuwh50RheaDM3jZVQDzo4Rmpxakp449+Uka8q4z7sMKFiovkgR9jbIcfAB7C2xB/DCcTWzrTJA3fpbSV11H7pNUTa9xOsXkpaC+yvXguyPDVtTXvaYJgvILvwWw4DCQfTariPP+5LMqcXcZKSXmuFS7wFtKrimlDB5Zfscnv/Er5MHBd1U3ThACPLBiaioxMuyiWIvzIBSgB7e+yzNzVnl6weUOng6crQ
 X-GND-State: clean
+X-GND-Score: -100
+X-GND-Cause: dmFkZTFfIxzMIY+wlPKmwioT1UCYU77/UUrf5gs4+aC6ZusUgZPlEr+4rbh0UTCaTE7ReXShwXVXlutSCK06weFYerw7bGKSFc9npWriV4FrHwoeunZ2COXmUeMGPvfe2miiNB93i924EC9Lgby7V721poY7VCy/JoVaQv94Ij3WVRYox/gs3V+qq/tf2gJN4rTcRqq8TA7eEhym2wsGKz43SSRwX+NQMfX6re1+XpXeEF8eic+4Y8nP9oUcBLuHuhFj6vgwAx2WFA2F+Qby2Z+ZwPsOgTT7qTHl6qcD/Y/W3vH5pCGeWGUHVsiISUSbTsN2RwsVXp4RQTIxsiUPzAUfxTMtc6G9uB+nwPn/NzUy5IAPD5YMsXtrZkijowN7shgWWN/I9zanKmGxoIszF0ha9PQmyGtHifEARB6MFcEw+w04tH/QgJyLTv19rMpdpqgknxqSF6Dzdz/rkqQuyXCKjZNXgWbVtLjFyO84DexqmimTgvDo/BBEDvGBQ8EWotKjn9lUqyMmxkG8NWzO15UM16yWePzSCod+0AZwApkDaE1X/WC+W17D0+lRaScZZolid0TdhyySs50iAvqU8EsMqsRrfRJMZ+uoOpoSq53AG30d9KAnA/dhOZjvadASLdyLo8y4MaO7kDBlqVRw/t7Vqf1Sq30s2xklVxVVQnLsEGJFtg
 
-Online repair has the same ordering problem as the transaction
-allocation helpers: xrep_tempfile_remove_metadir() joins the temporary
-file to a transaction and then attaches its dquots, which can cycle the
-ILOCK of the joined inode.
+On Thu, 17 Dec 2026 08:24:44 +1100, Dave Chinner wrote:
+> The fixes for all instances of the problematic pattern that was
+> uncovered is all that I'm asking for
 
-The inode is still a metadata directory inode before the transaction, so
-the inode based attach helpers do nothing for it.  Look the dquots up by
-id before allocating the transaction and attach them with
-xfs_qm_vop_create_dqattach(), which also accounts the inode.
+v2 should be in this thread now ("[PATCH v2 0/2] xfs: attach dquots before
+joining inodes to transactions").  You were right about v1: the search
+had stopped at the path we hit.
 
-xrep_tempfile_adjust_directory_tree() relies on the dquots that were
-attached when the file was created.  Attach them explicitly before
-joining the inode.
+Patch 1 covers the three helpers in xfs_trans.c that you listed, patch 2
+the two temporary file functions of online repair.  For
+xrep_tempfile_adjust_directory_tree() I found the dquots attached since
+the creation of the file, so I do not think it misbehaves today; the
+patch makes the attach explicit, as you suggested.
 
-Fixes: 9dc31acb01a1 ("xfs: move repair temporary files to the metadata directory tree")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jérôme Bertorelle <jerome.bertorelle@vsora.com>
-Signed-off-by: Patrick Boettcher <p@yai.se>
----
- fs/xfs/scrub/tempfile.c | 98 ++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 87 insertions(+), 11 deletions(-)
+Beyond your list I read the callers of xfs_trans_ijoin() and of the
+dquot attach functions for another place that cycles the ILOCK of a
+joined inode, and found none.  I do not know XFS well enough to call
+that exhaustive.
 
-diff --git a/fs/xfs/scrub/tempfile.c b/fs/xfs/scrub/tempfile.c
-index 6340afcc22cf..e606d7865c25 100644
---- a/fs/xfs/scrub/tempfile.c
-+++ b/fs/xfs/scrub/tempfile.c
-@@ -14,6 +14,8 @@
- #include "xfs_inode.h"
- #include "xfs_ialloc.h"
- #include "xfs_quota.h"
-+#include "xfs_dquot_item.h"
-+#include "xfs_dquot.h"
- #include "xfs_bmap.h"
- #include "xfs_bmap_btree.h"
- #include "xfs_trans_space.h"
-@@ -219,6 +221,15 @@ xrep_tempfile_adjust_directory_tree(
- 	xfs_ilock(sc->tempip, XFS_IOLOCK_EXCL);
- 	sc->temp_ilock_flags |= XFS_IOLOCK_EXCL;
- 
-+	/*
-+	 * xrep_tempfile_create attached the dquots and we hold the inode, so
-+	 * they should still be attached.  Make sure of it before joining the
-+	 * inode, because attaching the dquots can cycle the ILOCK.
-+	 */
-+	error = xfs_qm_dqattach(sc->tempip);
-+	if (error)
-+		goto out_iolock;
-+
- 	error = xchk_trans_alloc(sc, 0);
- 	if (error)
- 		goto out_iolock;
-@@ -243,6 +254,67 @@ xrep_tempfile_adjust_directory_tree(
- 	return error;
- }
- 
-+#ifdef CONFIG_XFS_QUOTA
-+/*
-+ * Look up the dquots that the temporary file will be charged to once it
-+ * leaves the metadata directory tree.  It is still a metadir file, so the
-+ * inode-based attach functions do not apply; look them up by id before the
-+ * transaction, so that no ILOCK is dropped while the inode is joined.  The
-+ * ids cannot change: the file is private, xfs_metafile_set_iflag set its
-+ * uid and gid to root, and we hold its IOLOCK.
-+ */
-+STATIC int
-+xrep_tempfile_get_dquots(
-+	struct xfs_scrub	*sc,
-+	struct xfs_dquot	**udqpp,
-+	struct xfs_dquot	**gdqpp,
-+	struct xfs_dquot	**pdqpp)
-+{
-+	struct xfs_mount	*mp = sc->mp;
-+	struct xfs_inode	*ip = sc->tempip;
-+	int			error;
-+
-+	*udqpp = *gdqpp = *pdqpp = NULL;
-+
-+	if (XFS_IS_UQUOTA_ON(mp)) {
-+		error = xfs_qm_dqget(mp, i_uid_read(VFS_I(ip)),
-+				XFS_DQTYPE_USER, true, udqpp);
-+		if (error)
-+			goto out_rele;
-+	}
-+	if (XFS_IS_GQUOTA_ON(mp)) {
-+		error = xfs_qm_dqget(mp, i_gid_read(VFS_I(ip)),
-+				XFS_DQTYPE_GROUP, true, gdqpp);
-+		if (error)
-+			goto out_rele;
-+	}
-+	if (XFS_IS_PQUOTA_ON(mp)) {
-+		error = xfs_qm_dqget(mp, ip->i_projid, XFS_DQTYPE_PROJ, true,
-+				pdqpp);
-+		if (error)
-+			goto out_rele;
-+	}
-+	return 0;
-+
-+out_rele:
-+	xfs_qm_dqrele(*udqpp);
-+	xfs_qm_dqrele(*gdqpp);
-+	*udqpp = *gdqpp = NULL;
-+	return error;
-+}
-+#else
-+static inline int
-+xrep_tempfile_get_dquots(
-+	struct xfs_scrub	*sc,
-+	struct xfs_dquot	**udqpp,
-+	struct xfs_dquot	**gdqpp,
-+	struct xfs_dquot	**pdqpp)
-+{
-+	*udqpp = *gdqpp = *pdqpp = NULL;
-+	return 0;
-+}
-+#endif /* CONFIG_XFS_QUOTA */
-+
- /*
-  * Remove this temporary file from the metadata directory tree so that it can
-  * be inactivated the normal way.
-@@ -251,6 +323,7 @@ STATIC int
- xrep_tempfile_remove_metadir(
- 	struct xfs_scrub	*sc)
- {
-+	struct xfs_dquot	*udqp, *gdqp, *pdqp;
- 	int			error;
- 
- 	if (!sc->tempip || !xfs_is_metadir_inode(sc->tempip))
-@@ -263,30 +336,33 @@ xrep_tempfile_remove_metadir(
- 	xfs_ilock(sc->tempip, XFS_IOLOCK_EXCL);
- 	sc->temp_ilock_flags |= XFS_IOLOCK_EXCL;
- 
--	error = xchk_trans_alloc(sc, 0);
-+	error = xrep_tempfile_get_dquots(sc, &udqp, &gdqp, &pdqp);
- 	if (error)
- 		goto out_iolock;
- 
-+	error = xchk_trans_alloc(sc, 0);
-+	if (error)
-+		goto out_dqrele;
-+
- 	xrep_tempfile_ilock(sc);
- 	xfs_trans_ijoin(sc->tp, sc->tempip, 0);
- 
- 	xfs_metafile_clear_iflag(sc->tp, sc->tempip);
- 
--	/* Non-metadir files are accounted in quota, so bump bcount/icount */
--	error = xfs_qm_dqattach_locked(sc->tempip, false);
--	if (error)
--		goto out_cancel;
--
--	xfs_trans_mod_dquot_byino(sc->tp, sc->tempip, XFS_TRANS_DQ_ICOUNT, 1L);
-+	/*
-+	 * Non-metadir files are accounted in quota: attach the dquots and bump
-+	 * icount, then bcount.
-+	 */
-+	xfs_qm_vop_create_dqattach(sc->tp, sc->tempip, udqp, gdqp, pdqp);
- 	xfs_trans_mod_dquot_byino(sc->tp, sc->tempip, XFS_TRANS_DQ_BCOUNT,
- 			sc->tempip->i_nblocks);
- 	error = xrep_trans_commit(sc);
--	goto out_ilock;
- 
--out_cancel:
--	xchk_trans_cancel(sc);
--out_ilock:
- 	xrep_tempfile_iunlock(sc);
-+out_dqrele:
-+	xfs_qm_dqrele(udqp);
-+	xfs_qm_dqrele(gdqp);
-+	xfs_qm_dqrele(pdqp);
- out_iolock:
- 	xrep_tempfile_iounlock(sc);
- 	return error;
--- 
-2.55.0
+On Thu, 17 Dec 2026 08:44:35 +1100, Dave Chinner wrote:
+> I also suspect we lack is a test case that exercises the dquot
+> attachment paths that exposes this specific inode log item related
+> issue. Hence I'm now curious as to how this was reproduced...
 
+On Thu, 17 Dec 2026 08:39:10 -0500, Brian Foster wrote:
+> It would be good to see if that's something that can be incorporated
+> into fstests.
+
+It was not found by a scan.  A file system comparison benchmark of ours
+hung on XFS, twice, and the hang was then traced on the live machine.
+The reproducers were written from that.  Carlos has them and the
+details; on his advice I keep them off the list until the fix is merged.
+
+An fstests case is written.  Here it hangs on the unpatched xfs for-next
+module and passes with patch 1.  On a CONFIG_XFS_DEBUG build of the
+unpatched module it trips both ASSERT(iip->ili_lock_flags == 0) in
+xfs_trans_ijoin() and ASSERT(list_empty(&lip->li_trans)) in
+xfs_trans_add_item(), so a debug kernel does catch the collision once it
+happens.  I will post the test to fstests once the fix is in, and can
+send it privately before that to whoever wants it.
+
+> I'm also interested to see if unlock assert(s) would
+> uncover the problematic code pattern with our existing tests...
+
+I tried what you describe, as a DEBUG-only assert in xfs_iunlock():
+
+	ASSERT(!(lock_flags & XFS_ILOCK_EXCL) || !ip->i_itemp ||
+	       list_empty(&ip->i_itemp->ili_item.li_trans));
+
+What I can say from our runs:
+
+ - On the unpatched tree it fires from a single thread, with no race
+   needed, on two of the paths that patch 1 fixes.
+ - With the fix and the assert, fstests -g quota -g clone
+   -g online_repair (415 tests) ran without it firing.
+
+I did not run fstests with the assert on an unpatched tree, so I cannot
+tell you which of the existing tests would have caught it.
+
+The assert is not part of the series, since Dave said the detection is
+for the XFS developers to design.  If it is useful as a starting point I
+will send it as a patch.
+
+Thanks for the review.
+
+--
+Patrick
