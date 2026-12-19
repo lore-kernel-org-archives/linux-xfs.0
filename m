@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.87.16.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797634872;
-	b=p3P2gX/Z1YUjRUhs6EYkD0lEWui+V6Fx+cwBrFk89aUiv67B5v9LJ1cLjxew0wJGcpwd
-	 hZjXmiRbNyiha+zYIrPnFJhWdCizx61A3ywcGSnl8giaRY8AOuipbU1J9MdMfjCTY1YO0
-	 QKgRC7QkmXJleApKvpmeEdvxGC9eoRJlmmByF1Su91aEOu0A40x0iY1h6rrAK9whTFyQv
-	 sKgWctBpeCTZ8F47MHM9aqmADkgaZz4cm3D6+2Cui5ehT2pgE06oQ+rHf9arN2gOW6J4p
-	 1jtmhS6cF6D6enxyMNXB+G0E3cLrQEG3XLYj0AVwNLOaPmRJOO2GUK4pr6yzC00UBVA==
+	t=1797685252;
+	b=iyWkFhbL4KJoFbT3e3BLscWrr3hEYHDaNsGxDnYudLY0zKsdyybSX58ubWmRpcrM54LS
+	 fupy2NrWW192jD4x0J9wNnx5mMrxDieDIjChiZ3vH0xwhlyJVGtJdk1MOGQSzFwG8fJ/V
+	 p+NbDlJ0R3h0If7h/WVJUlRIz0CpIcjrDRP/BmmF95yr7OXs+aqFFOpD5n0oyJIfX6mVL
+	 vo9ZZ4YqCD2gSch73LiZFYuIsrRiOnnrKnUEMIwINLXfjIvguIHyBDLp2gsoTh71na34B
+	 egZ4BR5dKq1s54gPzgUFlffzT+WWFv3QeQrPjmGAR+VjCSD9t6i9jZTMl/CTxnKgP2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797634872;
-	h=DMARC-Filter:Received:X-Loop:Subject:Reply-To:Resent-From:Resent-To:
-	 Resent-CC:X-Loop:Resent-Date:Resent-Message-ID:X-Debian-PR-Message:
-	 X-Debian-PR-Package:X-Debian-PR-Keywords:References:
-	 X-Debian-PR-Source:Received:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:X-Spam-Bayes:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
-	 Content-Type:X-BlackCat-Spam-Score;
-	bh=YHXES6vlej7z0w81ZPwEKhp6tVdliWzoLuzIKeCLh1Q=;
-	b=K/RzcwNZxrOd9F8vy6Fw10jQBd/dYfKllNrzwFC06gDuDQIyG3Qr6Ung6sz2zq4x+Z+D
-	 Nx/A+Roq2T1X5bBOpnqkMSjYEaC/eQbJjbogqLETYgqyJZ0edAvdh6et9/eRun1GEI06v
-	 kN/T9Fq5nunqp97o1Yo0PG8au34Y7rdMr35c+ZcIv0ifN0Sg/qLfp7+mMxpdjd71598yK
-	 XBV0tyZHgpeYEYLsm/jHmrBRklaNjFiVwaIgmhLBzwDh1BI9IUmUAUZJQjbpE9PjNpSNN
-	 NlWy0tzvcMrFdKELpicv+ql04/WtyzSte08EvRrEc7pK9Nf4VQ+ne2R2JHT0rBLag8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685252;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
+	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
+	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=qlnB0HyG40o8HkxbS36sUefFaxh+OwuezYEZ7hrMOrM=;
+	b=Y0AbSayYTImcbbJgCY9RknLI7voD502jn5Rvf9Q+9vIA8IUsPS+lDwkRn5km1Nh7UXmM
+	 NU/fRNhmwqAmXDx4Q7NKby9WumAKq/vY1TWV9hA9SzvattcoHEeNOR+X6uqVSUCF68xer
+	 0KCgfS2YqhEkmx8Iq0Nn7IS1zy0n0GNfI1gYzawr4a98UyeZgOVUafKDqp4K1go/Q0SSj
+	 zr9HBx/rWBeS8DWocs/ni7ePwQlFovNjwV/m5RKKdTkTTwbMHpxvhWYSwxSfCLDmjK3i7
+	 ecK0cx/1upJJlp8blnUjCzGdaMPL82MuQZ1VxQZS/L4W+TSVRxJabZivSwU6/blCfNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=free-vortex.org;
-	spf=pass smtp.mailfrom=buxtehude.debian.org;
-	dkim=fail reason="signature verification failed" header.d=free-vortex.org header.i=@free-vortex.org header.a=rsa-sha256 header.s=mythic-beasts-k1 header.b=BZxBl3bJ;
-	arc=none smtp.remote-ip=209.87.16.39
-Received: from buxtehude.debian.org (buxtehude.debian.org [209.87.16.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=m.fudan.edu.cn;
+	spf=pass smtp.mailfrom=m.fudan.edu.cn;
+	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=VFby8aih;
+	arc=none smtp.remote-ip=54.207.22.56
+Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78461606A32E
-	for <linux-xfs@vger.kernel.org>; Fri, 18 Dec 2026 23:01:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78461606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=free-vortex.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buxtehude.debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E25C606A32F;
+	Sat, 19 Dec 2026 13:00:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E25C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=free-vortex.org header.i=@free-vortex.org header.a=rsa-sha256 header.s=mythic-beasts-k1 header.b=BZxBl3bJ
-Received: from debbugs by buxtehude.debian.org with local (Exim 4.96)
-	(envelope-from <debbugs@buxtehude.debian.org>)
-	id 1xegwj-003gek-0f;
-	Fri, 18 Dec 2026 23:01:05 +0000
-X-Loop: owner@bugs.debian.org
-Subject: Bug#1149571: [ANNOUNCE] xfsprogs: v7.2.1 released
-Reply-To: Francesco Poli <frx@free-vortex.org>, 1149571@bugs.debian.org
-Resent-From: Francesco Poli <frx@free-vortex.org>
-Resent-To: debian-bugs-dist@lists.debian.org
-Resent-CC: linux-xfs@vger.kernel.org
-X-Loop: owner@bugs.debian.org
-Resent-Date: Fri, 18 Dec 2026 23:01:05 +0000
-Resent-Message-ID: <handler.1149571.B1149571.1797634746877678@bugs.debian.org>
-X-Debian-PR-Message: followup 1149571
-X-Debian-PR-Package: xfsprogs
-X-Debian-PR-Keywords: 
-References: <179080491253.7201.8697529754428195540.reportbug@mars>
-X-Debian-PR-Source: xfsprogs
-Received: via spool by 1149571-submit@bugs.debian.org id=B1149571.1797634746877678
-          (code B ref 1149571); Fri, 18 Dec 2026 23:01:05 +0000
-Received: (at 1149571) by bugs.debian.org; 18 Dec 2026 22:59:06 +0000
-X-Spam-Level: 
-X-Spam-Bayes: score:0.0000 Tokens: new, 14; hammy, 150; neutral, 148; spammy,
-	0. spammytokens: hammytokens:0.000-+--H*UA:sk:x86_64-,
-	0.000-+--H*x:sk:x86_64-, 0.000-+--H*ct:application,
-	0.000-+--H*ct:protocol, 0.000-+--H*ct:micalg
-Received: from mx2.mythic-beasts.com ([2a00:1098:0:82:1000:0:2:1]:58985)
-	by buxtehude.debian.org with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <frx@free-vortex.org>)
-	id 1xeguo-003gIn-12
-	for 1149571@bugs.debian.org;
-	Fri, 18 Dec 2026 22:59:06 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=free-vortex.org; s=mythic-beasts-k1; h=Subject:To:From:Date;
-	bh=YHXES6vlej7z0w81ZPwEKhp6tVdliWzoLuzIKeCLh1Q=; b=BZxBl3bJWJdIhD6TYq7MssXZhk
-	NqSeh5sQ+nUDe9m92ZISsszG6p+n71DYaQml9OIFrxsLZnhgsKZAbPBDWmSzuQ6KAUDmXaiIwHwoM
-	9J3D7Ue8wCKLj27Z/gnC7Gf2DJH9UPS5Gxxo9z1+d58baVhtOVMUtH9IDK8VSm6i7q0V2Xz1K9n9o
-	DrpjvpWSydiQiPcZCrmXqorskQ+Bqg+ve9Uk8bH3HtCB2mFX2OOIOggJU+gYs6k5P3wm61piGuUc0
-	yfA/JqIfq0byvr8/nb80zFkYbVmatCl7oObIcmnoiSHK/AdqKSwRO/ius/1A8jelmEWWkG0un9pG/
-	CB3ANXkw==;
-Received: by mailhub-hex-d.mythic-beasts.com with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <frx@free-vortex.org>)
-	id 1xegum-00A9Ln-0s;
-	Fri, 18 Dec 2026 22:59:04 +0000
-Date: Fri, 18 Dec 2026 23:58:24 +0100
-From: Francesco Poli <frx@free-vortex.org>
-To: 1149571@bugs.debian.org
-Cc: XFS Development Team <linux-xfs@vger.kernel.org>, Michael Biebl
- <biebl@debian.org>
-Message-ID: <20261218235824.771b4822@crunch>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
-In-Reply-To: <atXAJ7URtviMiU4g@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=VFby8aih
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
+	s=sorc2401; t=1797685219;
+	bh=qlnB0HyG40o8HkxbS36sUefFaxh+OwuezYEZ7hrMOrM=;
+	h=From:Mime-Version:Subject:Message-Id:Date:To;
+	b=VFby8aih4hOvGSAQMkyBiroeejIvCvMrJK18uqOuMHp5rWwk1pUxwdQKM9ZLXMgZ4
+	 +KB6gm9Lyp9jcVZZ26Z8wVQJACoVfvRqeFiNKz54UTM6CqiyeYgFpRWXKVxpSQ+qSh
+	 vDgegzYxSVPDC361NbZK7eWwtmNBTi9d/0IJ//bo=
+X-QQ-mid: zesmtpgz7t1797685215t0740bb5b
+X-QQ-Originating-IP: RWT/tE+gMVqZOnqN7VLdrIyVim+lGcUnGwuhazxIgNU=
+Received: from smtpclient.apple ( [114.94.184.153])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sat, 19 Dec 2026 21:00:13 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2822924532284824928
+From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -99,101 +61,138 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/f+S=+N_l1yovRuiTh.P2jBV";
- protocol="application/pgp-signature"; micalg=pgp-sha512
-X-BlackCat-Spam-Score: -16
-Message-ID: <20261218225824._coO2vdI6i14NIe_8WAVcQ880i9JRPengMXmUd9ukuo@z>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
+Subject: [BUG] xfs: slab-out-of-bounds read in xfs_btree_lookup_get_block()
+Message-Id: <41033B0C-C61B-424C-837D-03CC3D12D178@m.fudan.edu.cn>
+Date: Sat, 19 Dec 2026 21:00:02 +0800
+Cc: linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+To: Carlos Maiolino <cem@kernel.org>
+X-Mailer: Apple Mail (2.3864.700.51.1.1)
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: NBjdfkqVynM24mYMYJpEoGEqwGfdlhp8bU7MckmveRW4yQognVfsixmt
+	pUkV3Ku4Uamu8qEhMOCS+ICAPRJ3v0HjwKLc23zOcawUdRtvbDdruu4rvw5+ddrnjYLdX0Z
+	/SmPeZz8mKlIICYzRXvHR7IxBrzYjHj9mMnQCLU3cbFgd82P5ixHScz1l+DOE4gmqblVokf
+	9C9PcyBVaxrgwWsOGzJG8RvFWN5VS2LiZC1+Cj9WbQrRZ3VIxJ2zgDmK6dtqiwxwOIlMqSp
+	tsbfpYmGaWMMIaepJlrTYSPezUcZaQSbbv83p0Vo6KsTmRTm47vi90I+6QKjvBBVHMVnqq5
+	mDf3ltqJYgIPAyJ/gyBD8tnAyy7+4kO9tSTs5Mb97ZdVA2AGKWmThu/AUBOS9U0On1XjDOJ
+	f/6nlP+YNqElmDBzQdhwvwK+Rb/hYOMEkjluhLFPAgIL+D4+TZkDpAdwUb+IMyPO1OzPThg
+	P77v62B0xh5ZV4a2pw3zlKdf7C+vp25r19k1JPWW/NdnH9UaPmRabttmTPfebAGRNKCmzs6
+	L6WZXJAe0/0BOIV2BW7bXkEGodorgV9rcv4quFEHNnf7Jb2IHf6OY0Y3JJrO6YOMHu4XD12
+	vt2TUnnFa4Edzstbc+Zi4PP5Z+uqu+aRseq8YaQumMI1vRXk9c3SkPrv4ZQQsg8T4sDAnR7
+	IGE2fEN3TSzPRajEdXcB4p5DCJ+Diz8CsVcABlBhIizy3LjAOkOGcrhowte6JLsitvH+w57
+	Yi3+KeEqZX+3tFZgM43FB9JSDrIRsxygQbG18OyFfBhWekt/+FVW/K5xQhoUQjxl/LNNULX
+	q/0k4akaBmXtMdw6P/kONVUB39rxJh8pdDDI50mmTLAJEwStDczaRY2GU7eaqkLlw8nsDJ5
+	XAwcOPRoumcmf7x5auUO/HMIPINhdb2yUToGNjJzwOQA6Ky/GDquLbs4X/XLlLwuf3HsW9E
+	Zkqo9NNVeE5eX6a+fZ9iW2rexwMlVNspPFosYjE/LDPDse5fr4T/eIYbcCnxAzswvyA3LQz
+	ouXii+jVoZmPLPZ7HD
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 
---Sig_/f+S=+N_l1yovRuiTh.P2jBV
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi Carlos,
 
-On Mon, 19 Oct 2026 09:01:45 +0200 Andrey Albershteyn <aalbersh@kernel.org>=
- wrote:
+Mounting a crafted XFS image triggers an 8-byte slab-out-of-bounds read
+in xfs_btree_lookup_get_block() during mount-time CoW leftover recovery
+on next-20261217 (4ec6bc80cce1).
 
-[...]
-> Andrey Albershteyn (1):
->       [5b1b80646faa] xfsprogs: Release v7.2.1
-[...]
-> Darrick J. Wong (7):
->       [d28edf8b3722] xfs_healer: correct xfd_ API usage
->       [fde1eeed253a] xfs_healer: fail earlier on non-xfs filesystems
-[...]
+During xfs_mountfs -> xfs_log_mount_finish -> xlog_recover_finish ->
+xfs_reflink_recover_cow -> xfs_refcount_recover_cow_leftovers,
+xfs_refcountbt_init_cursor() allocates a 216-byte cursor from
+xfs_refcbt_cur. When xfs_btree_lookup() descends via
+xfs_btree_lookup_get_block(), reading cur->bc_levels[level].bp at
+fs/xfs/libxfs/xfs_btree.c:1898 accesses 8 bytes right past the end of
+the allocated cursor object.
 
-Hello,
-could you please clarify the status of Debian bug [#1149571]?
+Tested on:
+  linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
+  x86_64 QEMU, gcc 11.5.0
 
-[#1149571]: <https://bugs.debian.org/1149571>
+Config & reproducer:
+  =
+https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
+217.config
+  =
+https://raw.githubusercontent.com/pghk13/poc/main/xfs-xfs_btree_lookup_get=
+_block/repro.c
 
-Do I understand correctly that it is fixed by an upstream release?
-What is still missing to see it fixed in Debian, as well?
-Is it "just" a matter of packaging the latest upstream version?
+  gcc -O2 -pthread repro.c -o repro && ./repro
 
+KASAN report:
 
-On one of my Debian boxes, I have package `xfsprogs` installed, but /
-(the root partition) does not use the XFS filesystem.
+BUG: KASAN: slab-out-of-bounds in xfs_btree_lookup_get_block.part.0 =
+(fs/xfs/libxfs/xfs_btree.c:1898)
+Read of size 8 at addr ffff888101f2adf8 by task poc/255
 
-I still see the bug (as the original bug report submitter Michael):
+CPU: 0 UID: 0 PID: 255 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
+PREEMPT(lazy)
+Call Trace:
+<TASK>
+dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+print_address_description.constprop.0 (mm/kasan/report.c:378)
+print_report (mm/kasan/report.c:482)
+kasan_report (mm/kasan/report.c:595)
+__asan_report_load8_noabort (mm/kasan/report_generic.c:381)
+xfs_btree_lookup_get_block.part.0 (fs/xfs/libxfs/xfs_btree.c:1898)
+xfs_btree_lookup (fs/xfs/libxfs/xfs_btree.c:2058 =
+fs/xfs/libxfs/xfs_btree.c:2018)
+xfs_btree_simple_query_range (fs/xfs/libxfs/xfs_btree.c:5056)
+xfs_btree_query_range (fs/xfs/libxfs/xfs_btree.c:5296)
+xfs_refcount_recover_cow_leftovers (fs/xfs/libxfs/xfs_refcount.c:2049)
+xfs_reflink_recover_cow (fs/xfs/xfs_reflink.c:1118)
+xlog_recover_finish (fs/xfs/xfs_log_recover.c:3562)
+xfs_log_mount_finish (fs/xfs/xfs_log.c:700)
+xfs_mountfs (fs/xfs/xfs_mount.c:1178)
+xfs_fs_fill_super (fs/xfs/xfs_super.c:1999)
+get_tree_bdev_flags (fs/super.c:2111)
+get_tree_bdev (fs/super.c:2134)
+xfs_fs_get_tree (fs/xfs/xfs_super.c:2046)
+vfs_get_tree (fs/super.c:2171)
+fc_mount (fs/namespace.c:1295)
+do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
+path_mount (fs/namespace.c:4508)
+__x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 =
+fs/namespace.c:4725 fs/namespace.c:4725)
+</TASK>
 
-```
-$ systemctl --failed
-  UNIT                 LOAD   ACTIVE SUB    DESCRIPTION                    =
-  =20
-=E2=97=8F xfs_healer@-.service loaded failed failed Self Healing of XFS Met=
-adata for /
+Allocated by task 255:
+ __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
+ kmem_cache_alloc_noprof (include/linux/kasan.h:258 mm/slub.c:4769 =
+mm/slub.c:5093 mm/slub.c:5107)
+ xfs_refcountbt_init_cursor (fs/xfs/libxfs/xfs_btree.h:688 =
+fs/xfs/libxfs/xfs_refcount_btree.c:366)
+ xfs_refcount_recover_cow_leftovers (fs/xfs/libxfs/xfs_refcount.c:2045)
+ xfs_reflink_recover_cow (fs/xfs/xfs_reflink.c:1118)
+ xlog_recover_finish (fs/xfs/xfs_log_recover.c:3562)
+ xfs_log_mount_finish (fs/xfs/xfs_log.c:700)
+ xfs_mountfs (fs/xfs/xfs_mount.c:1178)
+ xfs_fs_fill_super (fs/xfs/xfs_super.c:1999)
+ get_tree_bdev_flags (fs/super.c:2111)
+ get_tree_bdev (fs/super.c:2134)
+ xfs_fs_get_tree (fs/xfs/xfs_super.c:2046)
+ vfs_get_tree (fs/super.c:2171)
+ fc_mount (fs/namespace.c:1295)
+ do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
+ path_mount (fs/namespace.c:4508)
+ __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 =
+fs/namespace.c:4725 fs/namespace.c:4725)
 
-Legend: LOAD   =E2=86=92 Reflects whether the unit definition was properly =
-loaded.
-        ACTIVE =E2=86=92 The high-level unit activation state, i.e. general=
-ization of S>
-        SUB    =E2=86=92 The low-level unit activation state, values depend=
- on unit typ>
+The buggy address belongs to the object at ffff888101f2ad20
+which belongs to the cache xfs_refcbt_cur of size 216
+The buggy address is located 0 bytes to the right of
+allocated 216-byte region [ffff888101f2ad20, ffff888101f2adf8)
 
-1 loaded units listed.
-$ dpkg -S xfs_healer@.service
-xfsprogs: /usr/lib/systemd/system/xfs_healer@.service
-$ apt policy xfsprogs | cat -
-xfsprogs:
-  Installed: 7.2.0-1
-  Candidate: 7.2.0-1
-  Version table:
- *** 7.2.0-1 800
-        800 http://deb.debian.org/debian testing/main amd64 Packages
-        500 http://deb.debian.org/debian unstable/main amd64 Packages
-        100 /var/lib/dpkg/status
-```
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 =
+pfn:0x101f2a
 
+Memory state around the buggy address:
+ ffff888101f2ac80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888101f2ad00: fc fc fc fc 00 00 00 00 00 00 00 00 00 00 00 00
+>ffff888101f2ad80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
+                                                                ^
+ ffff888101f2ae00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888101f2ae80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
 
-Please let me know, thank you so much for your time and dedication!
-
-
-
---=20
- https://www.free-vortex.org/
- There's not a second to spare! To the laboratory!
-..................................................... Francesco Poli .
- GnuPG key fpr =3D=3D CA01 1147 9CD2 EFDF FB82  3925 3E1C 27E1 1F69 BFFE
-
---Sig_/f+S=+N_l1yovRuiTh.P2jBV
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEEygERR5zS79/7gjklPhwn4R9pv/4FAmslupAACgkQPhwn4R9p
-v/47Gg/9GoRF1CNIwJmcxzZmjRKVqrT5w2fG4iRYxBCFspiz/Mic0z0QNpnCQ2KN
-WirpyiAGTjZ9zyCMT3YtDIc1nJMSnNqTc/vq657ARR9DK2LEgReui7F5So2dQ/6L
-mfbpr0HuVfOsYWMkN+ZBPBw1m3cweykFdL574YSrT9Ncs9rsKppTTYZYNJMCVZ6K
-R1hGZ9DliQrUPRThEGs3Ao93X/PNlmkn3ITGxWwNtM8pW7FMpSykqJA2R7Tte/2k
-XvxbcMpFwYsIhtfPY+2k9kip9AeYUF1jx2jz01VLtGSAFe/3OjUXqqV02fUoR5MU
-Z0ILJH9UB9bP+2Z82abNAtmoH2w37vDA8l8VFq36GgIznILJ/vjCeTuaxdwYS4Pv
-ieOEpQbd+vkp5Bq3ts6r6eYPyyf76xzBGDSLHImCLn8f1kcww5p0yqLVzfejJo34
-01RzH0UqxNlGanuX2Hm80Vc34apgS18msP8o5L8DbQ8Hjiwky75Y1l60nf8ZAI4v
-+CcZw9D+VKcWfd8HXOqEVdRyNFter5SRmFqEZgnjf/1AWK+QFjvhI6jfFKF6kvDe
-I1KDMNhsByNNnQoy1s+X3uCtbwITCkqW++TzeW/RiKmcC5Mahqbwo459rh/cnyr1
-Jp0pauv5s6o0MPCHjqknxBTY6GYa1ArhEGtbROxjVP60qg6X6fk=
-=J7n+
------END PGP SIGNATURE-----
-
---Sig_/f+S=+N_l1yovRuiTh.P2jBV--
+Thanks,
+Kun=
