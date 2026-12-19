@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685252;
-	b=iyWkFhbL4KJoFbT3e3BLscWrr3hEYHDaNsGxDnYudLY0zKsdyybSX58ubWmRpcrM54LS
-	 fupy2NrWW192jD4x0J9wNnx5mMrxDieDIjChiZ3vH0xwhlyJVGtJdk1MOGQSzFwG8fJ/V
-	 p+NbDlJ0R3h0If7h/WVJUlRIz0CpIcjrDRP/BmmF95yr7OXs+aqFFOpD5n0oyJIfX6mVL
-	 vo9ZZ4YqCD2gSch73LiZFYuIsrRiOnnrKnUEMIwINLXfjIvguIHyBDLp2gsoTh71na34B
-	 egZ4BR5dKq1s54gPzgUFlffzT+WWFv3QeQrPjmGAR+VjCSD9t6i9jZTMl/CTxnKgP2g==
+	t=1797704130;
+	b=XDuCy58SUfbxioxUvDn3D1aW1YOPjxMYjOneY9+oJ7EE5QxYR0BytEnWjtiO6/Qwo2Oj
+	 nVU6tnnJ9TE80wd+g0ExZEJ6izhlP7sD1cWaYQkOZnZKVHqUPkXsV/dss5PDl9vRqKDZr
+	 mn9u67NFgrg08st109Xzan4RdvgTWG5T5E0UWnHejcbIu1pmaAojyouDqM7z+TlRCjvEI
+	 vuz5zIh0vkQSKsYs6knxNPHlZWLPlXRlkY3fN40FTKGepzSu3YtbW6taM58udjwtI8LSP
+	 VVyuLzMp5n8ee4UY+SBzlSwWhYodtsQYn0/7URmgTAD2JEl2ycI+AnSBVVh7GAADW5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685252;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
-	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=qlnB0HyG40o8HkxbS36sUefFaxh+OwuezYEZ7hrMOrM=;
-	b=Y0AbSayYTImcbbJgCY9RknLI7voD502jn5Rvf9Q+9vIA8IUsPS+lDwkRn5km1Nh7UXmM
-	 NU/fRNhmwqAmXDx4Q7NKby9WumAKq/vY1TWV9hA9SzvattcoHEeNOR+X6uqVSUCF68xer
-	 0KCgfS2YqhEkmx8Iq0Nn7IS1zy0n0GNfI1gYzawr4a98UyeZgOVUafKDqp4K1go/Q0SSj
-	 zr9HBx/rWBeS8DWocs/ni7ePwQlFovNjwV/m5RKKdTkTTwbMHpxvhWYSwxSfCLDmjK3i7
-	 ecK0cx/1upJJlp8blnUjCzGdaMPL82MuQZ1VxQZS/L4W+TSVRxJabZivSwU6/blCfNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797704130;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:X-GND-Cause:
+	 X-GND-State;
+	bh=KVDQLBkTB1jIuQlc4l4AjPxhrYLXuc2JOdfzf2FvTy8=;
+	b=Zxto+P30umojrqQKrrf1keEYh3RhNKPRf1d2CjhnFU5boIGYrSX9z356g50mtZOsS5RI
+	 vNacMwb81eOW/U3QqHdM8NNLwwN7haCLN0wB+0XAvAhYrRMUt7DrodBu1XPDLeeF6QFI5
+	 w10WC+VdmyAHyaoyqpMHm8EYwKuG+fLLeeOOpoVOqx3HpdHfFYuUGfaQyqzhopQfzBgjk
+	 JwEX/J0422TdyoKkSgUinkhB86aFhqapY/TP80mQLC4xoqaBsobkAwosI0aoCNU0beAcT
+	 iXiDuOqgXBHEVpnOIXgbBFWDM1/hyTZXNK6ItkLG7hsXMn4+JSBUvvLIvAVrsoO2QqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=m.fudan.edu.cn;
-	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=VFby8aih;
-	arc=none smtp.remote-ip=54.207.22.56
-Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=yai.se;
+	spf=none smtp.mailfrom=yai.se;
+	dkim=pass header.d=yai.se header.i=@yai.se header.a=rsa-sha256 header.s=gm1 header.b=hRGwEGoH;
+	arc=none smtp.remote-ip=217.70.183.195
+Received: from relay3-d.mail.gandi.net (relay3-d.mail.gandi.net [217.70.183.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E25C606A32F;
-	Sat, 19 Dec 2026 13:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E25C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B711606A338
+	for <linux-xfs@vger.kernel.org>; Sat, 19 Dec 2026 18:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B711606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yai.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yai.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=VFby8aih
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797685219;
-	bh=qlnB0HyG40o8HkxbS36sUefFaxh+OwuezYEZ7hrMOrM=;
-	h=From:Mime-Version:Subject:Message-Id:Date:To;
-	b=VFby8aih4hOvGSAQMkyBiroeejIvCvMrJK18uqOuMHp5rWwk1pUxwdQKM9ZLXMgZ4
-	 +KB6gm9Lyp9jcVZZ26Z8wVQJACoVfvRqeFiNKz54UTM6CqiyeYgFpRWXKVxpSQ+qSh
-	 vDgegzYxSVPDC361NbZK7eWwtmNBTi9d/0IJ//bo=
-X-QQ-mid: zesmtpgz7t1797685215t0740bb5b
-X-QQ-Originating-IP: RWT/tE+gMVqZOnqN7VLdrIyVim+lGcUnGwuhazxIgNU=
-Received: from smtpclient.apple ( [114.94.184.153])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 21:00:13 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2822924532284824928
-From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=yai.se header.i=@yai.se header.a=rsa-sha256 header.s=gm1 header.b=hRGwEGoH
+Received: by mail.gandi.net (Postfix) with ESMTPSA id D1C3F22005;
+	Sat, 19 Dec 2026 18:15:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yai.se; s=gm1;
+	t=1797704120;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KVDQLBkTB1jIuQlc4l4AjPxhrYLXuc2JOdfzf2FvTy8=;
+	b=hRGwEGoHFwI3eapsds/YHIyDv3BcB/mIPrBkNg/0M/2Xvf10DRIuqIUCL60lCqBMWGslRj
+	5juwJ97thOu71sEOQ7uDm1210nCLx47ZeRbwmZu3+xaMm4XOZMqNpGMv7Y70FN9Aj27Kpr
+	wWnDHPl4JkfflLdmo0YTA8MZF9xo/b3f0Wl1qPzy5dK6MM2ux8OnjV8ZjeHbzkNo2yFlQY
+	CYMmbtDhJIY/N1seJDyODLWHL86Nttfvp6Xz3QKIS90sOUevwA5HuzIbtMvVsEzAFzZwFo
+	pPe5qtQjRGkiiZr89qR1S1OYMCWztVoc2PcHtjxCrBvL/B3rRLoHdAsjMJNCAg==
+From: Patrick Boettcher <p@yai.se>
+To: Carlos Maiolino <cem@kernel.org>
+Cc: linux-xfs@vger.kernel.org,
+	Jerome Bertorelle <jerome.bertorelle@vsora.com>,
+	Dave Chinner <dgc@kernel.org>,
+	Brian Foster <bfoster@redhat.com>,
+	"Darrick J . Wong" <djwong@kernel.org>
+Subject: [PATCH v2 0/2] xfs: attach dquots before joining inodes to transactions
+Date: Sat, 19 Dec 2026 19:15:03 +0100
+Message-ID: <cover.1797702462.git.p@yai.se>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261215231734.1290225-1-p@yai.se>
+References: <20261215231734.1290225-1-p@yai.se>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -61,138 +69,77 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: [BUG] xfs: slab-out-of-bounds read in xfs_btree_lookup_get_block()
-Message-Id: <41033B0C-C61B-424C-837D-03CC3D12D178@m.fudan.edu.cn>
-Date: Sat, 19 Dec 2026 21:00:02 +0800
-Cc: linux-xfs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-To: Carlos Maiolino <cem@kernel.org>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: NBjdfkqVynM24mYMYJpEoGEqwGfdlhp8bU7MckmveRW4yQognVfsixmt
-	pUkV3Ku4Uamu8qEhMOCS+ICAPRJ3v0HjwKLc23zOcawUdRtvbDdruu4rvw5+ddrnjYLdX0Z
-	/SmPeZz8mKlIICYzRXvHR7IxBrzYjHj9mMnQCLU3cbFgd82P5ixHScz1l+DOE4gmqblVokf
-	9C9PcyBVaxrgwWsOGzJG8RvFWN5VS2LiZC1+Cj9WbQrRZ3VIxJ2zgDmK6dtqiwxwOIlMqSp
-	tsbfpYmGaWMMIaepJlrTYSPezUcZaQSbbv83p0Vo6KsTmRTm47vi90I+6QKjvBBVHMVnqq5
-	mDf3ltqJYgIPAyJ/gyBD8tnAyy7+4kO9tSTs5Mb97ZdVA2AGKWmThu/AUBOS9U0On1XjDOJ
-	f/6nlP+YNqElmDBzQdhwvwK+Rb/hYOMEkjluhLFPAgIL+D4+TZkDpAdwUb+IMyPO1OzPThg
-	P77v62B0xh5ZV4a2pw3zlKdf7C+vp25r19k1JPWW/NdnH9UaPmRabttmTPfebAGRNKCmzs6
-	L6WZXJAe0/0BOIV2BW7bXkEGodorgV9rcv4quFEHNnf7Jb2IHf6OY0Y3JJrO6YOMHu4XD12
-	vt2TUnnFa4Edzstbc+Zi4PP5Z+uqu+aRseq8YaQumMI1vRXk9c3SkPrv4ZQQsg8T4sDAnR7
-	IGE2fEN3TSzPRajEdXcB4p5DCJ+Diz8CsVcABlBhIizy3LjAOkOGcrhowte6JLsitvH+w57
-	Yi3+KeEqZX+3tFZgM43FB9JSDrIRsxygQbG18OyFfBhWekt/+FVW/K5xQhoUQjxl/LNNULX
-	q/0k4akaBmXtMdw6P/kONVUB39rxJh8pdDDI50mmTLAJEwStDczaRY2GU7eaqkLlw8nsDJ5
-	XAwcOPRoumcmf7x5auUO/HMIPINhdb2yUToGNjJzwOQA6Ky/GDquLbs4X/XLlLwuf3HsW9E
-	Zkqo9NNVeE5eX6a+fZ9iW2rexwMlVNspPFosYjE/LDPDse5fr4T/eIYbcCnxAzswvyA3LQz
-	ouXii+jVoZmPLPZ7HD
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-GND-Sasl: p@yai.se
+X-GND-Score: -100
+X-GND-Cause: dmFkZTFpjkRwlOg0f6HCsXCiftrucDacmq6VnE2EnPllttXSs/sYPEukk6ut4v+bvyBheqgLFGuJNbuS0VHfh3hsSZ/OjY3ZYS4gXTH57Hpn2kHDzIxdp5q9qV0rC9g/sYlC3NaR3eHzEMLx7IJfRL9M+shsUUil/t7QCbaYzglaNgwOvhpT2c4MPMN8tfK0GodeCxWLNmxR2rnIyPuxc2SahkKMNoIUdc5NALyL6UOMdy8r1t+F6VM9FiI63Fpuua1vp6ItT4FT62LxQ8wwNb6/BAh1RmL15sMyW6oV5Hul6EP7qJ9t4kJHoEFNkE97puAZmA2V4+JHh0rwds+sEtn+Au5eEZGLE5YhSXGSGlqSF79+2ox3fUNMnz1J/2bkbHYjt8rUbaqjBUgcr2FunWDD/FBBqFnf7Q1YYYGR/Nl0SRF+LEX1jsr5xO2TEVPidIYbLBp7Of7WWkuPR2AhY+ya/VTnFcIi104zEuvJJGhOW0q5XYxi+2pVJWFINdwL9xbsY+BCfsgVZlkdCb5pYQmDJK/pTgLejB7PEDfaa6BpA4XlNHV9vL6KmShqfUGoCTGc+dSmjJ12sb7ntxrUXopPUbHzxx5PDfjoyk6bcQ5jeUcwId+5p49jsRSS2zEo+7W+Qyr3L2NgO/ISY0mr3wByqwos+TFboHd8qSS8/Aiyq/XQig
+X-GND-State: clean
 
-Hi Carlos,
+Hi,
 
-Mounting a crafted XFS image triggers an 8-byte slab-out-of-bounds read
-in xfs_btree_lookup_get_block() during mount-time CoW leftover recovery
-on next-20261217 (4ec6bc80cce1).
+this is v2 of the fix for the transaction item list corruption reported
+in [1].  Carlos has seen it off-list and suggested posting it here.
 
-During xfs_mountfs -> xfs_log_mount_finish -> xlog_recover_finish ->
-xfs_reflink_recover_cow -> xfs_refcount_recover_cow_leftovers,
-xfs_refcountbt_init_cursor() allocates a 216-byte cursor from
-xfs_refcbt_cur. When xfs_btree_lookup() descends via
-xfs_btree_lookup_get_block(), reading cur->bc_levels[level].bp at
-fs/xfs/libxfs/xfs_btree.c:1898 accesses 8 bytes right past the end of
-the allocated cursor object.
+v1 fixed xfs_trans_alloc_inode() only.  As Dave Chinner pointed out, the
+same ordering exists in more places: the inode is joined to a
+transaction, and the dquots are attached afterwards, which can cycle the
+ILOCK of the joined inode.  v2 covers every such place I could find:
 
-Tested on:
-  linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
-  x86_64 QEMU, gcc 11.5.0
+ patch 1: xfs_trans_alloc_inode(), xfs_trans_alloc_ichange() and
+          xfs_trans_alloc_dir()
+ patch 2: online repair, xrep_tempfile_remove_metadir() and
+          xrep_tempfile_adjust_directory_tree()
 
-Config & reproducer:
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
-217.config
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/xfs-xfs_btree_lookup_get=
-_block/repro.c
+Changes since v1:
+ - fix all instances of the pattern, not only the one we hit (Dave)
+ - online repair in a patch of its own, so that patch 1 backports to
+   kernels without that code (Carlos)
+ - Fixes: 3a1af6c317d0 for xfs_trans_alloc_inode() as sashiko-bot
+   proposed, and one tag per further helper
+ - shorter commit messages (Carlos)
 
-  gcc -O2 -pthread repro.c -o repro && ./repro
+Testing, on xfs for-next (22d6f14a698a), x86_64, one machine:
+ - our reproducers hang the unpatched xfs module and complete with
+   patch 1 alone and with both patches.  They do not reach the code of
+   patch 2.
+ - fstests -g quick -g quota -g clone showed no new failure against the
+   unpatched module (generic/615 is flaky here with and without the
+   patches).  That run was done on both patches as one change, before
+   the split and before the comments were shortened; it was not
+   repeated for patch 1 alone.
+ - fs/xfs also builds with CONFIG_XFS_QUOTA=n, and W=1 shows no warning
+   in the changed files.
 
-KASAN report:
+Not tested: I have no test that shows the changed functions of patch 2
+being executed.  It went through the fstests online_repair group
+without a new failure, but that proves little.  It changes how the
+dquots of the temporary file are looked up, so it needs the eyes of
+somebody who knows the repair code.  No lockdep or KASAN run, no other
+architecture.
 
-BUG: KASAN: slab-out-of-bounds in xfs_btree_lookup_get_block.part.0 =
-(fs/xfs/libxfs/xfs_btree.c:1898)
-Read of size 8 at addr ffff888101f2adf8 by task poc/255
+The reproducers are with Carlos.  An fstests case for this is ready; I
+will post it once the fix is merged, and can send it privately before
+that on request.
 
-CPU: 0 UID: 0 PID: 255 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
-PREEMPT(lazy)
-Call Trace:
-<TASK>
-dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-print_address_description.constprop.0 (mm/kasan/report.c:378)
-print_report (mm/kasan/report.c:482)
-kasan_report (mm/kasan/report.c:595)
-__asan_report_load8_noabort (mm/kasan/report_generic.c:381)
-xfs_btree_lookup_get_block.part.0 (fs/xfs/libxfs/xfs_btree.c:1898)
-xfs_btree_lookup (fs/xfs/libxfs/xfs_btree.c:2058 =
-fs/xfs/libxfs/xfs_btree.c:2018)
-xfs_btree_simple_query_range (fs/xfs/libxfs/xfs_btree.c:5056)
-xfs_btree_query_range (fs/xfs/libxfs/xfs_btree.c:5296)
-xfs_refcount_recover_cow_leftovers (fs/xfs/libxfs/xfs_refcount.c:2049)
-xfs_reflink_recover_cow (fs/xfs/xfs_reflink.c:1118)
-xlog_recover_finish (fs/xfs/xfs_log_recover.c:3562)
-xfs_log_mount_finish (fs/xfs/xfs_log.c:700)
-xfs_mountfs (fs/xfs/xfs_mount.c:1178)
-xfs_fs_fill_super (fs/xfs/xfs_super.c:1999)
-get_tree_bdev_flags (fs/super.c:2111)
-get_tree_bdev (fs/super.c:2134)
-xfs_fs_get_tree (fs/xfs/xfs_super.c:2046)
-vfs_get_tree (fs/super.c:2171)
-fc_mount (fs/namespace.c:1295)
-do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
-path_mount (fs/namespace.c:4508)
-__x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 =
-fs/namespace.c:4725 fs/namespace.c:4725)
-</TASK>
+The debug check discussed in the v1 thread is not part of this series.
 
-Allocated by task 255:
- __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
- kmem_cache_alloc_noprof (include/linux/kasan.h:258 mm/slub.c:4769 =
-mm/slub.c:5093 mm/slub.c:5107)
- xfs_refcountbt_init_cursor (fs/xfs/libxfs/xfs_btree.h:688 =
-fs/xfs/libxfs/xfs_refcount_btree.c:366)
- xfs_refcount_recover_cow_leftovers (fs/xfs/libxfs/xfs_refcount.c:2045)
- xfs_reflink_recover_cow (fs/xfs/xfs_reflink.c:1118)
- xlog_recover_finish (fs/xfs/xfs_log_recover.c:3562)
- xfs_log_mount_finish (fs/xfs/xfs_log.c:700)
- xfs_mountfs (fs/xfs/xfs_mount.c:1178)
- xfs_fs_fill_super (fs/xfs/xfs_super.c:1999)
- get_tree_bdev_flags (fs/super.c:2111)
- get_tree_bdev (fs/super.c:2134)
- xfs_fs_get_tree (fs/xfs/xfs_super.c:2046)
- vfs_get_tree (fs/super.c:2171)
- fc_mount (fs/namespace.c:1295)
- do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
- path_mount (fs/namespace.c:4508)
- __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 =
-fs/namespace.c:4725 fs/namespace.c:4725)
+The analysis and the patches were made with the help of an AI coding
+assistant.  We reviewed them and ran all tests on our own hardware.
 
-The buggy address belongs to the object at ffff888101f2ad20
-which belongs to the cache xfs_refcbt_cur of size 216
-The buggy address is located 0 bytes to the right of
-allocated 216-byte region [ffff888101f2ad20, ffff888101f2adf8)
+[1] https://lore.kernel.org/linux-xfs/20261215231734.1290225-1-p@yai.se/
 
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 =
-pfn:0x101f2a
+Patrick Boettcher (2):
+  xfs: prevent adding the same inode to different transactions
+  xfs: attach dquots before joining repair temporary files
 
-Memory state around the buggy address:
- ffff888101f2ac80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888101f2ad00: fc fc fc fc 00 00 00 00 00 00 00 00 00 00 00 00
->ffff888101f2ad80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
-                                                                ^
- ffff888101f2ae00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888101f2ae80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ fs/xfs/scrub/tempfile.c | 98 ++++++++++++++++++++++++++++++++++++-----
+ fs/xfs/xfs_trans.c      | 43 ++++++++++++++----
+ 2 files changed, 121 insertions(+), 20 deletions(-)
 
-Thanks,
-Kun=
+
+base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
+-- 
+2.55.0
+
