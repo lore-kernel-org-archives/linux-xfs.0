@@ -1,81 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835454;
-	b=K0TMwYoIyDu1i/CHywDRvyWMVIDA993KDcPTktb8uOeMkQDWDhQeZWoTtDN/NL95PypT
-	 m29zP1nipMI/Tedom2RXMP9scGeZHUK0rDrk+RJJ6EHdMfDi1MpU+UZlkcUFIBcctuRS4
-	 bJD04xn0nRpk73F7+UxiVIHa6ziQzwoNffT87Cl7F9DFO8qoVHYwyrM2SDAXW7MIilxcA
-	 9gkfjiZ6H+XSoJEjj1me8GIfIHmD8cSTFF17s2PY4w1A8tfswdwibI85O3CwaK6gceVzh
-	 nDO4foNmxVvm0zrunpY71quBGgdHGkpTNlhQ4wFb9gcCEXOZAsp2H0iuRm04cRm00vQ==
+	t=1797835480;
+	b=E45OMxd60/T/ltGYAZ2mn79ygU2r2GDwe3Lkcmvk02lc+TUVtGjnTwDFiYVHZSZQBvij
+	 /gxmccLNyrmZDGZD3np8C5ntKUPwh7rnUijlPrq893W+jpzaKvQXZlcEaVr6MkHEsbghD
+	 fFn6PM0CLccf46lW8PUXDhjrMNT+rYZFwDRbuoZyvIFeSE3RqucaIQgFezYuUmEcttzXC
+	 Zpf8hWlUtmn7/PANnZYQAg3IcHxGIz7KmTbhrZqSy+xxiPGuzqsA+gb5M03Rv1Sj51MVK
+	 fQ5mikarh1zLZaL5bKCr6GRLuTMRWsR74vXsJVYJ7AbWo7mbzgILlXYLQwDIzF224ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835480;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=xfJIJwWwikRqrG2VAr4Oi5S2dYrq/j/WiWzZIcPArY8=;
-	b=PSXFu1wmmdy5saJ6PkF1P1lLZdNfFy5qSAtkzJxLxU3DZbEtakNkP/ZqkzpWUpxjNd99
-	 Y/62vYNoeLuhDc0FlTqLn+/Qy9jhtqw5RP9Afb28uUOrYPDxsfJwJRA0nZIjGfQE3DY+L
-	 QtvZgvBGPKHN0JI0869NzQmYhWD4aTPYLBLilenWvfykZ34RTMHsnzlHygZgGQq6+XsqA
-	 lUO5XuVkwFf8t7Xstz+g66bODSbO44SObA8fsaFWdk3ZjIh4vSsKOiyiOsncjE+iQBEFq
-	 I7lRktvX1fz0J/oBYdEsqqiz5pgNL4tSuWG2wCi5LkytX/vGmTam46Fi6FKCGZTKYIQ==
+	bh=xekCHdH7xkxua+cbGk5uA2tA6RtGje16JEpNTkBo6xs=;
+	b=i19uAD0yWtqjj3qbgKybDmv0s3AMoeHQTeNqeUK7vVuMS37fJ11k0X4+Bp6+tCYBLhrq
+	 LL2FdzvgZkEOV2xSHjpSvccCnq/nAIIuxWxKALBf2tePA2zkX00yP5LdlmWl9FvMdorTu
+	 SzhQCgO+qSRrWcXgNDv8dOdsJoHc+5dXtCrn1JPBbwq5UHNkyKFhjVC2LoCqcKvIHUj0C
+	 o6o/C5RBEV5fHxnZk+SMsEEZlsPGu2ebs624EUUiPVaJlfz+Mm7nllTzKgtV2EcABPgpS
+	 qAn8pLfLGrUcyhyoU+frGtRpbCOL/X3wxOmoBiJScuuVVK4Dc0MbiUQpYsDd0WkdNiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=k6OUA6Zd;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=H9jrLq+Z;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 009A0606A31A;
-	Mon, 21 Dec 2026 06:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 009A0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02D2606A31A;
+	Mon, 21 Dec 2026 06:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C02D2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=k6OUA6Zd
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50NFl535595;
-	Mon, 21 Dec 2026 06:44:11 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=H9jrLq+Z
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50KUs3461206;
+	Mon, 21 Dec 2026 06:44:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=xfJIJw
-	WwikRqrG2VAr4Oi5S2dYrq/j/WiWzZIcPArY8=; b=k6OUA6Zd1C5rN62w+33Nl4
-	N4ZTH6ggATEu3MoVv0xrX4ewhSQMJPsRFwI+VJF31vNgt4zUebO8vnuXEgFxDsnN
-	qhOiRENDkgx6GreFv06UeJXEr/BtWUwJV5540psr9axwrrEykhv2LdINOAfPdfdZ
-	XRVvrAW8VU0TIrTb559JOXo0kNSW4XGQbIMleabuj736r6OaBNsj46B0jHuXz03C
-	Vghj7tVw5E+E0pnyszvDTcoVhbP4QrztqqD5Nq1zrvZCOhSgpjjerncHIQN3IsOJ
-	u88py6jFqtoM7/K+7YsFodFdBse8MnUXIZBTL2Y4ajrNhmYefoNx8jhhmws10mbA
+	:message-id:mime-version:references:subject:to; s=pp1; bh=xekCHd
+	H7xkxua+cbGk5uA2tA6RtGje16JEpNTkBo6xs=; b=H9jrLq+Zq1MVI7c4enU7kD
+	33nhNc2dkCz11MHFdWjY8cGiG+RMOeuiAJvbM2buKvnHhYs7+s/1pUPHG2Eu4xTN
+	NEOIc21cLVrVjofjs0VcMUMLqPO1FnIyL8EiThd0fzHVYTojC93el5h1H+JH7c8k
+	XhAmonmTWH/A5LrC6ShsgFdXEnLfLpa28TmqizTu+6RG0Lhxh3CQ8P8AWKVn+GgW
+	eL5fEyQjuOs8Wpz3LltOsEMRE4210iVh1IyWGAmup+ZhL6eYZ7ojgyUYVFAjlLBV
+	8xEnsRHlZg0fiv418CEP8A6zekCQdXAcd2BgBi8nPE3OxnzibXPj0ZV+Xe1q1PrQ
 	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk7aq4-1
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfmmck-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 06:44:11 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4bAeC4013223;
-	Mon, 21 Dec 2026 06:44:10 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rgunhn-1
+	Mon, 21 Dec 2026 06:44:36 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4abOK2159697;
+	Mon, 21 Dec 2026 06:44:36 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvbt64-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 06:44:10 +0000 (GMT)
+	Mon, 21 Dec 2026 06:44:36 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL6iAHA4784992
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL6iZqs30212660
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 06:44:10 GMT
+	Mon, 21 Dec 2026 06:44:35 GMT
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3A5DA5804B;
-	Mon, 21 Dec 2026 06:44:10 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 783F95804B;
+	Mon, 21 Dec 2026 06:44:35 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F339758065;
-	Mon, 21 Dec 2026 06:44:07 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 298EA58063;
+	Mon, 21 Dec 2026 06:44:33 +0000 (GMT)
 Received: from [9.39.19.187] (unknown [9.39.19.187])
 	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 06:44:07 +0000 (GMT)
-Message-ID: <be7547dc-f13a-4504-ac3c-b7f0cce1371b@linux.ibm.com>
-Date: Mon, 21 Dec 2026 12:14:05 +0530
+	Mon, 21 Dec 2026 06:44:32 +0000 (GMT)
+Message-ID: <5fae9f8c-0982-4c64-95af-443b6f1159a4@linux.ibm.com>
+Date: Mon, 21 Dec 2026 12:14:31 +0530
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -86,74 +86,54 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] common/populate: avoid test directory space
- exhaustion from metadump caching
+Subject: Re: [PATCH 2/2] xfs/601: skip test if TEST_DEV has insufficient space
 To: Barnali Guha Thakurata <barnali@linux.ibm.com>, fstests@vger.kernel.org
 Cc: zlang@kernel.org, linux-xfs@vger.kernel.org
 References: <7c72292aca3a279987feb6722aba2cedfb720159.1794470252.git.barnali@linux.ibm.com>
+ <485259ed3afdf26dd68ecd5b567258e3d1f1d35f.1794470252.git.barnali@linux.ibm.com>
 Content-Language: en-US
 From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-In-Reply-To: <7c72292aca3a279987feb6722aba2cedfb720159.1794470252.git.barnali@linux.ibm.com>
+In-Reply-To: <485259ed3afdf26dd68ecd5b567258e3d1f1d35f.1794470252.git.barnali@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: Tqs-riGV3gU6iFN4ZzwqJjZtIyGKEO72
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfXyizdI2nfTsPK
- 1iILWKpS4jlIPLJK7hwCMAV1nCE70fB6sOyhWV4ANhwQUyplJiI3jGBgrMLyqC4IsT9R+MSfr3B
- 6epWmOv+frXTFrzPfH7mpHcdmVzbU5c=
-X-Proofpoint-ORIG-GUID: Tqs-riGV3gU6iFN4ZzwqJjZtIyGKEO72
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b28cabb cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-ORIG-GUID: dR3nFQeLWyifXai1D4ZKpSpTIRvhVoiq
+X-Proofpoint-GUID: dR3nFQeLWyifXai1D4ZKpSpTIRvhVoiq
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b28cad5 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=WSmsT4Fbuz7i7ZqihyQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX8V1hMtCKNynw
- pgepJjtJGMMhT/uF9bIBfcCQ/tuvDa0GgPQQri4BhSpeRa2ensX/nYi3kJ5T/km1xpr4Y04+ltr
- EPIkZQeJ8WB201Bg0heqljlQGgG3+TMUI4GTJ7UEcckGowcUpWawguSyDkf5uMhDzIY7ckY1IGG
- +8m/njlgHkrcnEeDdp21dWI7BA6pKCE1Ij3OzwRZb8haRGYODn+BlrOEIwqi/91GjG9ruGw3G4X
- nlneOib5FKiABY2L5uyxORVIzCYAX8shrTD2pp6u5X6aDSKuk0HoOEqaRgRyxyYbCiVRl2tU7lx
- JswrDg+89crZp3wk1fJrqrTfsH/y6qWYXWAXABxSbTZspcfSAkM4MirZmoPWszjx0uIkNk9ovn/
- S+yEeCfSC0Aqt/eGr0frfYsxekncpqiHZFPhyws1BKDxjaSiRk6lOHkv8Dg73MG+2xQHRf+2uDN
- KnoSoZBryigJMHIn19w==
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=TT_yqmMsmsTfPZvkJ4cA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX0Ewj71UHP9Ze
+ 9QReOG83KueKfwKiGGl9aHUqQMeEL/oeDnZBPJ/TbzSPyFHplhd80S4DUvvMYxuMMpNqWpx/t3m
+ dPGI6xpdtiMX9OIYAtcYHfiUJLSE3zU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX0+BwomEQ81+3
+ QMO/IqBYy5lP+d8LwqcP+iVKB2px9t9992IxGrUddTxe2FooUUDq00gft/Uj8ovS+rlElWkwW65
+ x0VUzPTkplf/N9sSMTQeQkDX4Vg73wPidAQuZgPw8Gq0Y2tTHvNm9zQy8hAE/a7yIJJf2xs++hL
+ QI2gNjFC3KHgOL+K7ocdR3Dz4paZYs7iYfN5Myi+TmgTF1hcBvSPnD2gOpYO/Dm43xwmjtEJjLD
+ FTdxhNJTpxIRm7drq5raAH3sjYC1w5kfmMpDrkrp+iORrUQutynhzPPZNmdun/poJrlawI0/ZJB
+ q1+tAk0e3eNcaE1WiFhHlUYaSkOz2pLYK+xejMhNR0Sa8aDa0fzNDAzvga0kDu1PdhaZ1ZrKb3A
+ Z/YYVvijKKx8POUqZMxtK+sisnt9mGn64hwnlfMc62YjfEL19Dzw93n1OFJwEGLcIaDy7QXMTTE
+ R0rBe6CQTCs8bQKjifA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1011 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210017
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210017
 
-a
+
 
 On 11/12/26 2:23 PM, Barnali Guha Thakurata wrote:
-> Previously, caching the populated scratch device metadump was done
-> unconditionally. Saving these large metadumps can exhaust the test
-> directory's available space, leading to subsequent test failures due
-> to lack of space.
+> Currently, the test fails with no clear message when TEST_DEV does
+> not have enough free space to hold the copy img of the scratch device.
 > 
-> Introduce a space check in the caching path. By default, only save the
-> populated metadump if the space occupied on the scratch device is less
-> than 40% of the space available on the test device.
+> Check that TEST_DEV has enough free space before proceeding and skip
+> the test with a descriptive message if it does not.
 > 
-> Also introduce the "FORCECACHE" environment variable. When the user sets
-> FORCECACHE=1, bypass this space check and force caching the metadump.
-> 
-> Without patch:
-> 	./check -g auto
-> 	...
-> 	Failed 46 of 1282 tests
-> 
-> With patch:
-> 	./check -g auto
-> 	...
-> 	Failed 36 of 1282 tests
-> 
-> 	FORCECACHE=1 ./check -g auto
-> 	...
-> 	Failed 46 of 1282 tests
-> 
-> Suggested-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 > Signed-off-by: Barnali Guha Thakurata <barnali@linux.ibm.com>
 
 Look good Barnali,
@@ -162,56 +142,33 @@ Feel free to add:
 Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 
 Regards,
-ojaswin> ---
->   check           |  6 ++++++
->   common/populate | 20 +++++++++++++++++++-
->   2 files changed, 25 insertions(+), 1 deletion(-)
+ojaswin
+
+> ---
+>   tests/xfs/601 | 12 ++++++++++++
+>   1 file changed, 12 insertions(+)
 > 
-> diff --git a/check b/check
-> index afe855bc..2846a52e 100755
-> --- a/check
-> +++ b/check
-> @@ -44,6 +44,12 @@ export QA_CHECK_FS=${QA_CHECK_FS:=true}
->   # number of diff lines from a failed test, 0 for whole output
->   export DIFF_LENGTH=${DIFF_LENGTH:=10}
+> diff --git a/tests/xfs/601 b/tests/xfs/601
+> index 44911ea3..a30f6732 100755
+> --- a/tests/xfs/601
+> +++ b/tests/xfs/601
+> @@ -34,6 +34,18 @@ _xfs_skip_offline_rebuild
+>   echo "Format and populate"
+>   _scratch_populate_cached nofill > $seqres.full 2>&1
 >   
-> +# Some tests use _scratch_populate_cached() style helpers to populate
-> +# SCRATCH device once and cache the metadump in TEST device so subsequent
-> +# calls can be faster. The caching is optional based on how much space
-> +# TEST device has, however we can force the caching using FORCECACHE=1
-> +export FORCECACHE="${FORCECACHE:-}"
+> +# Check if TEST_DEV has enough free space for SCRATCH_DEV copy img
+> +test_avail=$(_get_available_space $TEST_DIR)
+> +_scratch_mount
+> +scratch_total=$(_get_total_space $SCRATCH_MNT)
+> +scratch_avail=$(_get_available_space $SCRATCH_MNT)
+> +scratch_occupied=$((scratch_total-scratch_avail))
+> +_scratch_unmount
 > +
->   # by default don't output timestamps
->   timestamp=${TIMESTAMP:=false}
->   . common/exit
-> diff --git a/common/populate b/common/populate
-> index f3672c1a..8dafe45f 100644
-> --- a/common/populate
-> +++ b/common/populate
-> @@ -1177,6 +1177,24 @@ _scratch_populate_cached() {
->   		;;
->   	esac
+> +if [ "$((test_avail * 100))" -le "$((scratch_occupied * 110))" ]; then
+> +        _notrun "$TEST_DEV too small"
+> +fi
+> +
+>   mkdir -p $testdir
+>   copy_file=$testdir/copy.img
 >   
-> -	_scratch_populate_save_metadump "${POPULATE_METADUMP}" && \
-> +	if [ "$FORCECACHE" = 1 ]; then
-> +		# FORCECACHE is explicitly 1 - always save the metadump
-> +		_scratch_populate_save_metadump "${POPULATE_METADUMP}" && \
->   			echo "${meta_descr}" > "${populate_metadump_descr}"
-> +	else
-> +		# FORCECACHE is not 1 (or not provided) - only save if
-> +		# scratch device occupied data is less than 40% of the
-> +		# space available in the test device
-> +		test_avail=$(_get_available_space $TEST_DIR)
-> +		scratch_total=$(_get_total_space $SCRATCH_MNT)
-> +		scratch_avail=$(_get_available_space $SCRATCH_MNT)
-> +		scratch_occupied=$((scratch_total-scratch_avail))
-> +		if [ "$scratch_occupied" -lt \
-> +			"$((test_avail * 40 / 100))" ]; then
-> +			_scratch_populate_save_metadump \
-> +				"${POPULATE_METADUMP}" && \
-> +				echo "${meta_descr}" > \
-> +					"${populate_metadump_descr}"
-> +		fi
-> +	fi
->   }
 
