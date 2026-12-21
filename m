@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797838157;
-	b=uSIKhvt9I6j7GjXxFsauiQGFcsYvaDZ0p+SJecvm3RZsoGJyhdl/q7SyBEFV6goAbXPa
-	 i/m5s1j96kMApTzNnLKqAy/fhWCiKHWRr0n+Rg9Y4NF7UGJTBxOKAa7mp3l5ujUnbCRfT
-	 /s+qQwJssF166RLi3CWPTG5WwGRjpsVUe0G0bfQ5mygfBglcW1OBUtFVMMh77jXyW0DZX
-	 Xz9F6DNmITPVhExlu4bEJOLIzKZ0+TsuA8R/fClxHY7t0hphETFejEfwyRtloL7qt5w2p
-	 4MkaWQYWl59rShQwvXurGSxtZ68a8l/O3fobgSqBR+QZW0yxcbHspIqF35xFKYz5Kgw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838157;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=htmtD1tkeefKAhnwRcfD/Tv3BenxnaAE2RHbEBD0ymM=;
-	b=4nV4ZxZoSBVHRTwpnErP/MbMNznlEj+AeCuIjymG8BD48CJkInylEUlURlIBRATgrDsU
-	 yRQ94EgsC4mRVqYj2GzNVf/HCU52CnZjuJ0MEg6lyBmryEUxLywyr1mDAoEsZ27M0nuEJ
-	 pjWaG46KcYF43oPFO7qaEuw9nVnkjXDQvL6IjGulPaO8GmMDmiWA5jddQHB107pudGe0P
-	 HtuLK4TmQ4phJankw20TOA3Mjm35uU3O39HCG9PDoSipns2clr8sGQ42lMCEsyNzUYbqP
-	 a92OKCq6gwsw2dLSKtU2+m/2fjk33p3DwiJiLCEdXZa9YODIYp4pO7TDwUMEOSJHVog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1f9GfrN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797838323;
+	b=cMsUBJh/1O3F05t9k28mMM8ZANQE03y2/OSVjH37695B8vC8UbFdrrxoObJHLTQeqDw8
+	 5mQoEGjdDIXI+faoUBZdkcC/ZayPqrkjJWb//mMAsNaKTsqk1teWKVH2wtBCb0xSVqPdz
+	 2IaATlKUztoBS+PETYPNl7mWYG1YEOqUXz7nzHWwy/GAVC8iCPRPRAYNHRKIsqE0XFmEs
+	 AXlLy/HiuolYvuw3uoji/hD81kPlSTEWOMebNJpDaIBqyESwGeJzz47eKprDKgnjngkPH
+	 TygYGCA5PjFGCjR3oDlXsUIN4dfAzdkKHS4YySsAL6gB4SDEeJEzNRXDFO4+Kv/FAJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838323;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+mLCCrFNX/ft2Mdz5Be1CoIZCTout6+9RqijpOpjbtI=;
+	b=Z/9rA2HEcRoiKRIlPI/jI55nMf84bWSzJAPVWL+hgYXIE8xIdVEqtTgNRzxT3At1t0rQ
+	 gp2H0h3aNH/qbEQe3IQ0U7e6wlauyYoN+l5fQZCudh2zpJP4MJ4xzE9vpZWFQL9wxEqVS
+	 +Fd5PxIJ8f9i8eC8lDOhGsr9NmMB2Q3Z35dTqMh/Gzi1oHEbN+gQ8hTMh9+DtiCiCgxyk
+	 0MbUG20axVm28cuzCj67PLcqfhNBIcp+08bbpw5dw/Z+hQzStO7bJbfzfturWJzZZxx7f
+	 dAlAK1dHya/nQhhAlHti5b99Efo4C4D1MjO80K6qyWqfzIyHnOklMDVEW/7bTd0+0Pw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5IryxTH;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC035606A31A
-	for <linux-xfs@vger.kernel.org>; Mon, 21 Dec 2026 07:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA7D606A335;
+	Mon, 21 Dec 2026 07:32:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1f9GfrN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797838157;
-	b=cKoWFDoNjzTQryFFPPRkFBvQIYrKZ1MJBzqWey3jwsaiZe7m4enrvAt0pb9bOf3TpINh
-	 Z3mOzwJA/9X2hM6qHuQtHRGGbIvRH9xVKYLMmBcRS7qIGmU/cfYlkN3//QVXUnTLFz+ZE
-	 4CaglSx6QcsTbCJyVMF2s//T6EoJx+fBRQLVdeu6kvLlqRjmXm+naqNTE/YqQXRGwNtRC
-	 wVR33OMofAWeL81GlYQx1Q+9TV6Ky4QnAUd3bfWf26s5y99BMVI8Xn6+w0ldFtfKkweV/
-	 7ze42uP2CleSma0FuQXe1gGx2RzPrV2tuBXsZyp1D5/aT++U4+ha5mpj5u9nslxEBCg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797838157;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=htmtD1tkeefKAhnwRcfD/Tv3BenxnaAE2RHbEBD0ymM=;
-	b=XhP9GWTN7C1k3FjiNFbYoDhJ7YxhN6TT8qZo+copyGmalpV61/YWenpIcCLw+uj061f1
-	 uMOCxC+KIVdsAM+dACLgb/8NWcstSSFEgHpJHWBKR/QAukJMoIwaEOESX4fhsj6OCCYKR
-	 pqmGTsPtFDsIO8RRpVvSq9OmIpFkhyDoEmx1EQpd60b48UW8ElcEgkpyBL50FlxMP0+zh
-	 oUEkJ992uG0wKySMyqu1mPGsT1FIbw7XMCP3u2ANrcX+yqYIEh9u3+fKxqW3eLLOqjEKC
-	 HSCKbUw/QamgAsnJ3qGyZCKB5iC/jV7cyW+DRYBSMlcPz371/Jp4x3xKjxCf7wIDOyQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B3D6E1F000D9;
-	Mon, 21 Dec 2026 07:29:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5IryxTH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013EF1F000DA;
+	Mon, 21 Dec 2026 07:32:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838157;
-	bh=htmtD1tkeefKAhnwRcfD/Tv3BenxnaAE2RHbEBD0ymM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=G1f9GfrNfuXstIx4JzYxtOPh4vzj6C/vD35lnUL8BU026xfBTL8m9HkzBXYAioIXi
-	 WMGHLNxduqefDEEt1535yfQCO8rcD3ik7my4zUpYAw3OLmNlSSM8CNgHbgJX6gqJyq
-	 WZC7GGnIWwwuMnCksyVhiXYLtLACxnzZV/KRB/a+qZVYYWDJhlx5Q4N9wsYybRagOI
-	 mFQRBSs7ZjvsYUWWb9K3LWYcImEg0RL4fix1eSSjjm67J6fLYNYr2OBOHktWm4tp//
-	 2TTvOdNND/630Z/wZlN+tJols9HS9Y2gZPcQ+CSAkrbAihDoLB53hEzo4Q0Z71hEci
-	 gik9k+tX46ZnA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4A23A55FF3;
-	Mon, 21 Dec 2026 07:29:16 +0000 (UTC)
-From: Mark Korenberg via B4 Relay <devnull+socketpair.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 12:29:16 +0500
-Subject: [PATCH] mkfs: reflink file data into the image when possible
+	s=k20260515; t=1797838323;
+	bh=+mLCCrFNX/ft2Mdz5Be1CoIZCTout6+9RqijpOpjbtI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=C5IryxTHCECkLR0JKBeebF5E96uONbdQ3ScYulZNy07XAY9sroEK6B39o+kVOhBTo
+	 7f5Xg1AkFlOqXGAda63wrLzNyADtJ+RbG1GL8mmTPRKyrF8VCKh5C0ItYm5w24GoSp
+	 exd+5b6NRjp92hAnAwa90EpWpA6xpkCvvxBeXVNDaXZXZ4KvfjaV+7ksyx6Eq0rIBS
+	 7gGqEJ3IYRMID7qIST5A0TwPbQcx3fDjnaEtiI+kT7tqzVt/eZfNRg8t7VuQEm9ndT
+	 Z6NOE0yh9yEpF/+d+SPfAsfWq474rDmtA41DCPOxsgAe/+lmdnodCR5HxeM+2aNWiy
+	 s8UZAmtFy+0Sg==
+Message-ID: <sashiko-outbox-281104@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 18/20] ntfs: check and reserve free clusters in one
+ step
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ernest Borowski" <ernest.borowski.git@proton.me>
+Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
+In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v11-18-b474fb252ff4@proton.me>
+References: <20261221-b4-ntfs-delalloc-fixes-v11-0-b474fb252ff4@proton.me>
+ <20261221-b4-ntfs-delalloc-fixes-v11-18-b474fb252ff4@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -82,299 +61,150 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-mkfs-proto-reflink-v1-1-691b85a37734@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBAAvyJ7biEXNOgr0SFzq6XS0Igg+nvSc
- RhmHsichDO06oHEl2SJoYCuFIzLEGZG8YWBarKaSOO+ThmPFM+IiadNwopkjPbO0dBYhhIeRcj
- 9T7v+fT/c52iEZAAAAA==
-X-Change-ID: 20261221-mkfs-proto-reflink-2551dbb2a76e
-To: linux-xfs@vger.kernel.org
-Cc: Andrey Albershteyn <aalbersh@kernel.org>, 
- Mark Korenberg <socketpair@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838155; l=7775;
- i=socketpair@gmail.com; s=20261221; h=from:subject:message-id;
- bh=TKWxPc9T6QmSdAIDyX4hrVkJY4vsRrq0l16vIowvI/Y=;
- b=xkgEPTzdC/myZac1ZtRU9QTdd9fvS24ep3hPpSVyej4MJZtPlA7zgQJFxr4u8tU/TFZHyBz05
- /i3K3NOSnBnDw3XFLWdae49LXtxi2WXB1kYYuLosPbwJdc8bAhxBxI7
-X-Developer-Key: i=socketpair@gmail.com; a=ed25519;
- pk=wsSr4x+6RODps8jIyUqEEoQJyGcF13SK5Wj8cVy8c/0=
-X-Endpoint-Received: by B4 Relay for socketpair@gmail.com/20261221 with
- auth_id=1946
-X-Original-From: Mark Korenberg <socketpair@gmail.com>
-Reply-To: socketpair@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 07:32:02 +0000
 
-From: Mark Korenberg <socketpair@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ntfs: global cluster_count_lock and redundant atomics on hot
+  write path
+- [Low] ntfs: zero-count cluster_count_lock acquisitions under
+  lcnbmp_lock
+--
 
-When populating a filesystem with -p, try to FICLONERANGE file data into
-the image instead of copying it.  This works if the image is a regular
-file on the same reflink-capable filesystem as the source files;
-otherwise the data is copied as before.
+commit 75ebf8a99547cfd9114af040e98ed921e14c8966
+Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-Add -p reflink=0 to disable this, and report how much data was
-reflinked unless -q is given.
+ntfs: check and reserve free clusters in one step
 
-Signed-off-by: Mark Korenberg <socketpair@gmail.com>
----
-Tested on btrfs (reflink) and tmpfs (copy) with -b size=1k/4k/64k, V4
-and reflink=0: xfs_repair -n is clean, xfs_db rdump matches the source.
----
- man/man8/mkfs.xfs.8.in |  6 ++++
- mkfs/proto.c           | 80 +++++++++++++++++++++++++++++++++++++++++++++++++-
- mkfs/proto.h           |  4 ++-
- mkfs/xfs_mkfs.c        | 21 +++++++++++--
- 4 files changed, 106 insertions(+), 5 deletions(-)
+This commit replaces ntfs_available_clusters_count() with
+ntfs_reserve_clusters() and serializes updates to vol->free_clusters and
+vol->dirty_clusters under a new vol->cluster_count_lock spinlock so
+concurrent writers and allocators cannot over-reserve free clusters.
 
-diff --git a/man/man8/mkfs.xfs.8.in b/man/man8/mkfs.xfs.8.in
-index ed5b0b45..30701122 100644
---- a/man/man8/mkfs.xfs.8.in
-+++ b/man/man8/mkfs.xfs.8.in
-@@ -1195,6 +1195,12 @@ If set to 1, slashes ("/") in the first token of each line of the prototype file
- are converted to spaces.
- This enables the creation of a filesystem containing filenames with spaces.
- By default, this is set to 0.
-+.TP
-+.BI reflink= value
-+If set to 1, mkfs will reflink file data into the image instead of copying it
-+where possible, i.e. if the data device is a regular file on the same
-+reflink-capable filesystem as the source files.
-+By default, this is set to 1.
- .RE
- .TP
- .B \-q
-diff --git a/mkfs/proto.c b/mkfs/proto.c
-index f17ed3b8..7af7970a 100644
---- a/mkfs/proto.c
-+++ b/mkfs/proto.c
-@@ -29,6 +29,10 @@ static void walk_dir(struct xfs_mount *mp, struct xfs_inode *pip,
- 		struct fsxattr *fsxp, char *path_buf, int path_len);
- static int preserve_atime;
- static int slashes_are_spaces;
-+static int use_reflink;
-+
-+static uint64_t data_bytes;
-+static uint64_t reflinked_bytes;
- 
- /*
-  * Use this for block reservations needed for mkfs's conditions
-@@ -299,6 +303,58 @@ writesymlink(
- 	}
- }
- 
-+/*
-+ * Try to reflink file data into the image.  Returns the number of bytes
-+ * cloned from @pos; the caller copies the rest.  The partial EOF block is
-+ * never cloned.
-+ */
-+static uint64_t
-+clonefile_range(
-+	struct xfs_inode	*ip,
-+	int			fd,
-+	off_t			pos,
-+	uint64_t		len)
-+{
-+	struct xfs_mount	*mp = ip->i_mount;
-+	xfs_fileoff_t		bno = XFS_B_TO_FSBT(mp, pos);
-+	uint64_t		cloned = 0;
-+	int			error;
-+
-+	if (pos % mp->m_sb.sb_blocksize)
-+		return 0;
-+	len = rounddown_64(len, mp->m_sb.sb_blocksize);
-+	if (!len)
-+		return 0;
-+
-+	error = -libxfs_alloc_file_space(ip, pos, len, 0);
-+	if (error)
-+		fail(_("error allocating space for a file"), error);
-+
-+	while (cloned < len) {
-+		struct xfs_bmbt_irec	map;
-+		struct xfs_clone_args	args;
-+		int			nmap = 1;
-+
-+		error = -libxfs_bmapi_read(ip, bno,
-+				XFS_B_TO_FSB(mp, len - cloned), &map, &nmap, 0);
-+		if (error || nmap != 1 || !xfs_bmap_is_written_extent(&map))
-+			break;
-+
-+		args.src_fd = fd;
-+		args.src_offset = pos + cloned;
-+		args.src_length = XFS_FSB_TO_B(mp, map.br_blockcount);
-+		args.dest_offset =
-+			BBTOB(XFS_FSB_TO_DADDR(mp, map.br_startblock));
-+		if (ioctl(mp->m_ddev_targp->bt_fd, XFS_IOC_CLONE_RANGE, &args))
-+			break;
-+
-+		cloned += args.src_length;
-+		bno += map.br_blockcount;
-+	}
-+
-+	return cloned;
-+}
-+
- static void
- writefile_range(
- 	struct xfs_inode	*ip,
-@@ -308,6 +364,7 @@ writefile_range(
- 	uint64_t		len)
- {
- 	static char		buf[131072];
-+	uint64_t		cloned;
- 	int			error;
- 
- 	if (XFS_IS_REALTIME_INODE(ip)) {
-@@ -317,6 +374,14 @@ writefile_range(
- 		exit(1);
- 	}
- 
-+	data_bytes += len;
-+	if (use_reflink) {
-+		cloned = clonefile_range(ip, fd, pos, len);
-+		reflinked_bytes += cloned;
-+		pos += cloned;
-+		len -= cloned;
-+	}
-+
- 	while (len > 0) {
- 		ssize_t		read_len;
- 
-@@ -997,10 +1062,13 @@ parse_proto(
- 	struct fsxattr		*fsx,
- 	struct proto_source	*protosource,
- 	int			proto_slashes_are_spaces,
--	int			proto_preserve_atime)
-+	int			proto_preserve_atime,
-+	int			proto_reflink,
-+	int			quiet)
- {
- 	preserve_atime = proto_preserve_atime;
- 	slashes_are_spaces = proto_slashes_are_spaces;
-+	use_reflink = proto_reflink;
- 
- 	/*
- 	 * In case of a file input, we will use the prototype file logic else
-@@ -1016,6 +1084,16 @@ parse_proto(
- 	case PROTO_SRC_NONE:
- 		fail(_("invalid or unreadable source path"), ENOENT);
- 	}
-+
-+	if (!quiet && data_bytes) {
-+		uint64_t	permille = reflinked_bytes * 1000 / data_bytes;
-+
-+		printf(_("Reflinked %llu of %llu bytes of data (%llu.%llu%%)\n"),
-+				(unsigned long long)reflinked_bytes,
-+				(unsigned long long)data_bytes,
-+				(unsigned long long)permille / 10,
-+				(unsigned long long)permille % 10);
-+	}
- }
- 
- /* Create a sb-rooted metadata file. */
-diff --git a/mkfs/proto.h b/mkfs/proto.h
-index 476f7851..f2b5a8f5 100644
---- a/mkfs/proto.h
-+++ b/mkfs/proto.h
-@@ -20,7 +20,9 @@ struct proto_source setup_proto(char *fname);
- void parse_proto(struct xfs_mount *mp, struct fsxattr *fsx,
- 		 struct proto_source *protosource,
- 		 int proto_slashes_are_spaces,
--		 int proto_preserve_atime);
-+		 int proto_preserve_atime,
-+		 int proto_reflink,
-+		 int quiet);
- void res_failed(int err);
- 
- #endif /* MKFS_PROTO_H_ */
-diff --git a/mkfs/xfs_mkfs.c b/mkfs/xfs_mkfs.c
-index e56efff6..64579841 100644
---- a/mkfs/xfs_mkfs.c
-+++ b/mkfs/xfs_mkfs.c
-@@ -129,6 +129,7 @@ enum {
- 	P_FILE = 0,
- 	P_ATIME,
- 	P_SLASHES,
-+	P_REFLINK,
- 	P_MAX_OPTS,
- };
- 
-@@ -739,6 +740,7 @@ static struct opt_params popts = {
- 		[P_FILE] = "file",
- 		[P_ATIME] = "atime",
- 		[P_SLASHES] = "slashes_are_spaces",
-+		[P_REFLINK] = "reflink",
- 		[P_MAX_OPTS] = NULL,
- 	},
- 	.subopt_params = {
-@@ -758,6 +760,12 @@ static struct opt_params popts = {
- 		  .maxval = 1,
- 		  .defaultval = 1,
- 		},
-+		{ .index = P_REFLINK,
-+		  .conflicts = { { NULL, LAST_CONFLICT } },
-+		  .minval = 0,
-+		  .maxval = 1,
-+		  .defaultval = 1,
-+		},
- 	},
- };
- 
-@@ -1113,6 +1121,7 @@ struct cli_params {
- 	int	is_supported;
- 	int	proto_slashes_are_spaces;
- 	int	proto_atime;
-+	int	proto_reflink;
- 	int	data_concurrency;
- 	int	log_concurrency;
- 	int	rtvol_concurrency;
-@@ -1241,8 +1250,8 @@ usage( void )
- /* label */		[-L label (maximum 12 characters)]\n\
- /* naming */		[-n size=num,version=2|ci,ftype=0|1,parent=0|1]]\n\
- /* no-op info only */	[-N]\n\
--/* prototype file */	[-p fname]\n\
--/* populate from directory */	[-p dirname,atime=0|1]\n\
-+/* prototype file */	[-p fname,reflink=0|1]\n\
-+/* populate from directory */	[-p dirname,atime=0|1,reflink=0|1]\n\
- /* quiet */		[-q]\n\
- /* realtime subvol */	[-r extsize=num,size=num,rtdev=xxx,rgcount=n,rgsize=n,\n\
- 			    concurrency=num,zoned=0|1,start=n,reserved=n]\n\
-@@ -2201,6 +2210,9 @@ proto_opts_parser(
- 	case P_ATIME:
- 		cli->proto_atime = getnum(value, opts, subopt);
- 		break;
-+	case P_REFLINK:
-+		cli->proto_reflink = getnum(value, opts, subopt);
-+		break;
- 	case P_FILE:
- 		fallthrough;
- 	default:
-@@ -6106,6 +6118,7 @@ main(
- 		.rtvol_concurrency = -1, /* auto detect non-mechanical rtdev */
- 		.autofsck = FSPROP_AUTOFSCK_UNSET,
- 		.imaxpct = -1, /* set sb_imax_pct automatically */
-+		.proto_reflink = 1, /* reflink file data if possible */
- 	};
- 	struct mkfs_params	cfg = {};
- 
-@@ -6478,7 +6491,9 @@ main(
- 	parse_proto(mp, &cli.fsx,
- 			&protosource,
- 			cli.proto_slashes_are_spaces,
--			cli.proto_atime);
-+			cli.proto_atime,
-+			cli.proto_reflink,
-+			quiet);
- 
- 	/*
- 	 * Protect ourselves against possible stupidity
+[ ... ]
 
----
-base-commit: e02d0a8efd81d454481641c9bd5680b5febb1261
-change-id: 20261221-mkfs-proto-reflink-2551dbb2a76e
+> diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+> index 2fbc24e4c6410..d2ece29357f97 100644
+> --- a/fs/ntfs/lcnalloc.c
+> +++ b/fs/ntfs/lcnalloc.c
 
-Best regards,
--- 
-Mark Korenberg <socketpair@gmail.com>
+[ ... ]
 
+> @@ -749,6 +755,17 @@ switch_to_data1_zone:		search_zone =3D 2;
+>  	ntfs_debug("After outer while loop.");
+>  out:
+>  	ntfs_debug("At out.");
+> +	/*
+> +	 * Count what the bitmap search took in one step, after it: lowering
+> +	 * the free clusters cluster by cluster would make an allocation that
+> +	 * reserves meanwhile see the delalloc clusters of this one twice.
+> +	 * A failed delalloc allocation keeps its reservation, and the
+> +	 * rollback below adds the clusters to the free ones again.
+> +	 */
+> +	if (is_dealloc && err)
+> +		ntfs_dec_free_clusters(vol, taken);
+> +	else
+> +		ntfs_take_reserved_clusters(vol, taken);
 
+[Severity: Low]
+Can ntfs_cluster_alloc() skip acquiring vol->cluster_count_lock here when
+taken is zero?
+
+When the bitmap search fails before taking any cluster, this still takes
+vol->cluster_count_lock under vol->lcnbmp_lock for a zero count.  The same
+happens in __ntfs_cluster_free() and ntfs_cluster_free_from_rl_nolock()
+when freeing a hole-only range with zero allocated clusters.
+
+Returning early on a zero count in the shared helpers in fs/ntfs/volume.h
+(or guarding taken > 0 here) would avoid these no-op lock acquisitions.
+
+[ ... ]
+
+> diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+> index 71c62314c2267..50ff7adce4277 100644
+> --- a/fs/ntfs/super.c
+> +++ b/fs/ntfs/super.c
+
+[ ... ]
+
+> @@ -2408,27 +2411,41 @@ s64 get_nr_free_clusters(struct ntfs_volume *vol)
+>  	return nr_free;
+>  }
+> =20
+> -/*
+> - * @nr_clusters is the number of clusters requested for allocation.
+> +/**
+> + * ntfs_reserve_clusters - reserve free clusters
+> + * @vol:	volume to reserve on
+> + * @nr_clusters: number of clusters wanted
+> + * @partial:	reserve fewer clusters when not @nr_clusters are free
+>   *
+> - * Return the number of clusters available for allocation within
+> - * the range of @nr_clusters, which is counts that considered
+> - * for delayed allocation.
+> + * Add @nr_clusters to the clusters reserved on @vol if that many are fr=
+ee
+> + * and not reserved yet. The check and the update are one step under
+> + * cluster_count_lock, and every allocation reserves its clusters before
+> + * it takes them from the bitmap, so no two callers can reserve the same
+> + * free clusters. ntfs_release_dirty_clusters() drops the reservation, a=
+nd
+> + * ntfs_take_reserved_clusters() turns it into an allocation.
+> + *
+> + * Return: the number of clusters reserved, at least 1, or -ENOSPC.
+>   */
+> -s64 ntfs_available_clusters_count(struct ntfs_volume *vol, s64 nr_cluste=
+rs)
+> +s64 ntfs_reserve_clusters(struct ntfs_volume *vol, s64 nr_clusters,
+> +			  bool partial)
+>  {
+> -	s64 free_clusters;
+> +	s64 avail;
+> =20
+> -	/* wait event */
+>  	if (!NVolFreeClusterKnown(vol))
+>  		wait_event(vol->free_waitq, NVolFreeClusterKnown(vol));
+> =20
+> -	free_clusters =3D atomic64_read(&vol->free_clusters) -
+> +	spin_lock(&vol->cluster_count_lock);
+> +	avail =3D atomic64_read(&vol->free_clusters) -
+>  		atomic64_read(&vol->dirty_clusters);
+> -	if (free_clusters <=3D 0)
+> -		return -ENOSPC;
+> -	else if (free_clusters < nr_clusters)
+> -		nr_clusters =3D free_clusters;
+> +	if (avail < nr_clusters) {
+> +		if (!partial || avail <=3D 0) {
+> +			spin_unlock(&vol->cluster_count_lock);
+> +			return -ENOSPC;
+> +		}
+> +		nr_clusters =3D avail;
+> +	}
+> +	atomic64_add(nr_clusters, &vol->dirty_clusters);
+> +	spin_unlock(&vol->cluster_count_lock);
+> =20
+>  	return nr_clusters;
+>  }
+
+[Severity: Medium]
+Will taking the volume-wide vol->cluster_count_lock here serialize
+concurrent buffered writes across independent files?
+
+ntfs_write_simple_iomap_begin_non_resident() calls ntfs_reserve_clusters()
+on every hole or extending write while holding filemap_invalidate_lock,
+mrec_lock, and write-locked runlist.lock, turning a previously lockless
+reservation path into a single per-volume spinlock.
+
+Because all writers now hold vol->cluster_count_lock, the locked
+atomic64_add() here and the atomic64_add()/atomic64_sub() calls in the
+fs/ntfs/volume.h helpers (such as ntfs_take_reserved_clusters()) can be
+plain atomic64_set() stores using the already-read values.
+
+Partial contiguous allocations in ntfs_cluster_alloc() also take
+vol->cluster_count_lock twice under vol->lcnbmp_lock, and
+ntfs_mft_bitmap_extend_allocation_nolock() takes it twice in five lines
+under vol->lcnbmp_lock and folio_lock(); both could use one lock section.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ntfs-de=
+lalloc-fixes-v11-0-b474fb252ff4@proton.me?part=3D18
