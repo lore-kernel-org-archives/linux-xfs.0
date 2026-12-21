@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875274;
-	b=u63E5uVM2bG4QefZaZsZ1KtNSFyuRC5PI0yCazHQBmHKUUcVTS9so2/8Mn2S8xrV9FJZ
-	 crNn7VY+AfIP5XFMY1mGxtQ+2hcO0n1HhhJSFvVtpmt7ma8yYKVaWOtsCDNCRtjATDqtq
-	 fQ8gwDVBEVUHZOWTXI6FNRoPYsP+pzcMotqeBVBEcIXnbVdWM+RNJM24tt+Ou2faaQ3Gv
-	 W6SCFf2HiVfU2bKzCt5mZ8od4VariSwdEsNpgB5+6k0jGjNPqlQCBNijaAwmY4yF4Fk8x
-	 E9j8bHWQ6PtIbe/kpcZmd7fyMYFZqS0UfL8cUzPY4g3GdOXO6cxndy5R2yieEE53yVg==
+	t=1797875280;
+	b=OScrVUm7ngANg1pmAK/bdS//ud2hrpZaAqbFjU48ZA9Al79FXQfLD3f+QMKWJxbmsNAj
+	 EGi+xeCJX5g9toEhxQKPnffjLIyVvmUpAuOG8RX5Rgn9hZQeuwUOYD1pwghn/V+L11/Xz
+	 mvBEW30d6iJJpBgiBmIUq65NcCS+WAfb7dcZAxHZU7BKY4tuwfCKMJyLAX//TffaAfL3n
+	 KBwSSkdAxM2cSrde68b6r94CTdVaDW7ySIqLzRiYWBScwMCfB2T88A0LIyShHbBU4irsA
+	 2270oKh9li3K2fg00r7CAlev878oGeOPlQTN/aw9zAsiOMGdK6vu9qygjnzsacq/afQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875280;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5QfG9X98nejjnPIDZQTlB7zZmlfhhasS8uftu+igv6E=;
-	b=stMLxVluaRl1mMtPvQQQ6QPUV4IGYK7stBwYoB8kQCXjFvsC3X3CydBIu/gHlEwEsbpm
-	 /j8yiyAuSpIu5ZLmHg19WtJsb35qoA1GGIwzKFeGpqzDE7yva06UtC6y5uaJ14W2BlF80
-	 l8GqIIPqMHb1yuXunKKhKElMIQZDmHwXHTSYW8EfHfWbNZ5PyyvittmzwaX4z1cBlmHZA
-	 TndypsFtQNj61DKrd2V6mGlSGBu/VTLMzBjRdFOhOzQmMd02eAslOp38bONie6aW1tCk/
-	 gWlbDCjPEOpLXd/cFZYC7W3O21OKHk8Jbzwcbq1VfGpXkAv75LTBG6WSWu/X6cUV0NA==
+	bh=5m7thevAesOpNB+x0gDlbXUjEN1X9+/oBIBsHUkHCeE=;
+	b=HFPcnV0S/zqvLf7gcopl8V4HNyHbg/6FtBT8k23P2Yz46XuTuriT9z6nDLBaeRqAmNVx
+	 0pVt+loVeWNnM+zn3olUJUkw5EbNsr1Zi61yXYoBXmHlo42P/rR/UvPrg4DEafw49WTUX
+	 mt8XgVxI+Dc7ptQxrfAehATSGUc7mhPXqaGqoqToAHi1IssOirg3ukBENZLwA64ohZSaC
+	 A8yPQoI3c6JH5WC46NbhdLHGgF6lieg2YwOnKBLVCsaZzapX4ru6jElEY5NBWN63jv4kQ
+	 8bk7K03iKFUCiYY4jPjD9eGsId3APTTSW7qO67cPpiHjWA+Yp5sUefgAmu0/JGST5wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYm4tDkF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjAzkp8C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CAC606AF09;
-	Mon, 21 Dec 2026 17:47:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DB1606AF2B;
+	Mon, 21 Dec 2026 17:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYm4tDkF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E1221F000DE;
-	Mon, 21 Dec 2026 17:47:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjAzkp8C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56F031F000DC;
+	Mon, 21 Dec 2026 17:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875273;
-	bh=5QfG9X98nejjnPIDZQTlB7zZmlfhhasS8uftu+igv6E=;
+	s=k20260515; t=1797875280;
+	bh=5m7thevAesOpNB+x0gDlbXUjEN1X9+/oBIBsHUkHCeE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iYm4tDkFjbq5BUn9F5/Mw54dbt5TrwwGqGZIzrRM+ML+rM3YvnnOME6NX6dubesN+
-	 7sLE00EihDYS/eVoFw+DqSg3ZJ1slBz/9fcJFPJ/fjQG2LGsACsR90yCY0j3gvo2XR
-	 Hzo7NwR9JuX7WEHk2v3T4o4J7YfkFQummiJAEp4ZnuCyHVAPiTWPKV6E+ZtwDll+Pw
-	 bhy0F6xaF3GWxScPL1wSTY+7gMwQVd5rvAPSCCFxjibCjxNiY5oASJpOCTVy9VbqbP
-	 8O0IfUPxYkuNWP2Mucv/11vM672jqfrUsWH90e70pHNTes2uc3+dKlg+rUrC9FDYMF
-	 YdREe0fB415VA==
+	b=gjAzkp8CN3SHIhu8OReWPiwiK1v6UOGm2k++GElttncucA6GfIks23oIhbFwrMTTu
+	 GpBl48bKe29iubrDH9nfz6akT9feyNncrsdFXo1mmbtAnd8s0R3K1YnbhA2Hsz3fLu
+	 SO2LAHoQSNJzL0sMWLdxKexjTGhS1uKJFPy8S70A2FrovNPUzj1Arb0l2QDcii9Scm
+	 XFPeEyGKu5ahW2uMTaa428DUCq40MYHIx67EQv7Cm5Kr4on0wjC+s7O0p7mh81t4no
+	 SbdYEX0RIoIyliuhrHEAD9OwkCIimydrwrbM/XMUL0sQoCw0tkppqtXlUTuRGkW+WS
+	 mx55WazUs6/Lg==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -51,10 +51,11 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-xfs" <linux-xfs@vger.kernel.org>
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
-	david@fromorbit.com
-Subject: [PATCH v23 19/27] xfs: don't remove written extents past EOF on fsverity inodes
-Date: Mon, 21 Dec 2026 18:46:37 +0100
-Message-ID: <20261221174645.47242-20-aalbersh@kernel.org>
+	david@fromorbit.com,
+	"Darrick J. Wong" <djwong@kernel.org>
+Subject: [PATCH v23 21/27] xfs: initialize fs-verity on file open
+Date: Mon, 21 Dec 2026 18:46:39 +0100
+Message-ID: <20261221174645.47242-22-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221174645.47242-1-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
@@ -69,101 +70,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xfs_free_eofblocks() removes all extents past EOF unless the
-XFS_DIFLAG_PREALLOC or XFS_DIFLAG_APPEND flags are set. This is
-undesired for fsverity as it stores metadata beyond EOF. However, while
-merkle tree is being built, delayed preallocation and unwritten extents
-are used. After metadata construction is done, fsverity inodes becomes
-read-only and won't be changed anymore, none of these unwritten extents
-or preallocations in post EOF region will be used.
+fs-verity will read and attach metadata (not the tree itself) from
+a disk for those inodes which already have fs-verity enabled.
 
-Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+Signed-off-by: Darrick J. Wong <djwong@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/xfs/xfs_bmap_util.c | 40 +++++++++++++++++++++++++++++++---------
- 1 file changed, 31 insertions(+), 9 deletions(-)
+ fs/xfs/xfs_file.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/fs/xfs/xfs_bmap_util.c b/fs/xfs/xfs_bmap_util.c
-index 4808bb728a95..19aa8cc6f346 100644
---- a/fs/xfs/xfs_bmap_util.c
-+++ b/fs/xfs/xfs_bmap_util.c
-@@ -31,6 +31,7 @@
- #include "xfs_rtbitmap.h"
- #include "xfs_rtgroup.h"
- #include "xfs_zone_alloc.h"
-+#include <linux/fsverity.h>
- 
- /* Kernel only BMAP related definitions and functions */
- 
-@@ -553,6 +554,13 @@ xfs_can_free_eofblocks(
- 	if (last_fsb <= end_fsb)
- 		return false;
- 
-+	/*
-+	 * Don't clean fsverity inodes as they already have been cleaned up and
-+	 * are read-only
-+	 */
-+	if (fsverity_active(VFS_IC(ip)) || ip->i_diflags2 & XFS_DIFLAG2_VERITY)
-+		return false;
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index fe2ac58b6f54..f5869b719736 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -1849,11 +1849,18 @@ xfs_file_open(
+ 	struct inode	*inode,
+ 	struct file	*file)
+ {
++	int		error;
 +
- 	/*
- 	 * Check if there is an post-EOF extent to free.  If there are any
- 	 * delalloc blocks attached to the inode (data fork delalloc
-@@ -579,6 +587,8 @@ xfs_free_eofblocks(
- 	struct xfs_trans	*tp;
- 	struct xfs_mount	*mp = ip->i_mount;
- 	int			error;
-+	int			bmapi_flags = XFS_BMAPI_NODISCARD;
-+	xfs_off_t		aligned_size;
- 
- 	/* Attach the dquots to the inode up front. */
- 	error = xfs_qm_dqattach(ip);
-@@ -589,17 +599,29 @@ xfs_free_eofblocks(
- 	inode_dio_wait(VFS_I(ip));
- 
- 	/*
--	 * For preallocated files only free delayed allocations.
-+	 * On fs-verity inodes, while fs-verity builds metadata past EOF, it can
-+	 * leave delayed preallocations and unwritten extents. Clear delayed
-+	 * preallocation here and tell bmapi to remove unwritten extents.
- 	 *
--	 * Note that this means we also leave speculative preallocations in
--	 * place for preallocated files.
-+	 * The xfs_free_eofblocks() is called by fs-verity when building is
-+	 * complete but fsverity_is_building() is still not cleared.
- 	 */
--	if (ip->i_diflags & (XFS_DIFLAG_PREALLOC | XFS_DIFLAG_APPEND)) {
--		if (ip->i_delayed_blks) {
-+	aligned_size = round_up(XFS_ISIZE(ip), mp->m_sb.sb_blocksize);
-+	if (fsverity_is_building(VFS_I(ip))) {
-+		if (ip->i_delayed_blks)
- 			xfs_bmap_punch_delalloc_range(ip, XFS_DATA_FORK,
--				round_up(XFS_ISIZE(ip), mp->m_sb.sb_blocksize),
--				LLONG_MAX, NULL);
--		}
-+					aligned_size, LLONG_MAX, NULL);
-+		bmapi_flags |= XFS_BMAPI_UNWRITTEN;
-+	} else if (ip->i_diflags & (XFS_DIFLAG_PREALLOC | XFS_DIFLAG_APPEND)) {
-+		/*
-+		 * For preallocated files only free delayed allocations.
-+		 *
-+		 * Note that this means we also leave speculative preallocations
-+		 * in place for preallocated files.
-+		 */
-+		if (ip->i_delayed_blks)
-+			xfs_bmap_punch_delalloc_range(ip, XFS_DATA_FORK,
-+					aligned_size, LLONG_MAX, NULL);
- 		xfs_inode_clear_eofblocks_tag(ip);
- 		return 0;
- 	}
-@@ -620,7 +642,7 @@ xfs_free_eofblocks(
- 	 * bug).
- 	 */
- 	error = xfs_itruncate_extents_flags(&tp, ip, XFS_DATA_FORK,
--				XFS_ISIZE(ip), XFS_BMAPI_NODISCARD);
-+				XFS_ISIZE(ip), bmapi_flags);
- 	if (error)
- 		goto err_cancel;
+ 	if (xfs_is_shutdown(XFS_M(inode->i_sb)))
+ 		return -EIO;
+ 	file->f_mode |= FMODE_NOWAIT | FMODE_CAN_ODIRECT;
+ 	if (xfs_get_atomic_write_min(XFS_I(inode)) > 0)
+ 		file->f_mode |= FMODE_CAN_ATOMIC_WRITE;
++
++	error = fsverity_file_open(inode, file);
++	if (error)
++		return error;
++
+ 	return generic_file_open(inode, file);
+ }
  
 -- 
 2.54.0
