@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797894864;
-	b=MZfrxFxBGWePLMtB6qafMleE/QMHOBnZITF+3LuDR66/0S4+3XzpvOWOJGn4bXNemC5P
-	 SJX4fc5mhi1ZTllbb+77TzNUe3Dj5yrfLzzoujtR3wUivOdqtS6A2VR1bcAHgjxcvPk5t
-	 dm0zErYW/++eLekH/S2B7kwScFzrfmx8gS7VyEaSqFbhl0uYzF4g4Vu0ebh6LdIJEjY73
-	 v7L5rCDmXT20vvsyf6Q7E09it+/b1PcBjgofy8lSccGtC28KZ+VCUsq7NZSvD0LwDEl/J
-	 caeIOa323ybwbMqU5WFAFp7xgr6fG4lccclCc7ILDQr+FiwXCAH+cf0zrehdQZ6l55Q==
+	t=1797896107;
+	b=QMbO1US/v48Fibf8dIq2mIU1UGgZTi1oAr5gvOSmggZJPBQu4nOxG3iUU6pAqqz067Ri
+	 saMENvesQdulmIVIlupP2tkNDHxAfHLmaGww7o5n76KSxDY5gr7TFOpYAkerD3WS9W5Iv
+	 CE5sgBE72s69Qj/BkrpzMhp8tx8MIP/R1acWF1CNe9RtEHQb/XPRBsDBWZE3jXcOBIbPW
+	 K6A234Rpy+RjSayYUwzl3WgPTY4oKuHJYHYYv0KYBSX8102etCXEW7zBYmMeDjWYjp8Lv
+	 2YhXzPFsowtZi8ryJXwDF9AcgqieQYNy/Dx4IfrDnjsKOWDgwhWoZJq2mowl8eAJehA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797894864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797896107;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OMT+SPpQ89wYh9O75YodW00HLgGnUJYdsXUNwG/o1r8=;
-	b=QwqrSajTw7n8J3ix9RuXhLg57y180hyjA5RZxP7JeMI3DcfCMWVCxg0Q09STPrbnRptZ
-	 vqOn+/W7vHxTKO5E3DorpOM+gEfs6TWfn5FZR8LoPi0jPbvNkGY7dlwnGrleJe5k3q4ef
-	 4cN0m4TRTrhIxP4TVxdhmDOk+2IOAhD1ekBdwOaMSnx7FWEvO0kL7tVYh+L+UP0JPjB9M
-	 sffd0RnNOf2RpJEQEoWUWOMhPgsL6XRt4L7Hbjyp1O9LWInNYVhmB3IE6ZdLiqJ2AGGVN
-	 guySnJ4rL1/mHjT7aU6tjjSYHOaN/Z1j/qX0sXtLgriG5VojgTTCaX3STaKLPP5yZJw==
+	bh=kbTOZsuHHJ5M19Z8d+a4XSml3pfzUTxklDwb3CBbbhs=;
+	b=YZmzVC2Olf8HJt8tR05dozD4DnYLoz61TdVXFqh4wfQVFHgEn+wOgvxv5Fh5aKFDo/PH
+	 wLuvr8AGtgd78MTg7DCCZMI3EsKqoH9WvjDgySsVjnin5J6xPDZn+BbCMh4an4Yv0S4H7
+	 myzNEwjMKJX/s2PfHq02BCFCsJ+BRs7hfOefuKh9q05T5dbz7xoR8pEoZNBo7g/soO6AW
+	 c4b1UOJ6BZfSL7CDntsDJNoDCw9LppyJxoIOBlvWJrEm9T3BsdbkFtM6/nwNxin/BVrYb
+	 min2X6tfAVD8oXA58ywbowi3EMcIS6Nk9FTtwKL7q/rmOSf6Yg0f5Yxa+3BwsxcOHKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+QdxE8l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlcFoDe6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93622606A31A;
-	Mon, 21 Dec 2026 23:14:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 726F4606A31A;
+	Mon, 21 Dec 2026 23:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+QdxE8l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A37251F000D9;
-	Mon, 21 Dec 2026 23:14:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlcFoDe6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67FE11F000D9;
+	Mon, 21 Dec 2026 23:35:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797894864;
-	bh=OMT+SPpQ89wYh9O75YodW00HLgGnUJYdsXUNwG/o1r8=;
+	s=k20260515; t=1797896107;
+	bh=kbTOZsuHHJ5M19Z8d+a4XSml3pfzUTxklDwb3CBbbhs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j+QdxE8lhFydlgh7eJuOsVfeAonZuU7uOCgH95qKhcTgFkz7Wvaco4wW3IxVnGlVV
-	 eacpEiInvy9m9h8Eu0uS3Vzrgw4Bb8rV0FpRN91/f9al2VqlVfvEsTUHu7nsidouSW
-	 gQcRtUd5T6X5nXsiejbMPgZpcH+ET6XYfa6AB69lfIERkWcu54T0U/gQyJr2CgT9zQ
-	 nPcwOWIk3Or8Z/ZIaWNXWW6wS7dudO1L623ceKAVNyKTh5RC+vp/C4MOHszB68ESkf
-	 Qs36jki9imh2EdkwjgbTTfGJ+VIUYeETE2AUSTXl7maTqwxWV1QX8bB7rAiVGg58LU
-	 Vvxr6s271yDCw==
-Message-ID: <sashiko-outbox-283465@kernel.org>
+	b=YlcFoDe6wQrYUAaJuKyqnQl4YU3N8pua+oNqNGacJF7cpDxL1n12VTg1nOQiL7inG
+	 6vMAf/xn8CG4sKV3NDe9ZoGcjxRmhd7la55uYhFeYzuh5xSoPisElab8og5vr9ow0w
+	 CYxEAJCaXUXR0dh5429blg0obeVPuC6fQvJwE/MBQvKda/Wnwz4dxfvVDqKXfknIkR
+	 c+0TsgfVRRwasttET3q2FJYcMH1hHeugnMM/EslB1fpG55CSxs1pDRsKoEpm4UVu6t
+	 e+DGZy98gkxdz/26nH5KnmFHZ2RDyYU1x2hjaNWa/DL4P+6yBq3X/QHgwnRCDHjb3c
+	 pbOn7d5F13aKw==
+Message-ID: <sashiko-outbox-283492@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [f2fs-dev] [PATCH v23 24/27] xfs: scrub fsverity metadata
+Subject: Re: [f2fs-dev] [PATCH v23 25/27] xfs: repair fsverity metadata
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrey Albershteyn via Linux-f2fs-devel" <linux-f2fs-devel@lists.sourceforge.net>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
  Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
  Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, linux-xfs <linux-xfs@vger.kernel.org>
 Cc: david@fromorbit.com, "Christian Brauner" <brauner@kernel.org>, "Andrey
  Albershteyn" <aalbersh@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz, tytso@mit.edu
-In-Reply-To: <20261221174645.47242-25-aalbersh@kernel.org>
+In-Reply-To: <20261221174645.47242-26-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
- <20261221174645.47242-25-aalbersh@kernel.org>
+ <20261221174645.47242-26-aalbersh@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
@@ -63,155 +63,220 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 23:14:23 +0000
+Date: Mon, 21 Dec 2026 23:35:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] xfs: xchk_fsverity_activate() skips checks when fsverity_info
-  is cached
-- [Low] xfs: xchk_fsverity() swallows non-corruption xfs_iread_extents()
-  errors
-- [Low] xfs: unlocked i_diflags2 reads in fsverity scrub race with ILOCK
-  writers
-- [Low] xfs: commit message contradicts fsverity scrub error and
-  bad-fork handling
+- [High] xfs: missing layout break and dio wait before unmap in
+  xrep_setup_fsverity()
+- [Medium] xfs: unconditional bigrtalloc block reservation in
+  xchk_setup_fsverity()
+- [Medium] xfs: missing xfs_iext_count_extend() before realtime split in
+  xrep_fsverity()
+- [Medium] xfs: xrep_fsverity() walks unchecked attr fork via
+  xrep_inode_blockcounts()
+- [Medium] xfs: xrep_fsverity_clear_flag() leaves S_VERITY set on cached
+  inodes
+- [Low] xfs: commit message and comment contradict xrep_fsverity()
+  realtime unmap
 --
 
-commit 1d450afbb1e5ded393c3a2ed133dd1df267f7ef3
+commit 6aed4afb3ce5d2247579ff04f9de4469c6c90a5c
 Author: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sou=
 rceforge.net>
 
-xfs: scrub fsverity metadata
+xfs: repair fsverity metadata
 
-This commit adds the XFS_SCRUB_TYPE_FSVERITY online scrubber, inode health
-flags, and scrub stats/trace entries to check fsverity metadata on regular
-user inodes.
+This commit adds online repair support for fsverity metadata by unmapping
+post-EOF blocks and clearing the on-disk verity flag when the descriptor is
+corrupt or the metadata is orphaned.
 
-> We can not always check the descriptor, if data fork is damaged, we mark
-> inode as fsverity-unchecked. The other case is if kernel don't have
-> fsverity compiled. Also, runtime errors returned by core fsverity are
-> also lead to unchecked state (signature policy, missing key etc.). The
-> fsverity-unchecked scrubbing state just prints warning to the user.
+> Only whole realtime allocation units can be freed, so start at the first
+> allocation unit boundary past EOF.
 
 [Severity: Low]
-Does this paragraph accurately describe how xchk_fsverity_activate() and
-xchk_fsverity() handle damaged data forks and runtime errors?
+Does this sentence contradict xrep_fsverity()?  xrep_fsverity() starts
+unmapping at XFS_B_TO_FSB(sc->mp, XFS_ISIZE(sc->ip)) without rounding up
+to the next realtime extent boundary, relying on __xfs_bunmapi() to split
+the tail realtime extent and convert the post-EOF portion to unwritten.
 
-A damaged data fork sets XCHK_VERITY_BAD_FORK rather than
-XCHK_VERITY_UNCHECKED, which reports XFS_SCRUB_OFLAG_XFAIL and
-XFS_SCRUB_OFLAG_INCOMPLETE without a warning.  Neither state marks a
-health flag on the inode because XFS_SCRUB_OFLAG_INCOMPLETE skips
-xchk_update_health().  In addition, runtime errors such as -ENOMEM or
--EIO hit the default branch and abort the scrub directly rather than
-entering XCHK_VERITY_UNCHECKED, which only covers enumerated capability,
-signature policy, and keyring errors.
+The comment above xfs_bunmapi_range() in xrep_fsverity() also states that
+a later eofblocks scan can free those converted post-EOF blocks, but
+xfs_can_free_eofblocks() rounds end_fsb up with xfs_fileoff_roundup_rtx()
+on bigrtalloc inodes, so an eofblocks scan will not free that partial tail
+extent.
 
 > diff --git a/fs/xfs/scrub/fsverity.c b/fs/xfs/scrub/fsverity.c
-> new file mode 100644
-> index 0000000000000..7000ea4619b6f
-> --- /dev/null
+> index 7000ea4619b6f..dc10afa61e16a 100644
+> --- a/fs/xfs/scrub/fsverity.c
 > +++ b/fs/xfs/scrub/fsverity.c
-> @@ -0,0 +1,232 @@
-
-[ ... ]
-
-> +static int
-> +xchk_fsverity_activate(
-> +	struct xfs_scrub	*sc)
-> +{
-> +	struct xchk_fsverity	*fsv =3D sc->buf;
-> +	struct inode		*inode =3D VFS_I(sc->ip);
-> +	int			error;
-> +
-> +	fsv->state =3D XCHK_VERITY_OK;
-> +
+> @@ -142,6 +142,16 @@ xchk_setup_fsverity(
+>  	if (xfs_inode_has_bigrtalloc(sc->ip))
+>  		resblks =3D XFS_DIOSTRAT_SPACE_RES(sc->mp, 0);
+> =20
 > +	/*
-> +	 * Use the ondisk flag instead of IS_VERITY() because repair clears the
-> +	 * ondisk flag but leaves S_VERITY set until the inode is evicted.
+> +	 * Repair will free the Merkle tree, so invalidate those pages first or
+> +	 * they would sit over a hole
 > +	 */
-> +	if (!(sc->ip->i_diflags2 & XFS_DIFLAG2_VERITY))
-> +		return 0;
-
-[Severity: Low]
-Can this unlocked read of sc->ip->i_diflags2 race with concurrent writers
-holding only XFS_ILOCK_EXCL?
-
-CPU0                                CPU1
-xchk_setup_fsverity()               xfs_vn_update_time()
-  xchk_ilock(..., XFS_IOLOCK_EXCL)    xfs_ilock(..., XFS_ILOCK_EXCL)
-  xchk_fsverity_activate()            xfs_trans_log_inode()
-    sc->ip->i_diflags2 & ...            ip->i_diflags2 |=3D XFS_DIFLAG2_BIG=
-TIME
-                                          <-- data race
-
-xchk_fsverity_activate() holds XFS_IOLOCK_EXCL without XFS_ILOCK, while
-xfs_trans_log_inode() and xfs_iext_count_extend() modify ip->i_diflags2
-under XFS_ILOCK_EXCL without XFS_IOLOCK.  xchk_setup_fsverity() also
-reads sc->ip->i_diflags2 without any inode lock when calling
-xfs_is_internal_inode() on metadir filesystems, creating a KCSAN data
-race on the 64-bit field.
-
-[ ... ]
-
-> +	error =3D fsverity_ensure_verity_info(inode);
-> +	switch (error) {
-> +	case 0:
-> +		/* fsverity is active */
-> +		return 0;
+> +	if (xchk_could_repair(sc)) {
+> +		error =3D xrep_setup_fsverity(sc);
+> +		if (error)
+> +			return error;
+> +	}
+> +
+>  	error =3D xchk_trans_alloc(sc, resblks);
 
 [Severity: Medium]
-Can xchk_fsverity_activate() silently skip on-disk descriptor validation
-and data-fork sickness checks when fsverity_info is already cached?
+Should resblks be computed inside xrep_setup_fsverity() only when
+xrep_fsverity_will_zap(sc) is true?
 
-fs/verity/open.c:fsverity_ensure_verity_info() {
-    ...
-	if (vi)
-		return 0;
-    ...
-}
+xchk_trans_alloc() checks XFS_SCRUB_IFLAG_REPAIR rather than
+xchk_could_repair(), so resblks is reserved even on the post-repair
+re-scrub (when XREP_ALREADY_FIXED is set) and on ordinary non-verity
+bigrtalloc files.  On a full data device, the post-repair re-scrub can
+fail with -ENOSPC before xchk_fsverity() and xchk_update_health() clear
+XFS_SICK_INO_FSVERITY and XFS_SICK_INO_FSVERITY_ZAPPED, leaving stale
+health flags.
 
-Because fsverity_cleanup_inode() only runs during VFS inode eviction in
-clear_inode(), any verity inode that was recently enabled, opened, or
-previously scrubbed still has a cached fsverity_info.  For those inodes,
-fsverity_ensure_verity_info() returns 0 without reading the on-disk
-descriptor, and xchk_fsverity_activate() never checks XFS_SICK_INO_BMBTD
-or XFS_SICK_INO_BMBTD_ZAPPED on the success path.
+Passing &resblks into xrep_setup_fsverity(), like xrep_setup_symlink(),
+would avoid reserving blocks unless repair will actually unmap extents.
 
-As a result, online scrub reports XCHK_VERITY_OK and marks
-XFS_SICK_INO_FSVERITY healthy even if the on-disk descriptor is corrupt
-or the data fork is sick.  Even without a cached fsverity_info, an inode
-with XFS_SICK_INO_BMBTD set elsewhere in the data fork still returns
-XCHK_VERITY_OK if the tail descriptor reads cleanly.  Checking data-fork
-sickness up front and re-reading the on-disk descriptor regardless of
-cached fsverity_info would avoid stale results.
+> diff --git a/fs/xfs/scrub/fsverity_repair.c b/fs/xfs/scrub/fsverity_repai=
+r.c
+> new file mode 100644
+> index 0000000000000..674533c870eea
+> --- /dev/null
+> +++ b/fs/xfs/scrub/fsverity_repair.c
+> @@ -0,0 +1,156 @@
 
 [ ... ]
 
-> +	if (!(sc->ip->i_diflags2 & XFS_DIFLAG2_VERITY)) {
-> +		if (xchk_file_looks_zapped(sc, XFS_SICK_INO_FSVERITY_ZAPPED)) {
-> +			if (xfs_inode_has_sickness(sc->ip, XFS_SICK_INO_BMBTD |
-> +						   XFS_SICK_INO_BMBTD_ZAPPED) ||
-> +			    xfs_iread_extents(sc->tp, sc->ip, XFS_DATA_FORK)) {
-> +				/*
-> +				 * We cannot find the orphaned metadata until
-> +				 * the data fork is repaired.
-> +				 */
-> +				sc->sm->sm_flags |=3D XFS_SCRUB_OFLAG_XFAIL;
-> +				xchk_set_incomplete(sc);
-> +				return 0;
-> +			}
+> +/* Drop the stale post-EOF metadata before repair frees those blocks. */
+> +int
+> +xrep_setup_fsverity(
+> +	struct xfs_scrub	*sc)
+> +{
+> +	if (!xrep_fsverity_will_zap(sc))
+> +		return 0;
+> +
+> +	/* the lock would be unlocked by teardown */
+> +	xchk_ilock(sc, XFS_MMAPLOCK_EXCL);
+> +	truncate_inode_pages(VFS_I(sc->ip)->i_mapping, XFS_ISIZE(sc->ip));
+> +	return 0;
+> +}
 
-[Severity: Low]
-Should non-corruption errors from xfs_iread_extents() be returned to
-userspace instead of being converted into XFS_SCRUB_OFLAG_XFAIL?
+[Severity: High]
+Should xrep_setup_fsverity() call xfs_break_layouts(..., BREAK_UNMAP) and
+inode_dio_wait() before unmapping post-EOF extents?
 
-xfs_iread_extents() can fail with runtime errors such as -ENOMEM when
-loading bmbt blocks, not just corruption errors.  Treating any non-zero
-return as a boolean swallows those failures and reports a successful
-ioctl returning 0 with XFS_SCRUB_OFLAG_XFAIL and
-XFS_SCRUB_OFLAG_INCOMPLETE, unlike xchk_fsverity_activate() and
-xchk_fblock_xref_process_error() which propagate runtime errors.
+On an XFS_SICK_INO_FSVERITY_ZAPPED inode, S_VERITY is clear and
+fsverity_active() is false, so normal extending async O_DIRECT writes,
+pNFS layouts, and DAX mappings are allowed.  xfs_file_dio_write_aligned()
+drops XFS_IOLOCK_SHARED before xfs_dio_write_end_io() advances i_size:
+
+CPU0 (O_DIRECT write)            CPU1 (xfs_scrub)
+xfs_file_dio_write_aligned()
+  xfs_ilock(ip, IOLOCK_SHARED)
+  iomap_dio_rw(...)
+  xfs_iunlock(ip, IOLOCK_SHARED)
+                                 xchk_setup_fsverity()
+                                   xchk_ilock(sc, IOLOCK_EXCL)
+                                   xrep_setup_fsverity()
+                                     xchk_ilock(sc, MMAPLOCK_EXCL)
+                                 xrep_fsverity()
+                                   xfs_bunmapi_range(...)
+                                     <-- frees blocks with DMA in flight
+xfs_dio_write_end_io()
+
+Without inode_dio_wait(), xrep_fsverity() reads the stale XFS_ISIZE(sc->ip)
+and frees blocks while DMA is still in flight, allowing them to be
+reallocated and overwritten.  Without xfs_break_layouts(..., BREAK_UNMAP),
+it can similarly free extents still referenced by an active pNFS layout or
+pinned DAX mapping.
+
+Because xfs_break_layouts() can cycle IOLOCK_EXCL and MMAPLOCK_EXCL,
+layouts would need to be broken before checking verity state or the state
+re-checked afterward.
+
+> +static int
+> +xrep_fsverity_clear_flag(
+> +	struct xfs_scrub	*sc)
+> +{
+> +	sc->ip->i_diflags2 &=3D ~XFS_DIFLAG2_VERITY;
+> +
+> +	/*
+> +	 * Leave S_VERITY set: fsverity assumes that the flag is never cleared
+> +	 * while the inode is in use.  The inode is reloaded from disk without
+> +	 * the flag after it is evicted.
+> +	 */
+> +	d_mark_dontcache(VFS_I(sc->ip));
+> +
+> +	xfs_trans_log_inode(sc->tp, sc->ip, XFS_ILOG_CORE);
+> +	return xrep_roll_trans(sc);
+> +}
+
+[Severity: Medium]
+Does leaving S_VERITY set and relying on d_mark_dontcache() leave the
+repaired inode unusable while it stays cached?
+
+d_mark_dontcache() only sets DCACHE_DONTCACHE and I_DONTCACHE; it does not
+prune unreferenced dentries already sitting on the LRU (such as from an
+earlier failed open) and cannot evict an inode pinned by an O_PATH file
+descriptor, which any unprivileged user with parent directory search
+permission can open via do_dentry_open().
+
+While S_VERITY remains set after post-EOF metadata is unmapped, read opens
+fail with -ENODATA in __fsverity_file_open(), write opens and truncate()
+fail with -EPERM, FS_IOC_ENABLE_VERITY fails with -EEXIST, and statx()
+reports STATX_ATTR_VERITY set while file_getattr() reports FS_XFLAG_VERITY
+clear.  Because xrep_fsverity_clear_flag() only runs for
+XCHK_VERITY_BAD_DESC (where no fsverity_info exists and no read/write fd
+could be open) while holding IOLOCK_EXCL, MMAPLOCK_EXCL, and ILOCK_EXCL,
+clearing S_VERITY directly would avoid leaving the inode stuck.
+
+[ ... ]
+
+> +	error =3D xrep_inode_blockcounts(sc);
+> +	if (error)
+> +		return error;
+> +	xfs_trans_log_inode(sc->tp, sc->ip, XFS_ILOG_CORE);
+
+[Severity: Medium]
+Can calling xrep_inode_blockcounts() here fail on an unchecked corrupt
+attribute fork and shut down the filesystem?
+
+Both xchk_fsverity() and xrep_fsverity() check only data-fork sickness
+(XFS_SICK_INO_BMBTD | XFS_SICK_INO_BMBTD_ZAPPED), yet
+xrep_inode_blockcounts() unconditionally walks XFS_ATTR_FORK after
+updating the data fork.  If the attribute fork is corrupt,
+xchk_inode_count_blocks(sc, XFS_ATTR_FORK, ...) returns -EFSCORRUPTED or
+-EFSBADCRC after xrep_ino_ensure_extent_count() on the data fork may have
+set XFS_DIFLAG2_NREXT64 and logged the inode, causing xchk_teardown() to
+cancel a dirty transaction and shut down the filesystem.
+
+[ ... ]
+
+> +	error =3D xfs_bunmapi_range(&sc->tp, sc->ip, 0,
+> +			XFS_B_TO_FSB(sc->mp, XFS_ISIZE(sc->ip)),
+> +			XFS_MAX_FILEOFF);
+
+[Severity: Medium]
+Can xfs_bunmapi_range() overflow di_nextents on a bigrtalloc inode when
+splitting the tail realtime extent?
+
+xrep_inode_blockcounts() calls xrep_ino_ensure_extent_count() only for the
+existing extent count.  When __xfs_bunmapi() ->
+xfs_bmap_add_extent_unwritten_real() splits a written realtime extent
+straddling EOF into written and unwritten parts, it increments if_nextents.
+If the inode is already at XFS_MAX_EXTCNT_DATA_FORK_SMALL without
+XFS_DIFLAG2_NREXT64, di_nextents exceeds the 32-bit limit instead of
+upgrading to XFS_DIFLAG2_NREXT64 or returning -EFBIG, causing
+xfs_dinode_verify_fork() to fail and shut down the filesystem.
+
+Calling xfs_iext_count_extend(sc->tp, sc->ip, XFS_DATA_FORK,
+XFS_IEXT_PUNCH_HOLE_CNT) when xfs_inode_has_bigrtalloc(sc->ip) is true, as
+xfs_unmap_extent() does, would handle the upgrade or return -EFBIG cleanly.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221174645.4724=
-2-1-aalbersh@kernel.org?part=3D24
+2-1-aalbersh@kernel.org?part=3D25
