@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875248;
-	b=Qttfg6VZxRAHo+aByQNfmlrK2vmpfAPP17rMLOEEb4vPwqGm0rv7obWwWF4MhZygMvQE
-	 HJPIZ9QQQdCCqB1sTIXz13lOpBMB8uUulI2GuDiv4R43Iwmp+3Uc9l8d1ADyda35H+ttX
-	 ruvQLHToTt2XMsI0k9L7rtb9NE6XmsWx9jVSVK8TZsijiZgaE9EudyjqBTKEhnVK1EBrp
-	 YX4TOEZxoeeTFvHzAE6wanpXwTQ/xkzMzWAAZHW8sjVRD1A2jBbaX/TerNy53uK+0roK6
-	 fGW5MTIGjfkamS6lYTd4TPbCAt0TGD4hwY6ZhZYmqEj3/EeNwxQPFLZ21ub5uH7EfQQ==
+	t=1797875258;
+	b=Kc512w3Isq9oUt59M12Dc12UVRiHQtYzvgj4EWMzqbZ+0NFUlsiMmy+sdydBTB7KXtNS
+	 zSMG08bvhSPtHJddwOGWBZy/YBFUsYniy56zwlolpElUUzZYBBMT13J3/2D3jVU/xUy9N
+	 6x1ZL0NZTKQj7gJ6tZvMPMt5q3kHnEvSkqgMN/qAy04nB0n64NAY+hnE1yeoq86/kkSzn
+	 wwYl7tXdUQc7bB5KYOsvYpaND5bgYndUmuaG+tXhUmT8CruC8gGqBkGD3Gvct4cz5dJ8H
+	 Z22cm4E9LGq1GcSZsQaCAsBx9gAgOOWcPg59TQM5OPINHWxw7ax4PofbPdgfwEvVsVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875258;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=;
-	b=xvznJ2vK2d+lI7OihGe9heRdLKhU8WVelfs2fV8wbiijhxZreuh/eh5A8z0lzpSPDKb0
-	 tw9i6WGkOEAdynZr6cOLmkOquxfvrzSRrOk0tfCQWxg3oGvCUnEo9cYeyci8QcGmPbqI2
-	 m2+nkuziDurlfNSTiZ8N950p8Qu+uvEPSxnskZ8TKVQSQoZpkgnDAb8m5rbkYI1yS8dqH
-	 abuSSEfmN8GstaYqOKmHMs0Koe4ZH/4hYBtMVrOGzvH5V9nlLRlkBhrkiXl41CK3LUVOj
-	 hngD5uNE2SFArSuwP1HosqMXS1DrCmB9Je03IoFobaQPYLSjXxvEDKBIGO/sXu8xDSw==
+	bh=ONdiC1RaN9zSMJFJOFvsVWS9J0wi2gmhl1Bk0DjXwbs=;
+	b=mbn99wJ1x8iwi0h3l1WoT0CHbSABicuni3jarUaq66CqsSwx7nUVfMD+S3cbC6DGS4S6
+	 WgvWfZKrI6gXkHwM0OG7z+9729JwSNqtzwa9jqt+wLNcrufKYCySFUZTHjxo1RwHq8Vdz
+	 Tb/CtBnJP6t+l3fpDlE2j0QD4Fj/lFbBKRjAcewzjt+/54mDWVS3rjHto4b2IdpzD+qKL
+	 zIEqx8LbQolWOIiUjEmRKvM7Gj18/zfe9cop+8UIlSMze06HIuRDUy06wrqO8h7liVlS2
+	 wTVEhJEy+pqWTaJiHkP3O0EpOkBTGHWQLkb4nKG0tXJoTzwBNVcQd0HoP92riCKc+LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGACbXxA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bhpdcgtq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FA1608BA66;
-	Mon, 21 Dec 2026 17:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548C2606AB31;
+	Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGACbXxA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD681F000E4;
-	Mon, 21 Dec 2026 17:47:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bhpdcgtq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FAC1F000D9;
+	Mon, 21 Dec 2026 17:47:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875248;
-	bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=;
+	s=k20260515; t=1797875258;
+	bh=ONdiC1RaN9zSMJFJOFvsVWS9J0wi2gmhl1Bk0DjXwbs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZGACbXxA9gOSx+bZj1z2OA9JpJXbSeBq30QP9dbk3HHO1D1tTat+2Ryv+E/mpynCn
-	 6QrY8OUfvP6jE4Rx4WUThN85Zfzy+PA4TAOV6oNoA0oJoTd2K/z5VYkt9DiQVqhkAX
-	 l8QEWn5G5kHdmNr9gMxqvqWANhkf/LUjvWqLjoKN79hvDPLTS76wB++5g7yVD7NkaR
-	 S6P6nCH24MFUZ2MRBOGp4WvTJHW0SS1U/AeAiH12aN61l24mtedgFkR6kXpjgRH423
-	 q/xQmPAdko8vvQu10c/TuJGKlSjYclqFfnv+Y7/ZH1b/yRb8a7WMbGJ56L6dEj/6Kw
-	 N0dBBnnXKYV2w==
+	b=BhpdcgtqJvreIWeKQSezjftqPdykaG/c6zH6Ok0WtEGngoLEZ6/RuDVbaNbVjV9p4
+	 zYdW6pWiyWfknf2x/VAblytzq/Vs3247rlGeJearmX0h5K2Si6tgsPc9K40LAmezLs
+	 66e75lBJ6RCUxx4D2zw4vrLv7XWnxZxnmuawZGAbCRBPyrC1BsoWIdDMD0qUIKtNeC
+	 VP3ldJ1HDxf+A3q51R5wUkTO+9mo7Y6YA/vY58qA+FYsbylvE1fB3bG74+4ITu4L29
+	 u00ht7SjuZMbID9+5imutjythsg6ZegrYPcrmKjqDFj09mbOxIXJ8TKQG6tGd/FykA
+	 5agS3CuPqMzgA==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -51,10 +51,11 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-xfs" <linux-xfs@vger.kernel.org>
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
-	david@fromorbit.com
-Subject: [PATCH v23 11/27] xfs: don't read-modify inode flags
-Date: Mon, 21 Dec 2026 18:46:29 +0100
-Message-ID: <20261221174645.47242-12-aalbersh@kernel.org>
+	david@fromorbit.com,
+	"Darrick J. Wong" <djwong@kernel.org>
+Subject: [PATCH v23 14/27] xfs: disable direct read path for fs-verity files
+Date: Mon, 21 Dec 2026 18:46:32 +0100
+Message-ID: <20261221174645.47242-15-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221174645.47242-1-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
@@ -69,51 +70,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The read-modify without lock and inode_set_flags() is racy. Other
-threads can modify flags in between.
+The direct path is not supported on verity files. Attempts to use direct
+I/O path on such files should fall back to buffered I/O path.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Fixes: 840d493dff1a ("fs/xfs: Combine xfs_diflags_to_linux() and xfs_diflags_to_iflags()")
+Add a fall back to buffered I/O at two place, in a common fast path and
+latter when lock is acquired. The second check prevents TOCTOU issue
+with reading fsverity_active() status and resetting IOCB_DIRECT flag.
+
+If one thread saw fsverity_active() to be false, and then second thread
+acquired XFS_IOLOCK_EXCL and enabled fsverity. The first thread will go
+through the DIO path.
+
+Signed-off-by: Darrick J. Wong <djwong@kernel.org>
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/xfs/xfs_iops.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ fs/xfs/xfs_file.c | 58 +++++++++++++++++++++++++++++++----------------
+ 1 file changed, 39 insertions(+), 19 deletions(-)
 
-diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
-index e04b7d9d212d..8e387b748fdb 100644
---- a/fs/xfs/xfs_iops.c
-+++ b/fs/xfs/xfs_iops.c
-@@ -1406,6 +1406,8 @@ xfs_diflags_to_iflags(
- 	struct inode            *inode = VFS_I(ip);
- 	unsigned int            xflags = xfs_ip2xflags(ip);
- 	unsigned int            flags = 0;
-+	unsigned int            mask =
-+		S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME;
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index f7e474161c22..4c01316118a8 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -38,6 +38,7 @@
+ #include <linux/mount.h>
+ #include <linux/filelock.h>
+ #include <linux/bio-integrity.h>
++#include <linux/fsverity.h>
  
- 	ASSERT(!(IS_DAX(inode) && init));
+ static const struct vm_operations_struct xfs_file_vm_ops;
  
-@@ -1417,15 +1419,17 @@ xfs_diflags_to_iflags(
- 		flags |= S_SYNC;
- 	if (xflags & FS_XFLAG_NOATIME)
- 		flags |= S_NOATIME;
--	if (init && xfs_inode_should_enable_dax(ip))
--		flags |= S_DAX;
-+	if (init) {
-+		mask |= S_DAX;
-+		if (xfs_inode_should_enable_dax(ip))
-+			flags |= S_DAX;
+@@ -189,6 +190,25 @@ static const struct iomap_dio_ops xfs_dio_read_bounce_ops = {
+ 	.bio_set	= &iomap_ioend_bioset,
+ };
+ 
++STATIC ssize_t
++xfs_file_buffered_read(
++	struct kiocb		*iocb,
++	struct iov_iter		*to)
++{
++	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
++	ssize_t			ret;
++
++	trace_xfs_file_buffered_read(iocb, to);
++
++	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
++	if (ret)
++		return ret;
++	ret = generic_file_read_iter(iocb, to);
++	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
++
++	return ret;
++}
++
+ STATIC ssize_t
+ xfs_file_dio_read(
+ 	struct kiocb		*iocb,
+@@ -207,6 +227,17 @@ xfs_file_dio_read(
+ 	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
+ 	if (ret)
+ 		return ret;
++
++	/*
++	 * Re-check verity status after acquiring lock. This prevents TOCTOU in
++	 * xfs_file_read_iter() while falling back from DIO to buffered I/O as
++	 * now we are holding a lock
++	 */
++	if (fsverity_active(VFS_I(ip))) {
++		xfs_iunlock(ip, XFS_IOLOCK_SHARED);
++		iocb->ki_flags &= ~IOCB_DIRECT;
++		return xfs_file_buffered_read(iocb, to);
 +	}
- 
- 	/*
- 	 * S_DAX can only be set during inode initialization and is never set by
- 	 * the VFS, so we cannot mask off S_DAX in i_flags.
- 	 */
--	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
--	inode->i_flags |= flags;
-+	inode_set_flags(inode, flags, mask);
+ 	if (mapping_stable_writes(iocb->ki_filp->f_mapping)) {
+ 		ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next,
+ 				&xfs_dio_read_bounce_ops, 0, NULL, 0);
+@@ -244,25 +275,6 @@ xfs_file_dax_read(
+ 	return ret;
  }
  
- /*
+-STATIC ssize_t
+-xfs_file_buffered_read(
+-	struct kiocb		*iocb,
+-	struct iov_iter		*to)
+-{
+-	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
+-	ssize_t			ret;
+-
+-	trace_xfs_file_buffered_read(iocb, to);
+-
+-	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
+-	if (ret)
+-		return ret;
+-	ret = generic_file_read_iter(iocb, to);
+-	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
+-
+-	return ret;
+-}
+-
+ STATIC ssize_t
+ xfs_file_read_iter(
+ 	struct kiocb		*iocb,
+@@ -277,6 +289,14 @@ xfs_file_read_iter(
+ 	if (xfs_is_shutdown(mp))
+ 		return -EIO;
+ 
++	/*
++	 * In case fs-verity is enabled, we also fallback to the buffered read
++	 * from the direct read path. Therefore, IOCB_DIRECT is set and need to
++	 * be cleared (see generic_file_read_iter())
++	 */
++	if (fsverity_active(inode))
++		iocb->ki_flags &= ~IOCB_DIRECT;
++
+ 	if (IS_DAX(inode))
+ 		ret = xfs_file_dax_read(iocb, to);
+ 	else if (iocb->ki_flags & IOCB_DIRECT)
 -- 
 2.54.0
 
