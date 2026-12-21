@@ -1,38 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.87.16.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869605;
-	b=elTZm0VUVCWFnB5/Z7x2ghTunowt+oPXmEFJO0E7k7CQUQgzTZXGD2GdFYvAVmYL1a9l
-	 MhOwAG25u767ta4JkPYcAnk88fnh46PfNYQURIF7M5a9NFREii2F8aY7BEAT1d6G3yJjD
-	 iPx2y62GRXrbj1iPrsKY7rpmU+qO2JCdhUFySzDWHfk4MOVriX6dLKigT5uEXsPEjWw8F
-	 UcgpufCe8tooMS7ei+D2y683DjJdpLA7Pk7ZJszcR9DR0LqL02ko+TghUSXfzRgvCXzKw
-	 8LRpJOd/OBJPnD+ZBelky8e1M10DTQITsBIdxRCIIJDZOsP0GSDqrvi9i8q503JfvUQ==
+	t=1797869711;
+	b=mr4RYYAICYB86lUGFT+2QjXnLsbzT5dcTOV9KQ/rwAl1lV5dfpmRNKX7ohY2AgMXA+5w
+	 YCTCZvI7gu5y8l00EgiXLvtCIadld8VyS4xkk4c3zP32tLT4SG52a1RnHWEIAO1U1sQ1k
+	 uPLeS79rsewcqin5cDuC7eo8GASe/fHYeXeTF+UVw7sVSPWZYKHbIbvpalHNZvjU8nzCt
+	 l+8f2qcQ7xN4cR8dIzlyYCQSNyu8UMtRDZoPXYAM/cAwKuyC8sYwORbO+cxbNM0/2huvC
+	 t7MJhA22GjHEMMkB73471MuXOlZ6llv8R6ueZ6g8bbD+VkQuruFsuBiH5wMBHAHqGDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869605;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:X-Debian-User;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869711;
+	h=DMARC-Filter:Received:X-Loop:Subject:Reply-To:Resent-From:Resent-To:
+	 Resent-CC:X-Loop:Resent-Date:Resent-Message-ID:X-Debian-PR-Message:
+	 X-Debian-PR-Package:X-Debian-PR-Keywords:References:
+	 X-Debian-PR-Source:Received:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:X-Spam-Bayes:Received:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:To:Cc:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:X-Debian-User;
 	bh=d6OEl85Ha3brHQlQy9MXEH1QwCpsS12VrAbuawUy7Mk=;
-	b=WkKTcyoLa6w9k8YZKN2UnhgEvr/dR1dmwYrON4A9GjEKETZQug4eJ5BuDHup87LWuUSN
-	 zeuxnNn4sJIBTMN21XONCn0gmxarQoDtnRZPteGd0qtDs6e8NOyiD19FaeiEazhBacQld
-	 uUlonBVuW+GAZ2x7AyqjGctktwm5lxNGnHmjwThhrm3goB701ktMj3x0ArxVop6MT7hX9
-	 9Qqi5woJQieA754D21HbG8Ow/d4l2w9mLojiEpyjduCAEyf1bDADXAOJCRdhevs8bbGiP
-	 8IYxMxYYYmB2+DIBqrRoUa6aoHWrGzT+cTCTyVrbS7XcnEsNV4Pk/hEmkkmCKJwOJ2g==
+	b=1XTPNHbMBZCzvQVD3kSoKljtelZHuonkccx7NioxEYh4vcQxP0FamGCek2zBJoFQSHkP
+	 XENU05jmDqrYOXNRweGbc2iUyZZT7jJYt5MyjdWsi4g115JipDAc+ivhNYwlJcG3RQVQ9
+	 NKtYNjrEI2r1I3JdIupaHnwQhYUkW+YKw/4q493ABKu16izMzZytLFWJhSCUvtMvZuMTr
+	 IVh//jqHjsHx0aLus/yuFK8MzRIg50Q4GQM95CbENCPjYg2GjUuaaYmvftIIHdSK8pcG0
+	 3PuO4rbTVQ35I6574nfl6Yr7Y0uFju/l2Gm4S21qmhpmfwl52HsZvRajdctHCdOAOwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="tK3Q2i7/";
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	spf=pass smtp.mailfrom=buxtehude.debian.org;
+	dkim=fail reason="signature verification failed" header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="tK3Q2i7/";
+	arc=none smtp.remote-ip=209.87.16.39
+Received: from buxtehude.debian.org (buxtehude.debian.org [209.87.16.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A601A606A31A
-	for <linux-xfs@vger.kernel.org>; Mon, 21 Dec 2026 16:13:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A601A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D831F606A31A
+	for <linux-xfs@vger.kernel.org>; Mon, 21 Dec 2026 16:15:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D831F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buxtehude.debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=tK3Q2i7/
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=tK3Q2i7/
+Received: from debbugs by buxtehude.debian.org with local (Exim 4.96)
+	(envelope-from <debbugs@buxtehude.debian.org>)
+	id 1xfg2Q-0044eT-1A;
+	Mon, 21 Dec 2026 16:15:02 +0000
+X-Loop: owner@bugs.debian.org
+Subject: Bug#1149571: [ANNOUNCE] xfsprogs: v7.2.1 released
+Reply-To: Michael Biebl <biebl@debian.org>, 1149571@bugs.debian.org
+Resent-From: Michael Biebl <biebl@debian.org>
+Resent-To: debian-bugs-dist@lists.debian.org
+Resent-CC: linux-xfs@vger.kernel.org
+X-Loop: owner@bugs.debian.org
+Resent-Date: Mon, 21 Dec 2026 16:15:02 +0000
+Resent-Message-ID: <handler.1149571.B1149571.1797869598969646@bugs.debian.org>
+X-Debian-PR-Message: followup 1149571
+X-Debian-PR-Package: xfsprogs
+X-Debian-PR-Keywords: 
+References: <20261218235824.771b4822@crunch> <179080491253.7201.8697529754428195540.reportbug@mars>
+X-Debian-PR-Source: xfsprogs
+Received: via spool by 1149571-submit@bugs.debian.org id=B1149571.1797869598969646
+          (code B ref 1149571); Mon, 21 Dec 2026 16:15:02 +0000
+Received: (at 1149571) by bugs.debian.org; 21 Dec 2026 16:13:18 +0000
+X-Spam-Level: 
+X-Spam-Bayes: score:0.0000 Tokens: new, 16; hammy, 145; neutral, 22; spammy,
+	0. spammytokens:
+	hammytokens:0.000-+--Hx-spam-relays-external:sk:stravin,
+	0.000-+--Hx-spam-relays-external:311, 0.000-+--H*RT:sk:stravin,
+	0.000-+--H*RT:311, 0.000-+--H*RT:108
+Received: from stravinsky.debian.org ([2001:41b8:202:deb::311:108]:46500)
+	by buxtehude.debian.org with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <biebl@debian.org>)
+	id 1xfg0k-0044F4-23
+	for 1149571@bugs.debian.org;
+	Mon, 21 Dec 2026 16:13:18 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
 	s=smtpauto.stravinsky; h=X-Debian-User:Content-Type:In-Reply-To:From:
 	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Reply-To:
@@ -61,10 +99,8 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [ANNOUNCE] xfsprogs: v7.2.1 released
 To: Francesco Poli <frx@free-vortex.org>, 1149571@bugs.debian.org
 Cc: XFS Development Team <linux-xfs@vger.kernel.org>
-References: <20261218235824.771b4822@crunch>
 From: Michael Biebl <biebl@debian.org>
 Content-Language: en-US
 Autocrypt: addr=biebl@debian.org; keydata=
@@ -114,6 +150,7 @@ Content-Type: multipart/signed; micalg=pgp-sha256;
  protocol="application/pgp-signature";
  boundary="------------LTkZ1nsevh4NgrzZ5DNumhRn"
 X-Debian-User: biebl
+Message-ID: <20261221161314.FG0sn_61VOY9KLj-T3KICD8fW9_Px8A-S0m7ZJP6vhM@z>
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
 --------------LTkZ1nsevh4NgrzZ5DNumhRn
