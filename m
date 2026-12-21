@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857515;
-	b=i6yuOeBHvglVAH0FFUPXEDWY3v8tNtVPNPttAaltUBaFbrPlIEjM0ONjqYEl1vMbN7Tg
-	 sRWn+z9YyWjBnoTo0rl5CWJlo7o0KTZUHjtHGH9uWIXoXVrvjOE5SO3JJGj01s4XkaN8H
-	 CfXx8OOeXgmwDR7/dr+wzk78p4/Pq15xkV1RRwZSR8y3Vxa827Nv3Sh2ltGVmkJWIRbRl
-	 CDZwDFRU16lJzqvQLcZGhBTBS4OhT5mnTSAl+64yI75IVPT/X4HpDyTL8OeqxOZemqSqv
-	 UUCMHiN3BYnD4Q+0PRoUJkCZ7W1cL2PAQp6l9LZNEIXyw6SSjcjMI0wjF/XZ9t893OA==
+	t=1797869605;
+	b=elTZm0VUVCWFnB5/Z7x2ghTunowt+oPXmEFJO0E7k7CQUQgzTZXGD2GdFYvAVmYL1a9l
+	 MhOwAG25u767ta4JkPYcAnk88fnh46PfNYQURIF7M5a9NFREii2F8aY7BEAT1d6G3yJjD
+	 iPx2y62GRXrbj1iPrsKY7rpmU+qO2JCdhUFySzDWHfk4MOVriX6dLKigT5uEXsPEjWw8F
+	 UcgpufCe8tooMS7ei+D2y683DjJdpLA7Pk7ZJszcR9DR0LqL02ko+TghUSXfzRgvCXzKw
+	 8LRpJOd/OBJPnD+ZBelky8e1M10DTQITsBIdxRCIIJDZOsP0GSDqrvi9i8q503JfvUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857515;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=EGGU3tKCR+qiKVcnzfXtDmrnUf0JWkhjBisrvFnDeO8=;
-	b=MStM70LIfTiY6QhofX96FeWvPTkLNYd9KgTn5cm8PFEUdIc+x5Hlg3ORzJ7rPgkL/B1v
-	 BYlGlBcLJsGEY+nPD5CkqIgHROYQcR3cgr1ybJjsbrzPxsFtkP3g9/j9d3MGy04mXGO49
-	 PKmEbO6vHWnS3QRAUpl2MQmI4ug+IdhNoNiWUmD8Wqi2/nwe54Bw7SiJqvTRsc6TfApho
-	 rIZIFVhZCLRh2BHeIwBELyTkW38NDxiasJoyESjjGkP/Y4yqRzjxzuiR/y0hJEP6hSTOT
-	 p59HvzoV6D1N5UTqfIlxMh7a8l5w4vRexyQ+ODKkcYvr++B2hafaXCbnXx2RrE7b6UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869605;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
+	 In-Reply-To:Content-Type:X-Debian-User;
+	bh=d6OEl85Ha3brHQlQy9MXEH1QwCpsS12VrAbuawUy7Mk=;
+	b=WkKTcyoLa6w9k8YZKN2UnhgEvr/dR1dmwYrON4A9GjEKETZQug4eJ5BuDHup87LWuUSN
+	 zeuxnNn4sJIBTMN21XONCn0gmxarQoDtnRZPteGd0qtDs6e8NOyiD19FaeiEazhBacQld
+	 uUlonBVuW+GAZ2x7AyqjGctktwm5lxNGnHmjwThhrm3goB701ktMj3x0ArxVop6MT7hX9
+	 9Qqi5woJQieA754D21HbG8Ow/d4l2w9mLojiEpyjduCAEyf1bDADXAOJCRdhevs8bbGiP
+	 8IYxMxYYYmB2+DIBqrRoUa6aoHWrGzT+cTCTyVrbS7XcnEsNV4Pk/hEmkkmCKJwOJ2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="tK3Q2i7/";
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A290606A31A;
-	Mon, 21 Dec 2026 12:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A290606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jtJ5n0S2mz1rqc1;
-	Mon, 21 Dec 2026 20:50:53 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 4CA5C4056B;
-	Mon, 21 Dec 2026 20:51:43 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgC3npXdIClrTDPPBw--.35109S3;
-	Mon, 21 Dec 2026 20:51:43 +0800 (CST)
-Message-ID: <f1dc9688-c01a-415f-99c1-60b2c2429d44@huaweicloud.com>
-Date: Mon, 21 Dec 2026 20:51:41 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A601A606A31A
+	for <linux-xfs@vger.kernel.org>; Mon, 21 Dec 2026 16:13:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A601A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=tK3Q2i7/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=d6OEl85Ha3brHQlQy9MXEH1QwCpsS12VrAbuawUy7Mk=; b=tK3Q2i7/en8+qD3sfzFRVAC8sT
+	x3k84jPZ+v7GCYtMcZpyxHbFQ3tU5z5JRNF3hBMdGdHrbtDr8YqDdl6qdDDjYDvihZfGypFtGiVLl
+	RQhKFHzdP2gqbzziDzWwAp7Bb0XdKl5Uu+xo7ztr+UDf6Cb8EFwbrR2WfH0vhbO2NqmK2SYbSzMNj
+	ut6mS7OshEPll5j3m6aL5uJQznz6Qr8RjJodCOW7UKW88PhVbmcCkjO7I3dscDKn5yQiyAXg8q5Yd
+	IsN9/BhwMItusvCsEWLfI/7RbU1DINQZ47AP0vkZ2J9niL7iCtCxysBt2lz3EamNWJlQ3gLYPrv+Z
+	UkNs6wqw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.96)
+	(envelope-from <biebl@debian.org>)
+	id 1xfg0i-000qsV-1L;
+	Mon, 21 Dec 2026 16:13:16 +0000
+Message-ID: <bf5aa4b5-e092-43f4-900b-ccdd3cba1ad4@debian.org>
+Date: Mon, 21 Dec 2026 17:13:14 +0100
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -52,116 +61,155 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] ext4: use AS_RELEASE_ALWAYS for the iomap buffered
- path
-To: Andreas Gruenbacher <agruenba@redhat.com>,
- Christoph Hellwig <hch@infradead.org>
-Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, tytso@mit.edu,
- adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz,
- ojaswin@linux.ibm.com, ritesh.list@gmail.com, brauner@kernel.org,
- yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
- yangerkun@huawei.com, yukuai@fnnas.com
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-3-yi.zhang@huaweicloud.com>
- <ayjMBh8kQxruweoW@infradead.org>
- <CAHc6FU5tRze4srinrTqqqQM1426ae7Dk5n91g7G6LB-mdt=5UA@mail.gmail.com>
+Subject: Re: [ANNOUNCE] xfsprogs: v7.2.1 released
+To: Francesco Poli <frx@free-vortex.org>, 1149571@bugs.debian.org
+Cc: XFS Development Team <linux-xfs@vger.kernel.org>
+References: <20261218235824.771b4822@crunch>
+From: Michael Biebl <biebl@debian.org>
 Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <CAHc6FU5tRze4srinrTqqqQM1426ae7Dk5n91g7G6LB-mdt=5UA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgC3npXdIClrTDPPBw--.35109S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxCF4kJrykArykWw1UJw4Utwb_yoW5AF47pF
-	WUK3yYgrWkJa1a9rn7Aw4xX3WFkr1jqF45Aasag3yfAFn8Gry2gF18K3ZIkFZxJr1kJw40
-	va10gFy3Wa4YvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
-	wI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5
-	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
-	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
-	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUIa
-	0PDUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+Autocrypt: addr=biebl@debian.org; keydata=
+ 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
+In-Reply-To: <20261218235824.771b4822@crunch>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------LTkZ1nsevh4NgrzZ5DNumhRn"
+X-Debian-User: biebl
 
-On 12/21/2026 4:00 PM, Andreas Gruenbacher wrote:
-> On Mon, 21 Dec 2026 at 07:49, Christoph Hellwig <hch@infradead.org> wrote:
->> On Wed, Dec 16, 2026 at 06:39:10PM +0800, Zhang Yi wrote:
->>> From: Zhang Yi <yi.zhang@huawei.com>
->>>
->>> iomap can now materialize the ifs when partially invalidating a dirty
->>> folio, but a folio without private data is skipped by
->>> truncate_inode_partial_folio() before ->invalidate_folio() is called.
->>>
->>> Set AS_RELEASE_ALWAYS on mappings that use the iomap buffered I/O path
->>> so that iomap_invalidate_folio() is invoked and can clear the invalidated
->>> range. Clear the flag in ext4_disable_buffered_iomap() when the inode
->>> leaves the iomap path.
-> 
-> gfs2 will need pretty much the same change.
-> 
->> Should we do this for all iomap users and have a clearly documented
->> helper for that?
-> 
-> I guess xfs doesn't really need this, so it may not want to pay the
-> extra overhead.
-> 
-> A helper would be nice; it would allow us to document this corner case
-> in one place.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------LTkZ1nsevh4NgrzZ5DNumhRn
+Content-Type: multipart/mixed; boundary="------------Dryx2Hv4zMOabwkYHM00XL1L";
+ protected-headers="v1"; hp="clear"
+Message-ID: <bf5aa4b5-e092-43f4-900b-ccdd3cba1ad4@debian.org>
+Date: Mon, 21 Dec 2026 17:13:14 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [ANNOUNCE] xfsprogs: v7.2.1 released
+To: Francesco Poli <frx@free-vortex.org>, 1149571@bugs.debian.org
+Cc: XFS Development Team <linux-xfs@vger.kernel.org>
+References: <20261218235824.771b4822@crunch>
+From: Michael Biebl <biebl@debian.org>
+Content-Language: en-US
+Autocrypt: addr=biebl@debian.org; keydata=
+ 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
+In-Reply-To: <20261218235824.771b4822@crunch>
 
-Yeah, providing a helper from iomap to set and clear AS_RELEASE_ALWAYS
-would be more appropriate. But I'm just having a bit of trouble naming
-the helper. What about just adding an interface like the following?
+--------------Dryx2Hv4zMOabwkYHM00XL1L
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-/*
- * Filesystems using the iomap buffered I/O path with multi-block
- * folios and that should support partial folio invalidates should
- * call this, so that a dirty folio without an attached
- * iomap_folio_state (folio->private) still gets
- * iomap_invalidate_folio() called during partial invalidation.
- * It will allocate iomap_folio_state and clear the dirty bits in
- * the invalidating range.
- */
-void iomap_mapping_set_release_always(struct inode *inode)
-{
-	mapping_set_release_always(inode->i_mapping);
-}
-EXPORT_SYMBOL_GPL(iomap_mapping_set_release_always);
+QW0gMTguMTIuMjYgdW0gMjM6NTggc2NocmllYiBGcmFuY2VzY28gUG9saToNCj4gT24gTW9u
+LCAxOSBPY3QgMjAyNiAwOTowMTo0NSArMDIwMCBBbmRyZXkgQWxiZXJzaHRleW4gPGFhbGJl
+cnNoQGtlcm5lbC5vcmc+IHdyb3RlOg0KPiANCj4gWy4uLl0NCj4+IEFuZHJleSBBbGJlcnNo
+dGV5biAoMSk6DQo+PiAgICAgICAgWzViMWI4MDY0NmZhYV0geGZzcHJvZ3M6IFJlbGVhc2Ug
+djcuMi4xDQo+IFsuLi5dDQo+PiBEYXJyaWNrIEouIFdvbmcgKDcpOg0KPj4gICAgICAgIFtk
+MjhlZGY4YjM3MjJdIHhmc19oZWFsZXI6IGNvcnJlY3QgeGZkXyBBUEkgdXNhZ2UNCj4+ICAg
+ICAgICBbZmRlMWVlZWQyNTNhXSB4ZnNfaGVhbGVyOiBmYWlsIGVhcmxpZXIgb24gbm9uLXhm
+cyBmaWxlc3lzdGVtcw0KPiBbLi4uXQ0KPiANCj4gSGVsbG8sDQo+IGNvdWxkIHlvdSBwbGVh
+c2UgY2xhcmlmeSB0aGUgc3RhdHVzIG9mIERlYmlhbiBidWcgWyMxMTQ5NTcxXT8NClRoZSBm
+aXggaXMgaW4gNy4yLjEgYW5kIGxhdGVyLiBUaGUgY3VycmVudCB2ZXJzaW9uIGluIERlYmlh
+biBpcyA3LjIuMC0xLg0KDQoNCg==
 
-void iomap_mapping_clear_release_always(struct inode *inode)
-{
-	mapping_clear_release_always(inode->i_mapping);
-}
-EXPORT_SYMBOL_GPL(iomap_mapping_clear_release_always);
+--------------Dryx2Hv4zMOabwkYHM00XL1L--
 
-> 
->> (or even better do it implicitly, but I can't think of a good place for that)
-> 
-> I don't see how, and without implicit clearing, we would be left with
-> some awkward code.
-> 
->>> dirty and calls ifs_free() otherwise. One side effect is that a dirty
->>> folio without an ifs can therefore no longer be split, though this is
->>> also consistent with the traditional buffer_head path, so it should not
->>> be much of a problem.
->>
->> This is a bit annoying.  Where in the MM is this encoded?  Can we come
->> up with a way to not prevent this?
-> 
-The main reason is that MM does not know how to split a folio with
-private data, so it can only call a_ops->release_folio() before
-splitting to release the private data. But for a dirty folio, ifs cannot
-be released directly, so it can only give up splitting with EBUSY.
-AFAIU, supporting splitting may require iomap and mm to work together to
-add some interfaces that support splitting folio->private (ifs).
+--------------LTkZ1nsevh4NgrzZ5DNumhRn
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-Thanks,
-Yi.
+-----BEGIN PGP SIGNATURE-----
 
+wsF5BAABCAAjFiEECbOsLssWnJBDRcxUauHfDWCPItwFAmspUBoFAwAAAAAACgkQauHfDWCPItyl
+IA//e3erUMSMXmTASXIGxcN5zBjFh7vJFLcWUWUZtK/ugGKnz3OeZFDx1qTLOY9yWnVaZJA30w4V
+ADYUmgj4lm3AnxJqEHQUofd9EwicDg3EJvvS3GPVOHDnelvF09WB6xMpZiXtSZ8+PS+42FBS0qLI
+64cbX7kixhjiHTOLe/kY+aKSZzS9dhiEAM92SL2fGlcT13/1E0zMorRsQxKl4CC1D+GiFpRirP5l
+IXKkhr3qgYTIoiYB7xvo9XqCub+0AblQNUSnQkdfByo69JLVHdMJg+BxKM29jVz5aGVhF+PTyaWv
+Mr7qvsEUE7hXH7SBlgXShWd87KqQ97b+u1MHuBTJqwlu+vYAVPeDWhPfEt/SlCTOrBSMXAbpT7cj
+RpdjuxSVtioUWdzjJfU+tGV3YNfsDDsQnd+euEIWGLo69MEPRr8N1aZiV2f14C3X+luyfuIfGzrc
+gMTRIae0DRB92RXrVZt60ZZDiGQwWpcC1gxfoFLd9iQ9NtGZTkOMkVciGa20yKxNGBrgeFnvgpaP
+k+VDedzue8PcfPFGAegTMvnRK9ZBLPXq8vw9Q8mSaIPqon1sZDzgU89i885XRNjx3J9MnSgQLhFz
+ENsxsAhBLubK6lSlB7RH+OREaA67Xr7EBH3aEXuaGAzZexgafwwazMGS/wvTSG83GSskd5PVRc6b
+C8g=
+=37K3
+-----END PGP SIGNATURE-----
 
+--------------LTkZ1nsevh4NgrzZ5DNumhRn--
