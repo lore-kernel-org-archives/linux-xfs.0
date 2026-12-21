@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797842615;
-	b=KFrCHFgDCl+gCmxv4uaDZU6FFaQDx+n9OYyhsAi2Ye984iWXz8kKwMMSxTpwT4Crp7eD
-	 x+9BGUcEbdAJza7yA7TfEt6ZskJ9LHR0xJv+ybTUxldEWmE73BQJKuiS+7AZDE+BX7kIC
-	 nN4DbJnVA0yswoJhoTKaLqL0Ac/eVdso1R4hfHukftTDPDD5Sk+BdUZUKV8FouNpbVSEF
-	 Gd+Ba4dU796mZU28Xp89Y6QoZwyo0BvmYdaysWO2arNr/fJyHR82luC2dWzVE0Uozw39G
-	 BJ1R52WL3uECjbhJz9fx1GFWbfAJEc6ZB2XYJ6CiMONb4mXuYOT64Y0W9ME7AJSQaew==
+	t=1797842679;
+	b=ERjPU/Cx5nVZyQODnNRLPsiAYav1L+SSvlmhHZd1Sum3+2/qRAnvtFYip3L+uC+JdCID
+	 y2GWcs5H3LrB1udt23KWrfLrFwiuRvyuFxOr5quvlXxWujNioEsWyvgC5TKDaP0DDKk7P
+	 g/Yoj6Q9trslWcLv8GHGugK9nAXdtXiiBG4s10U/H0iZki2gFaAjJC4CQO++hYwbvk2yA
+	 7IMr+2nLYa7Tu32T+BiTL4+Yf1pf0K8gvgWJMnDc4JPuLvbxTUeXxCDcxk8yyR703/KmY
+	 JG6DEcfjuaVAPyOkBs60ZjfBnGtXdrSjUPYMPUpuBfgzvEfTLqTCg8F3cSySKzxTePQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842679;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ay9vUiH8SwshzxSE6D1Kxm2VOHEzh5vJ5UjNnhMRVsE=;
-	b=3QRx0njK7zsdwOycOX63rT+v3MEmPh0mBDWCVwp97v2jizzOEhhFouZZy3LeD3pW9hpl
-	 iZvOkgLjwJ8NmGzrAp8kjSEPecMDUWoxXpw8oiWL0hA4wnWsJWJ7prW+F6teB29g9NHa0
-	 WvC/xwt+uS+0rUPxtozqT2atB3Ct22Dva2lmgGO7nCqt3ks/R8b9/v2TJttI6b0/pBT3N
-	 JI1dUEKEZ8ICCW4LYE6TvWFMMOFlnPuwIzTr8imVsKhz3jFDj42s/W27E9HzEgev1PjHQ
-	 qK55vojzPu1NrBMNRVYApXVKf542XqpJGWwkfQs3JvFKSalYINB0ggpMDKr9cJE8MvQ==
+	bh=N+VG9BXbyLcpWkl3xDWHFfcpF+1BEgmPK7nNOUbM65c=;
+	b=G8JPZUnTdwtdwzdHGornMwDAX5bjA5cf9pQHpiv6MReVsiMEAueL9iaQFLlgYebWd5qS
+	 k73/i2Es2VUNQ3tzoXESln4EisgiSTl5ru2xvTzucZpsTlkE49LzpV5qeO4mNQQ47VmS8
+	 b+DtwIAA0O1nwh/bJQGkUZc5DzplOwFJp2sO5iqGmG9ctsK5P0Oxw1OySx8RRlgzsV5rj
+	 WnOg07DGXVw2UxLI0fGUAqgprXWmCnBXYW4ytu6c2sNLH+J3nnqeJ0mQEQjdG8NTrZfet
+	 b9sZbYWNu7l36YoLZ2yiWWZBblxwmgyr5ZUV8GPKtFiZLNr4huLWsAYM81gYBnQXUtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJ4GMH6q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h73Dq9Qm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F2AB606A31A;
-	Mon, 21 Dec 2026 08:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B449606A31A
+	for <linux-xfs@vger.kernel.org>; Mon, 21 Dec 2026 08:44:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJ4GMH6q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E5291F000D9;
-	Mon, 21 Dec 2026 08:43:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h73Dq9Qm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3416A1F000DA;
+	Mon, 21 Dec 2026 08:44:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797842615;
-	bh=Ay9vUiH8SwshzxSE6D1Kxm2VOHEzh5vJ5UjNnhMRVsE=;
+	s=k20260515; t=1797842679;
+	bh=N+VG9BXbyLcpWkl3xDWHFfcpF+1BEgmPK7nNOUbM65c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TJ4GMH6qPkNYjtw4hLpFJ6W5XsDdAvFf+fa9qNp5XDtFMd2SwfmpeWLpNTObKdz87
-	 hP70D37eWUtwEs/uoFsidD2Fpwls7AXTCoVfe0Zo71hxDSSxZFPd7aZCZlDC02QLFv
-	 SCyCcj1INxkMnV+C3Z4OsfNSHwDJjaWV3NpSgdIpS4oxc+Zsm2vLr8qFll6T0e412B
-	 X2gUwdHFBNPTCM3E1DH22vH0sshCZ46wZwMjLYpHS1qAhuRe88Mr5yDP1PfZnCiwlE
-	 kqn6fVlhMarMSQh4InPb0a8x3CRT63Uesoe+rDlU0ReyG+INR1nMgM3+2oJtsE4ZoX
-	 X2l0JzhQG6bLA==
-Message-ID: <sashiko-outbox-281254@kernel.org>
+	b=h73Dq9QmBRyUAIm0LWkmyj6hYCUN5NXwOeJ8D3qF8ud5zLxcUvigD1+6ZhkqIFb2/
+	 DV+RJgfmw/MQV77t95dCU5b7kcpbZgTABY81OdDM8vGM0FDG+GNnaQc9luUZWS5Uzq
+	 FLspV/Rnm4sNeJ1d7Z49gA4Pwfb57zdNXH+JIjFSpy0cuS5dk8wOkm2BT9XVgQcj6i
+	 /WWjZgElNr9W36O7VEZctxXcu1TzksbSwRr1ZFfB2ZTatI60HL3C5wXKNh9GMEfYEb
+	 b2NU19OG3inpb5DxRdZ9adhfNBYDbqUP4sutQ1zceej2OjK2NjQxaLZGbpbnj4SdFi
+	 MXsjiFZP+GRhg==
+Message-ID: <sashiko-outbox-281257@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 08/21] ntfs: punch out the delalloc reservation of a
- failed buffered write
+Subject: Re: [PATCH v2] xfs: punch delalloc blocks past EOF before mapping a
+ pNFS layout
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v12-8-a08e6c1855ee@proton.me>
-References: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
- <20261221-b4-ntfs-delalloc-fixes-v12-8-a08e6c1855ee@proton.me>
+To: "Daejun Park" <daejun7.park@samsung.com>, linux-xfs@vger.kernel.org
+Cc: "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
+ Schumaker" <anna@kernel.org>
+In-Reply-To: <20261221-xfs-pnfs-delalloc-eof-v2-1-a6448b23eb5d@samsung.com>
+References: <20261221-xfs-pnfs-delalloc-eof-v2-1-a6448b23eb5d@samsung.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
@@ -61,138 +61,95 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 08:43:34 +0000
+Date: Mon, 21 Dec 2026 08:44:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ntfs: OOM in ntfs_attr_punch_delalloc() leaks delalloc runs
-  and reservations
-- [Medium] ntfs: unconditional ntfs_attr_map_whole_runlist() in
-  ntfs_attr_punch_delalloc()
-- [Medium] ntfs: quadratic runlist realloc and linear scans in
-  ntfs_attr_punch_delalloc()
+- [Medium] xfs: xfs_fs_map_blocks() omits xfs_need_iread_extents()
+  before punching
+- [Medium] xfs: unconditional xfs_inode_clear_eofblocks_tag() in
+  xfs_fs_map_blocks()
 --
 
-commit 01946f38d5c68b3ac8e625bb5405f2b4b411458a
-Author: Ernest Borowski <ernest.borowski.git@proton.me>
+commit 74d4730c5691c29fafeff776c1953b07c9670720
+Author: Daejun Park <daejun7.park@samsung.com>
 
-ntfs: punch out the delalloc reservation of a failed buffered write
+xfs: punch delalloc blocks past EOF before mapping a pNFS layout
 
-This commit adds ntfs_attr_punch_delalloc() and wires it into the buffered
-write ->iomap_end() callback, the ->iomap_begin() zeroing error path, and
-ntfs_write_rollback() to turn unused LCN_DELALLOC runs back into holes and
-release their cluster reservations.
+This patch waits for direct I/O to settle i_size in xfs_fs_map_blocks(),
+punches delayed allocation blocks past EOF before looking up the layout
+extent, and clears the eofblocks tag for preallocated and append-only
+inodes.
 
-> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-> index 32361ab9b5b0f..8ecaecec2a34f 100644
-> --- a/fs/ntfs/attrib.c
-> +++ b/fs/ntfs/attrib.c
-> @@ -4502,6 +4502,71 @@ void ntfs_release_delalloc_evicted(struct ntfs_ino=
-de *ni)
+> diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
+> index de7b8ac884fb2..e77c24ed69b02 100644
+> --- a/fs/xfs/xfs_pnfs.c
+> +++ b/fs/xfs/xfs_pnfs.c
 
 [ ... ]
 
-> +void ntfs_attr_punch_delalloc(struct ntfs_inode *ni, s64 start_vcn, s64 =
-len)
-> +{
-> +	struct runlist_element *rl, *new_rl, *punch_rl;
-> +	s64 vcn =3D start_vcn, end_vcn =3D start_vcn + len, run_end;
-> +	size_t new_rl_count;
-> +	int err;
-> +
-> +	lockdep_assert_held_write(&ni->runlist.lock);
-> +
-> +	err =3D ntfs_attr_map_whole_runlist(ni);
-> +	if (err) {
-> +		ntfs_error(ni->vol->sb,
-> +			   "Failed to map the runlist to drop delalloc runs: %d", err);
-> +		return;
-> +	}
+> @@ -192,6 +197,26 @@ xfs_fs_map_blocks(
+>  	if (WARN_ON_ONCE(error))
+>  		goto out_unlock;
+> =20
+> +	/*
+> +	 * Writeback stops allocating a delalloc extent once the page it writes
+> +	 * is covered, so speculative preallocation past EOF can stay delalloc.
+> +	 * Delalloc past EOF never holds data. Punch all of it, as
+> +	 * xfs_free_eofblocks() does for preallocated files, so that neither a
+> +	 * layout nor the LAYOUTCOMMIT of its blocks has to deal with it.
+> +	 */
+> +	if (ip->i_delayed_blks)
+> +		xfs_bmap_punch_delalloc_range(ip, XFS_DATA_FORK,
+> +				round_up(XFS_ISIZE(ip), mp->m_sb.sb_blocksize),
+> +				LLONG_MAX, NULL);
 
 [Severity: Medium]
-Does ntfs_attr_punch_delalloc() need to call ntfs_attr_map_whole_runlist()?
-LCN_DELALLOC runs only exist in already-mapped in-memory runlist fragments,
-not in on-disk mapping pairs.
+Can this trip ASSERT(!xfs_need_iread_extents(ifp)) in
+xfs_bmap_punch_delalloc_range() when ip->i_delayed_blks comes from the
+COW fork rather than the data fork?
 
-On a lazily mapped multi-extent file, an IOCB_NOWAIT write returning -EAGAIN
-or a write rollback (even with ni->i_dealloc_clusters =3D=3D 0) reads every=
- MFT
-extent while holding i_rwsem, invalidate_lock, mrec_lock, and write
-runlist.lock, stalling concurrent readers, page faults, and writeback.
+xfs_bmap_alloc_account() also counts COW-fork allocations in
+ip->i_delayed_blks.  On a non-reflink inode with an unloaded btree data
+fork, an RWF_ATOMIC O_DIRECT write above bt_awu_max allocates COW blocks
+in xfs_atomic_write_cow_iomap_begin() without loading ip->i_df.
 
-Checking ni->i_dealloc_clusters early and operating only on already-mapped
-runlist fragments would avoid the full-file disk I/O and prevent an error on
-an unrelated extent from aborting cleanup.
+If that write fails before remapping (for example -EFAULT in
+iomap_dio_rw()), ip->i_delayed_blks stays non-zero while
+xfs_need_iread_extents(&ip->i_df) remains true, so a following LAYOUTGET
+hits the assert on CONFIG_XFS_DEBUG and CONFIG_XFS_WARN kernels.
 
-> +
-> +	rl =3D ntfs_rl_find_vcn_nolock(ni->runlist.rl, vcn);
-> +	while (vcn < end_vcn && rl && rl->length) {
-> +		run_end =3D min(rl->vcn + rl->length, end_vcn);
-> +		if (rl->lcn !=3D LCN_DELALLOC) {
-> +			/* runs are contiguous: the next one starts at run_end */
-> +			vcn =3D run_end;
-> +			rl++;
-> +			continue;
-> +		}
-> +
-> +		new_rl =3D ntfs_rl_punch_hole(ni->runlist.rl,
-> +					    (int)ni->runlist.count, vcn,
-> +					    run_end - vcn, &punch_rl,
-> +					    &new_rl_count);
-> +		if (IS_ERR(new_rl)) {
-> +			ntfs_error(ni->vol->sb,
-> +				   "Failed to drop delalloc run at vcn 0x%llx: %ld",
-> +				   vcn, PTR_ERR(new_rl));
-> +			break;
-> +		}
-> +		kvfree(punch_rl);
+Guarding the call with !xfs_need_iread_extents(&ip->i_df), as
+xfs_can_free_eofblocks() does, avoids this since an unloaded data fork
+cannot hold in-core delalloc extents.
+
+> +	/*
+> +	 * Preallocated and append-only files keep their allocated blocks past
+> +	 * EOF, so blockgc has nothing left to free in them. In other files it
+> +	 * may.
+> +	 */
+> +	if (ip->i_diflags & (XFS_DIFLAG_PREALLOC | XFS_DIFLAG_APPEND))
+> +		xfs_inode_clear_eofblocks_tag(ip);
 
 [Severity: Medium]
-Can an allocation failure in ntfs_rl_punch_hole() leak the remaining
-LCN_DELALLOC runs and their vol->dirty_clusters reservations?
+Will calling xfs_inode_clear_eofblocks_tag() unconditionally here contend
+on per-AG and mount-wide locks during steady-state LAYOUTGETs?
 
-ntfs_rl_punch_hole() does two GFP_NOFS allocations per run even when turnin=
-g a
-whole delalloc run into LCN_HOLE needs none.  When unwinding an -ENOMEM from
-ntfs_zero_range(), breaking out here leaves unpunched delalloc runs with no
-dirty folios to trigger writeback.
+xfs_fs_map_update_inode() permanently sets XFS_DIFLAG_PREALLOC on the
+first write layout, so every later read or write LAYOUTGET extent calls
+xfs_blockgc_clear_iflag().  Because it lacks a fast path when the flag
+is already clear, every call takes ip->i_flags_lock and pag->pag_ici_lock.
 
-If fallocate(FALLOC_FL_PUNCH_HOLE) later punches that range,
-ntfs_cluster_free_from_rl_nolock() skips negative LCNs (rl->lcn < 0) and
-discards punch_rl without calling ntfs_release_dirty_clusters(), leaking
-vol->dirty_clusters until unmount and causing premature -ENOSPC.
+When no inode in the AG carries XFS_ICI_BLOCKGC_TAG,
+xfs_perag_clear_inode_tag() also calls xfs_group_clear_mark() ->
+xa_clear_mark(), taking the mount-wide xa_lock on
+mp->m_groups[XG_TYPE_AG].xa.
 
-In addition, calling ntfs_attr_map_whole_runlist() from
-ntfs_write_delalloc_punch() acquires mrec_lock and locks MFT metadata folios
-while iomap_write_delalloc_scan() holds folio_lock() on a data folio, which
-violates the iomap_write_delalloc_release() punch callback contract.
-
-> +		ni->runlist.rl =3D new_rl;
-> +		ni->runlist.count =3D new_rl_count;
-> +
-> +		ntfs_release_dirty_clusters(ni->vol, run_end - vcn);
-> +		ni->i_dealloc_clusters -=3D min_t(s64, run_end - vcn,
-> +						ni->i_dealloc_clusters);
-> +		vcn =3D run_end;
-> +		/* the punch gave the runlist a new array */
-> +		rl =3D ntfs_rl_find_vcn_nolock(ni->runlist.rl, vcn);
-> +	}
-
-[Severity: Medium]
-Will this loop scale quadratically on fragmented or sparsely dirtied files?
-
-Each iteration uses linear ntfs_rl_find_vcn_nolock() lookups (including an
-unconditional trailing scan even when vcn =3D=3D end_vcn) and calls
-ntfs_rl_punch_hole(), which runs two more linear scans, allocates a throwaw=
-ay
-punch_rl, and reallocates and copies the entire runlist array.
-
-Because iomap_write_delalloc_scan() calls ntfs_write_delalloc_punch() once =
-per
-clean gap between dirty folios, K gaps over an R-element runlist cause
-O(K * (R + K)) scanning and full-runlist reallocation (spilling into vmalloc
-above PAGE_SIZE) while holding i_rwsem, invalidate_lock, and folio_lock().
+nfsd4_block_proc_layoutget() calls xfs_fs_map_blocks() per extent across
+concurrent nfsd threads, serializing layout mapping across unrelated
+files and AGs.  Checking xfs_iflags_test(ip, XFS_IEOFBLOCKS) here, or
+returning early in xfs_blockgc_clear_iflag(), avoids that contention.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ntfs-de=
-lalloc-fixes-v12-0-a08e6c1855ee@proton.me?part=3D8
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-xfs-pnfs-d=
+elalloc-eof-v2-1-a6448b23eb5d@samsung.com?part=3D1
