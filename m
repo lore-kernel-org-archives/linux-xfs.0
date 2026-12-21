@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797889645;
-	b=h23W+6nyIMTAwU0uApUmTXdkkCIzlZhSqDhkCd5fixP02sg0SQ3SA1bbsJY0iuQgGBgo
-	 NveG+Nzj/7qvyblz1akLbLyQaYuMby8gz9/8oy+4ODD3U+ixuU5IkCdny1+YcMoVCnAve
-	 mTs3dXRbK2+giACz3s2Ogdqhgzzzd31caAw1rc393r2vnESnopjX03G0MWdnOagXPtPnK
-	 JeFD1IeJC7fJC0Em6xHgHPevHqlc8wM15MbWZ35xw/bhWl8l+z94KOZIo70/Vj0ShWwa9
-	 e/vCL6usrnANxeRsFfiqI+caM6U0Fd9gpUAmnDbACgOqXUssDL1EAtJWGmLDUtrwHHw==
+	t=1797890405;
+	b=ysmnLmE1mgNSU3PLyiJeY5lMpIxPU5EbEqvOxObW+UPthZ8B4+0W5kWIqkgPxLbIK2YB
+	 8vs+Dlw9O2xhz52q1oPEof71kIJ2gVr9N5DhWwGNS6Vr/d1BZki4V4SAsC7NepJQSFMy0
+	 Rfw9LcXNYIny+g4QXc0/GIebCvW3x5k6aCvPUKfoJuCal97VHNHK7EWdzVCi5KZ1EK8yL
+	 yRV432omCT+Jyk7/Ev9kYTY1DaJzehL0YWV2Wg2/2o5dUqVrWVWPKsa1TMM4lzJ1P9dmr
+	 wF3FFm6fzJknVmfk6/jBCL4ZGjSDB8TowZrxZGX8JXM0NyAIeFeOnxNzouoGekm9m5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797889645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890405;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DzQjgI5azMgs9Qyb8/5l9emwNdriZi0sBS4clcu7HlA=;
-	b=KQArZxSMSPTOhUhFwdtVVztHwLNHDgFxv63fSc2rCIyy6QNdWGkUu3kwuzTN7i5z1EOS
-	 86b8ZKWKe5dlIpnRrLKzAqSPWDSa6Pn+yvVsWX9qjDzoge6it/iH5kF+X7SC1SMUUz78k
-	 7zjJW2ttv+vmdvmoX3wsXw4WpDC7j0Ky6fGU6mVwft1aafHsgf4FM/pL9yuuivmordj5I
-	 T+UUmL30PgTM9gs0YUKRxfXu3VUjqCVJjbvlAcjKcHQy90CfUAQK/ovn4APrLROX8MOX5
-	 q+z8mejEYNj74KyVAQtmsSnyfa4vQ2/wxc42kHYqmUh7Npdh4jlsosu1athnirfIIkQ==
+	bh=XkiG5JdJuMceG3UAaz8iINDcDUmjSiydY/GuVxHf2ZA=;
+	b=V0VpTYX9aqgJfviBbaA8Fyj8zFdAbe49rp6ef0xTl5DJS6ar7kLvQGEMVqvSo6JnhCLR
+	 TBDA4FZ3LFW8Aw/2QoAL8daqWkbUGpdYfWCrYy2AdL93i4rOXeQ+ZJeb3HglckrxLpU7I
+	 PhKBbE9aSHYaODJOso7ovAJnZsjXPB3cPUCIxm8F4en1m5pRcXmZke3CQmDSD2nUWvvm2
+	 MKHLeLziUkjBcii5U+eo+NaPf8XZLRopW520TJDBUMMeZlWphf1q/nSXL+DDtWId0Ps+J
+	 Cof14okie1i8HyxWeVYR/4t80syMAI/tT0lZcS0Z0hdD+dhLRI8QNE8kqIjKUK3ry2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlFxGf1Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJewXsTM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E05606A31A;
-	Mon, 21 Dec 2026 21:47:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114D0606A31A;
+	Mon, 21 Dec 2026 22:00:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlFxGf1Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE5051F000D9;
-	Mon, 21 Dec 2026 21:47:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJewXsTM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E05041F000D9;
+	Mon, 21 Dec 2026 22:00:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797889645;
-	bh=DzQjgI5azMgs9Qyb8/5l9emwNdriZi0sBS4clcu7HlA=;
+	s=k20260515; t=1797890404;
+	bh=XkiG5JdJuMceG3UAaz8iINDcDUmjSiydY/GuVxHf2ZA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RlFxGf1Zi1o2+vyXBD0qwcGrjulCt8rFz0H2/+OBE9VfvnjatjI9M8nl/LFWn+Qtg
-	 FlsSQ3ZJIdUA2/jlW8r2WuDdw2ZBpMRVQEY5BgM274vOjAijvw0D30hpOQysAuVTtW
-	 wVY6P+P1+qfABnzmSYd2cNvMEV3M88njQHkm97bVclevqp2c8G0HDmTKONYvaVtRp7
-	 gp3IAYCfXIWh1VGWXhEYU85V8o3JJWa0xiIM9XoR9mzD5VW7Ipo5N1jIrPbE1fff7/
-	 JCG4VyrUg0OuppphTE1d+eYYCTau2Hjs/xhWUCXHvowLLkdIqf/+R4MblJifez86Ld
-	 I2Ee0mYOAGLdA==
-Message-ID: <sashiko-outbox-283362@kernel.org>
+	b=AJewXsTMhWQ8wrOGkJZIbQPXGWiG+9johcR3M1QVkCR7mY1k0q2myiDNIXyFc3xKH
+	 1MBcwblV+J3QfZF/nkDCOz6JnasjZdDJ4NTP1OZ+LihwSEXlPFDzZ+UeijgwEGKXKe
+	 tCbPUeW5dAPMJFszWeuN9EL28502clLXrEuk23z2OZFxpegOPEylp4NUgQcLvByJLp
+	 qbw7zSbJSSKVQX5mZsaG7dvNno5A+TZ89z78E1DO0PnrMgmypc3qeinlfdcLBY9vlQ
+	 D/ujQIQ54PY0E3sJc9QieoHVnm78Jc5lFeuuKYCxiKgTLpNWsjzukxXkh9C3BCvc/a
+	 uVhcyCYHNsjBA==
+Message-ID: <sashiko-outbox-283378@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [f2fs-dev] [PATCH v23 16/27] xfs: handle fsverity I/O in
- write/read path
+Subject: Re: [f2fs-dev] [PATCH v23 17/27] xfs: use read ioend for fsverity
+ data verification
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrey Albershteyn via Linux-f2fs-devel" <linux-f2fs-devel@lists.sourceforge.net>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
  Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
  Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, linux-xfs <linux-xfs@vger.kernel.org>
 Cc: david@fromorbit.com, "Christian Brauner" <brauner@kernel.org>, "Andrey
  Albershteyn" <aalbersh@kernel.org>, dsterba@suse.cz, tytso@mit.edu
-In-Reply-To: <20261221174645.47242-17-aalbersh@kernel.org>
+In-Reply-To: <20261221174645.47242-18-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
- <20261221174645.47242-17-aalbersh@kernel.org>
+ <20261221174645.47242-18-aalbersh@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
@@ -64,82 +64,135 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 21:47:24 +0000
+Date: Mon, 21 Dec 2026 22:00:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] xfs: lockless fsverity flag check ordering race in
-  xfs_report_dioalign()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] xfs: slab underflow in xfs_ioend_submit_read() on
+  uprobes/fsverity race
+- [Medium] xfs: xfs_fsverity_exit() destroys bioset without draining
+  read ioends
 --
 
-commit 1e0906512466f18f2d7dcecd35b878cabc235afb
+commit e708b9ecd8da158ae4a0b8c2cf09b5c42ebf0d75
 Author: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sou=
 rceforge.net>
 
-xfs: handle fsverity I/O in write/read path
+xfs: use read ioend for fsverity data verification
 
-This commit adds helpers to identify fs-verity metadata offsets and sets
-IOMAP_F_FSVERITY in xfs_bmbt_to_iomap() so iomap handles fs-verity metadata
-reads and skips size updates on metadata writes.  It also updates
-xfs_ioend_is_append() to return false for fs-verity metadata I/O.
+This commit routes buffered fsverity data reads through a dedicated
+xfs_fsverity_bioset and read ioends, offloading fsverity verification to
+the fsverity workqueue on completion.
 
-> diff --git a/fs/xfs/xfs_fsverity.c b/fs/xfs/xfs_fsverity.c
-> new file mode 100644
-> index 0000000000000..c7e30e4ce0ac1
-> --- /dev/null
-> +++ b/fs/xfs/xfs_fsverity.c
+> diff --git a/fs/xfs/xfs_ioend.c b/fs/xfs/xfs_ioend.c
+> index 7f4a4a95afe50..6ffd86ee019fc 100644
+> --- a/fs/xfs/xfs_ioend.c
+> +++ b/fs/xfs/xfs_ioend.c
 
 [ ... ]
 
-> +bool
-> +xfs_fsverity_is_metadata(
-> +	struct xfs_inode	*ip,
-> +	loff_t			offset)
-> +{
-> +	struct inode		*inode =3D VFS_I(ip);
+> @@ -139,10 +180,31 @@ xfs_ioend_submit_read(
+>  		return;
+>  	}
+> =20
+> +	/*
+> +	 * The fsverity ioend and its verification work item are part of the bio
+> +	 * allocation.
+> +	 */
+> +	if (IS_ENABLED(CONFIG_FS_VERITY) && vi &&
+> +	    xfs_fsverity_is_file_data(ip, ioend->io_offset)) {
+> +		struct xfs_fsverity_ioend *fsv_ioend =3D
+> +				xfs_fsverity_ioend_from_ioend(ioend);
 > +
-> +	if (!(fsverity_active(inode) || fsverity_is_building(inode)))
-> +		return false;
+> +		INIT_WORK(&fsv_ioend->work, xfs_end_fsverity_io_read);
+> +		ioend->io_private =3D fsv_ioend;
+> +	}
 
-[Severity: Low]
-Can the lockless fsverity_active() || fsverity_is_building() check in
-xfs_report_dioalign() race with FS_IOC_ENABLE_VERITY completion and report
-non-zero DIO alignment on an fs-verity file?
+[Severity: Medium]
+Can xfs_fsverity_ioend_from_ioend() underflow the slab object here if the
+bio was allocated from iomap_ioend_bioset instead of xfs_fsverity_bioset?
 
-In commit "xfs: don't report dio_mem_align and dio_offset_align for fsverity
-files", xfs_report_dioalign() checks S_VERITY before I_VERITY_BUILDING
-without holding inode->i_rwsem, XFS_MMAPLOCK, or inode->i_lock:
+xfs_iomap_read_ops allocates from iomap_ioend_bioset (which has no
+preceding struct work_struct), yet shares xfs_bio_submit_read() and passes
+ctx->vi into xfs_ioend_submit_read().  Because xfs_get_iomap_read_ops()
+checks fsverity_active() before iomap_read_folio() fetches ctx->vi, a
+caller entering xfs_vm_read_folio() without mapping->invalidate_lock, such
+as uprobes via __copy_insn() -> read_mapping_page(), can race with
+FS_IOC_ENABLE_VERITY on an integrity-capable block device:
 
-fs/xfs/xfs_iops.c:xfs_report_dioalign() {
-    ...
-	if (fsverity_active(VFS_I(ip)) || fsverity_is_building(VFS_I(ip)))
-		return;
-    ...
-}
-
-enable_verity() transitions those flags in the opposite order, setting
-S_VERITY inside end_enable_verity() before clearing I_VERITY_BUILDING under
-inode->i_lock:
-
-CPU0                              CPU1
-xfs_vn_getattr()
-  xfs_report_dioalign()
-    fsverity_active() -> false
+CPU0 (uprobes read_folio)         CPU1 (FS_IOC_ENABLE_VERITY)
+xfs_vm_read_folio()
+  xfs_get_iomap_read_ops()
+    /* S_VERITY not set yet */
+    -> &xfs_iomap_read_ops
                                   enable_verity()
-                                    end_enable_verity()
-                                      inode_set_flags(..., S_VERITY)
-                                    spin_lock(&inode->i_lock)
-                                    inode_state_clear(I_VERITY_BUILDING)
-                                    spin_unlock(&inode->i_lock)
-    fsverity_is_building() -> false
-    stat->dio_mem_align =3D ...     <-- non-zero DIO alignment reported
+                                    fsverity_set_info(vi)
+                                    inode_set_flags(..., S_VERITY)
+  iomap_read_folio()
+    ctx->vi =3D fsverity_get_info()
+    bio_alloc_bioset(..., &iomap_ioend_bioset)
+    xfs_bio_submit_read()
+      xfs_ioend_submit_read()
+        INIT_WORK(&fsv_ioend->work, ...)  <-- slab buffer underflow
 
-A concurrent statx(2) requesting STATX_DIOALIGN or STATX_DIO_READ_ALIGN
-during this handoff can transiently return non-zero dio_mem_align and
-dio_offset_align even though direct I/O is not supported on fs-verity files.
-Checking fsverity_is_building() first followed by smp_rmb() and
-fsverity_active() would close this window.
+INIT_WORK() writes before the start of the iomap_ioend_bioset object, and
+xfs_end_io_read() then enqueues that out-of-bounds work_struct onto
+fsverity_read_workqueue.  On non-integrity block devices, the same race
+picks iomap_bio_read_ops and skips fsverity_verify_bio() even after
+ctx->vi is non-NULL.
+
+Giving xfs_iomap_read_ops its own submit_read callback that passes NULL
+for vi, or checking bio->bi_pool =3D=3D &xfs_fsverity_bioset here, would av=
+oid
+touching struct xfs_fsverity_ioend on non-fsverity bios.
+
+[ ... ]
+
+> diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
+> index 2f6999b6947e6..5295fe4af3c91 100644
+> --- a/fs/xfs/xfs_super.c
+> +++ b/fs/xfs/xfs_super.c
+
+[ ... ]
+
+> @@ -2763,6 +2770,7 @@ exit_xfs_fs(void)
+>  	free_percpu(xfsstats.xs_stats);
+>  	xfs_mru_cache_uninit();
+>  	xfs_destroy_workqueues();
+> +	xfs_fsverity_exit();
+>  	xfs_destroy_caches();
+>  	xfs_uuid_table_free();
+>  }
+
+[Severity: Medium]
+Can xfs_fsverity_exit() destroy xfs_fsverity_bioset while an in-flight
+fsverity read bio is still completing?
+
+xfs_end_fsverity_io_read() runs on the global fsverity_read_workqueue and
+calls iomap_finish_ioends() -> ... -> __iomap_read_end_io(), which unlocks
+every folio via folio_end_read() before calling bio_put(bio).  Once the
+last folio is unlocked, unmount can finish evicting inodes and drop the
+module reference before bio_put() runs:
+
+CPU0 (fsverity_read_workqueue)    CPU1 (umount + rmmod xfs)
+xfs_end_fsverity_io_read()
+  iomap_finish_ioends()
+    __iomap_read_end_io()
+      iomap_finish_folio_read()
+        folio_end_read()
+                                  evict_inodes()
+                                  xfs_unmountfs()
+                                  module_put()
+                                  exit_xfs_fs()
+                                    xfs_fsverity_exit()
+                                      bioset_exit(&xfs_fsverity_bioset)
+      bio_put(bio)
+        mempool_free()  <-- NULL pointer dereference / use-after-free
+
+bioset_exit() frees and NULLs bio_pool.elements while leaving min_nr set,
+so mempool_free() hits a NULL pointer dereference (or accesses unmapped
+xfs.ko data and text once the module is freed).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221174645.4724=
-2-1-aalbersh@kernel.org?part=3D16
+2-1-aalbersh@kernel.org?part=3D17
