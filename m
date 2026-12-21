@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838067;
-	b=KNnXVJH2SumTlP7ZfMqC5aZHdCNvXIhYIWpF2pTXvfRxdTTGNTYM72FGKQuUrtbN9iN4
-	 G7ITdA9kh5QWUCpVuUyU+BfKtNiIDYQ92D9WtSzMlA8Qbtf9JD0ur4icM7Kw8/ntFphRP
-	 ZyqGRIAz+qLM5xjrKsknx7m2aB1MRv+HXEp7GK9F5YcB4l4/32tpc/9Mg/V6IoIciNKvs
-	 i9gaNLdJbCsrG+5zfG14Cxy1D9/TEwamD46oEnetMT2KiFgYILY9lsudJ1Xn8frxMETyU
-	 kn/RadTbFQOh0IOFi0ojDs2nu7sFuMPU+160gm0JxSNfUyDI7/kFxsgB0g6KO9hSkQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838067;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TqhxCipxI6NwXlqpXNfK90WgDSq5MfvZPoS0LjE6L0E=;
-	b=lS2XjCHG99lrCHxVrJu7LDSkHZDfFzHBtjP9TdKBCkEg0VPPKms4EbqAL3O4TfZcE64I
-	 cUfDtBa3KoX0b7JfIQMei+KdoEIUlYowx8V4Gd14Ys11XlmvMWcg+IkEjQap4C8XoLPMh
-	 QK+F4O9WTVU4zkqDhA93t8809n0T8707+UdMFloX++UETR05REvyFZ4w8RD+wLp+TZYXU
-	 L3qxvPTt+w1bSjuh5Oa4s9dbrSVG+O4p5tK7fTTROH5ybQ4Kw79a8w5ijrzzyG+SZRBe7
-	 G8gh7BE6uycm1n/nA5kse31Ycz6ILl0T33k1dZpyS9/UVA7wZ47NJXXDwJxgBmJuw+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3sVxJkp;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797838157;
+	b=uSIKhvt9I6j7GjXxFsauiQGFcsYvaDZ0p+SJecvm3RZsoGJyhdl/q7SyBEFV6goAbXPa
+	 i/m5s1j96kMApTzNnLKqAy/fhWCiKHWRr0n+Rg9Y4NF7UGJTBxOKAa7mp3l5ujUnbCRfT
+	 /s+qQwJssF166RLi3CWPTG5WwGRjpsVUe0G0bfQ5mygfBglcW1OBUtFVMMh77jXyW0DZX
+	 Xz9F6DNmITPVhExlu4bEJOLIzKZ0+TsuA8R/fClxHY7t0hphETFejEfwyRtloL7qt5w2p
+	 4MkaWQYWl59rShQwvXurGSxtZ68a8l/O3fobgSqBR+QZW0yxcbHspIqF35xFKYz5Kgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838157;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=htmtD1tkeefKAhnwRcfD/Tv3BenxnaAE2RHbEBD0ymM=;
+	b=4nV4ZxZoSBVHRTwpnErP/MbMNznlEj+AeCuIjymG8BD48CJkInylEUlURlIBRATgrDsU
+	 yRQ94EgsC4mRVqYj2GzNVf/HCU52CnZjuJ0MEg6lyBmryEUxLywyr1mDAoEsZ27M0nuEJ
+	 pjWaG46KcYF43oPFO7qaEuw9nVnkjXDQvL6IjGulPaO8GmMDmiWA5jddQHB107pudGe0P
+	 HtuLK4TmQ4phJankw20TOA3Mjm35uU3O39HCG9PDoSipns2clr8sGQ42lMCEsyNzUYbqP
+	 a92OKCq6gwsw2dLSKtU2+m/2fjk33p3DwiJiLCEdXZa9YODIYp4pO7TDwUMEOSJHVog==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1f9GfrN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 427BD606A31A;
-	Mon, 21 Dec 2026 07:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC035606A31A
+	for <linux-xfs@vger.kernel.org>; Mon, 21 Dec 2026 07:29:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3sVxJkp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00AD81F000D9;
-	Mon, 21 Dec 2026 07:27:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1f9GfrN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797838157;
+	b=cKoWFDoNjzTQryFFPPRkFBvQIYrKZ1MJBzqWey3jwsaiZe7m4enrvAt0pb9bOf3TpINh
+	 Z3mOzwJA/9X2hM6qHuQtHRGGbIvRH9xVKYLMmBcRS7qIGmU/cfYlkN3//QVXUnTLFz+ZE
+	 4CaglSx6QcsTbCJyVMF2s//T6EoJx+fBRQLVdeu6kvLlqRjmXm+naqNTE/YqQXRGwNtRC
+	 wVR33OMofAWeL81GlYQx1Q+9TV6Ky4QnAUd3bfWf26s5y99BMVI8Xn6+w0ldFtfKkweV/
+	 7ze42uP2CleSma0FuQXe1gGx2RzPrV2tuBXsZyp1D5/aT++U4+ha5mpj5u9nslxEBCg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797838157;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=htmtD1tkeefKAhnwRcfD/Tv3BenxnaAE2RHbEBD0ymM=;
+	b=XhP9GWTN7C1k3FjiNFbYoDhJ7YxhN6TT8qZo+copyGmalpV61/YWenpIcCLw+uj061f1
+	 uMOCxC+KIVdsAM+dACLgb/8NWcstSSFEgHpJHWBKR/QAukJMoIwaEOESX4fhsj6OCCYKR
+	 pqmGTsPtFDsIO8RRpVvSq9OmIpFkhyDoEmx1EQpd60b48UW8ElcEgkpyBL50FlxMP0+zh
+	 oUEkJ992uG0wKySMyqu1mPGsT1FIbw7XMCP3u2ANrcX+yqYIEh9u3+fKxqW3eLLOqjEKC
+	 HSCKbUw/QamgAsnJ3qGyZCKB5iC/jV7cyW+DRYBSMlcPz371/Jp4x3xKjxCf7wIDOyQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B3D6E1F000D9;
+	Mon, 21 Dec 2026 07:29:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838067;
-	bh=TqhxCipxI6NwXlqpXNfK90WgDSq5MfvZPoS0LjE6L0E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I3sVxJkpsq7+YC1G1j+61UhiYjjF4aEKU1hg+CCv/rB05DyN4OosBWjkH7Q851qbe
-	 WnQ2Qbl7B51+sWxgPSQiqJcgsgrGoAtbn4J2cA7jKSph690lZeM4NiPQ+nhXikL911
-	 yqDzNIx3GM5G7Q7XZEjHydA+53g+uCa4k9Q8ivaIjETqq2AuLTa/Sv/LPAGJCsQ8kS
-	 eSQ6DlptUuTZPReZUqmrccV+J8Qt73wWX147z/7ZmCVb7E4gxeMTd4DpWbwsge9Chg
-	 Z2Wxqu4zCuOvstZS69GEANYoFgkEtDgoLJjVJea8TceeAZKJqb9fiLesD8McbqB4V2
-	 kN9gUpEwDCOLQ==
-Message-ID: <sashiko-outbox-281101@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 06/20] ntfs: release the delalloc reservations of an
- evicted inode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Borowski" <ernest.borowski.git@proton.me>
-Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v11-6-b474fb252ff4@proton.me>
-References: <20261221-b4-ntfs-delalloc-fixes-v11-0-b474fb252ff4@proton.me>
- <20261221-b4-ntfs-delalloc-fixes-v11-6-b474fb252ff4@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797838157;
+	bh=htmtD1tkeefKAhnwRcfD/Tv3BenxnaAE2RHbEBD0ymM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=G1f9GfrNfuXstIx4JzYxtOPh4vzj6C/vD35lnUL8BU026xfBTL8m9HkzBXYAioIXi
+	 WMGHLNxduqefDEEt1535yfQCO8rcD3ik7my4zUpYAw3OLmNlSSM8CNgHbgJX6gqJyq
+	 WZC7GGnIWwwuMnCksyVhiXYLtLACxnzZV/KRB/a+qZVYYWDJhlx5Q4N9wsYybRagOI
+	 mFQRBSs7ZjvsYUWWb9K3LWYcImEg0RL4fix1eSSjjm67J6fLYNYr2OBOHktWm4tp//
+	 2TTvOdNND/630Z/wZlN+tJols9HS9Y2gZPcQ+CSAkrbAihDoLB53hEzo4Q0Z71hEci
+	 gik9k+tX46ZnA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4A23A55FF3;
+	Mon, 21 Dec 2026 07:29:16 +0000 (UTC)
+From: Mark Korenberg via B4 Relay <devnull+socketpair.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 12:29:16 +0500
+Subject: [PATCH] mkfs: reflink file data into the image when possible
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -61,104 +82,299 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 07:27:46 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-mkfs-proto-reflink-v1-1-691b85a37734@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBAAvyJ7biEXNOgr0SFzq6XS0Igg+nvSc
+ RhmHsichDO06oHEl2SJoYCuFIzLEGZG8YWBarKaSOO+ThmPFM+IiadNwopkjPbO0dBYhhIeRcj
+ 9T7v+fT/c52iEZAAAAA==
+X-Change-ID: 20261221-mkfs-proto-reflink-2551dbb2a76e
+To: linux-xfs@vger.kernel.org
+Cc: Andrey Albershteyn <aalbersh@kernel.org>, 
+ Mark Korenberg <socketpair@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838155; l=7775;
+ i=socketpair@gmail.com; s=20261221; h=from:subject:message-id;
+ bh=TKWxPc9T6QmSdAIDyX4hrVkJY4vsRrq0l16vIowvI/Y=;
+ b=xkgEPTzdC/myZac1ZtRU9QTdd9fvS24ep3hPpSVyej4MJZtPlA7zgQJFxr4u8tU/TFZHyBz05
+ /i3K3NOSnBnDw3XFLWdae49LXtxi2WXB1kYYuLosPbwJdc8bAhxBxI7
+X-Developer-Key: i=socketpair@gmail.com; a=ed25519;
+ pk=wsSr4x+6RODps8jIyUqEEoQJyGcF13SK5Wj8cVy8c/0=
+X-Endpoint-Received: by B4 Relay for socketpair@gmail.com/20261221 with
+ auth_id=1946
+X-Original-From: Mark Korenberg <socketpair@gmail.com>
+Reply-To: socketpair@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ntfs: unconditional runlist scan on eviction in
-  ntfs_evict_big_inode()
-- [Low] ntfs: discarding runlist in ntfs_non_resident_attr_shrink()
-  leaks delalloc
---
+From: Mark Korenberg <socketpair@gmail.com>
 
-commit a1b98ec2636d48c7a82e4118c0d3252ce4260f44
-Author: Ernest Borowski <ernest.borowski.git@proton.me>
+When populating a filesystem with -p, try to FICLONERANGE file data into
+the image instead of copying it.  This works if the image is a regular
+file on the same reflink-capable filesystem as the source files;
+otherwise the data is copied as before.
 
-ntfs: release the delalloc reservations of an evicted inode
+Add -p reflink=0 to disable this, and report how much data was
+reflinked unless -q is given.
 
-This commit releases delayed-allocation cluster reservations from the
-runlist of any non-resident inode during eviction in
-ntfs_evict_big_inode() and removes the counter-based release from
-ntfs_non_resident_dealloc_clusters().
+Signed-off-by: Mark Korenberg <socketpair@gmail.com>
+---
+Tested on btrfs (reflink) and tmpfs (copy) with -b size=1k/4k/64k, V4
+and reflink=0: xfs_repair -n is clean, xfs_db rdump matches the source.
+---
+ man/man8/mkfs.xfs.8.in |  6 ++++
+ mkfs/proto.c           | 80 +++++++++++++++++++++++++++++++++++++++++++++++++-
+ mkfs/proto.h           |  4 ++-
+ mkfs/xfs_mkfs.c        | 21 +++++++++++--
+ 4 files changed, 106 insertions(+), 5 deletions(-)
 
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index e2618ef8426a6..c198780502c9f 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -430,7 +430,6 @@ static int ntfs_non_resident_dealloc_clusters(struct =
-ntfs_inode *ni)
->  		}
->  	}
-> =20
-> -	ntfs_release_dirty_clusters(ni->vol, ni->i_dealloc_clusters);
->  	ntfs_attr_put_search_ctx(actx);
->  	return err;
->  }
+diff --git a/man/man8/mkfs.xfs.8.in b/man/man8/mkfs.xfs.8.in
+index ed5b0b45..30701122 100644
+--- a/man/man8/mkfs.xfs.8.in
++++ b/man/man8/mkfs.xfs.8.in
+@@ -1195,6 +1195,12 @@ If set to 1, slashes ("/") in the first token of each line of the prototype file
+ are converted to spaces.
+ This enables the creation of a filesystem containing filenames with spaces.
+ By default, this is set to 0.
++.TP
++.BI reflink= value
++If set to 1, mkfs will reflink file data into the image instead of copying it
++where possible, i.e. if the data device is a regular file on the same
++reflink-capable filesystem as the source files.
++By default, this is set to 1.
+ .RE
+ .TP
+ .B \-q
+diff --git a/mkfs/proto.c b/mkfs/proto.c
+index f17ed3b8..7af7970a 100644
+--- a/mkfs/proto.c
++++ b/mkfs/proto.c
+@@ -29,6 +29,10 @@ static void walk_dir(struct xfs_mount *mp, struct xfs_inode *pip,
+ 		struct fsxattr *fsxp, char *path_buf, int path_len);
+ static int preserve_atime;
+ static int slashes_are_spaces;
++static int use_reflink;
++
++static uint64_t data_bytes;
++static uint64_t reflinked_bytes;
+ 
+ /*
+  * Use this for block reservations needed for mkfs's conditions
+@@ -299,6 +303,58 @@ writesymlink(
+ 	}
+ }
+ 
++/*
++ * Try to reflink file data into the image.  Returns the number of bytes
++ * cloned from @pos; the caller copies the rest.  The partial EOF block is
++ * never cloned.
++ */
++static uint64_t
++clonefile_range(
++	struct xfs_inode	*ip,
++	int			fd,
++	off_t			pos,
++	uint64_t		len)
++{
++	struct xfs_mount	*mp = ip->i_mount;
++	xfs_fileoff_t		bno = XFS_B_TO_FSBT(mp, pos);
++	uint64_t		cloned = 0;
++	int			error;
++
++	if (pos % mp->m_sb.sb_blocksize)
++		return 0;
++	len = rounddown_64(len, mp->m_sb.sb_blocksize);
++	if (!len)
++		return 0;
++
++	error = -libxfs_alloc_file_space(ip, pos, len, 0);
++	if (error)
++		fail(_("error allocating space for a file"), error);
++
++	while (cloned < len) {
++		struct xfs_bmbt_irec	map;
++		struct xfs_clone_args	args;
++		int			nmap = 1;
++
++		error = -libxfs_bmapi_read(ip, bno,
++				XFS_B_TO_FSB(mp, len - cloned), &map, &nmap, 0);
++		if (error || nmap != 1 || !xfs_bmap_is_written_extent(&map))
++			break;
++
++		args.src_fd = fd;
++		args.src_offset = pos + cloned;
++		args.src_length = XFS_FSB_TO_B(mp, map.br_blockcount);
++		args.dest_offset =
++			BBTOB(XFS_FSB_TO_DADDR(mp, map.br_startblock));
++		if (ioctl(mp->m_ddev_targp->bt_fd, XFS_IOC_CLONE_RANGE, &args))
++			break;
++
++		cloned += args.src_length;
++		bno += map.br_blockcount;
++	}
++
++	return cloned;
++}
++
+ static void
+ writefile_range(
+ 	struct xfs_inode	*ip,
+@@ -308,6 +364,7 @@ writefile_range(
+ 	uint64_t		len)
+ {
+ 	static char		buf[131072];
++	uint64_t		cloned;
+ 	int			error;
+ 
+ 	if (XFS_IS_REALTIME_INODE(ip)) {
+@@ -317,6 +374,14 @@ writefile_range(
+ 		exit(1);
+ 	}
+ 
++	data_bytes += len;
++	if (use_reflink) {
++		cloned = clonefile_range(ip, fd, pos, len);
++		reflinked_bytes += cloned;
++		pos += cloned;
++		len -= cloned;
++	}
++
+ 	while (len > 0) {
+ 		ssize_t		read_len;
+ 
+@@ -997,10 +1062,13 @@ parse_proto(
+ 	struct fsxattr		*fsx,
+ 	struct proto_source	*protosource,
+ 	int			proto_slashes_are_spaces,
+-	int			proto_preserve_atime)
++	int			proto_preserve_atime,
++	int			proto_reflink,
++	int			quiet)
+ {
+ 	preserve_atime = proto_preserve_atime;
+ 	slashes_are_spaces = proto_slashes_are_spaces;
++	use_reflink = proto_reflink;
+ 
+ 	/*
+ 	 * In case of a file input, we will use the prototype file logic else
+@@ -1016,6 +1084,16 @@ parse_proto(
+ 	case PROTO_SRC_NONE:
+ 		fail(_("invalid or unreadable source path"), ENOENT);
+ 	}
++
++	if (!quiet && data_bytes) {
++		uint64_t	permille = reflinked_bytes * 1000 / data_bytes;
++
++		printf(_("Reflinked %llu of %llu bytes of data (%llu.%llu%%)\n"),
++				(unsigned long long)reflinked_bytes,
++				(unsigned long long)data_bytes,
++				(unsigned long long)permille / 10,
++				(unsigned long long)permille % 10);
++	}
+ }
+ 
+ /* Create a sb-rooted metadata file. */
+diff --git a/mkfs/proto.h b/mkfs/proto.h
+index 476f7851..f2b5a8f5 100644
+--- a/mkfs/proto.h
++++ b/mkfs/proto.h
+@@ -20,7 +20,9 @@ struct proto_source setup_proto(char *fname);
+ void parse_proto(struct xfs_mount *mp, struct fsxattr *fsx,
+ 		 struct proto_source *protosource,
+ 		 int proto_slashes_are_spaces,
+-		 int proto_preserve_atime);
++		 int proto_preserve_atime,
++		 int proto_reflink,
++		 int quiet);
+ void res_failed(int err);
+ 
+ #endif /* MKFS_PROTO_H_ */
+diff --git a/mkfs/xfs_mkfs.c b/mkfs/xfs_mkfs.c
+index e56efff6..64579841 100644
+--- a/mkfs/xfs_mkfs.c
++++ b/mkfs/xfs_mkfs.c
+@@ -129,6 +129,7 @@ enum {
+ 	P_FILE = 0,
+ 	P_ATIME,
+ 	P_SLASHES,
++	P_REFLINK,
+ 	P_MAX_OPTS,
+ };
+ 
+@@ -739,6 +740,7 @@ static struct opt_params popts = {
+ 		[P_FILE] = "file",
+ 		[P_ATIME] = "atime",
+ 		[P_SLASHES] = "slashes_are_spaces",
++		[P_REFLINK] = "reflink",
+ 		[P_MAX_OPTS] = NULL,
+ 	},
+ 	.subopt_params = {
+@@ -758,6 +760,12 @@ static struct opt_params popts = {
+ 		  .maxval = 1,
+ 		  .defaultval = 1,
+ 		},
++		{ .index = P_REFLINK,
++		  .conflicts = { { NULL, LAST_CONFLICT } },
++		  .minval = 0,
++		  .maxval = 1,
++		  .defaultval = 1,
++		},
+ 	},
+ };
+ 
+@@ -1113,6 +1121,7 @@ struct cli_params {
+ 	int	is_supported;
+ 	int	proto_slashes_are_spaces;
+ 	int	proto_atime;
++	int	proto_reflink;
+ 	int	data_concurrency;
+ 	int	log_concurrency;
+ 	int	rtvol_concurrency;
+@@ -1241,8 +1250,8 @@ usage( void )
+ /* label */		[-L label (maximum 12 characters)]\n\
+ /* naming */		[-n size=num,version=2|ci,ftype=0|1,parent=0|1]]\n\
+ /* no-op info only */	[-N]\n\
+-/* prototype file */	[-p fname]\n\
+-/* populate from directory */	[-p dirname,atime=0|1]\n\
++/* prototype file */	[-p fname,reflink=0|1]\n\
++/* populate from directory */	[-p dirname,atime=0|1,reflink=0|1]\n\
+ /* quiet */		[-q]\n\
+ /* realtime subvol */	[-r extsize=num,size=num,rtdev=xxx,rgcount=n,rgsize=n,\n\
+ 			    concurrency=num,zoned=0|1,start=n,reserved=n]\n\
+@@ -2201,6 +2210,9 @@ proto_opts_parser(
+ 	case P_ATIME:
+ 		cli->proto_atime = getnum(value, opts, subopt);
+ 		break;
++	case P_REFLINK:
++		cli->proto_reflink = getnum(value, opts, subopt);
++		break;
+ 	case P_FILE:
+ 		fallthrough;
+ 	default:
+@@ -6106,6 +6118,7 @@ main(
+ 		.rtvol_concurrency = -1, /* auto detect non-mechanical rtdev */
+ 		.autofsck = FSPROP_AUTOFSCK_UNSET,
+ 		.imaxpct = -1, /* set sb_imax_pct automatically */
++		.proto_reflink = 1, /* reflink file data if possible */
+ 	};
+ 	struct mkfs_params	cfg = {};
+ 
+@@ -6478,7 +6491,9 @@ main(
+ 	parse_proto(mp, &cli.fsx,
+ 			&protosource,
+ 			cli.proto_slashes_are_spaces,
+-			cli.proto_atime);
++			cli.proto_atime,
++			cli.proto_reflink,
++			quiet);
+ 
+ 	/*
+ 	 * Protect ourselves against possible stupidity
 
-[Severity: Low]
-Can removing this counter-based release leak vol->dirty_clusters when
-ntfs_non_resident_attr_shrink() discards ni->runlist.rl?
+---
+base-commit: e02d0a8efd81d454481641c9bd5680b5febb1261
+change-id: 20261221-mkfs-proto-reflink-2551dbb2a76e
 
-Eviction now releases delalloc reservations only by scanning
-ni->runlist.rl, but if ntfs_rl_truncate_nolock() fails in
-ntfs_non_resident_attr_shrink(), the runlist is freed without releasing
-LCN_DELALLOC runs below first_free_vcn:
+Best regards,
+-- 
+Mark Korenberg <socketpair@gmail.com>
 
-fs/ntfs/attrib.c:ntfs_non_resident_attr_shrink() {
-	...
-		ntfs_release_delalloc_from(ni, first_free_vcn);
 
-		/* Truncate the runlist itself. */
-		if (ntfs_rl_truncate_nolock(vol, &ni->runlist, first_free_vcn)) {
-			kvfree(ni->runlist.rl);
-			ni->runlist.rl =3D NULL;
-	...
-}
-
-On a corrupt image with highest_vcn =3D=3D 0 and mapping pairs shorter than
-allocated_size, writing at VCN 0 inserts an LCN_DELALLOC run.  Truncating
-past the runlist terminator then enters the expanding branch of
-ntfs_rl_truncate_nolock(), where ntfs_rl_realloc() can fail with -ENOMEM.
-
-Once ni->runlist.rl is discarded, ntfs_evict_big_inode() can no longer
-release that reservation and free space is leaked until unmount.  Calling
-ntfs_release_delalloc_from(ni, 0) before freeing ni->runlist.rl on that
-error path would avoid the leak.
-
-> @@ -2484,6 +2483,14 @@ void ntfs_evict_big_inode(struct inode *vi)
-> =20
->  	truncate_inode_pages_final(&vi->i_data);
-> =20
-> +	/*
-> +	 * The dirty folios dropped above never reach writeback.  Give back
-> +	 * the reservations of the delalloc runs they had, for named streams
-> +	 * and attribute inodes as well as for base inodes.
-> +	 */
-> +	if (NInoNonResident(ni) && ni->runlist.rl)
-> +		ntfs_release_delalloc_evicted(ni);
-> +
->  	if (!vi->i_nlink) {
->  		if (!NInoAttr(ni)) {
->  			/* Never called with extent inodes */
-
-[Severity: Medium]
-Does this introduce an unconditional linear scan of ni->runlist.rl for
-every evicted non-resident inode?
-
-Previously, evicting a clean linked inode passed ni->runlist.rl directly
-to kvfree() in __ntfs_clear_inode() in O(1).  With this change,
-ntfs_evict_big_inode() walks every runlist_element in cold memory right
-before freeing it.
-
-This also runs on read-only mounts, clean read files, and indexed
-directories with AT_INDEX_ALLOCATION, faulting cold cachelines and
-vmalloc TLB entries during icache reclaim or unmount.
-
-Since LCN_DELALLOC entries are only inserted in
-ntfs_write_simple_iomap_begin_non_resident(), gating
-ntfs_release_delalloc_evicted() on a sticky bit in ni->state set there
-would keep eviction O(1) for inodes that never used delayed allocation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-ntfs-de=
-lalloc-fixes-v11-0-b474fb252ff4@proton.me?part=3D6
