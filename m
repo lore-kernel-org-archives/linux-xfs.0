@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875217;
-	b=qQEfgtT0PHgK4Czz9RfgdMwGs7o8qm/2yhT5VV7cBZcn0ECYoabrscNPzNMAta0WcLRM
-	 JWC/fjZY05xOPmafrn6FjRQxraMLkM4r3/h6UXWcisMWas2XL3p3R6oslbbvvbXSe8Eb9
-	 YGLyTcaIJ6Io80f+1E6Mp0dUZhD49jF1Xw8YZ6xBhLZ4UJpRFGVfXdHo0L5NDc+CVZ3Gh
-	 6MWxH3SCs5z8J/bom2TGzX9o4QIqt7obImWwCqD4BF54g0xtrGrgbIgJ6Oo1Jf92KBLCt
-	 TszkAEKHPU2HP62EIFiZVtoLLfyFvOzFHQmaZFCVTJ2gNp9pc2dErL/H3XJOCuy8yWQ==
+	t=1797875221;
+	b=buWKZs07tzCHOPGbMmzmluhj1tjFpm+Q735Fb9M4X2W0CJxc4VC5W9bVhcT1keHHMG+J
+	 10GvBxVfOJEgfwBg1NFxXUf12uTcJ84ceKZSY1eesL1Ydo1T8OmKD5hPpb3H5DIbypsAO
+	 BGEHfHUPPkobGGwXWcywts7F//Izi3MslzYIM312R2OzkdvV6G8Bby4nfIaJLz3a/QN9N
+	 ckOqr9RsBsYXbkQSX9Gn8hglAlxwc81wAjAJjYqRy9LPCJAUQ1XkRZzIH5lfRrMTmyLr/
+	 FEFGyHA/x/PeGNnsoikcGw2g9SIDABcP4HFSYJmLIzcnAv5AAxujRLqDvjz9S9c7TwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875221;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ta1rc8Etu5rqHGZ7PA6qvY5qN7SAaVSAoEC5/yJjSuE=;
-	b=g4zbDDFZRRiplAhl3fzEDdClWhaClyD6m9Dcbz6HgBl0ol0JSljLtAApvMI8MAgJ9q2a
-	 jzTpo8VTY28zr1X6dpGEwlIKqk6wDW+6vnPbNMZrdB0ysTXeC37g1+10ErLSR0UvWdtzn
-	 kMArm1F8mpA6NKo4ypQGAIjgcc0TgrzKDSUYNK+S5joO2hqKsOTU4mA39eTZmF0YIX57L
-	 M8wUXl84MEtvFDN76nqKUJs83tZHf1Zp7egxVYxbUq2ft0CHUB2Gndm0IL23fveVZdnX7
-	 9u+Re9bX8Gqwf22u47OW6h3U2eoGde4tUGv/aQt837ZmP8NNpnWdvnpYnqocEcKeYXQ==
+	bh=oX+yGMbJxHaWM70JTfQSXsmusVS86fF1ffOwNLzWNnM=;
+	b=IIDoB+iw6MYoeou1JHcWozXfIf0HjkX7hO8OQLrN9O4fAjLUbG6f4CsHgoEVQW7Vl53u
+	 kwfPO2A+z339vkQ4P2TmhxJlx32qz3+Jl2IZi9ruYxAeEI8BLHAB+3x7kV3pDHxcclaAN
+	 Li8fzntIUYe1b1Ie6Xxbl4NiF2/VmZChDUvHo/6jTToQInOzVArLOIa7qfFAuaoGqKjs8
+	 q9r0iFqbFmFwjw9F3bc7bJSm+xwLbdKg3s73GU32jvhJJnh2DHMN1d3vnBnS3DdEBJ0N6
+	 f2vfaqTheEKt/1dpTncMJHh6w7xFYQEZ7JszCMxMvxbFQqC8JqYGCcaaGDWmYw7KXLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNJwIF5n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URORko30;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FDB6074BF0;
-	Mon, 21 Dec 2026 17:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDA8618E620;
+	Mon, 21 Dec 2026 17:47:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNJwIF5n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821F01F000D9;
-	Mon, 21 Dec 2026 17:46:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URORko30
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4591F000DD;
+	Mon, 21 Dec 2026 17:46:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875217;
-	bh=ta1rc8Etu5rqHGZ7PA6qvY5qN7SAaVSAoEC5/yJjSuE=;
+	s=k20260515; t=1797875220;
+	bh=oX+yGMbJxHaWM70JTfQSXsmusVS86fF1ffOwNLzWNnM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aNJwIF5nFt8BqQNWQDtL2ZGhgTvxwGT5pblgwvZqmMXeu1W9S8tn6lr4nowBZiX+x
-	 9y5v4jYXBK5ZeICI9Kzze7KKzTNp9m9oiNenU/hAxthiq/fhb0Mg7cFzq3j7BoGZds
-	 1yXQcTg0MCNUL8pwkKmoUHPH3HMAHLOxDd8VxvGN4+1pHny3afQU3pepFvaJVT8GI6
-	 ZOe06OIU1v3FsjIJy5kE9WUrnLRbotA8EaS5RS/VAWyarSumWklpjjng+72THD352H
-	 Y0Qt18qbJjkEvbROqqeCKct4BhqOIlfB0Ws1/dPwr964Z+/quLMmrB1e4RLHC80K3q
-	 M6RXuAiYehVYw==
+	b=URORko308hpwvwoO2+d35M1tFoyNqm1hCF6Yb0tkOMdwE4YoOE3OHOTQ1w9FPygkg
+	 pW3g9qu5bCdvrHC5aGfg4O2svmHFHajOZ+K4m+68Y8z39H2KLrc+wJQA66BaGhIs4x
+	 w2A4MIs3MZvJpIPsENOv243NKfBt50GOMK22ueNhaYXirKwSJO3cIF9ZbiKkt+xHHj
+	 OjS6fp7iOE4/FFAfRzEighmZdDY4M6QUsmSWeF5jG3KE0lwhlYkm4csIV4vaCdq2cO
+	 GevW61FI8OeDjKOLA9BJTyOfFAihSz/j/VQ6Qf1TWWkvXUEkReBYNXBffs/+/CU91o
+	 kUkuX/qRQ6YUg==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -52,10 +52,11 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com,
-	Jan Kara <jack@suse.cz>
-Subject: [PATCH v23 01/27] fs: constify inode argument of inode_state_read_once()
-Date: Mon, 21 Dec 2026 18:46:19 +0100
-Message-ID: <20261221174645.47242-2-aalbersh@kernel.org>
+	Boris Burkov <boris@bur.io>,
+	David Sterba <dsterba@suse.com>
+Subject: [PATCH v23 02/27] fs: strip FS_VERITY_FL from FS_IOC_SETFLAGS
+Date: Mon, 21 Dec 2026 18:46:20 +0100
+Message-ID: <20261221174645.47242-3-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221174645.47242-1-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
@@ -70,29 +71,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Constify inode parameter so that callers can pass const inode. Callers
-do not need a change.
+The common use of FS_IOC_GETFLAGS/SETFLAGS is get-modify-set loop.
+Filesystems could return verity status with GETFLAGS, attempting to then
+pass FS_VERITY_FL to SETFLAGS is not allowed.
 
+The ext4 and f2fs already treat FS_VERITY_FL in the set path as no-op,
+however, BTRFS returns -EOPNOTSUPP. So, the modification of other flags
+doesn't work on BTRFS for fsverity inodes.
+
+Make FS_VERITY_FL be silently ignored if it's attempted to be set on a
+file that didn't have it before. This fixes get-modify-set loop for
+BTRFS and anyone else, the ext4 and f2fs masking becomes no-op. The
+file_get/setattr() path is fine here as this flag is cleared right
+before fileattr_set_prepare(). The future fsverity support in XFS would
+also need it.
+
+Cc: Boris Burkov <boris@bur.io>
+Cc: David Sterba <dsterba@suse.com>
+Fixes: 146054090b08 ("btrfs: initial fsverity support")
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- include/linux/fs.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/file_attr.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 016eeea5da5b..75626802bae9 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -880,7 +880,7 @@ struct inode {
-  *
-  * We hide all of it behind helpers so that we can validate consumers.
-  */
--static inline enum inode_state_flags_enum inode_state_read_once(struct inode *inode)
-+static inline enum inode_state_flags_enum inode_state_read_once(const struct inode *inode)
- {
- 	return READ_ONCE(inode->i_state.__state);
- }
+diff --git a/fs/file_attr.c b/fs/file_attr.c
+index 3b249a0a6b36..f4f5ae465f1c 100644
+--- a/fs/file_attr.c
++++ b/fs/file_attr.c
+@@ -199,6 +199,16 @@ static int fileattr_set_prepare(struct inode *inode,
+ 	if (err)
+ 		return err;
+ 
++	/*
++	 * FS_VERITY_FL is settable only via FS_IOC_ENABLE_VERITY; never through
++	 * fileattr
++	 *
++	 * Treat it as a no-op so the FS_IOC_GETFLAGS/SETFLAGS round-trip
++	 * doesn't break for other flags
++	 */
++	fa->flags &= ~FS_VERITY_FL;
++	fa->fsx_xflags &= ~FS_XFLAG_VERITY;
++
+ 	/*
+ 	 * Project Quota ID state is only allowed to change from within the init
+ 	 * namespace. Enforce that restriction only if we are trying to change
 -- 
 2.54.0
 
