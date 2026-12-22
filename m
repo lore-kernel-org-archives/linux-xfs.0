@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797903348;
-	b=qquFmBEJ9J9ouCdgZhQ8SvoCeBsAx2TFqaw/DXmSBf6sURRqY/q6LdERINlhJThjkJl/
-	 HU3nT7T0Z40Kc+rzGUhnmE8hqYiS3b9B/ngIB0nNQswm4rZz384Wf06WtGhHtZyVn62uX
-	 ELAEHIMzAVv1JEFN8vhC/zd29OndBR5UzPJmFpyVZVYKgQriUCGFXS2gyWFlsvRXX00ti
-	 d8N0KLzarsQz569634atcCgaAntcVcRRYA3wLRsPEk4p2WtzQcv1v9jlMY3RQ/JHRJjqG
-	 tHD2yP+/bXHRtfYST3bWvUgfYI0rYfUcKuC99S90rRh2+6sgMvCcG9NHmul+tFzXR1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797903348;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PGUtp+h677XADwKGH1AwtH/7iiA+2GamS8Vwrv9VHQs=;
-	b=SW0+FYKWXf1NakBtUAoUEvmOofJhXqCQiXXFA3OtzsDLQ6EEOA2HX5pQ5fD68in7gOry
-	 5vho4e3Bz2HQatlzPRJDfNQ+B0KAvRrLNtaJ/5p0GnhRl2plGN/A/nmkHJ61g/Axs6BUR
-	 2aWbOqk8lkjFBMAMAOQ5vN30S7IQ4NB27iPGgsjErulEvZc1Ags2u6obQGXVXVoWNbDF6
-	 80aVahNMJWlcRkC5pdhNtXjk6OxMHZiaahjSyhZpQjoEIxMo6+ASd/9l9t7DPVEhIKLQh
-	 H8wT5V9veR6eJvHGXL0HL3t25uPRNJSsqy0srj8roxSQNvzlxeXELGROLgRaedYNiVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGWIbwAD;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797904660;
+	b=02jJ88R+VeIzBC4JCeuckgdPkH9Z93VBEtCmf1vUOOOFb1Jqfvxa2iIKSXXW8FzD5YTH
+	 2xJnSVBwmfzjghaCgseWye9+DFR1p1fsTbORwY8r+pooLmbGbWNKWOHQyzrJaWv/N+A2z
+	 W4eZebzeq/UOXY70gkbLCBysWm+5FcNFz4cmvr5r/UvVcAM437HFrghAFju6uiIulkgOD
+	 pUuMsq2oojtTNECPVN2Xaz95k7RK+HdPrFc+fXaZbAZuLex2r17c0Pihxbhu0iCDmmZOI
+	 HEZpApHsq83ekJngByuZXOD+dQ/bjWVczUGR60HM8eOQ/phITPWeLGgLAc2JLc/SNcg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904660;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dRbdE8Etv5zz+AsM9uTTFkOAf6Y3drwnhvFwd2ewtWk=;
+	b=2fbh2SIHLoE0TXZL0llcUS0Pnfqv4nd8PvlzwxGCXVhMDfF+jmKXdhINil4Qc54Om9ei
+	 OWRWG+CG28pjqN3/qKP2sN3PSSNVdNflN/poFxHy4ccuhV7ne5w9Yr+PMAnMgih9sRtb1
+	 LGQfzEODJufODfFl5QfawLL0IK+LuJVLMnM4b7OqBekJNg1FmMSyTCVB4Ci/r0OZcwCzd
+	 KrCo/OCPqOl+eb66tep20iF2VZhfuL2OHng0/PhOoTV8y7XsoSo/qWExsQj2EP2KUxBNC
+	 kf71Ub/VnfHbrtLiUSprbZe6jgK3Is4db5bGrihaytp1SJb6Ig2/OUHOx/BLFiozYPg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyytEHUy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0DBF606A31A;
-	Tue, 22 Dec 2026 01:35:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA97606A333;
+	Tue, 22 Dec 2026 01:57:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGWIbwAD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666C01F000D9;
-	Tue, 22 Dec 2026 01:35:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyytEHUy
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797904660;
+	b=TtUzeiNvndrMm5MPDr6MietDjhN0dqDBEnyEncbAPj2gTJeX+XXTnr+Joy6GZnn8uD9+
+	 9hsC6/yMuLnUzycqOxST6tzNJyGU6Ldn4eRfRt3HfO/qHEPSEU+ZjMHfWWGRh6JhwW1Io
+	 AFmPUvaL7LQKsPeO84IF/00tMgrOinznTcatm9NH3mpX+CdB2X3DoloWPYi65h1RKe3ny
+	 8mTDPNcJsZHm6r+cehcFztbw9f3xPtSmLTIhmPsJON6FIeULaoMcIktPvZ+rQbNEqic5d
+	 /tqrlTz2+6WzocQQk+gieJH2SpGV8XFoQjY6HPOegGbflE3prTaNSUY9R/XFtj9gB/A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797904660;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dRbdE8Etv5zz+AsM9uTTFkOAf6Y3drwnhvFwd2ewtWk=;
+	b=gMLEO/U3KrlSpAHMvgJ4piHHQBXa9NQ/CEgk3PH/966rYeBHLEWHuYtcxMUIMo3f0920
+	 bAurxyAZLqdVPnCepKk7+igDl2CBDfd24c7tW13rMsoUVCQbv9l9UFuhu5S2jOo0sdCSM
+	 wQJwitUJKXQuU07VS7iAmAjK2VuMmIR84MnwdxDmO3J4veMAiGVMuaNPtSf29WHXp2PDU
+	 kgI0Y7Rk5D010KFoVbm9bKl9iIIdL3aCcB/GK0K9d/sC1kPgvyYnxw+/hI/sUJ6LwDZGf
+	 exK2UPdMhFyUfCr1MrbS1WtYoUmK4rAAnQnjn+OHcbX006Uq9nFr10QObu+y7pQwfrg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id F175E1F000D9;
+	Tue, 22 Dec 2026 01:57:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797903347;
-	bh=PGUtp+h677XADwKGH1AwtH/7iiA+2GamS8Vwrv9VHQs=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=FGWIbwADZyjt6h7h5cWWDbVajd7QnSrUo5MovJXcq4ROh+hTT1MZwFy5wdgKFIL0F
-	 nF9OP5VfeJXvqxtw9ww3kCpkj/I+gAL3Y0UssNYXE4zeibnXNQAg7LlQk/QdtsE0qp
-	 dKhQ2yWzXQFXZE0/l0jZaHPSPsxpLsLA2cPIIEkpPaC6HE7l6cJFIYV3so8INDFWlR
-	 xg16sUr8+CUVDuktuG9v6FcoTHLvWH3zusXG8lnnSPqDWhnuNCKIvInwzFmHwDVRaF
-	 wtUkpVexMeHtEPikfz4WwYzOoyoGW9650DVFxtB9/+UNnhfwYuhHOqsvfOqkwxse3U
-	 mN3NcGY7qSsCQ==
-Message-ID: <sashiko-outbox-283600@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/P2PDMA: Add interface for GPU DIO of sparse file
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xue He" <xue01.he@samsung.com>, linux-pci@vger.kernel.org, linux-xfs@vger.kernel.org
-In-Reply-To: <20261221112449.1079529-1-xue01.he@samsung.com>
-References: <CGME20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d@epcas5p2.samsung.com>
- <20261221112449.1079529-1-xue01.he@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797904660;
+	bh=dRbdE8Etv5zz+AsM9uTTFkOAf6Y3drwnhvFwd2ewtWk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kyytEHUyctkLG7Iz6w2fh9HscnhProsh/xinAeCsgT1vQ5i1FL7pXLRdtH2GS7Wou
+	 E6AiU4RSWeUnbm6P+336SzgIK0+g4Wfmqp0w8uBVJJKtz4aIeLAM0KNAliOaQoRM0y
+	 rLn1ePo8PxSG0xIu8gcMDby7DqRA+ZC20rzMwUAUZI81kX1TPND/ulRPg8K+nJG5JQ
+	 slH8JP73l0/lB+3bBDE3Uf/pLz+IifE+21AuhMdLkV3fw0XlNVAe/NubuD+dpv5c6a
+	 S0NGuNfLyMu4dMDBsd6/l4fW6qcPBvsHWZwl37xQ2VC13QOm8X/Ctlve7ouvDNSMzx
+	 WHoebIT+LoTug==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7DD8A565B4;
+	Tue, 22 Dec 2026 01:57:39 +0000 (UTC)
+From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
+Date: Mon, 21 Dec 2026 20:57:39 -0500
+Subject: [PATCH v3] generic: kill a truncate just before it zeroes the EOF
+ block
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,445 +83,246 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 01:35:46 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-generic-kill-zeroing-v3-1-b916184ef4cd@northecho.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XNQQ6CMBBA0as0s6amLVpaVt7DuKhlgImkNYU0K
+ uHuBuLCGN3+xfszjJgIR6jZDAkzjRQD1KwsGPjehQ45NVAzUEJpqYTlHQZM5PmVhoE/MUUKHdf
+ GGLu3FUqjoWBwS9jSfWNP54JBT+MU02O7ZLnWNyjVbzBLLrlphBOqUdpd3DHENPXo+7hrMMOKZ
+ vUJVX8gtUJYaucrY217+IaWZXkBX8aClAUBAAA=
+X-Change-ID: 20261209-generic-kill-zeroing-68889497e186
+To: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
+Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ Christoph Hellwig <hch@infradead.org>, Zhang Yi <yi.zhang@huawei.com>, 
+ Christopher Lusk <clusk@northecho.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797904659; l=7513;
+ i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
+ bh=38FbV8ZdiSLH0lQ3dQ8oizHIinG/Xu1sECfp0JDEEQk=;
+ b=0LMt4T2+6bCFQraxEQOr3mwLp+Iy/JsUsJaIY8y+p/WNuLm4lftdPLH1TsWLtdEAqZ2MqOc55
+ A2tA4Ogo4CTAEuqUZZW87tWlCeiUow+z5Sj/FpGKSBlrjypTZukT9Os
+X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
+ pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
+X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
+ auth_id=1681
+X-Original-From: Christopher Lusk <clusk@northecho.dev>
+Reply-To: clusk@northecho.dev
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 17 potential
-issues to consider:
-- [Critical] PCI/P2PDMA: missing P2PDMA and ops checks cause type
-  confusion and NULL deref
-- [Critical] iomap: unconditional unpin_user_page() in
-  iomap_dio_hole_is_p2pdma()
-- [High] pci/p2pdma: missing linux/uio.h include and struct iov_iter
-  forward decl
-- [High] pci/p2pdma: p2pdma_fill_memory() misses export and
-  page/RCU/NULL validation
-- [High] PCI/P2PDMA: do_p2pdma_hole_iter() over-reverts iov_iter on
-  mid-batch failure
-- [High] PCI/P2PDMA: kfree() used on kvmalloc-allocated pages array from
-  iov_iter
-- [High] PCI/P2PDMA: unsynchronized p2pdma->ops teardown causes UAF and
-  NULL deref
-- [High] iomap: fallback to CPU iov_iter_zero() on P2PDMA pages hides
-  errors
-- [High] iomap: unconditional alloc and GUP pin/unpin on every DIO hole
-  read
-- [Medium] pci/p2pdma: inverted iomap layering and per-page synchronous
-  fill_memory()
-- [Medium] pci/p2pdma: WARN_ONCE in device_could_do_p2pdma() on optional
-  NULL ops
-- [Medium] PCI/P2PDMA: bare __rcu dereference and ops TOCTOU in
-  device_could_do_p2pdma()
-- [Medium] PCI/P2PDMA: user-triggerable WARN_ONCE() for optional
-  fill_memory() callback
-- [Medium] PCI/P2PDMA: per-page fill_memory() dispatch and per-batch
-  pages reallocation
-- [Medium] iomap: single-page probe in iomap_dio_hole_is_p2pdma() misses
-  P2PDMA
-- [Low] pci/p2pdma: unused exported pci_p2pdma_set_ops() API with no
-  in-tree users
-- [Low] pci/p2pdma: missing kernel-doc, undocumented contracts,
-  inconsistent naming
---
+From: Christopher Lusk <clusk@northecho.dev>
 
-commit b5c0bb38e951ab6c7870021cef6f9e719a704495
-Author: Xue He <xue01.he@samsung.com>
+With -o buffered_iomap, ext4 zeroes the tail of the EOF block through
+iomap_zero_range(), which fails with -EINTR when a fatal signal is
+pending, and ext4_setattr() reports that as a filesystem error.
 
-PCI/P2PDMA: Add interface for GPU DIO of sparse file
+Suspend the dm-delay device so the EOF block's writeback stays in
+flight, start a truncate into that block, and SIGKILL it while ext4
+waits for the writeback in truncate_pagecache(), just before it zeroes.
+The filesystem must stay writable, the data below the new size must be
+intact, and fsck must pass.
 
-This commit adds an optional per-device fill_memory() callback to PCI P2PDMA
-and hooks iomap_dio_hole_iter() into it so O_DIRECT reads of sparse file
-holes into P2PDMA buffers can be zeroed by the owning device.
+Without the fix, ext4 with buffered_iomap fails every run ("EXT4-fs
+error ... in ext4_setattr: error 4"); with it, it passes. ext4 without
+buffered_iomap and xfs pass either way.
 
-> diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-> index 9e6e22542a922..b56a36ec2b7f4 100644
-> --- a/drivers/pci/p2pdma.c
-> +++ b/drivers/pci/p2pdma.c
+Signed-off-by: Christopher Lusk <clusk@northecho.dev>
+---
+Reproducer for "iomap: don't stop zeroing for a fatal signal unless
+requested" (v6):
+https://lore.kernel.org/r/20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev
 
-[ ... ]
+The test and this message were drafted with LLM assistance; I reviewed,
+tested and edited them.
+---
+Changes in v3:
+- Run sync_range in the background with a timeout, so that it can't
+  hang the run if it blocks on the suspended device (Sashiko).
+- Exclude the sync mount option (Sashiko).
+- _cleanup() kills before it resumes the device (Sashiko).
+- Wait for two polls in D state, and check that the truncate died from
+  SIGKILL (Sashiko).
+- Link to v2: https://lore.kernel.org/r/20261217-generic-kill-zeroing-v2-1-8e36ac7899f5@northecho.dev
 
-> @@ -38,6 +40,126 @@ static struct pci_p2pdma_pagemap *to_p2p_pgmap(struct=
- dev_pagemap *pgmap)
->  	return container_of(pgmap, struct pci_p2pdma_pagemap, pgmap);
->  }
-> =20
-> +int pci_p2pdma_set_ops(struct pci_dev *pdev, const struct p2pdma_ops *op=
-s)
-> +{
-> +	struct pci_p2pdma *p2pdma;
-> +
-> +	p2pdma =3D rcu_dereference_protected(pdev->p2pdma, 1);
-> +	if (!p2pdma)
-> +		return -ENODEV;
-> +	p2pdma->ops =3D ops;
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(pci_p2pdma_set_ops);
+Changes in v2:
+- Exclude data=journal, where sync_range starts no writeback (Sashiko).
+- Size the file at two blocks or two pages, so it isn't stored inline
+  (Sashiko).
+- Check the length as well as the contents after the remount (Sashiko).
+- Stop polling when the truncate exits, and reap it before failing
+  (Sashiko).
+- _fixed_by_kernel_commit: the fix's subject gains "unless requested".
+- Link to v1: https://lore.kernel.org/r/20261212-generic-kill-zeroing-v1-1-8d0a02d26aba@northecho.dev
+---
+ tests/generic/816     | 146 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/816.out |   2 +
+ 2 files changed, 148 insertions(+)
 
-[Severity: Low]
-Are there any in-tree callers of pci_p2pdma_set_ops() or providers
-implementing struct p2pdma_ops? Neither existing P2PDMA provider (nvme_map_=
-cmb
-or habanalabs) registers ops, leaving the new exported API surface dead and
-untested in-tree.
+diff --git a/tests/generic/816 b/tests/generic/816
+new file mode 100755
+index 0000000..bf413ec
+--- /dev/null
++++ b/tests/generic/816
+@@ -0,0 +1,146 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Christopher Lusk.  All Rights Reserved.
++#
++# FS QA Test 816
++#
++# Kill a shrinking truncate while it waits for the writeback of the EOF
++# block. ext4 waits there (in truncate_pagecache()) before it zeroes the
++# tail of that block, so the fatal signal is pending when it zeroes. The
++# truncate may fail or complete, but the filesystem must stay writable, the
++# data below the new size must be intact, and fsck must pass.
++#
++# ext4 mounted with -o buffered_iomap reported the -EINTR that
++# iomap_zero_range() returned for a pending fatal signal as a filesystem
++# error; other configurations are controls.
++#
++. ./common/preamble
++_begin_fstest auto quick rw
++
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"iomap: don't stop zeroing for a fatal signal unless requested"
++
++_cleanup()
++{
++	# Kill before resuming, while the processes are still blocked. Only wait
++	# for them if their writeback can complete.
++	[ -n "$syncpid$pid" ] && kill -KILL $syncpid $pid > /dev/null 2>&1
++	$DMSETUP_PROG resume $DELAY_NAME > /dev/null 2>&1 && \
++		wait > /dev/null 2>&1
++	cd /
++	rm -f $tmp.*
++	_cleanup_delay > /dev/null 2>&1
++}
++
++. ./common/dmdelay
++
++_require_scratch
++_require_dm_target delay
++_require_xfs_io_command "sync_range"
++# With data=journal, sync_range starts no writeback for journalled data.
++_exclude_scratch_mount_option "data=journal"
++# With sync, the write below is written back before the device is suspended.
++_exclude_scratch_mount_option "sync"
++
++# Print the state of process $1, or nothing once it has been reaped.
++proc_state()
++{
++	$AWK_PROG '{ print $3 }' /proc/$1/stat 2> /dev/null
++}
++
++echo "Silence is golden"
++
++_scratch_mkfs >> $seqres.full 2>&1
++_init_delay
++_mount_delay
++
++# Two blocks or two pages, whichever is larger, so that the file isn't
++# stored inline and its writeback goes to the device.
++len=$(_get_file_block_size $SCRATCH_MNT)
++[ $len -lt $(_get_page_size) ] && len=$(_get_page_size)
++len=$((2 * len))
++
++file=$SCRATCH_MNT/file
++$XFS_IO_PROG -f -c "pwrite -S 0x58 0 $len" -c fsync $file >> $seqres.full
++
++# Dirty the file again and start its writeback with the device suspended, so
++# that the writeback stays in flight until the device is resumed.
++$XFS_IO_PROG -c "pwrite -S 0x59 0 $len" $file >> $seqres.full
++$DMSETUP_PROG suspend --nolockfs $DELAY_NAME || _fail "suspend failed"
++# Run sync_range in the background: if the filesystem needed other I/O to
++# start the writeback, a foreground sync_range would never return.
++$XFS_IO_PROG -c "sync_range -w 0 $len" $file &
++syncpid=$!
++for ((i = 0; i < 100; i++)); do
++	case "$(proc_state $syncpid)" in
++	Z|"") break ;;
++	esac
++	sleep 0.1
++done
++[ $i -lt 100 ] || _fail "sync_range blocked on the suspended device"
++wait $syncpid
++synced=$?
++syncpid=
++[ $synced = 0 ] || _fail "sync_range failed"
++
++# Shrink the file to a size inside the first block. The truncate waits for
++# that block's writeback; kill it while it waits. Look for two polls in a
++# row in D state, so that a short uninterruptible sleep elsewhere isn't taken
++# for that wait.
++$XFS_IO_PROG -c "truncate 100" $file &
++pid=$!
++dpolls=0
++for ((i = 0; i < 100 && dpolls < 2; i++)); do
++	sleep 0.1
++	state=$(proc_state $pid)
++	case "$state" in
++	D) dpolls=$((dpolls + 1)) ;;
++	Z|"") break ;;
++	*) dpolls=0 ;;
++	esac
++done
++echo "truncate state after $i polls: $state" >> $seqres.full
++if [ $dpolls -lt 2 ]; then
++	# If the truncate has exited, reap it so _cleanup() doesn't kill its pid.
++	case "$state" in
++	Z|"") wait $pid; pid= ;;
++	esac
++	_fail "the truncate did not block on the writeback"
++fi
++# bash reports the killed job when it reaps it, so keep that in $seqres.full.
++{
++	kill -KILL $pid
++	killed=$?
++	$DMSETUP_PROG resume $DELAY_NAME
++	resumed=$?
++	[ $resumed = 0 ] && wait $pid
++	waited=$?
++} >> $seqres.full 2>&1
++[ $resumed = 0 ] || _fail "resume failed"
++pid=
++[ $killed = 0 ] || _fail "kill failed"
++# 137 is death by SIGKILL; anything else means the truncate had returned.
++[ $waited = 137 ] || _fail "the truncate wasn't killed (status $waited)"
++
++size=$(stat -c %s $file)
++echo "size after the killed truncate: $size" >> $seqres.full
++case $size in
++100|$len) ;;
++*) echo "unexpected size $size" ;;
++esac
++
++# The filesystem must still take writes.
++$XFS_IO_PROG -f -c "pwrite -S 0x5a 0 4096" -c fsync $SCRATCH_MNT/after \
++	>> $seqres.full || echo "write after the killed truncate failed"
++
++# The data below the new size must be intact.
++_unmount_delay
++_mount_delay
++[ "$(head -c 100 $file | tr -cd Y | wc -c)" = 100 ] || \
++	echo "data below EOF changed"
++
++_unmount_delay
++_cleanup_delay
++
++status=0
++exit
+diff --git a/tests/generic/816.out b/tests/generic/816.out
+new file mode 100644
+index 0000000..a9d8f94
+--- /dev/null
++++ b/tests/generic/816.out
+@@ -0,0 +1,2 @@
++QA output created by 816
++Silence is golden
 
-[Severity: Low]
-Documentation/driver-api/pci/p2pdma.rst pulls exported symbols from
-drivers/pci/p2pdma.c via kernel-doc :export:, so pci_p2pdma_set_ops() and
-do_p2pdma_hole_iter() (as well as p2pdma_fill_memory() and struct p2pdma_op=
-s)
-need kernel-doc comments documenting ordering against pcim_p2pdma_init() and
-driver remove(), locking, sleepability, and synchronous completion
-expectations. Also, do_p2pdma_hole_iter() and p2pdma_fill_memory() drop the
-pci_ prefix used by the rest of include/linux/pci-p2pdma.h.
+---
+base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
+change-id: 20261209-generic-kill-zeroing-68889497e186
 
-[Severity: High]
-Can clearing p2pdma->ops during driver remove() cause a use-after-free in
-p2pdma_fill_memory()?
+Best regards,
+-- 
+Christopher Lusk <clusk@northecho.dev>
 
-In __device_release_driver(), device_remove() invokes the PCI driver's
-->remove() before device_unbind_cleanup() runs devm_memremap_pages_release()
-and waits on pgmap->ref. Because pci_p2pdma_set_ops(pdev, NULL) does not
-wait for in-flight ops->fill_memory() calls to finish, driver teardown can
-free hardware state or unload the module while a fill is running:
 
-CPU0                              CPU1
-                                  do_p2pdma_hole_iter()
-                                    p2pdma_fill_memory()
-                                      ops =3D p2pdma->ops
-__device_release_driver()
-  device_remove(dev)
-    drv->remove()
-      pci_p2pdma_set_ops(..., NULL)
-      /* free driver state */
-                                      ops->fill_memory(...) <-- UAF
-  device_unbind_cleanup(dev)
-    devm_memremap_pages_release()
-
-If pci_p2pdma_set_ops(pdev, NULL) runs between device_could_do_p2pdma() and
-p2pdma_fill_memory(), the reload of p2pdma->ops also hits a NULL pointer
-dereference. In addition, p2pdma->ops is stored with no release barrier, and
-both pci_p2pdma_set_ops() and p2pdma_fill_memory() pass a hardcoded 1 to
-rcu_dereference_protected(pdev->p2pdma, 1) without holding a lock or RCU re=
-ad
-lock. A sleepable primitive such as SRCU or an rwsem with a synchronous dra=
-in
-in pci_p2pdma_set_ops() is needed here, as device_lock() would deadlock with
-devm_memremap_pages_release() waiting on pgmap->ref.
-
-> +int p2pdma_fill_memory(struct page *page, unsigned long offset,
-> +			size_t len, u8 value)
-> +{
-> +	struct dev_pagemap *pgmap;
-> +	struct pci_p2pdma_pagemap *p2p_pgmap;
-> +	struct pci_p2pdma *p2pdma;
-> +	struct p2pdma_provider *provider;
-> +	struct pci_dev *pdev;
-> +	const struct p2pdma_ops *ops;
-> +	int ret;
-> +
-> +	if (!IS_ENABLED(CONFIG_PCI_P2PDMA))
-> +		return -EOPNOTSUPP;
-> +
-> +	if (len =3D=3D 0)
-> +		return 0;
-> +
-> +	/* Get dev_pagemap and the owning device */
-> +	pgmap =3D page_pgmap(page);
-> +	p2p_pgmap =3D to_p2p_pgmap(pgmap);
-> +	provider =3D p2p_pgmap->mem;
-> +	pdev =3D to_pci_dev(provider->owner);
-> +	p2pdma =3D rcu_dereference_protected(pdev->p2pdma, 1);
-> +	ops =3D p2pdma->ops;
-> +
-> +	ret =3D ops->fill_memory(provider->owner, page, offset, len, value);
-> +
-> +	return ret;
-> +}
-
-[Severity: High]
-Why is p2pdma_fill_memory() declared in include/linux/pci-p2pdma.h with a
-!CONFIG_PCI_P2PDMA inline stub but not exported via EXPORT_SYMBOL_GPL()? Any
-modular caller will fail at modpost.
-
-Also, p2pdma_fill_memory() dereferences page_pgmap(page), pdev->p2pdma,
-p2pdma->ops, and ops->fill_memory without checking is_pci_p2pdma_page(page),
-holding rcu_read_lock(), or checking for NULL; do_p2pdma_hole_iter() only
-validates pages[0], so unvalidated pages[i] can cause wild-pointer or NULL
-pointer dereferences. Finally, the IS_ENABLED(CONFIG_PCI_P2PDMA) check is
-dead code since p2pdma.o is only built when CONFIG_PCI_P2PDMA is enabled.
-
-> +static bool device_could_do_p2pdma(struct page *page)
-> +{
-> +	struct dev_pagemap *pgmap;
-> +	struct pci_p2pdma_pagemap *p2p_pgmap;
-> +	struct pci_dev *pdev;
-> +
-> +	pgmap =3D page_pgmap(page);
-> +	p2p_pgmap =3D to_p2p_pgmap(pgmap);
-> +	pdev =3D to_pci_dev(p2p_pgmap->mem->owner);
-> +
-> +	if (!pdev->p2pdma->ops || !pdev->p2pdma->ops->fill_memory) {
-> +		WARN_ONCE(1, "p2pdma: dev %s doesn't support zero-filling, ops=3DNULL\=
-n",
-> +					dev_name(&pdev->dev));
-> +		return false;
-> +	}
-> +	return true;
-> +}
-
-[Severity: Medium]
-Does this directly dereference the __rcu pointer pdev->p2pdma without RCU
-protection or a NULL check, and load pdev->p2pdma->ops twice? If
-pci_p2pdma_set_ops(pdev, NULL) clears ops between the two loads in the if
-condition, the second load dereferences NULL.
-
-[Severity: Medium]
-Should device_could_do_p2pdma() emit WARN_ONCE() when ->fill_memory() is
-documented in the commit message as an optional callback? Neither existing
-in-tree P2PDMA provider registers ops, so normal O_DIRECT sparse-hole reads
-into existing P2PDMA memory taint the kernel and panic systems configured
-with kernel.panic_on_warn=3D1.
-
-[Severity: Medium]
-Can any local user with access to a P2PDMA mapping (such as group access to
-p2pmem/allocate) trigger this WARN_ONCE() on demand via a normal O_DIRECT
-read of a sparse hole? In addition, the warning string prints ops=3DNULL ev=
-en
-when ops is non-NULL and only ops->fill_memory is NULL.
-
-> +loff_t do_p2pdma_hole_iter(struct iov_iter *iter, loff_t length)
-> +{
-> +	bool will_pin =3D iov_iter_extract_will_pin(iter);
-> +	size_t offset0, remaining =3D length;
-> +	ssize_t extract_ret;
-> +	loff_t total =3D 0;
-> +	int i;
-
-[Severity: High]
-Does drivers/pci/p2pdma.c fail to compile when CONFIG_PCI_P2PDMA=3Dy? It us=
-es
-iov_iter_extract_will_pin(), iov_iter_extract_pages(), UIO_MAXIOV,
-ITER_ALLOW_P2PDMA, and iov_iter_revert(), none of which are pulled in becau=
-se
-linux/uio.h is not included.
-
-In addition, include/linux/pci-p2pdma.h references struct iov_iter in the
-prototype and stub of do_p2pdma_hole_iter() without a struct iov_iter forwa=
-rd
-declaration, causing visibility warnings and type mismatches in files such =
-as
-drivers/gpu/drm/xe/xe_svm.c that include linux/pci-p2pdma.h first.
-
-> +	while (remaining > 0) {
-> +		struct page **pages =3D NULL;
-> +		size_t cumulative =3D 0;
-> +
-> +		extract_ret =3D iov_iter_extract_pages(iter, &pages, remaining,
-> +					UIO_MAXIOV, ITER_ALLOW_P2PDMA, &offset0);
-> +
-> +		if (extract_ret <=3D 0) {
-> +			kfree(pages);
-> +			break;
-> +		}
-
-[Severity: High]
-Should pages be freed with kvfree() instead of kfree() here (and on the oth=
-er
-exit paths in do_p2pdma_hole_iter() and iomap_dio_hole_is_p2pdma())?
-
-iov_iter_extract_pages() allocates *pages via kvmalloc_objs() in
-want_pages_array(). With maxpages set to UIO_MAXIOV (8 KiB on 64-bit),
-kvmalloc() falls back to vmalloc() under order-1 fragmentation, where kfree=
-()
-calls virt_to_page() on a vmalloc address and corrupts memory or panics.
-
-> +		/* Calculate page count for this batch */
-> +		int nr_pages =3D DIV_ROUND_UP(extract_ret + offset0, PAGE_SIZE);
-> +
-> +		if (!device_could_do_p2pdma(pages[0])) {
-> +			if (will_pin)
-> +				unpin_user_pages(pages, nr_pages);
-> +			iov_iter_revert(iter, extract_ret);
-> +			kfree(pages);
-> +			break;
-> +		}
-> +
-> +		/* Call device fill for each page in the batch */
-> +		for (i =3D 0; i < nr_pages; i++) {
-> +			size_t full_len =3D (i =3D=3D 0 && offset0 !=3D 0) ? PAGE_SIZE - offs=
-et0 : PAGE_SIZE;
-> +			size_t this_len =3D min(full_len, (size_t)extract_ret - cumulative);
-> +			unsigned long page_off =3D (i =3D=3D 0) ? offset0 : 0;
-> +
-> +			/* Call P2PDMA device fill API */
-> +			int rc =3D p2pdma_fill_memory(pages[i], page_off, this_len, 0);
-
-[Severity: Critical]
-Can a mixed P2PDMA+RAM buffer or a multi-device P2PDMA buffer cause type
-confusion or a NULL pointer dereference here?
-
-do_p2pdma_hole_iter() only checks device_could_do_p2pdma(pages[0]) once per
-batch, and neither device_could_do_p2pdma() nor p2pdma_fill_memory() verifi=
-es
-is_pci_p2pdma_page(page). If pages[0] is P2PDMA and a later page is normal
-RAM (or if userspace remaps pages[0] after iomap_dio_hole_is_p2pdma() unpins
-it), page_pgmap() reads folio->lru.next as a struct dev_pagemap *, chasing
-type-confused pointers into an indirect call at ops->fill_memory(). If a
-later page belongs to a second P2PDMA device without ops, p2pdma_fill_memor=
-y()
-immediately dereferences NULL.
-
-[Severity: Medium]
-Does placing do_p2pdma_hole_iter() in drivers/pci/p2pdma.c invert the
-layering between PCI P2PDMA and fs/iomap? PCI infrastructure now embeds
-filesystem sparse-hole semantics (hardcoding zero), user-page pinning, and
-iov_iter rollback, while fs/iomap/direct-io.c directly couples to PCI P2PDMA
-instead of handling device-memory zeroing through an iov_iter or dev_pagemap
-abstraction. Furthermore, struct p2pdma_ops::fill_memory() takes a single
-struct page, preventing drivers from coalescing contiguous ranges into bulk
-device fills.
-
-[Severity: Medium]
-Does calling p2pdma_fill_memory() one PAGE_SIZE page at a time defeat the
-commit's goal of reducing CPU and PCIe overhead on hole-heavy reads?
-p2pmem_alloc_mmap() allocates contiguous BAR ranges via
-gen_pool_alloc_owner(), yet the loop submits a separate fill_memory() call
-for every 4 KiB page without coalescing consecutive PFNs on the same pgmap.
-In addition, resetting pages =3D NULL inside the while (remaining > 0) loop
-allocates and frees an 8 KiB pointer array on every batch instead of reusing
-a single buffer.
-
-> +			if (rc < 0) {
-> +				if (will_pin)
-> +					unpin_user_pages(pages, nr_pages);
-> +				iov_iter_revert(iter, extract_ret);
-> +				kfree(pages);
-> +				return total;
-> +			}
-> +			cumulative +=3D this_len;
-> +			remaining -=3D this_len;
-> +			total +=3D this_len;
-> +		}
-
-[Severity: High]
-Does iov_iter_revert(iter, extract_ret) over-revert iter when
-p2pdma_fill_memory() fails after the first page in a batch?
-
-When i > 0, total already includes cumulative bytes zeroed in this batch, so
-reverting all extract_ret bytes leaves dio->submit.iter lagging cumulative
-bytes behind dio->size and iomi.pos. Subsequent extents will overwrite
-already-zeroed bytes in the destination buffer, or a later alignment/EOF
-revert in iomap_dio_hole_iter() or __iomap_dio_rw() will rewind past the
-start of an ITER_UBUF iterator and hit BUG() in iov_iter_revert(). Should
-this revert extract_ret - cumulative instead?
-
-> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> index a6229be2c19df..5060c81df556d 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-
-[ ... ]
-
-> @@ -599,9 +600,44 @@ static int iomap_dio_bio_iter(struct iomap_iter *ite=
-r, struct iomap_dio *dio)
->  	return ret;
->  }
-> =20
-> +static bool iomap_dio_hole_is_p2pdma(struct iomap_dio *dio, loff_t lengt=
-h)
-> +{
-> +	struct iov_iter *iter =3D dio->submit.iter;
-> +	struct iov_iter tmp_iter =3D *iter;
-> +	struct page **pages =3D NULL;
-> +	ssize_t ret;
-> +	size_t offset0;
-> +	bool is_p2p =3D false;
-> +
-> +	/* Extract pages, allowing P2PDMA pages */
-> +	ret =3D iov_iter_extract_pages(&tmp_iter, &pages, length, 1, ITER_ALLOW=
-_P2PDMA, &offset0);
-
-[Severity: High]
-Won't this regress every O_DIRECT hole and unwritten-extent read across all
-iomap filesystems, even on normal RAM buffers and kernels built with
-CONFIG_PCI_P2PDMA=3Dn?
-
-With pages =3D NULL, iomap_dio_hole_is_p2pdma() performs a heap allocation,
-pin_user_pages_fast(), unpin_user_page(), and free on every hole extent, and
-on P2PDMA hits do_p2pdma_hole_iter() immediately extracts and pins page 0 a
-second time. Gating this on IS_ENABLED(CONFIG_PCI_P2PDMA) and a static bran=
-ch
-enabled only when a device registers ops (and using a stack struct page *
-slot) would avoid the hot-path cost.
-
-> +	if (ret <=3D 0)
-> +		goto out_free_pages;
-> +
-> +	if (!is_pci_p2pdma_page(pages[0]))
-> +		goto out_free_pages;
-
-[Severity: Medium]
-What happens if an O_DIRECT read buffer starts in regular RAM and continues
-into P2PDMA memory? Probing only pages[0] (maxpages =3D 1) returns false, so
-iomap_dio_hole_iter() sends the entire extent to iov_iter_zero(), performing
-direct CPU writes to the trailing P2PDMA MMIO pages.
-
-> +	is_p2p =3D true;
-> +
-> +out_free_pages:
-> +	if (pages) {
-> +		unpin_user_page(pages[0]);
-> +		kfree(pages);
-> +	}
-> +	return is_p2p;
-> +}
-
-[Severity: Critical]
-Can this unconditional unpin_user_page(pages[0]) corrupt folio refcounts and
-cause a page use-after-free for non-user-backed iterators?
-
-iov_iter_extract_pages() only pins pages when iov_iter_extract_will_pin(ite=
-r)
-is true. For an ITER_BVEC iterator such as unprivileged io_uring
-IORING_OP_READ_FIXED (io_import_fixed()), no pin is taken, so
-unpin_user_page() drops io_uring's registration pin (subtracting
-GUP_PIN_COUNTING_BIAS from folio->_refcount) and lets userspace free the pa=
-ge
-while io_uring retains a dangling reference, even when CONFIG_PCI_P2PDMA=3D=
-n.
-Additionally, out_free_pages does not check ret > 0: if
-iov_iter_extract_bvec_pages() allocates *pages and returns 0 on an exhausted
-final segment, pages[0] is an uninitialized pointer passed to
-unpin_user_page().
-
->  static int iomap_dio_hole_iter(struct iomap_iter *iter, struct iomap_dio=
- *dio)
->  {
-> -	loff_t copied =3D iov_iter_zero(iomap_length(iter), dio->submit.iter);
-> +	loff_t length =3D iomap_length(iter);
-> +	loff_t copied =3D 0;
-> +
-> +	/* Check if the destination buffer is P2PDMA memory */
-> +	if (iomap_dio_hole_is_p2pdma(dio, length))
-> +		/* Use device engine for zero-fill */
-> +		copied =3D do_p2pdma_hole_iter(dio->submit.iter, length);
-> +	if (!copied)
-> +		copied =3D iov_iter_zero(length, dio->submit.iter);
-
-[Severity: High]
-Does falling back to iov_iter_zero() when do_p2pdma_hole_iter() returns 0
-swallow fill_memory() errors and perform forbidden CPU MMIO writes?
-
-do_p2pdma_hole_iter() returns 0 both when the device lacks fill_memory() and
-when p2pdma_fill_memory() returns a negative error on the first page.
-Falling through to iov_iter_zero() hides the hardware error and issues dire=
-ct
-CPU memset() or clear_user() stores against non-cached MEMORY_DEVICE_PCI_P2=
-PDMA
-BAR pages (MT_DEVICE_nGnRnE on arm64), which fault on dc zva, unaligned
-stores, or MOPS instructions and violate Documentation/driver-api/pci/p2pdm=
-a.rst.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221112449.1079=
-529-1-xue01.he@samsung.com?part=3D1
