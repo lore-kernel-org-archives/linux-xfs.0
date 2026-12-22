@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797900121;
-	b=ulNeVE2KNyQ7I69f+OxaTra4Ni0qKmvnZeUAxFLidaJUQYjVSlWBLsfKzQ6+CJI+k2Mo
-	 t3Klp6udp316Z4SW0ooI8Z/Tjj3PvbkFHIDPqhF/3Z6CKwp+eRH30yxYabyCr9CxJbHj/
-	 uttpdieEcIys7WMoo8xgw8RbPKvpe/wBMNqfNvuHOSYXY+EXU7zS31xSJrgZaKlF494GK
-	 9gM9hgsO49sso8s9+UAE1yfK8qJ/tW9YtYeU61XFi/cJjIVG3y0npNqsn/mgdYEs2JIB/
-	 jNbYm4q5zzJw8U1zBinz/kwduEVbT4hXdxMGTLnw0Z6RuSMEEi2i4gfDgi5VdewwB7A==
+	t=1797900136;
+	b=nmRnO7TmClVubvquhgtb1D2id2OKLK9lrLMRILBveTWXlK3K331c//3V8E6IjjMjPvR6
+	 JgO8p96FwleZb6Xtmf8SlJNToBXitgN3dzfGbZxbLSBN4aaBuRZ9NeuoxNkVZZ4hI6FZR
+	 dD2acMTAjA0rTyOy+xeJmdKFzQkiT7q/ZJvBNAAd1rYihkk8BIMx6mwnBE3b4kIK+1tHL
+	 vt4g6TameP3RJ2jUDQxsrfmu1fi82CBqKt9+xR/7W2C0WuAm1mV1nM4uO69awW39AUteT
+	 49VixDAs7kLoGKfSsJ834yOgQ5XqU1QjcWyBAiA8btN9zxNC/W2fNcatV0Y9HDyNxQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797900136;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VJ6sSNPruaWlsAQz55fUVkmdyuuSw3vg5qIIxxmP7Z8=;
-	b=BA7lACLrooC1QtSDH0DhjOQaMP8Rtty0cuIuXGjwd+NbzoUAU2OWWvy/loXdeEioz1m2
-	 PVmHNRuayuyJjPoFvnVOdpIgWS0GH7omlXvkTAmwygsdMSveW1mr7TkJNeAu6hWp12una
-	 rAqP4oMaagHeSe6aKMcJ4m0B1FpnhWRgNOTIR6YOgBCaThhgPXSbRBAAGpAddOdAtL8x7
-	 /QulfyqyGcsSVdCs5+pwdigdLPUP51au5lGvtHTsT0UC2AkMsZDZzwLfVh9Q9etN5UVH/
-	 mVwasjkv11HEOZ4B8h0DTvbTj06MwCyWGT6NTObJ6B3R0hhpOrcBZ5c/F+HZivAm0Aw==
+	bh=9Agtnfa4o+sernZ969I7kI84U6DeC+ebyMVy1XIA+3c=;
+	b=Un1ChdW2ogys9oHMNjr3Emw6LsynVQPwjl3OGSmCJItobej4LzUAvL4k5Wv+1MxA/oIP
+	 ien3mAKA1W6g8xCAdwo/vjojxRU2q3DehtJksucYwyUCcvUXqWLPy4/RZuLt4hcaJyURJ
+	 +X8NE2/HBanolqyBx61Q0JpTXBC3uMKr14YVMf9Iygmj58OsvKHhPUZV9iOghWCvZFMWV
+	 S44SRRdQDM0a5x38/hlQcDj2HJw1z1jZrwS1kRijAHN7mSC1lFTqW011vnexZlIZwKIPx
+	 0aXWnXYQgnZ/AlcV/K0/bnlfOTaDtBztIAee6vHZQFcxt7EHt00ReHXi4E3tP5WHEBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwtYCMa8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPvHuKV6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D676606A31A;
-	Tue, 22 Dec 2026 00:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A308D606A31A;
+	Tue, 22 Dec 2026 00:42:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwtYCMa8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD97B1F000D9;
-	Tue, 22 Dec 2026 00:42:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPvHuKV6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 537731F000D9;
+	Tue, 22 Dec 2026 00:42:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797900120;
-	bh=VJ6sSNPruaWlsAQz55fUVkmdyuuSw3vg5qIIxxmP7Z8=;
+	s=k20260515; t=1797900136;
+	bh=9Agtnfa4o+sernZ969I7kI84U6DeC+ebyMVy1XIA+3c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XwtYCMa8qCdLLPdWTRilciqUa+u89CO4vZm21AYWLtUFM1wajtdaGGiK0Lft0I7gZ
-	 FooxhgepzVIfJRJGE2K4pSS+DH10/44FZzV7K33yNmrX6V4e7gdRpmGy4DzDMcGt/z
-	 N4GNpWzw5FP07Xb1M018CxNdJrA85oFQCCiYpjl3DJLAJG+sjR8axNrJBDVUgNIrA+
-	 2QfFGS16JXbUl/FgB3zbApN/o0NJ4y9MrnUA06Obh2CQ2HVLsMJcZVxuJGC/bw2uTe
-	 P0UvAxiVyjEVat+3KLqSjOpBkqOKwJyDslkvLeSGDrGOqKl69pWxZqGNsxuMSWk2N7
-	 mXEjMmBVnWzHg==
-Message-ID: <sashiko-outbox-283558@kernel.org>
+	b=aPvHuKV6GVyoAQHT2KgfGz2twCGA5SvZBUkV+iMNlhLIygY0O6SFmm1vtnDFYpiN+
+	 3xIqNU6J67NGHF4jfo/TzuKrIhpateooXmiqYwTCnnby0K4w3ZiMjSswXr28ruc+TX
+	 iDAYmNTU338J+mN2i3jfe43owEIcH/5Cm3r3CLSF4/zvqU3zkDqTZyrHpYBwGdmtdH
+	 Zct43a6dlFF64cwOsSCRhAoEXlI7PYFtIebr1X15URFFGv0dnS7N+02dPP9039NkOV
+	 doemwTnshE3S4nSltx++YHcS+10vcd8euDCm1DTZi7Vwxk/VcxH+lhXC7dKUgEqxzo
+	 fsKgAkYDDsg/g==
+Message-ID: <sashiko-outbox-283560@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 02/22] iomap: add a helper to mark a range of a
- folio dirty
+Subject: Re: [PATCH v13 13/22] ntfs: zero a write fault's new cluster before
+ the runlist shows it
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ernest Borowski" <ernest.borowski.git@proton.me>
 Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
-In-Reply-To: <20261222-b4-ntfs-delalloc-fixes-v13-2-6c1c5ef47a43@proton.me>
+In-Reply-To: <20261222-b4-ntfs-delalloc-fixes-v13-13-6c1c5ef47a43@proton.me>
 References: <20261222-b4-ntfs-delalloc-fixes-v13-0-6c1c5ef47a43@proton.me>
- <20261222-b4-ntfs-delalloc-fixes-v13-2-6c1c5ef47a43@proton.me>
+ <20261222-b4-ntfs-delalloc-fixes-v13-13-6c1c5ef47a43@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
@@ -61,85 +61,98 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 00:42:00 +0000
+Date: Tue, 22 Dec 2026 00:42:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] iomap: iomap_dirty_folio_range() omits clearing PG_reclaim
-  before dirtying
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ntfs: ntfs_attr_map_cluster() holds mrec_lock and
+  runlist.lock during zeroout
+- [Medium] ntfs: unnecessary sync zeroout on unaligned-EOF
+  page_mkwrite() faults
 --
 
-commit 53449eb9c3b4260749e94056a12444e98409ba86
+commit bcc118e6154efb6eaae4425c91588eb5f0fb2f51
 Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-iomap: add a helper to mark a range of a folio dirty
+ntfs: zero a write fault's new cluster before the runlist shows it
 
-This commit adds iomap_dirty_folio_range() to mark a folio and only the
-blocks covering a byte range dirty, sharing an internal helper with
-iomap_dirty_folio().
+This patch adds a zero_new parameter to ntfs_attr_map_cluster() and zeroes
+newly allocated clusters with ntfs_dio_zero_range() before merging them
+into the runlist when a page_mkwrite() fault does not cover whole clusters.
 
-> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-> index 35969318a5746..18d215de17ded 100644
-> --- a/fs/iomap/buffered-io.c
-> +++ b/fs/iomap/buffered-io.c
-> @@ -847,15 +847,35 @@ void iomap_invalidate_folio(struct folio *folio, si=
-ze_t offset, size_t len)
->  }
->  EXPORT_SYMBOL_GPL(iomap_invalidate_folio);
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 33ee49eb10714..73f0790beb4ba 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+
+[ ... ]
+
+> @@ -5746,6 +5746,26 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s=
+64 vcn_start, s64 *lcn_start,
+>  	WARN_ON(rlc->vcn !=3D vcn);
+>  	lcn =3D rlc->lcn;
+>  	clu_count =3D rlc->length;
+> +	/*
+> +	 * Zero the clusters before the runlist shows them: from then on
+> +	 * readers map them, and they must not see what the clusters held
+> +	 * before.
+> +	 */
+> +	if (zero_new) {
+> +		err =3D ntfs_dio_zero_range(VFS_I(ni),
+> +					  ntfs_cluster_to_bytes(vol, lcn),
+> +					  ntfs_cluster_to_bytes(vol, clu_count));
+
+[Severity: Medium]
+Can ntfs_dio_zero_range() stall concurrent operations on the same inode
+while mrec_lock and ni->runlist.lock are held?
+
+ntfs_dio_zero_range() issues a synchronous blkdev_issue_zeroout() while
+mrec_ni->mrec_lock and write-locked ni->runlist.lock are held.  Concurrent
+readers in ntfs_read_iomap_begin_non_resident(), writes, and MFT writeback
+on the same inode now block until zeroing completes.
+
+Previously both locks were dropped before zeroing.  Since rlc is already
+allocated in the volume bitmap and not yet merged into ni->runlist, could
+the locks be released around the zeroout?
+
+[ ... ]
+
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index 693c275f6d3d4..95806b76316e0 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+
+[ ... ]
+
+> @@ -649,10 +649,17 @@ static int ntfs_write_da_iomap_begin_non_resident(s=
+truct inode *inode,
 > =20
-> -bool iomap_dirty_folio(struct address_space *mapping, struct folio *foli=
-o)
-> +static bool __iomap_dirty_folio_range(struct address_space *mapping,
-> +		struct folio *folio, size_t off, size_t len)
->  {
-> -	struct inode *inode =3D mapping->host;
-> -	size_t len =3D folio_size(folio);
-> -
-> -	ifs_alloc(inode, folio, 0);
-> -	iomap_set_range_dirty(folio, 0, len);
-> +	ifs_alloc(mapping->host, folio, 0);
-> +	iomap_set_range_dirty(folio, off, len);
->  	return filemap_dirty_folio(mapping, folio);
->  }
-> +
-> +/**
-> + * iomap_dirty_folio_range - mark a range of a folio dirty
-> + * @folio: the locked, uptodate folio
-> + * @off: byte offset of the range in @folio
-> + * @len: length of the range in bytes
-> + *
-> + * Mark the blocks that cover [@off, @off + @len) and @folio dirty, but =
-none
-> + * of the other blocks of @folio, so that writeback writes only those bl=
-ocks.
-> + *
-> + * Return: true if @folio was clean before, as filemap_dirty_folio() doe=
-s.
-> + */
-> +bool iomap_dirty_folio_range(struct folio *folio, size_t off, size_t len)
-> +{
-> +	return __iomap_dirty_folio_range(folio->mapping, folio, off, len);
-> +}
-> +EXPORT_SYMBOL_GPL(iomap_dirty_folio_range);
+>  	update_mp =3D ntfs_iomap_flags & (NTFS_IOMAP_FLAGS_DIO | NTFS_IOMAP_FLA=
+GS_MKWRITE) ||
+>  			NInoAttr(ni) || ni->mft_no < FILE_first_user;
+> +	/*
+> +	 * A write fault into a hole dirties only the faulting folio: the rest
+> +	 * of a cluster that the folio does not cover has to be zeroed on disk
+> +	 * before other readers can map the cluster.
+> +	 */
+> +	zero_new =3D ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
+> +		   (offset | length) & vol->cluster_size_mask;
 
-[Severity: Low]
-Should iomap_dirty_folio_range() clear PG_reclaim before calling
-filemap_dirty_folio()?
+[Severity: Medium]
+Does checking (offset | length) & vol->cluster_size_mask trigger
+unnecessary synchronous zeroout on unaligned-EOF write faults?
 
-Unlike iomap_dirty_folio(), which is invoked through folio_mark_dirty(),
-iomap_dirty_folio_range() bypasses folio_mark_dirty() and leaves
-PG_reclaim set.  Because PG_readahead aliases PG_reclaim, an uptodate
-folio populated by readahead can be dirtied with that bit still set.
+In iomap_page_mkwrite(), folio_mkwrite_check_truncate() clamps length to
+offset_in_folio(folio, i_size) on an EOF folio.  When i_size is not
+cluster-aligned, zero_new becomes true even when vol->cluster_size <=3D
+PAGE_SIZE and the locked faulting folio already covers the allocation.
 
-Neither folio_clear_dirty_for_io() nor __folio_start_writeback() clears
-PG_reclaim.  During writeback, shrink_folio_list() then treats the folio
-as congested, and folio_end_writeback_no_dropbehind() prematurely rotates
-it to the inactive LRU tail.
-
-Calling folio_clear_reclaim() when folio_test_reclaim(folio) is set, as
-folio_mark_dirty() and btrfs_folio_mark_dirty() do, would match the
-folio_mark_dirty() contract.
+Previously, NTFS_IOMAP_FLAGS_MKWRITE skipped disk zeroing when vcn_ofs =3D=
+=3D 0
+and offset + length >=3D ni->initialized_size, since bytes beyond
+ni->initialized_size are mapped as IOMAP_UNWRITTEN.  Now every unaligned
+EOF hole fault issues a synchronous zeroout before writeback writes again.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ntfs-de=
-lalloc-fixes-v13-0-6c1c5ef47a43@proton.me?part=3D2
+lalloc-fixes-v13-0-6c1c5ef47a43@proton.me?part=3D13
