@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952458;
-	b=SRe9NPdNcYT8d4pcwro9FH1AVIEZ9arqKJQ+kqZ/dInatj/XxIxucxJYndKumAvtKvNi
-	 s4No9cWQCdWfPZZU9v5jhOTO1R17f7TRl9ZpdX1usnT5hmzSjpF2J+zPBI7V4wXPniU84
-	 6QVEXc2BEpW6tmqUzxw3OzRV+BXP4c8q3ga3jBod+/LvbSJgFxzvD1l7NK3earDycc7rK
-	 XGzZS+AvVE4bYZwz2dwnyX0VyQGEvAJbzOUw57FuF4IePcnvdr6xKG82KCSC6ayxAeC5E
-	 gcL5C/3MdO3FCU1QrrWdJ28Ejbj2gSn+NVRRleD76k4ov+IuEoaRrXF8S+vHvmc2IUw==
+	t=1797952521;
+	b=1mgdwEIhPEsQuMiyo/1RqJIqY+adFGbZ+/BM0k6UZ+QV509HqrsYb1Jd4yoEcmiO3Hlc
+	 z2fKzivAsNtfZ4Pi2lxMeT5eFmc+yBXpi3yPsHx3tPm2HUISbslI/9DfvOd2G5iP1f86q
+	 ivhzeY35pcEung14NPjaNKSpzwdHBk7388NF05WMokLpGIrG5Fg8sa7uGso2J4e8LwXjU
+	 fflsVU9sWcFghcvAwqKtSZdhTpqNKIBx6QHOg2ZiwsaXTCSRuyOx20hS4OEPlCUizVErd
+	 Oto1XUhy5Nk/okTgBKR+QNwqR5j5ZW8AweGkjoOV06nGmpJZd6jDydWDw96p9kNsMgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952458;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=ONlhrYa33q11PwOuSWMMlMGHcfq+YQ9W166ygHxn/JY=;
-	b=RHG3EX1/jKmTqU3w6Q1PhG1AIaLogyx1V5ClfsO3RgKi/xNXhKbSSwd1tzeSEtZneA7l
-	 wyjuqSoS8Sekugx3m71yWCb/LN4o+bXwgOX8YTxsNIgQwgLqLfP7Iln3xTZ9jfzk2TZe8
-	 A2rEDZ3Lb2J9AjP5u+FmsIABrb6mcIAln1Ypw4akOM82paHRa86JUnYQ2zuzFPFyuDcbn
-	 Gqs/Y08nUZrnDij9wzYq4xqLvGLtNknrQrwRQ5bY4gfkGFG7z0VahlWnsQwe8MtgOh4Cb
-	 T98f3Ke/P63PVtxOUye2YrGHnmcSuU3VMtfyRuW9+jTKWuWAjhBmxBOiYZ7GcHj2Cvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952521;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=sb3OrDxwtsm4i4/N0RokPRUvpg/fwTtKO4ILtWJf9gw=;
+	b=htKtkPJzQ3c9wzx/m1FXMK2Do+OwNPsortvFhTenbZqdVOYrDWhVKOixcWu20eTvfV55
+	 /pIJi9DWVHaVZozV5Y5V3nLfWkwLgYHvUr13u4OsKl/iUmf1ur6gkBt0APvSEB78Y0FGa
+	 d6+b8FfkbvXuFU7j+o4ThzZnCwsDmi0nqzh3QJAf/G9pqlLRZBDuuKhW3m2aiRDaGM/t2
+	 0SCfxeYegU+TKcvMrGIgS3JUWgnrbiGGhJ4mb6rnN/qUApsU0J6q2mHMmlCghVL2R+ku0
+	 NEBZUGtfold1Wg4lwNuicWSwnmQIZjowZLu7vl1iye6E+Gtv25LGMcIB3xXKP7G1FVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkH588wI;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUzukBpQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42B2606A31A;
-	Tue, 22 Dec 2026 15:14:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40338606A681;
+	Tue, 22 Dec 2026 15:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkH588wI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=ONlhrYa33q11PwOuSWMMlMGHcfq+YQ9W166ygHxn/JY=; b=rkH588wIM34/M7InNiTb2WYseY
-	0mGGOZUoYevB6WtWj7xCHjGiuDYPjbEaL8gOzEE3xEyAe30vOpc5VsM+CtOhQWD2A9WmAp0hgN1HQ
-	iivcRREGVABoEvAj6mcK/Rdh5wWgDvSV7XYMfa12mYw5S+82Ap0HeVGNddHMIixzRacshD0xo7m2u
-	22qbtEuc4OuxQr7u7fBtxxuu5qUDxWXCju9YnpX32CBTVrK4msxlMKILvIn8Mwomce6VoTvYYwI1w
-	ZAPvV8ikUBl23siM3DCWMpXbCCCTX7uVuO/dCQCbguKfYfDM7aSW5AWRoi6Q400Yh25a3Ze3MS4xN
-	AlOUfrSA==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1Z9-0000000Av9c-1t2V;
-	Tue, 22 Dec 2026 15:14:15 +0000
-Date: Tue, 22 Dec 2026 07:14:15 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: shao.mingyin@zte.com.cn
-Cc: cem@kernel.org, linux-xfs@vger.kernel.org, hch@infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] xfs: clamp XFS_IOC_FSCOUNTS freedata to zero
-Message-ID: <ayqTxza_-Vk5DPEI@infradead.org>
-References: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUzukBpQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAE511F000D9;
+	Tue, 22 Dec 2026 15:15:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797952521;
+	bh=sb3OrDxwtsm4i4/N0RokPRUvpg/fwTtKO4ILtWJf9gw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CUzukBpQcMvH7NoeSriIZIwEXtgxOPofmy8B4UySpo5PbIjSCBnkNj06iVuPGluEA
+	 c8w1Kp0nOOb94JKVoJ0n7OdVIH4V4TF2srYuIUL3ehv9fli67Fm/1FpgobZR4+FgHQ
+	 rMCEq5pizSN8kou2z4BK9VwCACsbmvvLJ9uPCyc0cj6fSpsSlAYcy/LzXUSh8Ecnax
+	 lm2Br8gD2g98l3ig1eKI3gzzO3b7l0vs4w44xMEXVE77PqvskalPZmb6v7IBJOIaOG
+	 xyrxDHAj1lLrnASmGzlwFfDwbDBpGrmTkWg35TsaazA+q6bxYt4jA0F8VX9nT1ANrr
+	 0PobxjCx+NRNA==
+Date: Tue, 22 Dec 2026 23:15:15 +0800
+From: Zorro Lang <zlang@kernel.org>
+To: Anand Jain <asj@kernel.org>
+Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net
+Subject: Re: [PATCH v3 05/20] fstests: add _require_fanotify_fid
+Message-ID: <ayqPSjDrKj8nIzvB@zlang-mailbox>
+Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net
+References: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
+ <20261213-f_fsid-v3-5-528f214bf54b@kernel.org>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -65,94 +64,199 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <20261213-f_fsid-v3-5-528f214bf54b@kernel.org>
 
-On Tue, Dec 22, 2026 at 07:03:22PM +0800, shao.mingyin@zte.com.cn wrote:
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
+On Sun, Dec 13, 2026 at 11:20:08PM +0530, Anand Jain wrote:
+> fanotify fid support may not be compiled into the kernel or older
+> kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
+> fid is disabled / unsupported.
 > 
-> xfs_ioc_fs_counts() computes freedata as the estimated free block count
-> minus the number of blocks that are unavailable for allocation.
-> xfs_estimate_freecounter() returns a signed value, but
-> xfs_freecounter_unavailable() returns uint64_t, so the subtraction is
-> performed in unsigned arithmetic and wraps around when the free block
-> counter is below the unavailable count.  The ioctl then reports a
-> freedata close to 2^64 instead of zero.
-> 
-> A filesystem can get into that state when the administrator reserves the
-> free space: XFS_IOC_SET_RESBLKS sets a reservation larger than the
-> available free blocks, leaving the free block counter at the unavailable
-> count.  Freed blocks then refill the reserve instead of the free block
-> counter, and subsequent freespace btree growth increases the unavailable
-> count without decreasing the free block counter.
-> 
-> Commit 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as
-> available") changed the FSCOUNTS ioctl to subtract the unavailable block
-> count as statfs() does, but only statfs() clamps the result.  Commit
-> f0b9e58eee23 ("xfs: fix f_bfree underflow in statfs()") later restored
-> that clamp in statfs() after a refactor.  The FSCOUNTS ioctl, whose
-> freedata value is used by xfs_io statfs, xfs_quota free and xfs_scrub's
-> fscounters, still reports the wrapped value.
-> 
-> Factor the clamp into a shared helper used by both statfs() and the
-> FSCOUNTS ioctl, and clamp freedata to zero the same way statfs() does.
-> The 5.18-6.14 code uses percpu_counter_read_positive(&mp->m_fdblocks) -
-> xfs_fdblocks_unavailable(mp); backports to those series need the
-> equivalent clamp.
-> 
-> Fixes: 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as available")
-> Cc: stable@vger.kernel.org # v5.18+
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+> Signed-off-by: Anand Jain <asj@kernel.org>
 > ---
-> Changes in v2:
-> - Factor the free block clamp into a shared xfs_freecounter_available()
->   helper and move the underflow comment from statfs() there.
-> - Wire up the reproducer as an xfstests test (sent separately).
-> 
-> v1: https://lore.kernel.org/all/20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn/
-> 
-> Tested on 7.4.0-rc5-next-20261204 (29beb21c21ad) with an x86_64 QEMU
-> guest and a 2 GiB XFS image.  The guest creates 3000 64 KiB files, fills
-> the rest of the filesystem with one large file until ENOSPC, reserves
-> 100000000 blocks with XFS_IOC_SET_RESBLKS, deletes every other small
-> file, syncs, and calls XFS_IOC_FSCOUNTS.  The unpatched and patched
-> kernels are separate builds of the same commit and configuration and
-> differ only by this diff.
-> 
-> On the unpatched kernel the ioctl reports a wrapped freedata instead of
-> clamping it to zero as statfs() does; the patched kernel returns zero:
-> 
->                             unpatched              patched
->   freedata (blocks)         18446744073709551578   0
->   f_blocks (blocks)         521728                 521728
->   f_bfree (blocks)          0                      0
-> 
-> The trigger uses the root-only XFS_IOC_SET_RESBLKS ioctl; the underflow
-> magnitude depends on how many freespace btree blocks are allocated while
-> the reserve is pinned (38 here).
-> 
->  fs/xfs/xfs_ioctl.c |  4 ++--
->  fs/xfs/xfs_mount.c | 18 ++++++++++++++++++
->  fs/xfs/xfs_mount.h |  2 ++
->  fs/xfs/xfs_super.c |  4 +---
->  4 files changed, 23 insertions(+), 5 deletions(-)
-> 
-> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
-> index c76e36dadf95..ab73607b2425 100644
-> --- a/fs/xfs/xfs_ioctl.c
-> +++ b/fs/xfs/xfs_ioctl.c
-> @@ -1245,8 +1245,8 @@ xfs_ioc_fs_counts(
->  	struct xfs_fsop_counts	out = {
->  		.allocino = percpu_counter_read_positive(&mp->m_icount),
->  		.freeino  = percpu_counter_read_positive(&mp->m_ifree),
-> -		.freedata = xfs_estimate_freecounter(mp, XC_FREE_BLOCKS) -
-> -				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS),
-> +		.freedata = xfs_freecounter_available(mp, XC_FREE_BLOCKS,
-> +				xfs_estimate_freecounter(mp, XC_FREE_BLOCKS)),
 
-I think we should move the initial counter read into the helper as well.
-Currently the two path differ in doing a full _sum vs _read_positive,
-but we should probably stick to the more accurate and more expensive
-_sum for both given that statfs is the much more heavily used API
-anyway.
+I think this patch should unify its semantics, is the series ultimately
+aiming to require "fanotify" or "fanotify fid" ? For example ...
 
+>  common/rc     | 16 ++++++++++++++++
+>  src/Makefile  |  1 +
+>  src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
+>  3 files changed, 60 insertions(+), 3 deletions(-)
+> 
+> diff --git a/common/rc b/common/rc
+> index 83a371fd7f48..7380572f4d54 100644
+> --- a/common/rc
+> +++ b/common/rc
+> @@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
+>  	esac
+>  }
+>  
+> +# this test requires that the kernel supports fanotify
+
+This comment ^^ require fanotify
+
+
+> +_require_fanotify_fid()
+
+then this function name require fanotify fid
+
+> +{
+> +	$here/src/feature -F
+> +	case $? in
+> +	0)
+> +		;;
+> +	1)
+> +		_notrun "fanotify FID not supported"
+> +		;;
+> +	*)
+> +		_fail "unexpected error testing for fanotify support"
+> +		;;
+> +	esac
+> +}
+> +
+>  _require_fanotify_ioerrors()
+>  {
+>  	local x
+> diff --git a/src/Makefile b/src/Makefile
+> index a1fc38d88b8a..a6cfafd57878 100644
+> --- a/src/Makefile
+> +++ b/src/Makefile
+> @@ -108,6 +108,7 @@ endif
+>  
+>  ifeq ($(HAVE_FANOTIFY_FID),yes)
+>       LINUX_TARGETS += fs-monitor
+> +     LCFLAGS += -DHAVE_FANOTIFY_FID
+
+This definition is "fanotify fid" related
+
+>  endif
+>  
+>  ifeq ($(HAVE_LIBBTRFSUTIL), true)
+> diff --git a/src/feature.c b/src/feature.c
+> index 7df36acf4caf..ac546d408cb0 100644
+> --- a/src/feature.c
+> +++ b/src/feature.c
+> @@ -19,6 +19,7 @@
+>   *
+>   * Test for machine features
+>   *   -A  test whether AIO syscalls are available
+> + *   -F  test whether fanotify FID syscalls are available
+
+this option is "fanotify fid" related
+
+>   *   -r  test whether mount_setattr syscall is supported
+>   *   -R  test whether IO_URING syscalls are available
+>   *   -o  report a number of online cpus
+> @@ -46,6 +47,10 @@
+>  #include <liburing.h>
+>  #endif
+>  
+> +#ifdef HAVE_FANOTIFY_FID
+> +#include <sys/fanotify.h>
+> +#endif
+> +
+>  #include "vfs/missing.h"
+>  
+>  #ifndef USRQUOTA
+> @@ -68,7 +73,7 @@ usage(void)
+>  	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
+>  	fprintf(stderr, "       feature [-v] -c <file>\n");
+>  	fprintf(stderr, "       feature [-v] -t <file>\n");
+> -	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
+> +	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
+>  	exit(1);
+>  }
+>  
+> @@ -224,6 +229,34 @@ check_aio_support(void)
+>  #endif
+>  }
+>  
+> +static int
+> +check_fanotify_support(void)
+
+this function calls "fanotify" support
+
+> +{
+> +#ifdef HAVE_FANOTIFY_FID
+> +	int fd;
+> +
+> +	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
+
+but it checks "FAN_REPORT_FID".
+
+So overall, this patch mixes fanotify with the narrower fanotify_fid
+concept, I think it should be unified in one direction.
+
+Thanks,
+Zorro
+
+> +	if (fd >= 0) {
+> +		close(fd);
+> +		return 0;
+> +	}
+> +
+> +	/*
+> +	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
+> +	 * is not supported.
+> +	 */
+> +	if (errno == ENOSYS || errno == EINVAL)
+> +		return 1;
+> +
+> +	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
+> +		strerror(errno));
+> +	return 2;
+> +#else
+> +	/* fanotify support was unavailable at build time */
+> +	return 1;
+> +#endif
+> +}
+> +
+>  static int
+>  check_uring_support(void)
+>  {
+> @@ -279,6 +312,7 @@ main(int argc, char **argv)
+>  {
+>  	int	c;
+>  	int	Aflag = 0;
+> +	int	Fflag = 0;
+>  	int	cflag = 0;
+>  	int	tflag = 0;
+>  	int	gflag = 0;
+> @@ -295,11 +329,14 @@ main(int argc, char **argv)
+>  	int	oflag = 0;
+>  	char	*fs = NULL;
+>  
+> -	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
+> +	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
+>  		switch (c) {
+>  		case 'A':
+>  			Aflag++;
+>  			break;
+> +		case 'F':
+> +			Fflag++;
+> +			break;
+>  		case 'c':
+>  			cflag++;
+>  			break;
+> @@ -355,7 +392,7 @@ main(int argc, char **argv)
+>  		if (optind != argc-1)	/* need a device */
+>  			usage();
+>  		fs = argv[argc-1];
+> -	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
+> +	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
+>  		if (optind != argc)
+>  			usage();
+>  	} else
+> @@ -383,6 +420,9 @@ main(int argc, char **argv)
+>  	if (Aflag)
+>  		return(check_aio_support());
+>  
+> +	if (Fflag)
+> +		return(check_fanotify_support());
+> +
+>  	if (rflag)
+>  		return(check_mount_setattr_support());
+>  
+> 
+> -- 
+> 2.43.0
+> 
