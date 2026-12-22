@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797916466;
-	b=WoEL2JmYBDRQjMhnIUrllLEHEAApB0wRXE2nEbdEtO0lPKf2yE/mtU7S+9QWHql3+wlE
-	 LmdWu7zmR1nANOKXHqImwKS5jhTFz80k7a09znagYXFlAqDth3IJ2fjuLnln7eYxmR2yF
-	 SkeF5vhBVuuVodKrvdvUVPrE0+7fDcATVg0MysHxFXrST+sxmFBmSkUL2kNofPLNuMwXZ
-	 yKSrsAeOFRL3bh0zYr6QsdzsvhdKxmbAmBIBjvJcgfResyXq8RSTHeXje/qYjdpek+N/i
-	 sMUuzFI+XJfKZF/WytaRMSiuH3Qcouum7zPoKwb/M+fbslgEUvDp2CQsQILoT58ilpA==
+	t=1797916468;
+	b=1vUrjVsSTB/Uyjh0PSMC/ygsSAClGGdUC2TZ9UowwUI6BdDY5Unj7LoA5ls5t7Z23tr0
+	 QLLM7pzkqbeB1femSZ7/4iaRGgDzS0JCaG+kwn/UjRJwdNYQjc2i/+OCcvQ8YfA3txcDK
+	 vRP23ltx7NEIlAffwEm7hXXwrsWKeGKz0m+qIFAmRWADUnUimXWe2El9fhEDjr3OgdbFc
+	 zD1js4FW2tKrxYpjJBcJSBjuQ7oiG5RoY8p+kOKEP/61zKMiOY+NkSjYKaJ5/i4fsjdBX
+	 nP+3bZqr5kW40v8a01PX9YcCbBQy0J9qTzcpSiEJScI8+kuxEB/TcVFsH9bqGEjnCEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797916466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916468;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=d6mTv/7A+F66IuuHsCCORGK4kv9XxXvLhgp/bR4eLgs=;
-	b=Lg5xB9c+zBgueaMEO1MJAs6te9PjCJySJT4ja3MFfV4aiw32jtvzjZNs7gzWJ5b940lQ
-	 Nx5f/SIMbnkS4c4N/tMX/8rlECB6QhT1JCuSZIvi7Frwh3BS4f2SouuUarxj2bCznHUbj
-	 fE83v2pg5NxL5TU1dV/Uo+D0MhL9BsxdHCUGoUkKr9OofOfPFwKw195jAeFGE7tc38KmM
-	 GRtTdUhj/4nlgGx6u/9PV50emff4pCS5NO1cf2JB+V6UqvKLysF+OeJpzAzwWazWW/nwl
-	 B0j4ZsUSyxHiBypNKeSc7jWdz1gpwKFL8KJn0o5UAINayNK3ZYE+407aLlXYaN/TT0g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fPVJXBaCe03HWEJn9YIo52kWAvdthepm/RO4P68QHkU=;
+	b=MyMIytcJvEKuFrhCN1H6l0YAkFxkVhgsryjU+4YW8GQXOkt3FizJNg+nm5W5N9BuRJ9B
+	 i0OtBSHttkMJFK6/H0czAf0D8/cKYRviVN+SypftdX2Pdv+UN9xKyXdbrckwRZhg2IKxm
+	 FVFzWPGhjAqHpLeQGbEklshNHobgDx7rTsWEUVQBN+G4TD4lEBUx52SM5a4IMKU9ZshgL
+	 A33KnptTy8LDUh6VP5wJkgw7eQuvZLhfbhY6ENtfjAZLzqqfSunJhmLXkSzRtqo+6zqyF
+	 uSy6FFZeTJwCWmdf2cdG1PIwUnb+NRElw/wxzCP3JGweBrnh8M1K2WA3MjZ+OTu+i4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g1BsLun5;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7wLvdm0;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1ABD606A31A
-	for <linux-xfs@vger.kernel.org>; Tue, 22 Dec 2026 05:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1ABD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94301606A337
+	for <linux-xfs@vger.kernel.org>; Tue, 22 Dec 2026 05:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94301606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g1BsLun5
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so339626a12.3
-        for <linux-xfs@vger.kernel.org>; Mon, 21 Dec 2026 21:14:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7wLvdm0
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3bb70a29d57so286727a91.0
+        for <linux-xfs@vger.kernel.org>; Mon, 21 Dec 2026 21:14:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797916465; x=1798521265; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d6mTv/7A+F66IuuHsCCORGK4kv9XxXvLhgp/bR4eLgs=;
-        b=g1BsLun5Ig0TQy1sy9rEaz7FSzcLR+EVydqaoujmvoSPTr8AwSeSlVWig2nJFy7Gtf
-         4nbVm5Jq6rpYlh61m//rsBPxfd5xl+RJH5zR2AIdSLmG+jkuuI0SpvfG4xBaxC1mMOqJ
-         VMBt2/PucrHpgLrhRh6jB7zF9MFax804HReaxiYhlgDXhXKXLCSek4CnmpNkWorqCvjJ
-         VjVA9GOTq+OiieWCqEL9sDKG4phWMAuzbfneCziyiZwft3guWcaWKPk5+mJwK5CLqnUJ
-         tqMcXy6n2R2XIcDTLcRoEoStekfrdR6amrDVQyyyPk4vLhgNdNldSq/nwu5wxUcssMgA
-         xtEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797916465; x=1798521265;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797916467; x=1798521267; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d6mTv/7A+F66IuuHsCCORGK4kv9XxXvLhgp/bR4eLgs=;
-        b=a5ZLm1+LEtaO2qU0w5C4j3BqM37E7uQI9Ql33fZsCSboD3bQC2zvmYsYT26trOGj8u
-         howarFaosGSsolKQAg4kLfiLF3KG01EJmoeY1Uy2+Cx4NIfFZUSfmSXWUJ/9FvNAUA//
-         MdzthWb1OPNDWsIoQ8FRpbMvwFsTXhYfQZPHXRhqXQKn7sHVEnE2Wg6WhbSNcr/mQ8K0
-         PLa93yOEhLk7d7luqduL+iUYtIVUZ8Ahxr6eFnxm5yBl5ox9+KRW7ZoHu2c/B7/h5fq9
-         EalOHp3N4CwPnS245pXjShuppoYIqOL33IMZT/6DOqasr2Oi15PyjMofCxMnKhU/lZXH
-         qHWQ==
-X-Forwarded-Encrypted: i=1; AL+hErHBlrCYldM4zS2EnCf7MZnpHydwK0rQ4beu4XRslFEVB4iHCNKaFNY8mdBlyeThXbrVtWEi0uOD2ik=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNq8+K2mfPi1HwG+kS/8Dj1NGXA2ccKtlO0RMRZRG0QxW4+NZP
-	FjfJp0LyagF4klCt3WFDVz/NeWP58XFD75i5WifSKXR5viyywKAFk6V9
-X-Gm-Gg: AZFdTZd9p7W5l4PSwABWpSd/yn84uqhlzF+zHsgP94TgW9uAg2QnJ9jnetDpqVCPyd9
-	ogu0CP8qORDmX9aAgRjACYhmy19EYJG1TCmaJ0VWRxBe8Vg3B8yEVUofXkQn5cQMq5n1Irfr9aK
-	rDopVB9Y/Ki6THir8kl+K8RTKa4IYNO0Ez1YrFmXlV88NmPjfow4gvd5Z5RUUknEW0ojNMBiRJR
-	Zx/6OhCIg7Rio6jN9i+U/E/GhIOebjQudkmo2w/P9KtA79zbnrt0f0KPfh3rwalzaE/BGvMjVkJ
-	aSBuQUcsXfUglROXBd3rCEsZfegyroPQK3sW7RTZ+lkFgFfDNnSz2W/ikAuCnWmt6hmhWxpw3FL
-	Kzv8hla7uR2tmfn54NTfq2Z3MNNCiCfjq44/CA7x67/vj4D1bS/AMtCkf02V5UuWG4BHd37tSE3
-	8xwA7l8ftjZTQgr8Ww70JNgWhaKc32oCPQ8RAmTBUW3AFzjg7d1QsgeacIjpjis48Kh6KpVfPZ6
-	rpwzRpRNtbQknysOvFKRoYq8xJmTY4pD3cSnhw03xjIeTZFltxWvAWeFSeRw/E5p7tshkuZmeg1
-	a9cNMjZenMbVCXRP8QIhyes9tHrXLHGu4Bx3A0CKnBnCbehmaU+qbvjvPgce5BgVIQpKZOqlDek
-	fhwCdIWTZ8diRfo6mvJ0s808ZYyeDPJ8=
-X-Received: by 2002:a17:90b:57cf:b0:3bb:9475:aec0 with SMTP id 98e67ed59e1d1-3bbbb48d697mr867817a91.23.1797916464944;
-        Mon, 21 Dec 2026 21:14:24 -0800 (PST)
+        bh=fPVJXBaCe03HWEJn9YIo52kWAvdthepm/RO4P68QHkU=;
+        b=B7wLvdm0nVaKK8L7XFYHAnCKU15+niaXUdAHjhEiLMYMxkfgRmg7z/KtVPeluc9j0g
+         5+ziADNLv+1i80jLNu/ix0mG8dJA26Mey/6j+NnLlkd944nkSEFZOUgAYeUOHgI96+KQ
+         xvAoFb3QX+e1U/zWUDqW5Vou+qNAjecS4onbjKkindgg4GruoZEumyVr0eM6a0o6qYqG
+         u6Gvk3rEtzVVux9XZuY6Spty9uyuDt4+YYMV7WGuLBT2v0dUe0LGZw4uggaBEW2z02wf
+         4YuP0omMKp70tOpZfKKpV+r5cQLmqnJDQXdIWLu+8p/wU/z4PwlMFHqWfvDuPV6H6CMs
+         bkdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797916467; x=1798521267;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fPVJXBaCe03HWEJn9YIo52kWAvdthepm/RO4P68QHkU=;
+        b=pNvp0Fce52KA1KTusXq3F+yexeiXfhbpEZz2wZAaeOInHySa0igYXEehxu3oapQtYG
+         7Izq3tGnNu9ALNQWiKPnOVVm9DPESNDSp84bkwB2AzynOSDajqaOsSjt+yRY+hxKIlEg
+         V8JrAPJ93ybeCdk3+mqLjTlytKznoGQKG5zQueqy2pIKPyYCrY5tf7veBwVIuG9WzTtq
+         9WGYSJrfcT9ihm4zT1yz4zIiISJHGya41GW7wOYuS95aEAQpsUYFlPnqJ6a5WY2rnNox
+         H7y35s2fajImn8dy042KGR15AlHk8RtpfXSM1doIkGOFfZQfZZJ2/ivPzvJu8b4ut5Zm
+         MhDA==
+X-Forwarded-Encrypted: i=1; AL+hErGmetLmoprxA/zBtm7DqWtM9908I7gzOB92JViN8Wd99r2P/LimaxgsgoAIYGm3dArl/DLy8CrOuJM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeqduYR3k43bI1PoHdORRveXrLOnm8lEu8LbFDLOZoyXnZUFJW
+	Fftt/9BY9+nQa77lBAP4gkYuEHVXg/iunMfDueSDdsYrWsOqqyMZYOHo
+X-Gm-Gg: AZFdTZexGOSgPO9KYaKjM5Rb0PK6Vf4txeoSf5vBHz+lioE2wjRAILbfObowt+9+qxw
+	/1RH2WZsJhYIo0oSwWAOtuO9FwmVieT+3tVQuMnIR05LbfnoU+w+XpzaBICfdos6q456Shc7YGT
+	DFEPxWYzSQF6hteVRSli0leZPVF9MkXNUHN2fnG/xTQi8MI8YigoFut/IFB4vo1yNEHqjWsXw7i
+	c3aWn9sBoXqklRn1X8506hygjoaMpGwDB/WDcpt09pwRRyqj1j8b0XkvEdyGcFhJHHPXqphxEGQ
+	RPHCy51JzUFpmzzHfR1MdtRulLLoXUECWDDumtNglZxVu0NWiR8yupCyD779k/66P9Oy1cGF8nk
+	S5wWljUBZMPHKVPGNyW/2DnuQyQZAoo7BbjGTSw92dSciJVns5opaIrFmAA5VXFuIDhG83fgMve
+	GsvtddY4Af3DxQnQXUz8OHWjT6bhzQ5iaAZnx3Ur9Cxi3Q4Gu4i8VD/728CzK3YB8462V996ItX
+	bxDmteTYCVocJ4PqvEKmZeSoJuHuFBrevkvuw0DE4IF9337iOoB01efB8U2N19AW2fQnKELDOyH
+	7AlkkSXYQlRkzrx66WPlpwH2VGJxaMc3Gu85gDV3WFbwK5Ljv2yUgP0Us+thLj49SXiHWI1ISpu
+	aDtdZAVq3XQ==
+X-Received: by 2002:a17:90a:d884:b0:3b3:b373:6a6a with SMTP id 98e67ed59e1d1-3bbbb48d0d6mr977671a91.28.1797916466881;
+        Mon, 21 Dec 2026 21:14:26 -0800 (PST)
 Received: from localhost.localdomain ([14.116.239.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba3ab9bf0sm2846887a91.2.2026.12.21.21.14.22
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba3ab9bf0sm2846887a91.2.2026.12.21.21.14.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 21:14:24 -0800 (PST)
+        Mon, 21 Dec 2026 21:14:26 -0800 (PST)
 From: Ziheng Zhang <zyhengzhang@gmail.com>
 To: Carlos Maiolino <cem@kernel.org>,
 	"Darrick J . Wong" <djwong@kernel.org>
 Cc: Allison Henderson <allison.henderson@oracle.com>,
 	linux-xfs@vger.kernel.org,
 	Ziheng Zhang <zyhengzhang@tencent.com>
-Subject: [PATCH 0/4] xfs: bound trylock retry loops in online scrub/repair
-Date: Tue, 22 Dec 2026 13:14:09 +0800
-Message-ID: <20261222051413.1429075-1-zyhengzhang@gmail.com>
+Subject: [PATCH 1/4] xfs: keep attribute fork when parent pointers are enabled on leaf removal
+Date: Tue, 22 Dec 2026 13:14:10 +0800
+Message-ID: <20261222051413.1429075-2-zyhengzhang@gmail.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261222051413.1429075-1-zyhengzhang@gmail.com>
+References: <20261222051413.1429075-1-zyhengzhang@gmail.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -101,105 +104,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Ziheng Zhang <zyhengzhang@tencent.com>
 
-Online scrub and repair already bound some nonblocking trylock retry
-loops (for example xchk_dir_trylock_for_pptrs() using HZ and returning
--EDEADLOCK / -ETIMEDOUT, and xrep_dinode_trylock_directory() using a
-30s deadline with schedule_timeout_killable(1)).  However, five dual-
-inode trylock helpers across orphanage.c, dirtree_repair.c, and
-metapath.c still retry indefinitely with xfs_ilock_nowait() + delay(1).
+Commit 7dafb449b792 ("xfs: don't remove the attr fork when parent
+pointers are enabled") prevented xfs_attr_sf_removename() from removing
+an inode's attribute fork when xfs_has_parent(mp) is set.  However,
+xfs_attr_shortform_allfit() still returns -1 when removing the last
+entry from a leaf attribute block on an inode whose data fork is not in
+btree format, causing xfs_attr3_leaf_to_shortform() to call
+xfs_attr_fork_remove().
 
-Because down_write_trylock() neither queues a waiter nor sets
-RWSEM_FLAG_WAITERS, a continuous stream of shared readers (e.g.
-concurrent FIEMAP, read, readdir, or stat calls) prevents the trylock
-from succeeding.  Without an external SIGKILL, scrub/repair remains
-stuck in the retry loop while holding mnt_want_write_file() (blocking
-fsfreeze and read-only remount) and, in metapath repair, a permanent
-log transaction sc->tp.  In addition, delay(1) sleeps uninterruptibly
-and xchk_should_terminate() only checks fatal_signal_pending() every
-100 iterations.
+When parent pointers are enabled, linked non-root inodes must retain an
+attribute fork; otherwise subsequent online scrubs hit
+xchk_pptr_looks_zapped() and mark the scan incomplete.  In particular,
+if directory tree repair unlinks the last parent pointer of a directory
+whose attribute fork was in leaf format and then fails or aborts before
+moving the directory to /lost+found, later DIRTREE rescans see the
+missing attribute fork as zapped and refuse to complete adoption.
 
-This series fixes a prerequisite parent-pointer attribute fork removal
-bug in xfs_attr_shortform_allfit() and then bounds the nonblocking
-trylock retry window in all five scrub/repair helpers to HZ jiffies
-(with schedule_timeout_killable(1) + fatal_signal_pending() and
--EDEADLOCK integration with XCHK_TRY_HARDER):
+Check !xfs_has_parent(mp) in xfs_attr_shortform_allfit(), mirroring
+xfs_attr_sf_removename(), so removing the last entry from a leaf block
+converts the attribute fork to an empty shortform header instead of
+removing the fork.
 
-  1/4: preserve attr fork on leaf removal when parent pointers are
-       enabled (fs/xfs/libxfs/xfs_attr_leaf.c) so DIRTREE rescans can
-       still adopt a directory if adopt times out after unlinking its
-       last parent pointer.
-  2/4: bound xrep_orphanage_iolock_two(), avoid unnecessary orphanage
-       locking for non-orphaned inodes in xrep_nlinks_repair_inode(),
-       and mark FORCE_REBUILD incomplete on repeated -EDEADLOCK.
-  3/4: bound xrep_dirtree_{unlink,adopt}_iolock() trylock retries.
-  4/4: bound xchk_metapath_ilock_{both,parent_and_child}() trylock
-       retries.
+Fixes: 7dafb449b792 ("xfs: don't remove the attr fork when parent pointers are enabled")
+Signed-off-by: Ziheng Zhang <zyhengzhang@tencent.com>
+---
+ fs/xfs/libxfs/xfs_attr_leaf.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Note that HZ bounds only the nonblocking trylock retry window, not any
-blocking lock acquisitions performed outside the trylock (such as
-parent/orphanage locks or reacquiring sc->ip's IOLOCK_EXCL on error in
-dirtree repair).
-
-Testing (KVM x86_64 guest, xfsprogs 6.13.0, built with W=1,
-CONFIG_XFS_ONLINE_SCRUB=y, CONFIG_XFS_ONLINE_REPAIR=y,
-CONFIG_XFS_DEBUG=y, CONFIG_LOCKDEP=y, CONFIG_PROVE_LOCKING=y on v7.4):
-  - Patch 1/4 + 3/4 (parent=1 directory with EXTENTS data fork and
-    LEAF attr fork holding 1 parent pointer, cyclic parent link,
-    getdents64 flood on /lost+found and target dir):
-    * Before Patch 3/4: DIRTREE repair did not complete within a 12.01s
-      observation window (stalled in xrep_dirtree_adopt until SIGKILL).
-    * With Patch 1/4 + 3/4: DIRTREE unlinked the last parent pointer,
-      adopt timed out in 2.02s (ret=0, sm_flags=0x3), xfs_db confirmed
-      the attr fork was preserved as an empty shortform header
-      (core.aformat=1, core.forkoff=24, hdr.count=0), and a subsequent
-      uncontended DIRTREE rescan adopted the directory cleanly into
-      /lost+found (sm_flags=0x1, 0.002s).
-  - Patch 2/4 (NLINKS repair):
-    * Busy non-orphaned 500-extent file (nlink=5) + other file (nlink=7)
-      under 8 FIEMAP threads: skipped orphanage locking, completed in
-      0.02s, repaired both link counts (5->1, 7->1).
-    * 2000 normal files + 1 true orphan under 8 getdents64 threads on
-      /lost+found: before Patch 2/4, did not complete within 15.08s
-      observation window; with Patch 2/4, exited in 2.13s (ret=0,
-      sm_flags=0x123 = FORCE_REBUILD|INCOMPLETE|CORRUPT|REPAIR) without
-      unlinking the orphan, and an uncontended retry adopted it into
-      /lost+found cleanly (0.092s, xfs_repair -n clean).
-    * Concurrent rename storm (4 rename threads performing 7600 renames
-      across 200 files) + 8 getdents64 threads flooding /lost+found: 10
-      consecutive NLINKS FORCE_REBUILD repairs completed in 0.075-0.386s
-      (sm_flags=0x101, zero false orphan detections or INCOMPLETE
-      aborts, xfs_repair -n clean).
-  - Patch 4/4 (metadir=1, uquota fs + 16 UQUOTA scrub threads):
-    * Before: METAPATH scrub stalled 4.45s in xchk_metapath_ilock_both().
-    * After: METAPATH scrub exited in 2.00s (ret=0, sm_flags=0x20
-      INCOMPLETE), xfs_freeze OK, and uncontended xfs_scrub -n -v plus
-      uncontended xrep_metapath_try_link() (verified via xrep_metapath_lookup
-      and xrep_done error 0 tracepoints) passed cleanly.
-  - Note on untested branches: xrep_dirtree_unlink_iolock(),
-    xchk_metapath_ilock_parent_and_child(), and contention specifically
-    during the repair phase of xrep_metapath_try_link() (between
-    xchk_metapath() passing and xrep_metapath_try_link() locking) were
-    not triggered live from userspace and were verified by compilation
-    and static code/lock-order inspection.
-  - Zero lockdep, XFS_DEBUG, or kernel warnings in dmesg across all runs.
-
-Ziheng Zhang (4):
-  xfs: keep attribute fork when parent pointers are enabled on leaf
-    removal
-  xfs: bound trylock retries in xrep_orphanage_iolock_two()
-  xfs: bound trylock retries in dirtree repair iolock helpers
-  xfs: bound trylock retries in metapath ilock helpers
-
- fs/xfs/libxfs/xfs_attr_leaf.c |  3 +-
- fs/xfs/scrub/dirtree_repair.c | 52 ++++++++++++++++++++--------------
- fs/xfs/scrub/metapath.c       | 37 +++++++++++++++---------
- fs/xfs/scrub/nlinks_repair.c  | 53 ++++++++++++++++++++++++++++++++---
- fs/xfs/scrub/orphanage.c      | 28 ++++++++++++------
- fs/xfs/scrub/repair.c         |  5 ++++
- 6 files changed, 130 insertions(+), 48 deletions(-)
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+diff --git a/fs/xfs/libxfs/xfs_attr_leaf.c b/fs/xfs/libxfs/xfs_attr_leaf.c
+index 82932b5c02fd..1824299dd523 100644
+--- a/fs/xfs/libxfs/xfs_attr_leaf.c
++++ b/fs/xfs/libxfs/xfs_attr_leaf.c
+@@ -1156,7 +1156,8 @@ xfs_attr_shortform_allfit(
+ 					be16_to_cpu(name_loc->valuelen));
+ 	}
+ 	if ((dp->i_df.if_format != XFS_DINODE_FMT_BTREE) &&
+-	    (bytes == sizeof(struct xfs_attr_sf_hdr)))
++	    (bytes == sizeof(struct xfs_attr_sf_hdr)) &&
++	    !xfs_has_parent(mp))
+ 		return -1;
+ 	return xfs_attr_shortform_bytesfit(dp, bytes);
+ }
 -- 
 2.43.7
 
