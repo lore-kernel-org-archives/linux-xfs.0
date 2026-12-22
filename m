@@ -1,99 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797907915;
-	b=a8SaYxRhsyYMlhCtM+SJ9KX2iVXhzmH/qq6ayBYJdQsprtlRh5RcFnGEv8YQ1pivEGNQ
-	 HcPn3IGSdWo48ZxLg5MDdNWJjL9DaJlQPf42+4/yu3DBi/lEslONGtNVEExGvFnxpQ0/m
-	 zFCYr9jB2i8DdicCXVDnGHjzqEbCph1Jl7piAgRxGPS6oK7yXtEvlrjbNEtvuBbZMea89
-	 Z2kuqfWRq6qRE50NrV2DZVB6rmdTm+NeVBweE5GMzBClelaN32L2Ye/XgScQ3m3L5j4gA
-	 wdxaYYWbwfQiHRZyMEGERAii1kQVUso4o77YSGyiLNqHA4Cwzs6A8uKApUANN7w6+vg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907915;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797916466;
+	b=WoEL2JmYBDRQjMhnIUrllLEHEAApB0wRXE2nEbdEtO0lPKf2yE/mtU7S+9QWHql3+wlE
+	 LmdWu7zmR1nANOKXHqImwKS5jhTFz80k7a09znagYXFlAqDth3IJ2fjuLnln7eYxmR2yF
+	 SkeF5vhBVuuVodKrvdvUVPrE0+7fDcATVg0MysHxFXrST+sxmFBmSkUL2kNofPLNuMwXZ
+	 yKSrsAeOFRL3bh0zYr6QsdzsvhdKxmbAmBIBjvJcgfResyXq8RSTHeXje/qYjdpek+N/i
+	 sMUuzFI+XJfKZF/WytaRMSiuH3Qcouum7zPoKwb/M+fbslgEUvDp2CQsQILoT58ilpA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916466;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Turr9eiPC41Kxrr+3Ea7KDonwWsDs9DnBPdg7vvE9DY=;
-	b=X8IF5WggOiKxovaJ2w1cTDAdIV0ZDUm+RsYkhfQ0wKKoJ0hp5IQ8dDOnu0QskhcHq5Vr
-	 Kp+oLvSzwvUQs8wQMPqMqg9b1cLYq6BlSnNEzyH6s9JMMahWWUfk6ELdVlMzh0nF5TG1X
-	 BJpNhBRL97ka0c7MyMewwLlUbZHFmFiWuczX1VMtKVCZE4hkE9zM4S6V9yc8IS8HbUu3Z
-	 hqhXYI3na50gf2bxE2Hjt5e/uRs8+HPDFEtRgh3iCdEgCpO461Xb8nsS0T2SEoVitmpxs
-	 UiXWPMPXbxu0FO8vyqng+maSFbB/z/eJ24Or5kgkHmbmuzZdWdJMcxeSS9atWQ16wZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=northecho.dev;
-	spf=none smtp.mailfrom=northecho.dev;
-	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tMUD2MTW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
-Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d6mTv/7A+F66IuuHsCCORGK4kv9XxXvLhgp/bR4eLgs=;
+	b=Lg5xB9c+zBgueaMEO1MJAs6te9PjCJySJT4ja3MFfV4aiw32jtvzjZNs7gzWJ5b940lQ
+	 Nx5f/SIMbnkS4c4N/tMX/8rlECB6QhT1JCuSZIvi7Frwh3BS4f2SouuUarxj2bCznHUbj
+	 fE83v2pg5NxL5TU1dV/Uo+D0MhL9BsxdHCUGoUkKr9OofOfPFwKw195jAeFGE7tc38KmM
+	 GRtTdUhj/4nlgGx6u/9PV50emff4pCS5NO1cf2JB+V6UqvKLysF+OeJpzAzwWazWW/nwl
+	 B0j4ZsUSyxHiBypNKeSc7jWdz1gpwKFL8KJn0o5UAINayNK3ZYE+407aLlXYaN/TT0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g1BsLun5;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCBB3606A681
-	for <linux-xfs@vger.kernel.org>; Tue, 22 Dec 2026 02:51:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCBB3606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1ABD606A31A
+	for <linux-xfs@vger.kernel.org>; Tue, 22 Dec 2026 05:14:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1ABD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tMUD2MTW
-Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-4e5c8b3facaso4867b6e.1
-        for <linux-xfs@vger.kernel.org>; Mon, 21 Dec 2026 18:51:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797907914; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ioL7/JbS/PtJC97RZTBKQAKko/5oeX4iJZi36tj13JNxij2qiNSDl6DR0hgOsnHUrU
-         WuYDC/HamwboZSvl4QuV6XoFbPDs1oVXgxSZmwkMJDYfNInmZKbH6MDLEOPPUc9sdboR
-         VQITUmNm0n8wxerRc2aiVQMfbCWckjEbojhqrPmxlINFtsLzp+LAd9ArjJTuO9uLI3l1
-         5fKtMzw4GPe2nUOFtfPCdOCOSPC1DCgxNFoge8d60jjDmh5ZYAfvCsxhISu71k+LhoHV
-         p/0lYJmEy6YG3gNJkpMmGxdL4HZonxyS2IXXE06tTTaDaNlaOxFcOyhN6qnZRWJbUHxq
-         OJcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Turr9eiPC41Kxrr+3Ea7KDonwWsDs9DnBPdg7vvE9DY=;
-        fh=UjJbwdknJm35rhA/yNScTWYxI1Ml7Y3jCMcu6lZ89AY=;
-        b=L93wQUpq73L991j895/esVLuONZHsV+hxvEB4BpBk2xFHKUl/hyDd3ZvlfNTXp6aF0
-         XQG0QccVAcrTkw2zhS/JTpdivRIpxhbP1+O4NzDI4lxx5pdU35r/HPgRD5Mgp4yA61pC
-         eepasmvqm4usO/HEWsNRJyWQavqB+RDQgFWaRG8Nw1UeCG/xABmfhlzjmRYVGjtPymB9
-         kMj4v+97nBYeESluFpUkuzOflpIRjYuFiGyTvUu6/Lg4GhP+Ovvco6Rk4wCTKrYK1eyX
-         RBl7SN3tia/vj8vZg3L3G2yimzRZiNwyINvldtN0J5r2oZrxa4hskcOfkDUgP5Q1LvH5
-         5zRw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g1BsLun5
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so339626a12.3
+        for <linux-xfs@vger.kernel.org>; Mon, 21 Dec 2026 21:14:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1797907914; x=1798512714; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Turr9eiPC41Kxrr+3Ea7KDonwWsDs9DnBPdg7vvE9DY=;
-        b=tMUD2MTW7TlvA0dOEckgTA16MfB5jyeCrkdSLUFrwbMt0SDR5EZnkSOYetJnQZaAJ6
-         fla6YuhA8bxCbJuMphyWVo+DRoU+G3u1KV6qGxzOSBDlOLLjdjodmQQhNhjz3vnCZZC/
-         /bJPPlBl0z6R3U5kqAAPqelIR1kklJzPAQYu9kI0koPjMQQ4Rz31LTbIbiezIn3HeNtq
-         5mXS1OgajJP8AA91dl8NJQgikADcy/VSDHK6Hlx0sN1QMSB7KzTu48oyGaGspNkJlFmF
-         kQkwx4nkQwW08FrxZmBeoLe8CN4dQ0ERl8JsGOfluaOiJKBduASpaG9YfMHLrknhUS2Z
-         bTyw==
+        d=gmail.com; s=20260707; t=1797916465; x=1798521265; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d6mTv/7A+F66IuuHsCCORGK4kv9XxXvLhgp/bR4eLgs=;
+        b=g1BsLun5Ig0TQy1sy9rEaz7FSzcLR+EVydqaoujmvoSPTr8AwSeSlVWig2nJFy7Gtf
+         4nbVm5Jq6rpYlh61m//rsBPxfd5xl+RJH5zR2AIdSLmG+jkuuI0SpvfG4xBaxC1mMOqJ
+         VMBt2/PucrHpgLrhRh6jB7zF9MFax804HReaxiYhlgDXhXKXLCSek4CnmpNkWorqCvjJ
+         VjVA9GOTq+OiieWCqEL9sDKG4phWMAuzbfneCziyiZwft3guWcaWKPk5+mJwK5CLqnUJ
+         tqMcXy6n2R2XIcDTLcRoEoStekfrdR6amrDVQyyyPk4vLhgNdNldSq/nwu5wxUcssMgA
+         xtEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907914; x=1798512714;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Turr9eiPC41Kxrr+3Ea7KDonwWsDs9DnBPdg7vvE9DY=;
-        b=uauzAL6ghdDJ8Nu6nqdzHhtOmzqEY6gFubJ9m0iqG983FrOQQ248lnuGrUYP2Xki8w
-         uM7iVLnET6H8VI4X6H70RVHKsjM08GBeE4KvH+ChIoRFy/4TU4Gy8OKUW20MMtuRfwLL
-         P4h/QV56tu6g3rvPdrfW2QzaJR5zYf01nxyOZ+Y0nMtdOArLac/Zrmtk3wPgGMh9zKas
-         c+wyZmaDHPDOVpfV2x7L68iGUxtb5/Em90J2aOfK06CyjiyInWwe3vlas3Sd9OdYsQZ2
-         1IQZIe2cuAWNo0ianl43w1MlBh4zXUd4f/3o4ZFsEPW2e4eta1aklvy2odaOjlULnjko
-         jUBQ==
-X-Forwarded-Encrypted: i=1; AL+hErFcjQyKWySB89KZrtMvriOaCHrCMWpxTh4N7JgUnhAs7l4n7W9wJ0mniS+327CvUpi1u7DeJmdFTvs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFq27qiwHSC3Ax9bi18B+acniv+NdiqpW/xt0YVFLF43Y6XaWRm
-	7/R33J2tfE08q7/kB6L8KmYxEAGZ7WK15rZ94mQpG80pbkwwtSdrmqN/GBgizbBkwZgz3FoxMdj
-	uqgkAqhUj0AopoL5zOtcFS65PuW0wjZbQuljiM9OI3zA=
-X-Gm-Gg: AZFdTZd/tluMZYBWGtQT2XMbFX/PTYNz9QbHRX2/XISQYSKiHuL4xLkItvZJxmCvo0h
-	E8oQ6SasPAea+9rUL3t3yFnd28xd3+o+o060YwmgCjP7afBnygOfVs3I15olG7AbOyAN93I7KhC
-	0tv+1thOp68XkX/mxXnJNiZNeL0eGCTZ6j2WpLvZRJeojeEmtzieEwBCrQ+dCkfjg5Fbgcvens/
-	rjnV0gGsGXqjzn5uRuVrKCaI2hTHYLHffbcnkKh3C9NUdtxKodUQAtX3CcqtXRl05oEeLqsTT4B
-	xJpmDiyiOZ3JJd9mBvMJ3asTvSagaYLqZe9Y6t0IO2fgk0/0al3us431LO2hyjSyhAvbtGqepON
-	bSSlnXsPPaM4nAQJqBzV1+YKCmn+O2azCB/FQhZ4kaAtb04G60Awxcc7f
-X-Received: by 2002:a05:6808:1a02:b0:587:6567:e7 with SMTP id
- 5614622812f47-5899cdb87f7mr1153985b6e.4.1797907913811; Mon, 21 Dec 2026
- 18:51:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797916465; x=1798521265;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d6mTv/7A+F66IuuHsCCORGK4kv9XxXvLhgp/bR4eLgs=;
+        b=a5ZLm1+LEtaO2qU0w5C4j3BqM37E7uQI9Ql33fZsCSboD3bQC2zvmYsYT26trOGj8u
+         howarFaosGSsolKQAg4kLfiLF3KG01EJmoeY1Uy2+Cx4NIfFZUSfmSXWUJ/9FvNAUA//
+         MdzthWb1OPNDWsIoQ8FRpbMvwFsTXhYfQZPHXRhqXQKn7sHVEnE2Wg6WhbSNcr/mQ8K0
+         PLa93yOEhLk7d7luqduL+iUYtIVUZ8Ahxr6eFnxm5yBl5ox9+KRW7ZoHu2c/B7/h5fq9
+         EalOHp3N4CwPnS245pXjShuppoYIqOL33IMZT/6DOqasr2Oi15PyjMofCxMnKhU/lZXH
+         qHWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHBlrCYldM4zS2EnCf7MZnpHydwK0rQ4beu4XRslFEVB4iHCNKaFNY8mdBlyeThXbrVtWEi0uOD2ik=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNq8+K2mfPi1HwG+kS/8Dj1NGXA2ccKtlO0RMRZRG0QxW4+NZP
+	FjfJp0LyagF4klCt3WFDVz/NeWP58XFD75i5WifSKXR5viyywKAFk6V9
+X-Gm-Gg: AZFdTZd9p7W5l4PSwABWpSd/yn84uqhlzF+zHsgP94TgW9uAg2QnJ9jnetDpqVCPyd9
+	ogu0CP8qORDmX9aAgRjACYhmy19EYJG1TCmaJ0VWRxBe8Vg3B8yEVUofXkQn5cQMq5n1Irfr9aK
+	rDopVB9Y/Ki6THir8kl+K8RTKa4IYNO0Ez1YrFmXlV88NmPjfow4gvd5Z5RUUknEW0ojNMBiRJR
+	Zx/6OhCIg7Rio6jN9i+U/E/GhIOebjQudkmo2w/P9KtA79zbnrt0f0KPfh3rwalzaE/BGvMjVkJ
+	aSBuQUcsXfUglROXBd3rCEsZfegyroPQK3sW7RTZ+lkFgFfDNnSz2W/ikAuCnWmt6hmhWxpw3FL
+	Kzv8hla7uR2tmfn54NTfq2Z3MNNCiCfjq44/CA7x67/vj4D1bS/AMtCkf02V5UuWG4BHd37tSE3
+	8xwA7l8ftjZTQgr8Ww70JNgWhaKc32oCPQ8RAmTBUW3AFzjg7d1QsgeacIjpjis48Kh6KpVfPZ6
+	rpwzRpRNtbQknysOvFKRoYq8xJmTY4pD3cSnhw03xjIeTZFltxWvAWeFSeRw/E5p7tshkuZmeg1
+	a9cNMjZenMbVCXRP8QIhyes9tHrXLHGu4Bx3A0CKnBnCbehmaU+qbvjvPgce5BgVIQpKZOqlDek
+	fhwCdIWTZ8diRfo6mvJ0s808ZYyeDPJ8=
+X-Received: by 2002:a17:90b:57cf:b0:3bb:9475:aec0 with SMTP id 98e67ed59e1d1-3bbbb48d697mr867817a91.23.1797916464944;
+        Mon, 21 Dec 2026 21:14:24 -0800 (PST)
+Received: from localhost.localdomain ([14.116.239.33])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba3ab9bf0sm2846887a91.2.2026.12.21.21.14.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 21:14:24 -0800 (PST)
+From: Ziheng Zhang <zyhengzhang@gmail.com>
+To: Carlos Maiolino <cem@kernel.org>,
+	"Darrick J . Wong" <djwong@kernel.org>
+Cc: Allison Henderson <allison.henderson@oracle.com>,
+	linux-xfs@vger.kernel.org,
+	Ziheng Zhang <zyhengzhang@tencent.com>
+Subject: [PATCH 0/4] xfs: bound trylock retry loops in online scrub/repair
+Date: Tue, 22 Dec 2026 13:14:09 +0800
+Message-ID: <20261222051413.1429075-1-zyhengzhang@gmail.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -103,26 +97,109 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-generic-kill-zeroing-v3-1-b916184ef4cd@northecho.dev> <sashiko-outbox-283617@kernel.org>
-In-Reply-To: <sashiko-outbox-283617@kernel.org>
-From: Christopher Lusk <clusk@northecho.dev>
-Date: Mon, 21 Dec 2026 21:51:42 -0500
-X-Gm-Features: Aa3M54oPxYFfKcBKkSjXfnNmQrS5qsIOCf-QLiwLRkf4KuHd6ANFJEOnu7iYMWE
-Message-ID: <CALgo1C-ggJJhpbSVo1xA41oN97fDfy2Qq+10oT5SeW4pF=+6=w@mail.gmail.com>
-Subject: Re: [PATCH v3] generic: kill a truncate just before it zeroes the EOF block
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, tytso@mit.edu, 
-	zlang@kernel.org, fstests@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 02:14:18AM +0000, sashiko-bot@kernel.org wrote:
-> - [Low] fstests: writeback race between pwrite and dmsetup suspend in
->   generic/816
+From: Ziheng Zhang <zyhengzhang@tencent.com>
 
-Right, this is the one from v2 that I left. The window is the time
-between the pwrite and the suspend, and the test fails rather than
-passes if it's hit. I can retry that step when the truncate doesn't
-block; I'll do that in the next version if there is one.
+Online scrub and repair already bound some nonblocking trylock retry
+loops (for example xchk_dir_trylock_for_pptrs() using HZ and returning
+-EDEADLOCK / -ETIMEDOUT, and xrep_dinode_trylock_directory() using a
+30s deadline with schedule_timeout_killable(1)).  However, five dual-
+inode trylock helpers across orphanage.c, dirtree_repair.c, and
+metapath.c still retry indefinitely with xfs_ilock_nowait() + delay(1).
 
-Thanks,
-Christopher
+Because down_write_trylock() neither queues a waiter nor sets
+RWSEM_FLAG_WAITERS, a continuous stream of shared readers (e.g.
+concurrent FIEMAP, read, readdir, or stat calls) prevents the trylock
+from succeeding.  Without an external SIGKILL, scrub/repair remains
+stuck in the retry loop while holding mnt_want_write_file() (blocking
+fsfreeze and read-only remount) and, in metapath repair, a permanent
+log transaction sc->tp.  In addition, delay(1) sleeps uninterruptibly
+and xchk_should_terminate() only checks fatal_signal_pending() every
+100 iterations.
+
+This series fixes a prerequisite parent-pointer attribute fork removal
+bug in xfs_attr_shortform_allfit() and then bounds the nonblocking
+trylock retry window in all five scrub/repair helpers to HZ jiffies
+(with schedule_timeout_killable(1) + fatal_signal_pending() and
+-EDEADLOCK integration with XCHK_TRY_HARDER):
+
+  1/4: preserve attr fork on leaf removal when parent pointers are
+       enabled (fs/xfs/libxfs/xfs_attr_leaf.c) so DIRTREE rescans can
+       still adopt a directory if adopt times out after unlinking its
+       last parent pointer.
+  2/4: bound xrep_orphanage_iolock_two(), avoid unnecessary orphanage
+       locking for non-orphaned inodes in xrep_nlinks_repair_inode(),
+       and mark FORCE_REBUILD incomplete on repeated -EDEADLOCK.
+  3/4: bound xrep_dirtree_{unlink,adopt}_iolock() trylock retries.
+  4/4: bound xchk_metapath_ilock_{both,parent_and_child}() trylock
+       retries.
+
+Note that HZ bounds only the nonblocking trylock retry window, not any
+blocking lock acquisitions performed outside the trylock (such as
+parent/orphanage locks or reacquiring sc->ip's IOLOCK_EXCL on error in
+dirtree repair).
+
+Testing (KVM x86_64 guest, xfsprogs 6.13.0, built with W=1,
+CONFIG_XFS_ONLINE_SCRUB=y, CONFIG_XFS_ONLINE_REPAIR=y,
+CONFIG_XFS_DEBUG=y, CONFIG_LOCKDEP=y, CONFIG_PROVE_LOCKING=y on v7.4):
+  - Patch 1/4 + 3/4 (parent=1 directory with EXTENTS data fork and
+    LEAF attr fork holding 1 parent pointer, cyclic parent link,
+    getdents64 flood on /lost+found and target dir):
+    * Before Patch 3/4: DIRTREE repair did not complete within a 12.01s
+      observation window (stalled in xrep_dirtree_adopt until SIGKILL).
+    * With Patch 1/4 + 3/4: DIRTREE unlinked the last parent pointer,
+      adopt timed out in 2.02s (ret=0, sm_flags=0x3), xfs_db confirmed
+      the attr fork was preserved as an empty shortform header
+      (core.aformat=1, core.forkoff=24, hdr.count=0), and a subsequent
+      uncontended DIRTREE rescan adopted the directory cleanly into
+      /lost+found (sm_flags=0x1, 0.002s).
+  - Patch 2/4 (NLINKS repair):
+    * Busy non-orphaned 500-extent file (nlink=5) + other file (nlink=7)
+      under 8 FIEMAP threads: skipped orphanage locking, completed in
+      0.02s, repaired both link counts (5->1, 7->1).
+    * 2000 normal files + 1 true orphan under 8 getdents64 threads on
+      /lost+found: before Patch 2/4, did not complete within 15.08s
+      observation window; with Patch 2/4, exited in 2.13s (ret=0,
+      sm_flags=0x123 = FORCE_REBUILD|INCOMPLETE|CORRUPT|REPAIR) without
+      unlinking the orphan, and an uncontended retry adopted it into
+      /lost+found cleanly (0.092s, xfs_repair -n clean).
+    * Concurrent rename storm (4 rename threads performing 7600 renames
+      across 200 files) + 8 getdents64 threads flooding /lost+found: 10
+      consecutive NLINKS FORCE_REBUILD repairs completed in 0.075-0.386s
+      (sm_flags=0x101, zero false orphan detections or INCOMPLETE
+      aborts, xfs_repair -n clean).
+  - Patch 4/4 (metadir=1, uquota fs + 16 UQUOTA scrub threads):
+    * Before: METAPATH scrub stalled 4.45s in xchk_metapath_ilock_both().
+    * After: METAPATH scrub exited in 2.00s (ret=0, sm_flags=0x20
+      INCOMPLETE), xfs_freeze OK, and uncontended xfs_scrub -n -v plus
+      uncontended xrep_metapath_try_link() (verified via xrep_metapath_lookup
+      and xrep_done error 0 tracepoints) passed cleanly.
+  - Note on untested branches: xrep_dirtree_unlink_iolock(),
+    xchk_metapath_ilock_parent_and_child(), and contention specifically
+    during the repair phase of xrep_metapath_try_link() (between
+    xchk_metapath() passing and xrep_metapath_try_link() locking) were
+    not triggered live from userspace and were verified by compilation
+    and static code/lock-order inspection.
+  - Zero lockdep, XFS_DEBUG, or kernel warnings in dmesg across all runs.
+
+Ziheng Zhang (4):
+  xfs: keep attribute fork when parent pointers are enabled on leaf
+    removal
+  xfs: bound trylock retries in xrep_orphanage_iolock_two()
+  xfs: bound trylock retries in dirtree repair iolock helpers
+  xfs: bound trylock retries in metapath ilock helpers
+
+ fs/xfs/libxfs/xfs_attr_leaf.c |  3 +-
+ fs/xfs/scrub/dirtree_repair.c | 52 ++++++++++++++++++++--------------
+ fs/xfs/scrub/metapath.c       | 37 +++++++++++++++---------
+ fs/xfs/scrub/nlinks_repair.c  | 53 ++++++++++++++++++++++++++++++++---
+ fs/xfs/scrub/orphanage.c      | 28 ++++++++++++------
+ fs/xfs/scrub/repair.c         |  5 ++++
+ 6 files changed, 130 insertions(+), 48 deletions(-)
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.43.7
+
