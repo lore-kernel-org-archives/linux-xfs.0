@@ -1,94 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934867;
-	b=m40H7nL4VFmkcYpBNuxfwOJ070B6mSKOCnUmhK49fWl7WNPY4JAuWEiG51DTcKI+BNh5
-	 toTncfHSljacy3Z2icnHC/NjbZkSFESSH9YJXiX5hbebNkrjGB+MgpTXyaL54qKO6VKdl
-	 s2/HviVMnuS6T3/59NefvEK29g5JTPcHWkUwb3Xj2RBXKgkrWK+JoKq1Iyq4bZFQhXBYo
-	 1JuJupxCHbY+hY7MBRfhGvnENkmF+aFc/CpwLPvgBMHnwh+mIaG/tngE7THZ+XvA/lWb6
-	 jSu13HqmoBR0rdpjr0Ny9YA99DRCpr34ILqHEfDDyGHAX18YR7CluJMUx9a4nkg83fA==
+	t=1797937418;
+	b=sq9tDiXxbUXpmYTCd7IJsa7qj2k4XLb7zh4nvGDf2OHYf7ekPEWUJb6KURG+TaMD8YZM
+	 FzKJ6LzUHX+HRPhp2+6omhlV6P1CAfytGrccpiWSwFYEYdphNmPZ504vjvizWgiAWOgBd
+	 zqmulPA0AbjuwD30N6VZVp0VmjxM6GPQNzDQfLWGolcMW7W2IKtv1nSrX7scra1eLSUxl
+	 PtbxvEcgV7R05jJ0ViTep5+fRUX9jO4plExYzlFHYJL+SZHyxUZJ9zhnJBzXXwk4LvCn7
+	 JwWXRLIVdEcQl/AcG12u4fLmb2maw7hhCvKKZIpQr4NjDOdcyc21iPkOCwPzDBixRIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934867;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6n6W1VdERZ3GsSz+R2dHw4cu7582Ks99FR3sJMww6wM=;
-	b=qoq9vnHt5YSXxM3Rb+CULwL/arzzeOuKTGOBXMfcAFJWHVT5m4TFsobMGZvmY+doLtvS
-	 4V2unc8F8s49wyZnIWDu6aHJnIWpGlg/1r58wD0z5po4eygcpK4QThPoFto17GbryaLZ0
-	 iPk04aB1IlA/UtyZWdbuV05yw1NmRZXMCXWxAmRNtfx8lqkj6f2if7Q+76bfrFx/vN1oq
-	 fmckoIV0URaDD8Sm7gP66qFBI0CYa1Du8FCcmzZbJF7IKmc2B+2zhvuJOcFrhU/8aLsAg
-	 zM8GpyRjwLpxCDTWGuhMf4wEnC/ZtbhPQLRtDle7ObqhTOf6K1Es0XvHjeOrsl0SlqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937418;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=mgwbzGdfehMzdce5B8e9EuTWXte3dhM/dvShOfQ6zoo=;
+	b=1p2huooG/zUht3OTkJhmNVnQDOv3AhcJ4b+Zetrw9Sk+0LAF6tPpVmE34sNx8q7q9EhN
+	 ncglJ5A3M61U69+gy8+RMKQ1KWUK/RoOCsWEJXbURKGIMGS0OD6usVVg28///pWdmjUO6
+	 20UB8UEt2jgd8Vj/sUUhe9mOcvpviB0pA5eMe22ugyGe8yZ67i1zH0PqcGal678fC84Hl
+	 ejI3D0vcubkD2ghehyR3/JPjfnO9QNOR+EwrM0Ln74vRSqMhDsc9RL1dw/G6ZdIbIO23G
+	 X3ORjH9KfYrU3uvp2zT5A/CPWwsoshBau82cXmnVgaEm8MtApRkH+E1qGUlo7oGpqMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xJTVKaEh;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=ZnGQYWEb;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8308F606A33B
-	for <linux-xfs@vger.kernel.org>; Tue, 22 Dec 2026 10:21:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8308F606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139FB606A31A;
+	Tue, 22 Dec 2026 11:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 139FB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xJTVKaEh
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55abbe80d3so100736066b.3
-        for <linux-xfs@vger.kernel.org>; Tue, 22 Dec 2026 02:21:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797934866; x=1798539666; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6n6W1VdERZ3GsSz+R2dHw4cu7582Ks99FR3sJMww6wM=;
-        b=xJTVKaEhS0Q6z77U2IrBTm6tS+x6AJiZ5FbausTKKVsYaPoq+m4Zb+e1KOq4BWC5AV
-         JSxxAXcv0B0/JnndKFAPXF0koXcQYtma0uR5kx3Qf1KUiTNEHUP8Rk2/LgkZxgFrS5qx
-         4lFkmo7evK6RJH3xdZcEmhoCM980Xg8qz9M2plc+1jgQcTqq4TWiseWPy6T8LgaLrbcj
-         kB/NXqUp8cZz7Thxw7xJjsvZCIxOvqeUCx923QRS4rYnmUcS5uqvBQYrInXkhmE45OQX
-         HN2Mam1P1nMx1Fw68WIP+6OFz3vT4Wp2M5nxJEhMisS7YuSGuDO2B+hKM1kPsLK5TTW9
-         F3vQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797934866; x=1798539666;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6n6W1VdERZ3GsSz+R2dHw4cu7582Ks99FR3sJMww6wM=;
-        b=WrX7/Xq2VdP1Ccv+8P2plLedKdBqPnR1K3PlMMZZKndAv/mqWZIkDOT9I7kAxU487W
-         DJ1QvsrCbRCAs4UXJI9Z4PPWEYnBOprDqikgTJZ5at2QnqaDzJhOx+PamkPJ5jm64TYZ
-         2supGN7i44ubOpBDk0g45rQ2cFS69nwPT0btflJEmu0V7PK/YRuogio75ZKYcVelL7rW
-         kFiDEIZwxfakjJ6sftWSvyNqECdjU4bfGGbu8OjlqLXNj0b/6A1ByRDy6lMZDtHEMdvr
-         dLsgWQc2CoNOBNw3tXDrODXF28T3o4NuW2idL60XsOnn3Z18i1LUAo0n7RoJVuu4B3HX
-         FhAQ==
-X-Gm-Message-State: AB4q+uH8aZTXKt7iLNqNvCTJXge/zv1MqqUFaYRbYiJ6yvXIy3gEPLDb
-	lwgKIoMuXFYg5eZIhjvYJa4UAQkwQvHyTacAt0N7o0XBTfbHQB/fwozri3G7Rg==
-X-Gm-Gg: AZFdTZe//P5g15AJ0nJHVgrz0nTCJFezPsngUC+SiZXxg/KaqNmlaI2kiZJW10lvac4
-	P04IVW8xc1wMe5YD1dSQQcMXe+qF9c1WX1OEotvo7U/6aR/iwlZexw9qA8Raijpr3zCWUC2HJpE
-	SZkQLGRQkbUPx6NZvN//Z+W9724DKD/Z8Zbs7cTnvqlD/yv3jZJttjz4re5GsIUYk38r0uz+NqZ
-	1CarWzKDMxdj5umkQCEW3dk3QMNRCW+EUHp7jJ4ab7dZiJDtFGDiTUIWrskR0a2Qdkswg+Yaytu
-	hD2OpIFWprFvyda9UUimsu7lmUG1qSWDX1txJaVkBIylX0JsuNLsA1lk1cRDt2D2+QLZmVezGT6
-	lSS8UNYwyH6SfahBJJsxC/a/1mWCP/m/uPO5/w7+lLStvIhBAR8qzyDAk9ni56iu5boYMywB/VN
-	JxS9JqvUakfP51/ndRm/7df/F1hc9khUqhOTbfPjpBbipaI1yy6MWNXQvE7cBOk72kkLNqRaNig
-	bp4bgetWd/dIJ1YEKoSCi33ZK3ZOvl3UIU7cXkKnqdWOxshRis5BJjfq1DeBI0bEfeorAxIa1qh
-	svpFSXkjqN6PJzDzn9AfdZYRippkhVxikOfC8ADbMx6o6tJaibOMy5z//DPn2ltzmLm4AfRiIU6
-	dhRTTXi5z0ilTgUuFTwIBaUi9PqU0O2bvBg==
-X-Received: by 2002:a17:907:7904:b0:c52:590f:5919 with SMTP id a640c23a62f3a-c59ea803c29mr102073766b.13.1797934865720;
-        Tue, 22 Dec 2026 02:21:05 -0800 (PST)
-Received: from arch-btw.tailf950c7.ts.net ([2001:861:6694:f720:d072:fc40:ecbf:7b2d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a438e2fsm237829666b.5.2026.12.22.02.21.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:21:05 -0800 (PST)
-From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-To: linux-xfs@vger.kernel.org
-Cc: Andrey Albershteyn <aalbersh@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Christoph Hellwig <hch@lst.de>
-Subject: [PATCH v2 3/3] xfs_db: use xattr_walk to read remote values in attr_list -v
-Date: Tue, 22 Dec 2026 11:20:41 +0100
-Message-ID: <20261222102041.170454-4-moha.bekh.pro@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222102041.170454-1-moha.bekh.pro@gmail.com>
-References: <20261222102041.170454-1-moha.bekh.pro@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=ZnGQYWEb
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jtsgV67Sbz8XrrM;
+	Tue, 22 Dec 2026 19:03:34 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797937414;
+	bh=Qv+Dxs0St9X5AQtKGtGgg8N7dDVPQtUdSqROe0cIA/U=;
+	h=Date:From:To:Cc:Subject;
+	b=ZnGQYWEb5k5422xdrxp7/wkWEl9MqGcTzNCsUmDQOdZLznJM+1K6iRozhL9j3rD6F
+	 Wpr/0Mkeakyzm1+CwjQHVLCdzpy24ZxO1F/UCdoQ0mPwKBh4Nw+5fgdzrZJMl5egIx
+	 dNPhsUsGlmlKamMCrf57/3rDp6W95ueGOqC5oaBKIR5Oz0IsizTAOoO5xhggGO10I5
+	 BYLxg4aPVU9iaS4vLRb6HU50Pu1HZ9Xa5NWlwY0FIZeQkVxY043QbX/44jLbz9FyLD
+	 GAL9qtJ3piSKG3+2ingNSwlfDww7+32IOPqFb6q0XrYMKiSZxz7M+YqFP4P33Uk/Di
+	 H/ph8gxgjgGxg==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6BMB3Jvx036291;
+	Tue, 22 Dec 2026 19:03:19 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp04[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 22 Dec 2026 19:03:22 +0800 (CST)
+X-Zmail-TransId: 2afb6b2a58fa26c-289b5
+X-Mailer: Zmail v1.0
+Message-ID: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
+Date: Tue, 22 Dec 2026 19:03:22 +0800 (CST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -97,96 +69,163 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <cem@kernel.org>, <linux-xfs@vger.kernel.org>
+Cc: <hch@infradead.org>, <linux-kernel@vger.kernel.org>,
+        <stable@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIHYyXSB4ZnM6IGNsYW1wIFhGU19JT0NfRlNDT1VOVFMgZnJlZWRhdGEgdG8gemVybw==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BMB3Jvx036291
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Tue, 22 Dec 2026 19:03:34 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2A5906.000/4jtsgV67Sbz8XrrM
 
-attrlist_print() looks every remote xattr up again by name with
-libxfs_attr_get() to print its value.  Let xattr_walk() read the value
-instead, which removes the second lookup and the xfs_da_args setup.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-An incomplete remote xattr used to make libxfs_attr_get() fail and
-stop the listing; it is now reported and skipped.
+xfs_ioc_fs_counts() computes freedata as the estimated free block count
+minus the number of blocks that are unavailable for allocation.
+xfs_estimate_freecounter() returns a signed value, but
+xfs_freecounter_unavailable() returns uint64_t, so the subtraction is
+performed in unsigned arithmetic and wraps around when the free block
+counter is below the unavailable count.  The ioctl then reports a
+freedata close to 2^64 instead of zero.
 
-Prepared with the help of Claude (Anthropic's AI coding assistant).
+A filesystem can get into that state when the administrator reserves the
+free space: XFS_IOC_SET_RESBLKS sets a reservation larger than the
+available free blocks, leaving the free block counter at the unavailable
+count.  Freed blocks then refill the reserve instead of the free block
+counter, and subsequent freespace btree growth increases the unavailable
+count without decreasing the free block counter.
 
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Commit 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as
+available") changed the FSCOUNTS ioctl to subtract the unavailable block
+count as statfs() does, but only statfs() clamps the result.  Commit
+f0b9e58eee23 ("xfs: fix f_bfree underflow in statfs()") later restored
+that clamp in statfs() after a refactor.  The FSCOUNTS ioctl, whose
+freedata value is used by xfs_io statfs, xfs_quota free and xfs_scrub's
+fscounters, still reports the wrapped value.
+
+Factor the clamp into a shared helper used by both statfs() and the
+FSCOUNTS ioctl, and clamp freedata to zero the same way statfs() does.
+The 5.18-6.14 code uses percpu_counter_read_positive(&mp->m_fdblocks) -
+xfs_fdblocks_unavailable(mp); backports to those series need the
+equivalent clamp.
+
+Fixes: 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as available")
+Cc: stable@vger.kernel.org # v5.18+
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- db/attrset.c | 42 +++++++-----------------------------------
- 1 file changed, 7 insertions(+), 35 deletions(-)
+Changes in v2:
+- Factor the free block clamp into a shared xfs_freecounter_available()
+  helper and move the underflow comment from statfs() there.
+- Wire up the reproducer as an xfstests test (sent separately).
 
-diff --git a/db/attrset.c b/db/attrset.c
-index 73b38792..88605eb9 100644
---- a/db/attrset.c
-+++ b/db/attrset.c
-@@ -696,20 +696,8 @@ attrlist_print(
- 	void			*priv)
- {
- 	struct attrlist_ctx	*ctx = priv;
--	struct xfs_da_args	args = {
--		.geo		= mp->m_attr_geo,
--		.whichfork	= XFS_ATTR_FORK,
--		.op_flags	= XFS_DA_OP_OKNOENT,
--		.dp		= ip,
--		.owner		= I_INO(ip),
--		.trans		= tp,
--		.attr_filter	= attr_flags & XFS_ATTR_NSP_ONDISK_MASK,
--		.name		= name,
--		.namelen	= namelen,
--	};
- 	char			namebuf[MAXNAMELEN + 1];
- 	const char		*print_name = namebuf;
--	int			error;
+v1: https://lore.kernel.org/all/20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn/
+
+Tested on 7.4.0-rc5-next-20261204 (29beb21c21ad) with an x86_64 QEMU
+guest and a 2 GiB XFS image.  The guest creates 3000 64 KiB files, fills
+the rest of the filesystem with one large file until ENOSPC, reserves
+100000000 blocks with XFS_IOC_SET_RESBLKS, deletes every other small
+file, syncs, and calls XFS_IOC_FSCOUNTS.  The unpatched and patched
+kernels are separate builds of the same commit and configuration and
+differ only by this diff.
+
+On the unpatched kernel the ioctl reports a wrapped freedata instead of
+clamping it to zero as statfs() does; the patched kernel returns zero:
+
+                            unpatched              patched
+  freedata (blocks)         18446744073709551578   0
+  f_blocks (blocks)         521728                 521728
+  f_bfree (blocks)          0                      0
+
+The trigger uses the root-only XFS_IOC_SET_RESBLKS ioctl; the underflow
+magnitude depends on how many freespace btree blocks are allocated while
+the reserve is pinned (38 here).
+
+ fs/xfs/xfs_ioctl.c |  4 ++--
+ fs/xfs/xfs_mount.c | 18 ++++++++++++++++++
+ fs/xfs/xfs_mount.h |  2 ++
+ fs/xfs/xfs_super.c |  4 +---
+ 4 files changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+index c76e36dadf95..ab73607b2425 100644
+--- a/fs/xfs/xfs_ioctl.c
++++ b/fs/xfs/xfs_ioctl.c
+@@ -1245,8 +1245,8 @@ xfs_ioc_fs_counts(
+ 	struct xfs_fsop_counts	out = {
+ 		.allocino = percpu_counter_read_positive(&mp->m_icount),
+ 		.freeino  = percpu_counter_read_positive(&mp->m_ifree),
+-		.freedata = xfs_estimate_freecounter(mp, XC_FREE_BLOCKS) -
+-				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS),
++		.freedata = xfs_freecounter_available(mp, XC_FREE_BLOCKS,
++				xfs_estimate_freecounter(mp, XC_FREE_BLOCKS)),
+ 		.freertx  = xfs_estimate_freecounter(mp, XC_FREE_RTEXTENTS),
+ 	};
  
- 	if ((attr_flags & XFS_ATTR_NSP_ONDISK_MASK) != ctx->attr_filter)
- 		return 0;
-@@ -733,31 +721,15 @@ attrlist_print(
- 		return 0;
- 	}
- 
--	if (value) {
--		printf("%.*s=%.*s\n", namelen, print_name, valuelen,
--				(char *)value);
-+	/* xattr_walk only leaves out the value of incomplete remote xattrs */
-+	if (valuelen > 0 && !value) {
-+		dbprintf(_("skipping incomplete attr %.*s on inode %llu\n"),
-+				namelen, print_name,
-+				(unsigned long long)iocur_top->ino);
- 		return 0;
- 	}
- 
--	libxfs_attr_sethash(&args);
--
--	/*
--	 * Look up attr value with a maximally long length and a null buffer
--	 * to return the value and the correct length.
--	 */
--	args.valuelen = XATTR_SIZE_MAX;
--	error = -libxfs_attr_get(&args);
--	if (error) {
--		dbprintf(_("failed to get attr %s on inode %llu: %s\n"),
--				args.name, (unsigned long long)iocur_top->ino,
--				strerror(error));
--		return error;
--	}
--
--	printf("%.*s=%.*s\n", namelen, print_name, args.valuelen,
--			(char *)args.value);
--	kfree(args.value);
--
-+	printf("%.*s=%.*s\n", namelen, print_name, valuelen, (char *)value);
- 	return 0;
+diff --git a/fs/xfs/xfs_mount.c b/fs/xfs/xfs_mount.c
+index 60931cb00817..d52a9aa7396e 100644
+--- a/fs/xfs/xfs_mount.c
++++ b/fs/xfs/xfs_mount.c
+@@ -1431,6 +1431,24 @@ xfs_freecounter_unavailable(
+ 	return mp->m_alloc_set_aside + atomic64_read(&mp->m_allocbt_blks);
  }
  
-@@ -833,7 +805,7 @@ attr_list_f(
- 		goto out_trans;
- 	}
++/*
++ * Return the amount of free space in a counter that is available to
++ * userspace, making sure the result does not underflow.  The caller passes
++ * either the exact or the estimated free counter value.
++ */
++int64_t
++xfs_freecounter_available(struct xfs_mount *mp, enum xfs_free_counter ctr,
++			  int64_t free)
++{
++	/*
++	 * xfs_freecounter_unavailable() returns uint64_t, so the subtraction
++	 * is performed in unsigned arithmetic and wraps around when free is
++	 * below the unavailable count.  Clamp the result in the signed domain.
++	 */
++	return max_t(int64_t, 0,
++			free - xfs_freecounter_unavailable(mp, ctr));
++}
++
+ void
+ xfs_add_freecounter(
+ 	struct xfs_mount	*mp,
+diff --git a/fs/xfs/xfs_mount.h b/fs/xfs/xfs_mount.h
+index cbcfb89c67a4..eca9b17c68c8 100644
+--- a/fs/xfs/xfs_mount.h
++++ b/fs/xfs/xfs_mount.h
+@@ -726,6 +726,8 @@ extern void	xfs_unmountfs(xfs_mount_t *);
  
--	error = xattr_walk(tp, ip, 0, attrlist_print, &ctx);
-+	error = xattr_walk(tp, ip, XATTR_WALK_VALUES, attrlist_print, &ctx);
- 	if (error) {
- 		dbprintf(_("walking inode %llu xattrs: %s\n"),
- 				(unsigned long long)iocur_top->ino,
--- 
-2.56.1
+ uint64_t xfs_freecounter_unavailable(struct xfs_mount *mp,
+ 		enum xfs_free_counter ctr);
++int64_t xfs_freecounter_available(struct xfs_mount *mp,
++				  enum xfs_free_counter ctr, int64_t free);
+ 
+ /*
+  * Sum up the freecount, but never return negative values.
+diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
+index 1a509bb20778..f87b58ec5fba 100644
+--- a/fs/xfs/xfs_super.c
++++ b/fs/xfs/xfs_super.c
+@@ -915,9 +915,7 @@ xfs_statfs_data(
+ 	int64_t			fdblocks =
+ 		xfs_sum_freecounter(mp, XC_FREE_BLOCKS);
+ 
+-	/* make sure st->f_bfree does not underflow */
+-	st->f_bfree = max_t(int64_t, 0,
+-		fdblocks - xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS));
++	st->f_bfree = xfs_freecounter_available(mp, XC_FREE_BLOCKS, fdblocks);
+ 
+ 	/*
+ 	 * sb_dblocks can change during growfs, but nothing cares about reporting
 
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.27.0
