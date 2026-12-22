@@ -1,155 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797900929;
-	b=aXCk/EHk+g3H3kCavfepk59MX0MJKAWDRLiCNYBKnv2+KwuMim8NL6XJjOyyxv4OlYGP
-	 XzSJ6zEnGd6+IPHJN1ftEQytigtvOgxilHxjrVGvg6ZAYbQuM2qUCzt7WpQR4I3Q77cwr
-	 aKQ986AlU3zn1ck8IGE/ayxOXrws/f+sSpBrO4233LyTLmIL0MD1XrflihUm7XeR363ox
-	 vErf+7JX+lioK365UYo40PhT4VkRo9yn/XB/18Rhr8e7Wl9wmm/giwO3NdnPDPE/+6P2s
-	 IWGVTRpNdKo1cRnwdGGP3QdkNPN80c3pCcJ3ZRk4cZ28GyukpRvM9+Jiy683Qym8RAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900929;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 user-agent:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZPikoFRphHNZ3RvOzn/Jz21dqPD4GTarJ0eclCsm7h4=;
-	b=l+jdvFimkyi6aHpfK3RgEeJQFXHSlFQ0Jhy4yufLy7qyJPFMokc3SZQpvgTjWxpV1Nek
-	 K1SuKRp59Pi7+k+tzbsisam6j98M4m59BGN8FPqBWWirysh4eZefxLtAQcWIRHMdji/jo
-	 /RjgcvqpO4NiWE/qO1uCc+M7xSECZN/1q/Gt9yIBm1wZtCYOvAieS98EXyGWzSK9I4zhM
-	 er7elBcMVyUA0VCWN5RnZu6RAxJVvAjmnpkUG5wwfzhmPjFCYFOdZMPfha7mQ8UnnOeh7
-	 SjTPCzyK3IQweGmMvS72sTLDQEK2L/3MCYqeu8lWZEmz/U/WDLYKW7IkIbPNWGmJ2UQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=I8b861TZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.33
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011033.outbound.protection.outlook.com [52.101.52.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797900967;
+	b=2yYAR931uJEfnL4WEBzdXxMTd1VHnIhx5Im4dSUYLCXfvBzHVTKtefpiGpQgpPkCp7Nc
+	 ESD/Ey4zhrpluw/LkaZ04OEK7q5k4TGd6XEjLScIYv5h4IyMg0YNjzvNVBm+w71MxYDAS
+	 wKvot5V06XWjnG0CVHHN6FUBNbdJAApTPf1NXFpQh1j6Btsmx5d5QleIZ1HRSSd5yRo5U
+	 KRWe5PsAxm2el4vUGe4ut2y/IGqXsmlhDn0XU1wTdDrV4LTxvjnZlqdQAPEb+9u3scPgV
+	 zTrLWrquA66JHNDxNt9GmLUovUNzmC2f0LvdZU9don/BGCWsN1dAdVBpS+aEeeLj5FQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797900967;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WyPF5viNKBMGdxUdiDco/h3MyHKVrWyiCsEk86FTiio=;
+	b=XyRCAW1rT2lrk+GqD+Mq0/CX1B0u19+I05bKyBOyQFs9Ds6djs+4GSrDcekXGA+mpiPq
+	 qyFRfQ+HZf+7X7sya3cS7UggYvBkFTxT1tZz1N08EZ4lmelGrWPvyiHguGFeIklhMfnKI
+	 2Y//ylXXGxJGiTOp/pXmKiinkgzwdaE9261sgtwFervwzH80R4pYsVFmz0SO7JT68BBKK
+	 Bq9SHVL5l7vuQvlwU0Ym4ALJ5wUGMkau6pzhJ4IUgcloKogxYK8fRrhD+XWmAVuPyRsjP
+	 Qd/+FwNaFPkjMqRVSiV63Bv1olgrFhKERxa5tjdqyciSPJbnbNYcsp/s5i20pelAcMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdJjKds+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D46B606A31A;
-	Tue, 22 Dec 2026 00:55:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D46B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17BDE606A31A;
+	Tue, 22 Dec 2026 00:56:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=I8b861TZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tor7bvQpL/WMRlriTo00+tJHVbrxGYE1zdTnLsieSGqj5AhQekYv6MAjmniDLrlIPEiZe5tif4vykf5C5YIj6b2b7VGGKTtu4JcCmPl/zij+0A/WauvC0vHvrxNWZppap4QgnKaXLaSqagHQT5tVml1eoPETV5u+V+vYoWg3tQVc0TeydtMh3NEWV2S4+PjOYV+n7THrIW7EVT5HpJXCBFUX9FZOaEe3Wy1bZwb3bI5cs2p/PJPCtLonKYGxiok4c8Xnb2JbsdN3A0ChsbBkx3FGYy8BZ5AsXVclasNeXeK3JckshmknZcF6wW5ykXvBB7C1BU86CnZdHZc8EbdtMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZPikoFRphHNZ3RvOzn/Jz21dqPD4GTarJ0eclCsm7h4=;
- b=mQvdZQ2YqXZjRa8tFcHf/cW1lLcirQtsxV3EHI5dNbbtqeAJZLdaLjRveM/0xy6fMVOZsY/iv3YGPpfMNAQYYOHTuIqALGYVdUL/ABbAJJBe5B2B444X52kdyqxBKnULPbp0pkngzQwrCejT6C+3SII+aBaBy/+PtILyXjJy2GAIDaKfj+H3ZDDDCIQPF9OtI00wEYjepFlpPLPe1HZMDSuQHmOzbYLj0PALeff0q7ddI/mnoZZMt4ils6UFkdbv1vMwgGYqG/CHq5nItsF4ElPx69bP7czyoG2EqsbGKzfP25WLyYE445Iprs+SjvqwR2N8FCKZ7BZNQtFRd7vFPQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZPikoFRphHNZ3RvOzn/Jz21dqPD4GTarJ0eclCsm7h4=;
- b=I8b861TZJSJOW9RL+fSh+RuVPrZO5v1cExNPBoAiyJgFnRmn4AOZmaLPJw8BNSJNZFWd7sL/P3hN5mQ5NikuIEvs93TY8f3bDjGNXA37oW5CgVTj1qzKxV8gWURlqbEMTknyxhNPbhU4vmeSWoT07r07smVCNw3y98YtOycJpHHGgcpKP05ldyUyrH4XLE5HJfw+laQl3fLSvt/jWZUGeL3olTSa7KEK9vL//MIH3K6eRdrYi0lmBxnumJiateNXU081ydP871XyRFCqiWP95mII2vkeQRanf8UvcGjten6UvmxXH1HfPDbr7CFpdjpiKss31cATMH6CC1PQdIg24w==
-Received: from MN2PR12MB4159.namprd12.prod.outlook.com (2603:10b6:208:1da::17)
- by DS8PR12MB712524.namprd12.prod.outlook.com (2603:10b6:8:449::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 00:53:22 +0000
-Received: from MN2PR12MB4159.namprd12.prod.outlook.com
- ([fe80::5f4c:13a2:f9f8:8aee]) by MN2PR12MB4159.namprd12.prod.outlook.com
- ([fe80::5f4c:13a2:f9f8:8aee%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 00:53:22 +0000
-From: Chaitanya Kulkarni <chaitanyak@nvidia.com>
-To: Josef Bacik <josef@bacik.io>, Carlos Maiolino <cem@kernel.org>
-CC: "Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	Dave Chinner <dgc@kernel.org>, "linux-xfs@vger.kernel.org"
-	<linux-xfs@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 2/2] xfs: flush device caches in syncfs to avoid data
- loss
-Thread-Topic: [PATCH v2 2/2] xfs: flush device caches in syncfs to avoid data
- loss
-Thread-Index: AQHdi91TnRp3+ci9vEiYuy9jJvlbhrdoRfQA
-Date: Tue, 22 Dec 2026 00:53:22 +0000
-Message-ID: <5fc488ca-d954-40e1-a078-17c06a11d897@nvidia.com>
-References: <20261214-b4-xfs-syncfs-flush-v2-0-d7d5dbbddaae@bacik.io>
- <20261214-b4-xfs-syncfs-flush-v2-2-d7d5dbbddaae@bacik.io>
-In-Reply-To: <20261214-b4-xfs-syncfs-flush-v2-2-d7d5dbbddaae@bacik.io>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: Mozilla Thunderbird
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN2PR12MB4159:EE_|DS8PR12MB712524:EE_
-x-ms-office365-filtering-correlation-id: 6633532b-b386-46a5-f61c-08df5fc5fa7c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|10070799003|1800799024|376014|23010399003|366016|38070700021|11063799006|4143699003|5023799004|56012099006|22082099003|18002099003|10067099003|261022105027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003;
-x-microsoft-antispam-message-info:
- NFCi4uaj/fSRkxVjUgS6kYIvdPQ4Z+qScJiW2Tguw7g7ke6loAgP7ar7xb1iNu7FFnjg+ShKqp4IM0aR067EOzfk+EqOe/dkGIn8ff5cpAceH36VoczYbZaKGAXk/tSpPDEOq/V+SlgZhuElNMTunxAUGzbt9q4ZV8v+oMobrJNZ8yJWKeBldccjedXcWfL11cijEJ4KrYugPUQgEBwt639yIIxyD2exLSJAFJ7Rr1UUNQjVc4N1ED/3H/u5PQVDvOesKpLwZ2xQuTJPZ1fjRbxFgNC6Uq7shnNFmHsPPkvPrvDLjEpSqkAWgGO/q8QTflztVNx33Nin07mG/06dshO9mdHI078ygxYPreoRYDomboWBJtgxCJaS+iySJENqAo2RnpG/Gn9OZhv/aJo6+Ltr4Ti0phtVKZwSbXlOuAypB2bT95w1Y6bZFkvP1PWfP/9YoZgN4vQX5e4E+uwWPxPP7et+o1C0uUbXy1P7035gvZFSszo88hxg19abK2NEbEcQVkfD7iLcrFRf8O02Btas2PaeNEIxwcJOaaFCO8B0uCl9qjYmqDY0fI5LVZKDLzu0U7MpSAt0DkpvxGCpdwi8RgghvBUd09KHiaZdtvDRW0c4kVd58IdvByNRf1rgKRQkIYDgUq5xcictOEAJx2ZYTtNWmydIRcPcLV+ozdVT04oCAX0AxREYnMAVeV5EbwRd//72WX4De5KUJEcdKRtX0Qio70Gez27Exf+6iT0=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN2PR12MB4159.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(376014)(23010399003)(366016)(38070700021)(11063799006)(4143699003)(5023799004)(56012099006)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?YkR3RytNR3pwK1laV05JUTNrU2J2Y2NEVzg4eGtOeExpTldmbDJqb3E1SmRj?=
- =?utf-8?B?YzB5UWN5SEpNdDQxS3JwSVZtcFljM1FEdmYyZjVhUVBuMWI0bEFITXZRbUZR?=
- =?utf-8?B?SEV0RkpCL2pBZWtFaGgvUWVyaDkySkJCQU95b3VvY082c0NPS1pMSkRqMTc2?=
- =?utf-8?B?Lzc1M1JBbElGMURYSlNkL3lpL3lDZHBQMVhLNjhHR0dWK1BCWjFRbmY3TVBN?=
- =?utf-8?B?bkdtZ2d3N01OcXFyUFh1SnJOdWJQc2ZVSURLREEzZXRIaGFIbEVSOUtrcVVR?=
- =?utf-8?B?UW5xZ1RxdGlyS1ZBczFzSmV1UDlVVGFDMmNwd1VjTGJya0F5YUovR2NienNK?=
- =?utf-8?B?ODRWMENnbzJ6ZU1IRytkRzNkU3U0T05oV1BwR1hRYzFvK09FOGR5dG5jUFll?=
- =?utf-8?B?M3Z1YnJZUm5GVGZpMkpyZmp1TVREVWFDcmJnK3ByaUVqVXBsOTlmRVR6ek5C?=
- =?utf-8?B?aXMwTWpNVStuSU8xS1ZhSkNvZjBKdVRmbGNBSFRSbjJQU25JdUo2cm5yL09M?=
- =?utf-8?B?aFdrUkR2ZTYydmxLS3k3Z0pPWWZNcEs2bVRVRGJ0dWNYOWtLdWtTK2ZRelBx?=
- =?utf-8?B?cWR5S2p4Ylp4MnBPK2VCcjRubDgvbDNXMFhqZlY0ZlZZYmYxR1pNZTJGemVT?=
- =?utf-8?B?Q1NEUHdPaWJhWG9GSllPY25iNlVKUW1MT2V3aGNLUWx2ZUppWnZGNGg4N1RP?=
- =?utf-8?B?MXRza3lvTEtrRlhOWXl5VDhaMG9NdzlFMjFWM0ZPckpCUHJJaUFaYlJOL1Zn?=
- =?utf-8?B?UTBhdThwc2p2NUQzcHlvU0RrQTVrOWdPaWUxZXY4MDh1YWZ0c3B1akpZUGdm?=
- =?utf-8?B?aVEvMUJoZm4xNGxqaTZQMmpiM1JzM0I5SXMrYXBmNUJ4Y1JYZ2NJSGNYRytG?=
- =?utf-8?B?OWFRVFZJejc3WkxGeHloYXFta1JUdTRnY1Y1OC9WT2dsdUZtVWlnTExOaFBS?=
- =?utf-8?B?bnFBamlLYUNzSXZrTU5VU1gzaC9TbUF2RGkxc0h0SWl0RFRxMThFdVlseXpn?=
- =?utf-8?B?R0xlNW1RYitLMXpJbkwrbk5nWk5QUncxNWt4b3ZLcHJtNTV5UFpxbjlkcG1I?=
- =?utf-8?B?ak14RVRIRWJYWHYxVXlqRzNSbVhPUTVRQ0IrRTU3bnZaYUNQQldpMlgxaWEr?=
- =?utf-8?B?d3RFMlV4MmpmZE84ZG9YRUhwa2Q1OXFFSDZadmFLU3Z4RmhJMFBUdnpMQmRH?=
- =?utf-8?B?dUc4alVwK3Q0U2hiay9ieGRGelExME9HUFU0VlU4Y2N0VGVZV1pLdjdPNlY3?=
- =?utf-8?B?OFI5Y2dHWnhpZFVoVG4xdkFlOHpZU0pUYkVFZVl1c2c5R29pWGRKcTBWNnJ4?=
- =?utf-8?B?Y283VnpwcXFJSk03TjgwUFlaQnJoaWd4N1lRdlcrZ3VFbGRLV2dHRitub0tn?=
- =?utf-8?B?UnNhR0dyN3VkYkpXeHFLNWQxeCsxa2ExQ1V6NlhINUdQb01SOTVZbXQ2cGh6?=
- =?utf-8?B?V0pIcURXbmpLWHlnWWh5OUNjUktJWjNZOWtyWlRvNmpudDNaZVAyelQzN3Rk?=
- =?utf-8?B?d0sxcmdCWE5rblV3Tmk0YjJQdGc4UjMxMHpJQjYwWjNlT1NkdDBUUXQxVkNP?=
- =?utf-8?B?OE1laGNHMklwK0gwaE9GTjNiL3hQY3Q5YldlV0tEOHBhWWxtVzZrSXlFcDkv?=
- =?utf-8?B?dCs0M2JhaTlVa3dPRFNiYTR1a1JMMzQwa2ppaS9rZDJPYXJKSlVUQnZrWlBy?=
- =?utf-8?B?WDJvTmpVZEU3RVF5dEpuTkxRNlZWNzBJdFJBUVBzZEUyK1AwSDhsVGdGRW9J?=
- =?utf-8?B?M0grSkFJUGlWSXJBVDBJL0xuN1YxaXR1Q3ZrZjNyNVFFeng5QU0wU2R6UTJr?=
- =?utf-8?B?a3hFaHdQZTZwVVNGcEw5SXFNZm9MQ0NqR2VlVDZYaGN0L25OTEp6aFRmL0Fx?=
- =?utf-8?B?T2c1V3FQNTZjRlBremRZaFoyT1djWHBpTEl3R2hSYU53TEJvdktJb3VUa2c4?=
- =?utf-8?B?TlNva0ZFZlRjSnRrNFRrUGhqYk05Ylhya1pTWldpNHlGV2VXZlY5RGRkaG9Z?=
- =?utf-8?B?cXJTUW13enNxNGVWSE5udGdPUVRXaWhuOWFtaXZUby9BVGNZeXlZRVY0ZnBH?=
- =?utf-8?B?T25JTytPVEFCcDhIUlBaWUZidjU3N0VTMnF2RlBYOGJNZmJzamhEQUFxMlhO?=
- =?utf-8?B?dzRVNUFoS2hGN1BldW15cDNpbk55Q1RETVREdEdlWU4xTHRUM1hLQ1FrVjcz?=
- =?utf-8?B?YVRLa2xSTEFLeWl0WGlpUm9kRHpBUE0zOWgwSE1US2c4ZnhUTmpaanNEbkZ2?=
- =?utf-8?B?NVR4WW5ZQzVZTjh5cEx5c0hmdmVsUkFac0VJaFRRT2tUN2tiRkEyMGFtRTlK?=
- =?utf-8?B?SnBDOG5iZnZtaFZmYTlmZVcvbzNaM2VaQ0VBMHhuT2p1R3RuZ3piYUgzbW5R?=
- =?utf-8?Q?rwhDIxs0GuepoYBc3iDAyPH97Z2vA5xrO5oDH?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <E39155B1CE55B64A99AA0D458FFC1F7B@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdJjKds+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C0361F000D9;
+	Tue, 22 Dec 2026 00:56:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797900966;
+	bh=WyPF5viNKBMGdxUdiDco/h3MyHKVrWyiCsEk86FTiio=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mdJjKds+1keoqUHT8nAMPYiIQkBQMuqXRzSBAiF2vaCASJOwDOwA2RTnlsMvYKP5X
+	 gjJsDfkoxt7PwAV7fsbCevA9+V2u16TNnZvGKPL5IwZ/ZCKvJB5AMsYOqLWfGBmvS6
+	 UAxlVJJgQ4uNJCFF871wt4RDafbxt6jyykB3j5nu5X0fK0bTWCGsbHFKQ2cyZCXuHj
+	 06Pc7YmY87XNUycq7k5REWS93ZZYQSKetRNRBt6k3weK9xyhj2us1Oq83kLk5Qv12k
+	 d2kXChP2M4QmeYByI4lKz4BaD/dpGyQ6fEED6g+YzTxhD27cl0NLsz9/DmreZC9e1g
+	 af6kKP9ms2Hyw==
+Message-ID: <sashiko-outbox-283584@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v13 08/22] ntfs: punch out the delalloc reservation of a
+ failed buffered write
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ernest Borowski" <ernest.borowski.git@proton.me>
+Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
+In-Reply-To: <20261222-b4-ntfs-delalloc-fixes-v13-8-6c1c5ef47a43@proton.me>
+References: <20261222-b4-ntfs-delalloc-fixes-v13-0-6c1c5ef47a43@proton.me>
+ <20261222-b4-ntfs-delalloc-fixes-v13-8-6c1c5ef47a43@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -159,28 +61,140 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MN2PR12MB4159.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6633532b-b386-46a5-f61c-08df5fc5fa7c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 00:53:22.5199
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: yk8rZJZPZk+krUbejLX1uNqJ99Ety8l9rrQLOvpGyHs5jqMzg/8C9GRVfHJfNLGzBtRBhrgdwe3JBRpdg/enKw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS8PR12MB712524
+Date: Tue, 22 Dec 2026 00:56:06 +0000
 
-T24gMTIvMTQvMjYgMDc6MDYsIEpvc2VmIEJhY2lrIHdyb3RlOg0KPiB4ZnNfZnNfc3luY19mcygp
-IG9ubHkgZm9yY2VzIHRoZSBsb2csIHdoaWNoIGZsdXNoZXMgbm90aGluZyBpZiB0aGVyZSdzDQo+
-IG5vdGhpbmcgdG8gd3JpdGUgdG8gaXQuICBUaGF0J3MgdGhlIGNhc2UgZm9yIGFuIGluLXBsYWNl
-IG92ZXJ3cml0ZSB3aG9zZQ0KPiB0aW1lc3RhbXAgdXBkYXRlIGhhcyBhbHJlYWR5IGJlZW4gY29t
-bWl0dGVkLCBieSBhbiBmc3luYygpIG9mIGFub3RoZXIgZmlsZQ0KPiBmb3IgZXhhbXBsZS4gIHN5
-bmNmcygpIHRoZW4gd3JpdGVzIHRoZSBkYXRhLCBidXQgbGVhdmVzIGl0IGluIHRoZSBkaXNrDQo+
-IGNhY2hlLCBzbyBhIHBvd2VyIGZhaWx1cmUgY2FuIGxvc2UgaXQuDQo+DQo+IEZpeCBieSBmbHVz
-aGluZyB0aGUgZGF0YSBhbmQgUlQgZGV2aWNlcyBpZiB0aGUgbG9nIGZvcmNlIGRpZG4ndC4gIERv
-bid0IGRvDQo+IHRoYXQgb24gYSBmcm96ZW4gZmlsZSBzeXN0ZW0uICBUaGUgZnJlZXplIGhhcyBh
-bHJlYWR5IGRvbmUgaXQsIGFuZCBpZg0KPiBkZXZpY2UtbWFwcGVyIGhhcyBzdXNwZW5kZWQgdGhl
-IGRldmljZSwgc3luYygpIHdvdWxkIGJsb2NrLg0KPg0KPiBTaWduZWQtb2ZmLWJ5OiBKb3NlZiBC
-YWNpazxqb3NlZkBiYWNpay5pbz4NCg0KTG9va3MgZ29vZC4NCg0KUmV2aWV3ZWQtYnk6IENoYWl0
-YW55YSBLdWxrYXJuaSA8a2NoQG52aWRpYS5jb20+DQoNCi1DaGFpdGFueWENCg0KDQo=
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ntfs: OOM or mapping error in ntfs_attr_punch_delalloc()
+  leaks reservations
+- [Medium] ntfs: unconditional ntfs_attr_map_whole_runlist() in
+  ntfs_attr_punch_delalloc()
+- [Medium] ntfs: quadratic realloc and linear scans in
+  ntfs_attr_punch_delalloc()
+--
+
+commit 84ce8659c517e872de7ae1b4ec7e162125ed2f88
+Author: Ernest Borowski <ernest.borowski.git@proton.me>
+
+ntfs: punch out the delalloc reservation of a failed buffered write
+
+This patch adds ntfs_attr_punch_delalloc() and hooks it into
+->iomap_end(), the ->iomap_begin() zeroing error path, and
+ntfs_write_rollback() to convert unused LCN_DELALLOC runs back into
+holes and release their cluster reservations when a buffered write fails
+or comes up short.
+
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 23963b75abda1..a5e6b8c88d155 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -4502,6 +4502,75 @@ void ntfs_release_delalloc_evicted(struct ntfs_ino=
+de *ni)
+
+[ ... ]
+
+> +void ntfs_attr_punch_delalloc(struct ntfs_inode *ni, s64 start_vcn, s64 =
+len)
+> +{
+> +	struct runlist_element *rl, *new_rl, *punch_rl;
+> +	s64 vcn =3D start_vcn, end_vcn =3D start_vcn + len, run_end;
+> +	size_t new_rl_count;
+> +	int err;
+> +
+> +	lockdep_assert_held_write(&ni->runlist.lock);
+> +
+> +	err =3D ntfs_attr_map_whole_runlist(ni);
+> +	if (err) {
+> +		ntfs_error(ni->vol->sb,
+> +			   "Failed to map the runlist to drop delalloc runs: %d", err);
+> +		return;
+> +	}
+
+[Severity: Medium]
+Does ntfs_attr_punch_delalloc() need to call ntfs_attr_map_whole_runlist()
+unconditionally?  LCN_DELALLOC runs only exist in memory inside
+already-mapped fragments of ni->runlist.rl, never in on-disk mapping
+pairs.
+
+On a lazily mapped multi-extent file, an IOCB_NOWAIT buffered write
+returning -EAGAIN forces synchronous reads of every unmapped MFT extent
+while holding exclusive i_rwsem, invalidate_lock, folio_lock(), mrec_lock,
+and write runlist.lock, blocking the non-blocking write and stalling I/O.
+
+Returning early when ni->i_dealloc_clusters is zero and walking only
+already-mapped runlist fragments would avoid loading unrelated extents.
+
+> +
+> +	rl =3D ntfs_rl_find_vcn_nolock(ni->runlist.rl, vcn);
+> +	while (vcn < end_vcn && rl && rl->length) {
+> +		run_end =3D min(rl->vcn + rl->length, end_vcn);
+> +		if (rl->lcn !=3D LCN_DELALLOC) {
+> +			/* runs are contiguous: the next one starts at run_end */
+> +			vcn =3D run_end;
+> +			rl++;
+> +			continue;
+> +		}
+> +
+> +		new_rl =3D ntfs_rl_punch_hole(ni->runlist.rl,
+> +					    (int)ni->runlist.count, vcn,
+> +					    run_end - vcn, &punch_rl,
+> +					    &new_rl_count);
+> +		if (!IS_ERR(new_rl)) {
+> +			kvfree(punch_rl);
+> +			ni->runlist.rl =3D new_rl;
+> +			ni->runlist.count =3D new_rl_count;
+> +		} else if (vcn =3D=3D rl->vcn && run_end =3D=3D rl->vcn + rl->length) {
+> +			/* A whole run needs no memory to become a hole. */
+> +			rl->lcn =3D LCN_HOLE;
+> +		} else {
+> +			ntfs_error(ni->vol->sb,
+> +				   "Failed to drop delalloc run at vcn 0x%llx: %ld",
+> +				   vcn, PTR_ERR(new_rl));
+> +			break;
+> +		}
+
+[Severity: Medium]
+Can an -ENOMEM failure here leak the vol->dirty_clusters and
+ni->i_dealloc_clusters reservations for the remaining delalloc runs?
+
+When a partial-run punch fails under memory pressure in
+ntfs_rl_punch_hole() (which allocates punch_rl and new_rl with GFP_NOFS),
+the whole-run fallback does not apply and break abandons both that run and
+any later whole LCN_DELALLOC runs that could become LCN_HOLE in place.
+
+An -ENOMEM or unrelated extent error from ntfs_attr_map_whole_runlist()
+above likewise returns before dropping already-mapped delalloc runs.
+Without dirty folios over them, writeback never allocates those runs and
+their reservations leak until truncate, fallocate, or inode eviction.
+
+> +
+> +		ntfs_release_dirty_clusters(ni->vol, run_end - vcn);
+> +		ni->i_dealloc_clusters -=3D min_t(s64, run_end - vcn,
+> +						ni->i_dealloc_clusters);
+> +		vcn =3D run_end;
+> +		/* the punch may have given the runlist a new array */
+> +		rl =3D ntfs_rl_find_vcn_nolock(ni->runlist.rl, vcn);
+> +	}
+> +}
+
+[Severity: Medium]
+Can this loop hit quadratic O(K * R0 + K^2) runlist reallocation and
+linear-scan overhead when punching K delalloc runs?
+
+If concurrent MAP_SHARED page_mkwrite faults dirty K non-adjacent pages
+during a buffered write into a hole, the delalloc run splits into K runs,
+and a short write invokes ntfs_write_delalloc_punch() per clean gap under
+exclusive i_rwsem, invalidate_lock, and folio_lock().
+
+Each call runs O(R) ntfs_rl_find_vcn_nolock() scans (including when
+vcn =3D=3D end_vcn) and invokes ntfs_rl_punch_hole() even for whole runs,
+doing two more O(R) scans, a throwaway punch_rl allocation, and a full
+runlist kvzalloc/memcpy/kvfree while stalling concurrent I/O and faults.
+
+Using O(log R) __ntfs_attr_find_vcn_nolock(), flipping whole runs to
+LCN_HOLE in place first, and skipping the lookup when vcn =3D=3D end_vcn
+would avoid this churn.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ntfs-de=
+lalloc-fixes-v13-0-6c1c5ef47a43@proton.me?part=3D8
