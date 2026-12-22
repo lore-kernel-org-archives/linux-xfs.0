@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797924827;
-	b=cyosBJ+NRaj36clrHuGcdyFclp9d8uHQvHr45tFg6zjgLYVKB0olQ+5Yxnwj4/tGPruw
-	 /3WxgHg3b1b0KF+JhjPRjznPU4PBnSnQOP47rMAlOPltClXes1naT7sRnPyqmYvSmpXJQ
-	 odVKqaJAto6kOwhM6Wg/IXfFT/AZrGZNbt2HcmrI1Brv5Cgn8CkSdMRjz//lZUvIgcTpU
-	 I8WbrNFB/MYBfHNp0Hfx4NfbD09qz2iw1G8VYW+XW6Lz1Q+jBWOCtCAv9NiHj6XM+1tua
-	 QLlM25Ew3KG3l1GYzUpEcqgLAyh8O+Cuxn0dHu7eQcxegqFcrDV0Ldv3bGp+Qt1SOTg==
+	t=1797925066;
+	b=uEsABeVgG5mLUAO+x4bXAP7WaL3/5ie1I38YudkO5PsAnwJ/fiB+3cB9oYq+odZmO6v/
+	 bJMX4+bwZ9PTXDYpOVNq6Ht+dCXIMDD2mjifxeU9pMT6R4S2B3t2aHIbqNsihGa/YQ6WO
+	 doDxgRyCQCdkel8iJup5whxwK1Ebo0pHJsjO35unNoeQIY0RuUORsybZqanDBwvkfQQR3
+	 gF5Kc4vQm6IyayVv62CvGvhhDP646+3TpiRJ3qvzR1QmKs+S1wzbOeM1+SqiCRIPdY+Ec
+	 RR2yAA271HOgLxZrDIID0h55vGJ8ZwjxD9mEmRhu3E6/H8NFNLdmE+9fvGQSOEz8JQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797924827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797925066;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-SRS-Rewrite;
-	bh=t5Xlh9pn7rhW8pKa82uGxFNmF6ryo1gcLdKpKKulLJM=;
-	b=qFHS4yar8vyoDQmPKkzhPwdVMLqRYaonpBDoKKmySJCrT/HJLySd5Dxl8SulKNaKN8vg
-	 oaX4ZCg2ePFM0CXz6CQJJXrmkykWMTkS2XpbxGtrIDX5rlKdJ1UslKCPCaa7QXlSXp2Ml
-	 du0oN+G/Dd+W4XqpiUAmReVK+PILou61CKfpnmaAOul0k61YR7Wy5kY/VGX/0FsWedIzg
-	 Vd4pdOeg4z6kFdLSUI7CPE8VcGI8V72Sax/qOIuZtS6zO8FaPtaGRg821onw19WSbH4ZC
-	 teD0et/y1+6aTyzTFmPzzxpdLN8Fp36NweeMSTTRmzzCRiuIxVvoSj2kZ/c75vS7IcA==
+	bh=da1Ed3j05rtAkwQu8lFEXxtkBYvfxI3g6aN7uBNRXGw=;
+	b=VKr8bvLGFFZRXLdGNUNXuRhO2bMNFQ4V1NPmLLPV7d7EWOpQFMUZnR553/7lr+3ZrTn6
+	 sLMMsju1v6/gznpcXtkBtYBGGMt6dquusM1wf1OcLLgNW6eW+O/cXdTNe73sjE2/GWIdZ
+	 FS2UZAadZ4ZM+tYofjRgU/4EZb3QMk7cRlL3n13a92DxF3yAAt5OYd4y7psgJ8gHZGRLv
+	 yTu6XrsCd43l/yLYxltQTEjCOuS3wbnkntFmvojlur0YbDLN+GLFplYLaEKYKtq+bgvc7
+	 xSm1+UMmM2dEq6vvhV5hmTv82JadXfOZ6c2D85wNUJo+v9MgVWEQJZ190t7aYiiKIyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qQsJzC3E;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2X1PGwhg;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2171606A31A;
-	Tue, 22 Dec 2026 07:33:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2171606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DDE606A333
+	for <linux-xfs@vger.kernel.org>; Tue, 22 Dec 2026 07:37:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77DDE606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qQsJzC3E
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2X1PGwhg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
 	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=t5Xlh9pn7rhW8pKa82uGxFNmF6ryo1gcLdKpKKulLJM=; b=qQsJzC3EAGbGxT2tCc+LaWOYXt
-	LYMOl3bOVaeb/oUNs7/dbOcrJcWFPgBZ+xeUySLsgZgLS3BjVvaRikYq0lS4aCdTGiZsZb705dbnC
-	sIWnkzGUYjx001R03+yn709r4VVPS3BcsvOWmkTliUgdxvLNrCbfciLO3zC8dMLOQjTDW3i1pjvQl
-	VBf3VLGOm9M7aA9QJdnCg1l4YjY7zULaw9HyZSW3KgIitrOys/IfLOIims/yVnn5aRlIldvz+OmMY
-	32wVS3ZZPGDmIdqR0Jdb+0a2ZleR2i3xLdae4kK7iqtJ6j5EIp8OMozidKabmpsnf05G4s+B8BK0Z
-	gCDYhe/Q==;
+	bh=da1Ed3j05rtAkwQu8lFEXxtkBYvfxI3g6aN7uBNRXGw=; b=2X1PGwhgHP5yfNlH4hBbpiAwH+
+	nPBg8xg08R861UXVu25sIiY7Og78pqLdlnhY84b+tUCvf82br33XUnzf/ptYnSmcRoXTfS9aph8Rj
+	NbrNiUkgAkZZfkKODlkYKjFIkToV0tTCWn+6HUkoFKdHfnhh775R+oHvnyU+1S68YUvsQg/MnlZQF
+	E51QYYVs04QORmjrRf7jGEkG5EY8zam/do5aWNsoNYnXFIstsjKgBZzAuyQjRMHi6JuKovjxtT9Hk
+	09PNeVzST+1mko15nag2M1d32YtQ7Swtg+n2W5rFrTApGj5khUW7eho50a3T/3t/rhiBvOUge8mwC
+	1LBkJxIQ==;
 Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfuNW-00000009xa9-0zaZ;
-	Tue, 22 Dec 2026 07:33:46 +0000
-Date: Mon, 21 Dec 2026 23:33:46 -0800
+	id 1xfuRN-00000009xp2-47Ix;
+	Tue, 22 Dec 2026 07:37:45 +0000
+Date: Mon, 21 Dec 2026 23:37:45 -0800
 From: Christoph Hellwig <hch@infradead.org>
-To: clusk@northecho.dev
-Cc: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org,
-	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
-	Christoph Hellwig <hch@infradead.org>,
-	Zhang Yi <yi.zhang@huawei.com>
-Subject: Re: [PATCH v3] generic: kill a truncate just before it zeroes the
- EOF block
-Message-ID: <ayon2kfYZOvmY_kz@infradead.org>
-References: <20261221-generic-kill-zeroing-v3-1-b916184ef4cd@northecho.dev>
+To: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Cc: Christoph Hellwig <hch@infradead.org>, linux-xfs@vger.kernel.org,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	"Darrick J . Wong" <djwong@kernel.org>
+Subject: Re: [PATCH] xfs_db: fix rdump of remote xattr values
+Message-ID: <ayooyZr2iV4MCpv3@infradead.org>
+References: <20261218140217.1182904-1-moha.bekh.pro@gmail.com>
+ <ayjC2KJZ7yMZ7MfQ@infradead.org>
+ <CA+TGQ+qow8q3Lv68pRrvapieyKXk4wgg7C_Oeq_qnfrtAkAAdw@mail.gmail.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -68,12 +68,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221-generic-kill-zeroing-v3-1-b916184ef4cd@northecho.dev>
+In-Reply-To: <CA+TGQ+qow8q3Lv68pRrvapieyKXk4wgg7C_Oeq_qnfrtAkAAdw@mail.gmail.com>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Looks good.  While the Sashiko comment is technically correct, I don't
-see any good way how we could cater for random background writeback
-to come in here.  The solution is to not run xfstests concurrently
-with other page cache intensive work..
+On Mon, Dec 21, 2026 at 12:50:06PM +0100, Mohamed Bekheira wrote:
+> On Mon, Dec 21, 2026, Christoph Hellwig wrote:
+> > Can you wire this up for xfstests, please?
+> 
+> Sure.  xfs/633 already rdumps ATTR.FMT_EXTENTS_REMOTE3K, but it only
+> compares stat output and file data md5sums, never xattrs, which is why
+> this went unnoticed.  I'll extend it (or add a new test) to compare
+> xattr names and values before and after rdump, and send it to fstests.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Yes, fixing an existing test is even better!
+
+> > I'm a bit worried as we might be called with a locked buffer here, which
+> > will deadlock if use_xfs_buf_lock is set.
+> 
+> I looked into this.  The callback does run with the attr leaf buffer
+> held by xattr_walk(), and libxfs_attr_get() reads that same leaf again.
+> But rdump passes the empty transaction from libxfs_trans_alloc_empty(),
+> and the leaf buffer is joined to it, so the second read is satisfied by
+> xfs_trans_buf_item_match() and only bumps bli_recur; b_lock is not
+> touched.  With tp == NULL, __cache_lookup() notices that the same thread
+> already holds the lock and takes the recursive path (warning + b_recur)
+> instead of blocking.
+> 
+> To check, I forced LIBXFS_USEBUFLOCK in xfs_db: with the patch, rdump
+> completes with correct values and no new warnings.  With xattr_walk()
+> hacked to pass tp == NULL, it also completes and prints two "recursive
+> buffer locking" warnings for the leaf block, but does not hang.
+> 
+> So it doesn't deadlock today, but it does depend on that recursion, so
+> I agree a comment is warranted.  For v2 I'd add something like:
+
+The recursion is actually an inherent feature of the trans_buf
+interface, so we should be fine.
+
+> /*
+> * xattr_walk() holds the attr leaf buffer while calling us, and
+> * libxfs_attr_get() reads it again.  That is fine as long as the
+> * walk runs in a transaction (rdump uses an empty one), which turns
+> * the second read into a recursive buffer reference.
+> */
+> 
+> Alternatively xattr_walk() could hand the remote value location to the
+> callback, so rdump could call libxfs_attr_rmtval_get() directly without
+> a second lookup, but that touches the repair/pptr.c callers too.  Happy
+> to do either; Darrick, any preference?
+
+That does sound somewhat useful.  It would simplify attrlist_print.
+The best way to do it would probably a flag to request xattr_walk to
+retrieve the value.  IT would be a no-op for non-remote attributes and
+otherwise request the actual attr_get.
+
