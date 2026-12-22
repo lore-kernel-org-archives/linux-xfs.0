@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797917735;
-	b=J6Dzsvs0rN11qIH+crN1R3Z+luypXVg8VvfrYoImNP67pSi123A/JKipJQJ7kPc9xgxs
-	 DeQHwEMUDTUQhyLJwUHiq4keiULurhvSVqG9V3ErUJ3gs6HwEo1JyM0Lr0pBkzwxFFRYj
-	 bwhZbFqzuGbABUWnD0HIi+pVHJQeHESSO1ApWSGUOFwB88SM/Qv0EFgpnzbu5bI/NTH2V
-	 aaGNSbN8LxmW5GF4jKmojgU30rILCsFfN9C/yRi/KVXf1sqOVgaNrwli3A9WW/usJ2LUa
-	 FYxYerdnGUAeMF/BsAWROmYwbVJTG+tGlzPFMWIMLHLHXd6JM3BQjyPuTnYftslK7cg==
+	t=1797919838;
+	b=YgjvpGH71NdrIJzyDehOb/pg0KCq0Qz+PBv9RaDoCjFLo5ousuDi2x18CJ/kccnR5q4O
+	 ThhJs3LBSJTsNWvOejXUrK/kMvevQX/cVI9UPfiFWAjzQF8cZOdY7dTnliraiGcfvrn7n
+	 xGDG2D0rRiAHjutPoKmzjPcxcXtYp05VuM7yDfJXkf9HWijyHZsdMJhuwWp6aa/gjM4oY
+	 +BCRu5kch19Wtp0M8E15d2Ns3vuayvvzOhXlDjXezD8JXoHPKRg6wpNhj6CH/e+FnHQal
+	 BTyGoZfeTNGPVf9QCtiIonQa327Dp0Okb4b2oaMP6EChjM517io78vMyGawshKu1GQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917735;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hf3+M22MSyDNUY8+4F7zRRmEPUO/KQsAHbo8qQCjxSM=;
-	b=Jgq+hCQZBy62ejDH/P+uhgW+GK+Z86vbtdWV3Zbjjl4iQTknVQK4Msr1lN8iDyIx6BRv
-	 R9PpLJ2O0lN3kcsP1hI+svqvzso1cgh9Tf0yIAFxdjBg6ykvryTSdPdaU/FCEIVJSVBRZ
-	 wC9Cjmj6NR7YJDW0BETaZgvAolmhUj6oBAun1T9fxuGOpOy+NwCNVi7LbfuuqPWtnCv5G
-	 owjVTVZS1I1aCBbDegUHs28lHpCAhA/OyC/Azr5EnQ4JT6xS9zup5mOyCNWPuQwLbUMiX
-	 MwkA0u5HdDrEJJctQ+PrkyS519gD+VInVGI9rD+/doLpxB4oNVKNlm4DGXwfTy6X71g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797919838;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=Ue18AAlwQd+vHiky/DKuHPB8wG+bGE4NV7EIuxhTWYQ=;
+	b=1mTWP/OfuDxUaMaA7AEz65XwsGVS8LGb2kgRt4QQdYV4fwsaR68hutgU4ZJrLTGJVErN
+	 BXyXu9QJ2F5VtI6bO1vJ3iPdMpXSCLZY4vtS46Ig8kQRrzyTj6UdRYX4DzqAaE5KPIpZ9
+	 tc/JoLP1Gz3Gj3qDS8t4J0AA4GcMjqEidLSn8H9EiQWYm3sBRJzISoqlN7iuiFIZhZu6u
+	 1hSqVMQNWH0RyS5bODh3ICaZY4CAqM+BI9XENleQEd15jJx0QAykmgvMfTtaiqtjapfwB
+	 xoUt9yNS/YjzD7P7wkmFOw0EI8mos5ArhRb2hNFeAgtF4BPns0Kn6svxovzVpqC5PNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYnYk+xu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=TtFdxAGd;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EAD6606A333
-	for <linux-xfs@vger.kernel.org>; Tue, 22 Dec 2026 05:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC642606A31A;
+	Tue, 22 Dec 2026 06:10:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC642606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYnYk+xu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3636B1F000DA;
-	Tue, 22 Dec 2026 05:35:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797917735;
-	bh=hf3+M22MSyDNUY8+4F7zRRmEPUO/KQsAHbo8qQCjxSM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fYnYk+xurgt6HeAin2OVysAG8b2kHKLF6b3QmT3/4/elCFeNWw9sTgARZVXpztqJ2
-	 r1zCvqlCnFbDR6CWjJe34yMs/IYjHNF88cfKM8KQOOIvVxjIHVxtc0OnJ47QxaTe7u
-	 T2xsnbh9rrUHl8d376NPe1l+cwqdHt6wPGuGOWhCpp2UaJ7WiawjU24bmgyC2VIspr
-	 YCkJio71TqRZCCNyz1iZ/LG02oNF7r4qwgqRZrNRwnTuAG9Yb4nR6I5IfVlPxTRGOR
-	 2PMy8Bux4iTAHGVVq2kibezvbGksG/4dR3VR05oD7U1UfLbv6uPS31+HDRQoy8YJgf
-	 O8c4aagHKV5zQ==
-Message-ID: <sashiko-outbox-283810@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/4] xfs: bound trylock retry loops in online
- scrub/repair
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ziheng Zhang" <zyhengzhang@gmail.com>
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20261222051413.1429075-1-zyhengzhang@gmail.com>
-References: <20261222051413.1429075-1-zyhengzhang@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=TtFdxAGd
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jtl9H6GXlz8XrrJ;
+	Tue, 22 Dec 2026 14:10:27 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797919827;
+	bh=cSUUzhazBvnpfoJfYeui0sIVCDQd/Tgh9MJ/uBYAeVc=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=TtFdxAGdS45UZMvgB9zMiu0KEP8tdjioO/bob/9jZs+jMd8udQw0eNZKErnPj3uQI
+	 HmgHoqesRV89oKeDYbIAD6oK9U+kbLROLSxYimRffn6H4Nl9WwSHsyrCHXgwEdyUox
+	 2xL8ewNHG/AfrUB+i6xMg9UGB94/1BA1JDPz3dW00rG+wLBN0CPRlMJbcR5WSA1/My
+	 y3ogY6txwupAVgGKTAAc/vy5bg+yp54Sg5PTKX63xWh95rbtgub8ssKPNs/kFsfR0P
+	 jHjo8ble2Usm5r3e+ytPcL5pIa1OyueC9/TBlz2tqMEj6uiXMGPvGwjAtpMNJhcfXs
+	 O17Vqh/bIyKHw==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6BM6AIS4017033;
+	Tue, 22 Dec 2026 14:10:18 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 22 Dec 2026 14:10:20 +0800 (CST)
+X-Zmail-TransId: 2af96b2a144cc31-0559c
+X-Mailer: Zmail v1.0
+Message-ID: <20261222141020220SRK7hR1a_rruuYRcca6xz@zte.com.cn>
+In-Reply-To: <ayKLRbbR-WkBauwG@infradead.org>
+References: 20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn,ayKLRbbR-WkBauwG@infradead.org
+Date: Tue, 22 Dec 2026 14:10:20 +0800 (CST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,17 +72,33 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 05:35:34 +0000
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <hch@infradead.org>
+Cc: <cem@kernel.org>, <linux-xfs@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSF0geGZzOiBjbGFtcCBYRlNfSU9DX0ZTQ09VTlRTIGZyZWVkYXRhIHRvIHplcm8=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BM6AIS4017033
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Tue, 22 Dec 2026 14:10:27 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2A1453.000/4jtl9H6GXlz8XrrJ
 
-Sashiko has finished reviewing this 4-patch series:
+> Overly long line.  But I think it would be good to factor this into a
+> single helper that also brings over the comments from the statfs side.
 
-- Patches 1, 3, and 4: no issues found.
-- Patch 2 ("xfs: bound trylock retries in xrep_orphanage_iolock_..."): 3
-  potential issues (1 Medium, 2 Low)
+Agreed. I'll send v2 with the clamp factored into a shared
+xfs_freecounter_available() helper and the statfs underflow comment moved
+into the helper.
 
-A detailed review has been sent as a separate reply to patch 2.
+> Also can you wire up your reproducer for xfstests?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222051413.1429=
-075-1-zyhengzhang@gmail.com
+Yes. I'll send the reproducer as a separate xfstests test that checks
+XFS_IOC_FSCOUNTS freedata does not exceed the filesystem block count.
+
+Thanks,
+Shao
