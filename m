@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797950836;
-	b=2SaYX0DZ+Wo3XtChjJGQ7xMibitFsiii+WdjgGzbGgRbA/53mLJ8qOfb1+1rux+/rqEw
-	 oyVI2Z5PDqPPterEUgVL4MVuhgbiLywgSeQ6htqFHI5oSI7xIsETfTWsEN+ZrsMavdOe9
-	 axo7adryFS6CJf2dvTO+2Ht2dh17R0CGlJ0UN1YIgjSdl2Pb6qg95KkOLORp7LTDWqAEW
-	 xH7emMWYMromPfeB7izpPt0Tj2JacNz8t8D4XDDOcm1iLHT0ojVxNEtNodrH8VkZByjKY
-	 Kjt3SUJBX/hv1D4N891CqCWjlCcjqMLSuJLaTaT7wwYphzKb3bHaA0uU4bYHVsvtbFQ==
+	t=1797952458;
+	b=SRe9NPdNcYT8d4pcwro9FH1AVIEZ9arqKJQ+kqZ/dInatj/XxIxucxJYndKumAvtKvNi
+	 s4No9cWQCdWfPZZU9v5jhOTO1R17f7TRl9ZpdX1usnT5hmzSjpF2J+zPBI7V4wXPniU84
+	 6QVEXc2BEpW6tmqUzxw3OzRV+BXP4c8q3ga3jBod+/LvbSJgFxzvD1l7NK3earDycc7rK
+	 XGzZS+AvVE4bYZwz2dwnyX0VyQGEvAJbzOUw57FuF4IePcnvdr6xKG82KCSC6ayxAeC5E
+	 gcL5C/3MdO3FCU1QrrWdJ28Ejbj2gSn+NVRRleD76k4ov+IuEoaRrXF8S+vHvmc2IUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950836;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=I2zjOG2Fuf+6ymov05weGR/aDftlPxkw85y9hIMprkw=;
-	b=UXw8kY1qGkbna7dLa0PIf1mX2LhYEt17vGpVoqWyeT/Id+oQmvBepXOmX70t5IHzbXdh
-	 +X6t5N67GKu240Cwbo5hfFkZz3cToeQQNuaVdeBdkm4nauDhYA4OWDu3V734P2ZFFqH03
-	 5BZ8DQQAfDMUhoV5wdyTv2rU1XCP1iStQUhGldPUIl7b4rjjNHARdnyvPHWnohuoyrh42
-	 vCsrcIwKINCCfnQnmO7kZQGnvxFgu5vXGzx8HK4NPH4sBgD/qhS3+WvOTC8QIy4WGQ86k
-	 DBoT/VRgVF08/01RcoKHxeFu9Ki1LGWrO71OsNkc+xSpp9nZK8OnL7ZRZPSxWq+8aDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952458;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=ONlhrYa33q11PwOuSWMMlMGHcfq+YQ9W166ygHxn/JY=;
+	b=RHG3EX1/jKmTqU3w6Q1PhG1AIaLogyx1V5ClfsO3RgKi/xNXhKbSSwd1tzeSEtZneA7l
+	 wyjuqSoS8Sekugx3m71yWCb/LN4o+bXwgOX8YTxsNIgQwgLqLfP7Iln3xTZ9jfzk2TZe8
+	 A2rEDZ3Lb2J9AjP5u+FmsIABrb6mcIAln1Ypw4akOM82paHRa86JUnYQ2zuzFPFyuDcbn
+	 Gqs/Y08nUZrnDij9wzYq4xqLvGLtNknrQrwRQ5bY4gfkGFG7z0VahlWnsQwe8MtgOh4Cb
+	 T98f3Ke/P63PVtxOUye2YrGHnmcSuU3VMtfyRuW9+jTKWuWAjhBmxBOiYZ7GcHj2Cvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVn3sCQ7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkH588wI;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20E8606A333;
-	Tue, 22 Dec 2026 14:47:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42B2606A31A;
+	Tue, 22 Dec 2026 15:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVn3sCQ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E020B1F000D9;
-	Tue, 22 Dec 2026 14:47:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797950836;
-	bh=I2zjOG2Fuf+6ymov05weGR/aDftlPxkw85y9hIMprkw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OVn3sCQ7httdFHvCHdM8Xj3HT1HDlYqxOyQldlDvDuAsTkCzKhQtBwfIpLlNJhQ6c
-	 qOh3tV0VOJSOPp8vwg9VJfRJPQRaSdroeu5yd4/zuu/GchpKIRSCnIVMrIuqTW4ouf
-	 gB7xLb+JURcAWDP3aZyZRdvvnJv3Gj31+omKweumDdHTfIFeo/YVoqMbFljPtIYm2o
-	 xiOwAwFZsmfLIXI3dWTbkwyxTwH1mT4AZAETl/bqPErYkvPgSzsU0BCaJSE5NcCghf
-	 tbNLXBAxpahKHuaX6KN7npgZtT+pHtl9Wl6MRrtQCD1/1VgJcuJMouvAqqPTmCtYcL
-	 CSZsqNKKxmppA==
-Date: Tue, 22 Dec 2026 22:47:10 +0800
-From: Zorro Lang <zlang@kernel.org>
-To: Anand Jain <asj@kernel.org>
-Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net
-Subject: Re: [PATCH v3 20/20] fstests: verify f_fsid for cloned filesystems
-Message-ID: <ayqNXUEx4LG-vhSs@zlang-mailbox>
-Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net
-References: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
- <20261213-f_fsid-v3-20-528f214bf54b@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rkH588wI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=ONlhrYa33q11PwOuSWMMlMGHcfq+YQ9W166ygHxn/JY=; b=rkH588wIM34/M7InNiTb2WYseY
+	0mGGOZUoYevB6WtWj7xCHjGiuDYPjbEaL8gOzEE3xEyAe30vOpc5VsM+CtOhQWD2A9WmAp0hgN1HQ
+	iivcRREGVABoEvAj6mcK/Rdh5wWgDvSV7XYMfa12mYw5S+82Ap0HeVGNddHMIixzRacshD0xo7m2u
+	22qbtEuc4OuxQr7u7fBtxxuu5qUDxWXCju9YnpX32CBTVrK4msxlMKILvIn8Mwomce6VoTvYYwI1w
+	ZAPvV8ikUBl23siM3DCWMpXbCCCTX7uVuO/dCQCbguKfYfDM7aSW5AWRoi6Q400Yh25a3Ze3MS4xN
+	AlOUfrSA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xg1Z9-0000000Av9c-1t2V;
+	Tue, 22 Dec 2026 15:14:15 +0000
+Date: Tue, 22 Dec 2026 07:14:15 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: shao.mingyin@zte.com.cn
+Cc: cem@kernel.org, linux-xfs@vger.kernel.org, hch@infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] xfs: clamp XFS_IOC_FSCOUNTS freedata to zero
+Message-ID: <ayqTxza_-Vk5DPEI@infradead.org>
+References: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -64,140 +65,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213-f_fsid-v3-20-528f214bf54b@kernel.org>
+In-Reply-To: <202612221903222716fzZislvUzQS61FY1b0Ze@zte.com.cn>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Sun, Dec 13, 2026 at 11:20:23PM +0530, Anand Jain wrote:
-> Verify that the cloned filesystem provides an f_fsid that is persistent
-> across mount cycles, yet unique from the original filesystem's f_fsid.
+On Tue, Dec 22, 2026 at 07:03:22PM +0800, shao.mingyin@zte.com.cn wrote:
+> From: Shao Mingyin <shao.mingyin@zte.com.cn>
 > 
-> Signed-off-by: Anand Jain <asj@kernel.org>
+> xfs_ioc_fs_counts() computes freedata as the estimated free block count
+> minus the number of blocks that are unavailable for allocation.
+> xfs_estimate_freecounter() returns a signed value, but
+> xfs_freecounter_unavailable() returns uint64_t, so the subtraction is
+> performed in unsigned arithmetic and wraps around when the free block
+> counter is below the unavailable count.  The ioctl then reports a
+> freedata close to 2^64 instead of zero.
+> 
+> A filesystem can get into that state when the administrator reserves the
+> free space: XFS_IOC_SET_RESBLKS sets a reservation larger than the
+> available free blocks, leaving the free block counter at the unavailable
+> count.  Freed blocks then refill the reserve instead of the free block
+> counter, and subsequent freespace btree growth increases the unavailable
+> count without decreasing the free block counter.
+> 
+> Commit 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as
+> available") changed the FSCOUNTS ioctl to subtract the unavailable block
+> count as statfs() does, but only statfs() clamps the result.  Commit
+> f0b9e58eee23 ("xfs: fix f_bfree underflow in statfs()") later restored
+> that clamp in statfs() after a refactor.  The FSCOUNTS ioctl, whose
+> freedata value is used by xfs_io statfs, xfs_quota free and xfs_scrub's
+> fscounters, still reports the wrapped value.
+> 
+> Factor the clamp into a shared helper used by both statfs() and the
+> FSCOUNTS ioctl, and clamp freedata to zero the same way statfs() does.
+> The 5.18-6.14 code uses percpu_counter_read_positive(&mp->m_fdblocks) -
+> xfs_fdblocks_unavailable(mp); backports to those series need the
+> equivalent clamp.
+> 
+> Fixes: 85bcfa26f9a3 ("xfs: don't report reserved bnobt space as available")
+> Cc: stable@vger.kernel.org # v5.18+
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 > ---
+> Changes in v2:
+> - Factor the free block clamp into a shared xfs_freecounter_available()
+>   helper and move the underflow comment from statfs() there.
+> - Wire up the reproducer as an xfstests test (sent separately).
+> 
+> v1: https://lore.kernel.org/all/20261215202321957gMPzwzHLKudZhnVRvhNPh@zte.com.cn/
+> 
+> Tested on 7.4.0-rc5-next-20261204 (29beb21c21ad) with an x86_64 QEMU
+> guest and a 2 GiB XFS image.  The guest creates 3000 64 KiB files, fills
+> the rest of the filesystem with one large file until ENOSPC, reserves
+> 100000000 blocks with XFS_IOC_SET_RESBLKS, deletes every other small
+> file, syncs, and calls XFS_IOC_FSCOUNTS.  The unpatched and patched
+> kernels are separate builds of the same commit and configuration and
+> differ only by this diff.
+> 
+> On the unpatched kernel the ioctl reports a wrapped freedata instead of
+> clamping it to zero as statfs() does; the patched kernel returns zero:
+> 
+>                             unpatched              patched
+>   freedata (blocks)         18446744073709551578   0
+>   f_blocks (blocks)         521728                 521728
+>   f_bfree (blocks)          0                      0
+> 
+> The trigger uses the root-only XFS_IOC_SET_RESBLKS ioctl; the underflow
+> magnitude depends on how many freespace btree blocks are allocated while
+> the reserve is pinned (38 here).
+> 
+>  fs/xfs/xfs_ioctl.c |  4 ++--
+>  fs/xfs/xfs_mount.c | 18 ++++++++++++++++++
+>  fs/xfs/xfs_mount.h |  2 ++
+>  fs/xfs/xfs_super.c |  4 +---
+>  4 files changed, 23 insertions(+), 5 deletions(-)
+> 
+> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+> index c76e36dadf95..ab73607b2425 100644
+> --- a/fs/xfs/xfs_ioctl.c
+> +++ b/fs/xfs/xfs_ioctl.c
+> @@ -1245,8 +1245,8 @@ xfs_ioc_fs_counts(
+>  	struct xfs_fsop_counts	out = {
+>  		.allocino = percpu_counter_read_positive(&mp->m_icount),
+>  		.freeino  = percpu_counter_read_positive(&mp->m_ifree),
+> -		.freedata = xfs_estimate_freecounter(mp, XC_FREE_BLOCKS) -
+> -				xfs_freecounter_unavailable(mp, XC_FREE_BLOCKS),
+> +		.freedata = xfs_freecounter_available(mp, XC_FREE_BLOCKS,
+> +				xfs_estimate_freecounter(mp, XC_FREE_BLOCKS)),
 
-This version is good to me,
-Reviewed-by: Zorro Lang <zlang@kernel.org>
+I think we should move the initial counter read into the helper as well.
+Currently the two path differ in doing a full _sum vs _read_positive,
+but we should probably stick to the more accurate and more expensive
+_sum for both given that statfs is the much more heavily used API
+anyway.
 
->  tests/generic/908     | 103 ++++++++++++++++++++++++++++++++++++++++++++++++++
->  tests/generic/908.out |   2 +
->  2 files changed, 105 insertions(+)
-> 
-> diff --git a/tests/generic/908 b/tests/generic/908
-> new file mode 100644
-> index 000000000000..cbbf11288cdc
-> --- /dev/null
-> +++ b/tests/generic/908
-> @@ -0,0 +1,103 @@
-> +#! /bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
-> +#
-> +# FS QA Test No. 908
-> +# Check that the cloned filesystem provides an f_fsid that is persistent
-> +# across mount cycles if the block device maj:min remains unchanged.
-> +#
-> +# Currently, there are three different approaches for deriving statfs f_fsid:
-> +#   - XFS and F2FS: f_fsid is a hash of the uuid and dev_t.
-> +#   - Ext4: f_fsid is a hash of the uuid only.
-> +#   - Btrfs: f_fsid is a hash of the uuid for the original filesystem,
-> +#            and a hash of the uuid and dev_t for cloned filesystems.
-> +#            Mount order determines which is identified as the original
-> +#            versus the cloned filesystem.
-> +#
-> +# For Btrfs and Ext4, use external tools to update the uuid
-> +# and ensure a unique/consistent f_fsid for cloned filesystems.
-> +
-> +. ./common/preamble
-> +
-> +_begin_fstest auto quick mount tempfsid
-> +
-> +_require_test
-> +_require_loop
-> +
-> +_fixed_by_fs_commit btrfs df84f6c77377 \
-> +        "btrfs: use on-disk uuid for s_uuid in temp_fsid mounts"
-> +_fixed_by_fs_commit btrfs c2a74ed0494c \
-> +        "btrfs: derive f_fsid from on-disk fsuuid and dev_t"
-> +_fixed_by_fs_commit btrfs 72de4807ba84 \
-> +        "btrfs: derive f_fsid with dev_t only when temp_fsid is active"
-> +
-> +_cleanup()
-> +{
-> +	cd /
-> +	_unmount $mnt1 $mnt2 2>/dev/null
-> +	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
-> +	rm -rf $TEST_DIR/$seq 2>/dev/null
-> +	rm -r -f $tmp.*
-> +}
-> +
-> +rm -rf $TEST_DIR/$seq 2>/dev/null
-> +mkdir -p $TEST_DIR/$seq
-> +# Setup base loop device and its clone
-> +devs=()
-> +_create_cloned_loop_devs devs
-> +mnt1=$TEST_DIR/$seq/mnt1
-> +mnt2=$TEST_DIR/$seq/mnt2
-> +mkdir -p $mnt1
-> +mkdir -p $mnt2
-> +
-> +# Mount both filesystems simultaneously using mandatory clone mount options
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-> +						_fail "Failed to mount dev1"
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-> +						_fail "Failed to mount dev2"
-> +
-> +# Capture baseline filesystem IDs for comparison
-> +fsid_scratch=$(stat -f -c "%i" $mnt1)
-> +fsid_clone=$(stat -f -c "%i" $mnt2)
-> +
-> +# Verify that the fsids remain stable after a mount cycle, even when the
-> +# mount order is reversed.
-> +_unmount $mnt1
-> +_unmount $mnt2
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-> +						_fail "Failed to mount dev2"
-> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-> +						_fail "Failed to mount dev1"
-> +
-> +# Compare post mount-cycle values against the baseline
-> +fsid_mnt1=$(stat -f -c "%i" $mnt1)
-> +fsid_mnt2=$(stat -f -c "%i" $mnt2)
-> +
-> +case "$FSTYP" in
-> +btrfs)
-> +	# First-mounted btrfs device gets a consistent UUID-based f_fsid;
-> +	# subsequent mounts get a dev_t-based f_fsid.
-> +	[[ "$fsid_mnt2" == "$fsid_scratch" ]] || \
-> +		_fail "Original filesystem f_fsid is inconsistent"
-> +	;;
-> +ext4)
-> +	# f_fsid is always derived from the UUID for both the original
-> +	# and cloned devices, they all same.
-> +	[[ "$fsid_mnt1" == "$fsid_scratch" && \
-> +	"$fsid_mnt2" == "$fsid_clone" && \
-> +	"$fsid_mnt1" == "$fsid_mnt2" ]] || \
-> +		_fail "f_fsid is inconsistent"
-> +	;;
-> +xfs|f2fs)
-> +	# The f_fsid remains the same (UUID and devt based) regardless of the
-> +	# mount order.
-> +	[[ "$fsid_mnt1" != "$fsid_scratch" ]] && \
-> +		_fail "Scratch filesystem f_fsid is inconsistent"
-> +	[[ "$fsid_mnt2" != "$fsid_clone" ]] && \
-> +		_fail "Cloned filesystem f_fsid is inconsistent"
-> +	;;
-> +esac
-> +
-> +echo Silence is golden
-> +
-> +_exit 0
-> diff --git a/tests/generic/908.out b/tests/generic/908.out
-> new file mode 100644
-> index 000000000000..e07ef7c28d50
-> --- /dev/null
-> +++ b/tests/generic/908.out
-> @@ -0,0 +1,2 @@
-> +QA output created by 908
-> +Silence is golden
-> 
-> -- 
-> 2.43.0
-> 
