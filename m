@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957754;
-	b=uSC7UvVcr2BbUbieMnnOHdHgX5+QPY8x8pV3qwBFw2tPvEhn5V2BTgekbvF4Z4S2L7Ff
-	 MfeFJiQltJUhJwotXbQc2a2/D1KqEKcc0A+sw+nk7+2mUR/YtqqPr1kas8SBLJYpaBBbe
-	 l1npL3jGeIxtyet6nQGYhGuOAwNLN3WV9OWFlrO5ephQW5ldyzgIeKhgspvGXsiQlJYHj
-	 Uv2W3EJX3TIf/EG4p/QtQ62kJy3OXRTPUVpd04xuFHRJdbMhDY52iGpWfhZHMAwgnKIPj
-	 ckDSCRDbJUguDkaorrV0i0hkiWXAMwSE6mctVhHzHNGNkg6C91gZKenHG2u1plEFiVA==
+	t=1797958486;
+	b=WPwzp0nb36qT6xAuPkPOnFdiYbOboW0FiISZc+1cc/f0qgsOQWoXDuOFPJh/mpzuTsP+
+	 dYPmpBud+uDV9YaoIYF5Ge9yaQASmR21S0Tdn26nUVG0iP0Xr5f8zz7p3PPa0xlSRPShL
+	 F2QmXYPurgAZE7P0r3l8lECTR6Qk7/3g6ph5EvmoKuefWs4MQcNw/I8a9Fmacfy0Caxey
+	 05fOphYrv05kOTfdN5Omwn+KzLcYV4uDPULUSWteufzwaAi+V46MybAeY9U9GH+yl1WSB
+	 qakYdPk7zNB0/MDfdzEcuBA/007lLK3h6vakcqsiGTLqpBVBQkNT+GBW5I9nADEof/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957754;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rclZvzN6+fdKovnjjI7Bcj6NptwuZCfmpa33K7XN0eA=;
-	b=urA4fcczkHc0ZP4A+pdEkdlu3Rue+n0zgUe1fSVcoR0uBgmSvh50kv300JUcPk9FDVBu
-	 xJO+dx8aVR3Y9+PIC5GkLyL/Z6BIZMRToLHOocA2i8Ul+WR4mckFQ/DN7/a6HnD769Cm6
-	 b51k+p68DonigaZ19KOPIcjIn0xZBExN+nIawfG3VfRMl6Fpf7qCdFuwyz4GxA2Gq0u3F
-	 eUBcZPFf5RkjskIlFkZG3gy7/HL97z/T1Rl+mCBKaw60S7O+KMrmF13wfUxklVG3KOj+P
-	 KH6hIycIXDnndzo7QRcoDA3LPWBGDBLuf9VT6CxyEFGQXAi++H+y+hD0eG/Vwdyo5wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958486;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OyFPxXoUppkBsvUg5wxfn2JIVRRI0/76jVq539Vcd00=;
+	b=yLVPTAgye6oGp+5Rff49aScGc/W9peHBVxqlXo0eb+3/lPLpiTMC81Kat2N9b9RTS5tv
+	 F+LHggtTSUMeDOL2bFkFr0cuVnu56GXlzI9+Oce6EGkngzHX8iujDp7DflVWef7w2xZAK
+	 qK7MRzetp4JwUDjXVXTE4JLjATkSgZmWFeiyPg2kUIdOJ6pKl7tUh6Jx6XOXJqkM4pfIA
+	 GE61W4sqHjUKtmL6npsMQ8OnHPGQ8LCIZxUnIktuSsiA1/T+AYCjKC5jlI7web/uH6kIP
+	 cDgKkjXq11ZefRzj8fbqRZPjkkl21otVx0B96MFIjrSruaufPGWLWDmXzTo0Jpy3keg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Nc6jP5s2;
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQZe9Jad;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF59606A334;
-	Tue, 22 Dec 2026 16:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DF59606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FD3606A31A;
+	Tue, 22 Dec 2026 16:54:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Nc6jP5s2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797957740; x=1798216940;
-	bh=rclZvzN6+fdKovnjjI7Bcj6NptwuZCfmpa33K7XN0eA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Nc6jP5s2odiqeplQBhOdVPnFf6E+A6VpcWw17FvseZDBaL+n2GZpsg+D1ITi2Ina/
-	 nBoWlXOSKLVw2AJx6/hu25+sH1QsdtHa/ls2XdD3/fKKk6qYDflOE+aGn1ZxGVImgp
-	 eN2fRBDNesKr6iWcBjebFATgtJDwKgQWmdM8usSHUXDOxpakZjIE/FyFQirARkSKqX
-	 BdqrT2nXEgORlatGjqG6BN4kBe3lcTya7I4sEciovXLoH18iQxHRFnNm471DUD/Uin
-	 Uzf1UMBZXqLyPdY+atHnoUq5IaSVuYMQG1Nz2Cr9vQHj3dfGMomO3NchuwI/L/AMwU
-	 cCmp9IDWWv80w==
-Date: Tue, 22 Dec 2026 16:42:08 +0000
-To: Christoph Hellwig <hch@lst.de>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v13 02/22] iomap: add a helper to mark a range of a folio dirty
-Message-ID: <179795771568.3184828.10878426103791585631.b4-reply@b4>
-In-Reply-To: <20261222070553.GC7845@lst.de>
-References: <20261222-b4-ntfs-delalloc-fixes-v13-0-6c1c5ef47a43@proton.me> <20261222-b4-ntfs-delalloc-fixes-v13-2-6c1c5ef47a43@proton.me> <20261222070553.GC7845@lst.de>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: a34d04d6ff02b04c1258aba4e639462fda22c81a
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQZe9Jad
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 505B11F000D9;
+	Tue, 22 Dec 2026 16:54:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797958486;
+	bh=OyFPxXoUppkBsvUg5wxfn2JIVRRI0/76jVq539Vcd00=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bQZe9Jad0Ps7fxIuGpw2YCElSDWkP2l23IXSrunaVLQxTuh0eBj7M/D78h3AaLoRs
+	 qOdSlquKeet2GmPt2d9eir0stHCRXsjiAcIu1XswVyThvaQicZbsaauI/Ni+q6zR7j
+	 UMId4YfvBSzZg0tBp+bqaGtVnHkGil0MlvZzzesXClJ7ZZb9kV/bNd7Rbvk9gghcix
+	 vbGzKk8OrT3o7vTid3DiKGiLsofDzj4xQPhhr+SO+sGQEhlDJa8cagqNofP3Af3SzP
+	 WqVrcvGJpESjEgPpW+FINXneylfVlI+W6J2c9QuXSszN2Y07smqVq1wKtTsx9brt1E
+	 8X1XlrnaSQrIQ==
+Message-ID: <sashiko-outbox-284651@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 07/23] ntfs: release the delalloc reservations of an
+ evicted inode
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ernest Borowski" <ernest.borowski.git@proton.me>
+Cc: ntfs@lists.linux.dev, linux-xfs@vger.kernel.org
+In-Reply-To: <20261222-b4-ntfs-delalloc-fixes-v14-7-bd44bfa84fa7@proton.me>
+References: <20261222-b4-ntfs-delalloc-fixes-v14-0-bd44bfa84fa7@proton.me>
+ <20261222-b4-ntfs-delalloc-fixes-v14-7-bd44bfa84fa7@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -64,25 +61,110 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 22 Dec 2026 16:54:45 +0000
 
-On Tue, Dec 22, 2026 at 08:05:53AM +0100, Christoph Hellwig wrote:
-> Sashiko had a comment about PG_reclaim.  This is not my area, but if
-> you disagree with it, please get that disagreement confirmed by the
-> MM reclaim folks.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ntfs: unreliable i_dealloc_clusters release on shrink
+  truncation error
+- [Medium] ntfs: unconditional runlist scan on eviction in
+  ntfs_evict_big_inode()
+--
 
-I agree with it. v14 will clear the flag in iomap_dirty_folio_range(),
-as folio_mark_dirty() does:
+commit b9536b16a13fcd6f3e6c31cc5830d2c35d4d5ede
+Author: Ernest Borowski <ernest.borowski.git@proton.me>
 
-=09if (folio_test_reclaim(folio))
-=09=09folio_clear_reclaim(folio);
+ntfs: release the delalloc reservations of an evicted inode
 
-__iomap_write_end() also calls filemap_dirty_folio() directly and leaves
-the flag set, so from reading the code, every buffered write through
-iomap has the same problem. I can send a separate patch for that if you
-want it.
+This commit releases delayed-allocation cluster reservations from the
+runlist during inode eviction in ntfs_evict_big_inode() and on runlist
+truncation failure in ntfs_non_resident_attr_shrink(), while removing
+the counter-based release from ntfs_non_resident_dealloc_clusters().
 
-Thanks,
-Ernest
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 583e3cb4ef6c6..23963b75abda1 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
 
+[ ... ]
+
+> @@ -4639,8 +4657,12 @@ static int ntfs_non_resident_attr_shrink(struct nt=
+fs_inode *ni,
+>  		if (ntfs_rl_truncate_nolock(vol, &ni->runlist, first_free_vcn)) {
+>  			/*
+>  			 * Failed to truncate the runlist, so just throw it
+> -			 * away, it will be mapped afresh on next use.
+> +			 * away, it will be mapped afresh on next use.  Its
+> +			 * delalloc runs go with it: give back what is still
+> +			 * reserved for them.
+>  			 */
+> +			ntfs_release_dirty_clusters(vol, ni->i_dealloc_clusters);
+> +			ni->i_dealloc_clusters =3D 0;
+>  			kvfree(ni->runlist.rl);
+>  			ni->runlist.rl =3D NULL;
+>  			ntfs_error(vol->sb, "Eeek! Run list truncation failed.\n");
+
+[Severity: Medium]
+Can releasing ni->i_dealloc_clusters here leak or double-release
+vol->dirty_clusters?
+
+At this commit, ntfs_write_da_iomap_begin_non_resident() decrements
+ni->i_dealloc_clusters outside ni->runlist.lock and zeroes it on mapping
+errors while LCN_DELALLOC runs remain.  Releasing that stale counter
+before clearing ni->runlist.rl corrupts vol->dirty_clusters until unmount.
+
+Later commits in the series ("ntfs: punch out the delalloc reservation of
+a failed buffered write", "ntfs: do not subtract allocated delalloc
+clusters twice", "ntfs: count the delalloc clusters of every attribute
+extent") fix those races, but ni->i_dealloc_clusters stays 32-bit.
+
+Because ntfs_rl_truncate_nolock() leaves ni->runlist.rl intact on error
+under ni->runlist.lock, deferring ntfs_release_delalloc_from() until
+truncation succeeds and calling ntfs_release_delalloc_from(ni, 0) on
+failure avoids relying on the counter.
+
+This change to ntfs_non_resident_attr_shrink() is also omitted from the
+commit message.
+
+[ ... ]
+
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index e2618ef8426a6..c198780502c9f 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+
+[ ... ]
+
+> @@ -2484,6 +2483,14 @@ void ntfs_evict_big_inode(struct inode *vi)
+> =20
+>  	truncate_inode_pages_final(&vi->i_data);
+> =20
+> +	/*
+> +	 * The dirty folios dropped above never reach writeback.  Give back
+> +	 * the reservations of the delalloc runs they had, for named streams
+> +	 * and attribute inodes as well as for base inodes.
+> +	 */
+> +	if (NInoNonResident(ni) && ni->runlist.rl)
+> +		ntfs_release_delalloc_evicted(ni);
+> +
+>  	if (!vi->i_nlink) {
+>  		if (!NInoAttr(ni)) {
+>  			/* Never called with extent inodes */
+
+[Severity: Medium]
+Does this unconditionally scan ni->runlist.rl on every evicted
+non-resident inode, even when it has never had delayed allocations?
+
+NInoNonResident(ni) is also set on read-only mounts, clean files, and
+indexed directories (AT_INDEX_ALLOCATION).  During icache reclaim
+(prune_icache_sb()) or unmount (evict_inodes()), this turns an O(1)
+kvfree() into a linear walk over cold runlist pages right before free.
+
+Because LCN_DELALLOC runs are only inserted in
+ntfs_write_simple_iomap_begin_non_resident(), gating the eviction scan on
+an ni->state flag (or checking vol->dirty_clusters) would keep clean
+inode teardown O(1).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ntfs-de=
+lalloc-fixes-v14-0-bd44bfa84fa7@proton.me?part=3D7
