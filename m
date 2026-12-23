@@ -1,82 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798033774;
-	b=2LLa1vEZYOXj+ASyJWLPFOUoBoDGVUso9WvRBidKhEQ9ALODXuJmB6jSyFHD7ki0l5qY
-	 f6pz4/SoTIYMC2nNOEpcgW+zu3ZtxrmjenJkxeAoTNula+PSwpB5rFlcR+oDMb+WfCJjZ
-	 tD/ht6JM0fD/04/zfMHYy2qGvIbg11NhkiDSw/61XaZ3ltEpyxoGvdFvlnYtm0EwUW4to
-	 3wIe5Z4DFD+QvlLd3WPoxbyeezADk4hI+53BNNGvT3UIEg6D3cXJK4yCtkOhNKU0hTBhz
-	 DAo+yI9v7L1xZg8DJn5nD7S6Sn680EEOs1hB6xNqnplYYQHL2GdfrdjUdaFqSL7i3FA==
+	t=1798045332;
+	b=dYDG1KxkasqtFR7gaCw29FK1vw+I5JtlIMTaUelngV4WHq4nOfTKFbT3GKRuIKU/oMGf
+	 GtrDwL0tKoksH/cYU68nTfvgcDWdsKKLiIIivvC6ZsF67dPbEssimdYmHFnYZ1/giDj4n
+	 K9/2EL3gv2CeOYawY64cNcsNMHVOdPaReZYmj8ID1NrOogeLAv8VjPolKAkb1F3GSYjCW
+	 JJMvb16WbonUvxM87kUlvtmYA5tvBpBA8ARbK3lIQk9xyBh5IA3WNkmSyxeRlbYxJAukM
+	 Vk6tZRm6kNBItRwqGr/YcZpjWXXdkSRwfY2yHlo6Ldye9/qoMu9qTleh/ypjurxChVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798033774;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ikDzW8vQ3IVl/cJBwNLNjqgmvtEYC3zgSHsQc9HJd50=;
-	b=nFqPNK4+SRn7a7KNw/wrTQDwMi1x5mdF7VEmZc2Usgfz3Rq940YcqaGibbW/06sJmFCp
-	 5x7EXvxihwEQO16aJ0/fsNlSLNz4Fp/7PTzRak0/HWc+zol225fUYgKi7ZTj0qlxP4WEk
-	 RLWsfQRAexxPyzvCg0piB8hjyYH2t67lnB1ckruVZv79zT1ACPz45JXLeuPlfZIFbzu9d
-	 JMHnnwsqI6GVPppWbfHXGwmStemq9d2XaCovNdYOAHvycTea0TZMJCKTlEBBlvQG9IzVV
-	 T4lML84Iq3B/23jjbwZua+vkP+2zkc5DcqCkJpCGrjygwq5gjLkN7bmf4KrXgKmpPkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045332;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MXHE4NnGUMz1FjChxpwON3iZVZiLq1Z9CU0AKeY/ibw=;
+	b=fD/wJGTldm+SARO7qPCtHXfC2e+cXMz1g2fSHADYE8F6iuXRFMS+vB66P+b1Gq5msAi+
+	 YyNDVO7SYkutbzceP28lLaiz0THDm23wQi909wwbEH5jSA2/4sH7cQDJYV8pM2EQUd4bG
+	 TytHCH8Yf531qSPltCZ0OgJWssLSTtIdHrRKD/8ejdV8FNDZhq+Go+YxaKQ4DlDYNcOcO
+	 K5/qNcs+wA3lX2Nraz6s1Ka5u7giLMQtthJjsBETUYQOhGIcVpDJ08WWqSiIbrfi13e2b
+	 R1N8ybcrn+6bqSscTxOieqJIBp0UeTBwARKLLV5wooT62htOe1E79ZUiu2V7o2C0lyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=DmWiAIIA;
-	arc=none smtp.remote-ip=203.205.221.153
-Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com [203.205.221.153])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FAO10vnW;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B27A9606A31A;
-	Wed, 23 Dec 2026 13:49:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B27A9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA693606A334
+	for <linux-xfs@vger.kernel.org>; Wed, 23 Dec 2026 17:02:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA693606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=DmWiAIIA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798033769; bh=ikDzW8vQ3IVl/cJBwNLNjqgmvtEYC3zgSHsQc9HJd50=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DmWiAIIAiyPc7XK3pNbdLFDh5ir5Hm6SctITrsurMhw/YyjdOzXgcsShNWNsfdRn4
-	 QtdJrSAhauFk/ZkSUwobcD+vheV+vsQOQsfvgEBtM9/EYNMPa8FXoRtHgHpZegnPhg
-	 EqcKx5NTnsCAdjEAfwuYz6nG+Ful89DTBOf+PRfs=
-Received: from localhost.localdomain ([14.22.11.180])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id C5A98EB2; Wed, 23 Dec 2026 21:49:26 +0800
-X-QQ-mid: xmsmtpt1798033766th1js5won
-Message-ID: <tencent_26F32D8709731D16DB61D2E765339BA2AF08@qq.com>
-X-QQ-XMAILINFO: MVuDTlnnQDnqJq0jvX7dQni0JxoKQE1d047/1UF9URejLX9iX0IhiLuv6D1A+J
-	 d5ibA+mxkKIJlnZDq7oXF13u0WoTg6xppuCQWgJ/Jk7ZjzCXLVPTdDB/XqKromVitwmnT2ymfb47
-	 5zD5El5f8cQRPddh2kEAAm9ilHVy7M4/qB/GXk+NAtKEWiEKn1FyttaL/l3FCgr0Z054u9Sia32R
-	 l6cZsfhpcrH6/zNC1JDp75J0QtoNsSZpYbbp37MA+5Inhh+VptcP7XKmakodvHCnQGZFba7pLpXX
-	 oCzK5OQ/oDPj6Yn5EV3bVW+GcNR4wDSlPL10OWl+I6eT1kcKS/ZhV4jKMzNdt22LF5klOOqc6J2w
-	 993R3kB1Jo+vmL2iX14er0fqmKO+2kpgZos/YNo+Bu+BHeiez3Ee9Zy+Lu3HrI1QcIhn7vn21fBq
-	 rQMYDDAZtvsVMn1oi7PDEkmgedOihhmmhUjTqUO/YVwPZWfSVAbNgJlAF0XuN+Dv3wuKPTu+2/tb
-	 qIsuT9uJWQfeQGPdJHkhKeOgyoahBvz3M4aV3rHCIRU1KSPPUcoOSTl9t8SCrjRbidZ4Ki8kBKUg
-	 yIRIwLlh/eSC5BU4jRk0QW4gD3iqJAsjWsxgxx4ypyxn7AJ46ac+0/JJt2+7Jmn26LZjy/9grprs
-	 el4JEK+wK4Olt2ornvfl5te6KXPURxzy9U/NwcaIomWmTBNRNg1I9MUjtALjB8i0XuNbjKu1g21G
-	 ZIWVxMhrLaLvZv7u7sN8Pr98/oYw8eNDZrQfXH3q74xlTANt+WelaYb2hFOoQ23Z0OeVMBLA/ofA
-	 wza+zcsBb78poRuxi+4EKLwd1jK7fLgBSBErgYKQ0BQJYyWRx1eZIbzz3ZNebW5DajRMkHtG20yZ
-	 uQdeGkCDptW/xqbDdPoSme7KVZQTHggnJFF3LkmHUpNyTstgxxGUzgwSo2H86VgMMX78URfCEIyS
-	 eo442V5ZwNrR6Pcq0zda4b9YtlfE2M23Clpo835TQn3M1hIQ1SPMYTYos4yPugb5ephx5mUChtRc
-	 7aE21h0Ff7/8qgEe5fLf8tHwWm94UCGVVu+oLKgg==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: MingTao Huang <1037827920@qq.com>
-To: Brian Foster <bfoster@redhat.com>
-Cc: Dave Chinner <dgc@kernel.org>,
-	Carlos Maiolino <cem@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Chandan Babu R <chandanbabu@kernel.org>,
-	MingTao Huang <mintaohuang@tencent.com>,
-	linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	MingTao Huang <1037827920@qq.com>
-Subject: Re: [PATCH] xfs: fix skipped flushing items not counted in xfsaild_push()
-Date: Wed, 23 Dec 2026 21:49:17 +0800
-X-OQ-MSGID: <20261223134917.1789477-1-1037827920@qq.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <ayRA_5e25ACaQtp9@bfoster>
-References: <ayRA_5e25ACaQtp9@bfoster>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FAO10vnW
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ffcf1681so2784849c88.1
+        for <linux-xfs@vger.kernel.org>; Wed, 23 Dec 2026 09:02:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798045331; x=1798650131; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MXHE4NnGUMz1FjChxpwON3iZVZiLq1Z9CU0AKeY/ibw=;
+        b=FAO10vnWMe+HXEz7b24IrXJVmMANsjPV7Zksmr6qmku8w8lYPUpq1QNAC4cBmvbkMa
+         I3Oy9E6gP4r/cJxJknWSDAR8X+MRwWZlVcrup8q0q/m9VQF34BNpwPtmENGeyZdY9ZHM
+         43MP8XswDaRJrFVePD7g7QsIeK8QKMF4rMjEalL01hyT2AOMU1xDMkYW3j2y8S+8JCMS
+         5AW6CzJpxJTJpSsDMesK5tbHa+5LinHi1nghi+3i5bxqIhxghxCnIXi3Pn/VtiuMxQkS
+         5naN4fN+iUOuD3zDdXGqW4ODTpIhojoOlqiE+OBjVFmHN1zyI5IHkbZMTPsYJe5hPrGu
+         MIIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798045331; x=1798650131;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MXHE4NnGUMz1FjChxpwON3iZVZiLq1Z9CU0AKeY/ibw=;
+        b=rBy3jQeLsZUqWbazqVzvGXzQxFEPZCouvipY/rCXHp0G+/9WcWIfgFUFZ1GKY649Hg
+         Phxkzeaz67nf6GbChfFck1Ccc5s8mUKWewbFmGezlEBeT2OOE0jZQtbYkMEIpR5aDu7+
+         rc6DTc6CfSz5VzLJDRCqM1jdwHg72j1JOipbVWrshPkusjMIhUsV35aQsNizA6kPT4Qm
+         4MJAo95m59c/toYyeugYlVUvqj3B39vMD7hllZCMOGf3QroKCu8Pxe3t46g5alLM9hm4
+         HUpuLQ4fcGoZrDxUPdQa+SN9dowylX9ZlEIg24wpXBL5nCEyTvpCSxww29zY4LNejCPH
+         aAgA==
+X-Forwarded-Encrypted: i=1; AL+hErE7TP/OUJhRQf7ef1sMZFG3W3LgAjMjhPv9Go9zgJhfHMMRcDR3cPIDjE9+a8pBcxvlFw+yd0Ml8ik=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4LleSS5zksTB9JnbgFx3lmImwi91Zyvw8Sand4O7YMebG73od
+	UrZPakBt887uppdPsgQDQdK2b6PqSEtyPjdG7a/Y8JjWDu6rr+/5On2jV+Bv9jZ2/qAQa/G4
+X-Gm-Gg: AZFdTZefNTxxLp5s5fdM1dHhSXNq6GrpPN1uHtg9rum9OyjgRyWvoXPWS0RZq1KMJkw
+	N5VieGaH/Uwd+21egR7cjNL5yVkpnpNuadDYb+qJWcRxzNmZ/bDhhCqqTIdX6RUUZI0HwIcP/6t
+	e+T3JsZlWztixr8HXJDfm+l8tGG+35JYqNo/IqUtSy4ul/92tK3fBMhp3QjdC5ukzdaOBUfCYB1
+	fY1xy534xlSgh+PJNG90mFwKSD9qJWExg3Zq8X/awNPpcNdxQQo+H1MvW0KVxyWnvMGk4796XvM
+	7VhNUU9+5iIhdGXhVZQ6QI6ZQILa6JKzZQ+GnsiHfTreCUibtQKOJ/tsthGImCNU2N21G9mWylB
+	Ggslfb0/OmFU8GvluXX/Ws9ZckcveO+McRpmmjbr4fa2mY4Q7Bt6bGlV95UIi//Dz+E6NMQRk4r
+	0FFenxnc9WWRdaItL5pduYExlhzjobH50akfdmiTqSWk1oOuQKKIyEzZB4Od+OnwtTTvlitezsB
+	NcSFyy2/FMbGzKdPzf3cSDmBMcYLIrxP+IINGWRqXuNw066AEdpiS+SfE6lYCAnJOWqkMamjuV+
+	5sod8Edr9HoU+gmRYdFDpdo6YaAEf4Z/K6DRnpapMSwEDkUdXOPCNa02//jpcOTr+7JXkYdy3uX
+	5tj4ZBBnRnnB8W9Y=
+X-Received: by 2002:a05:701a:cbdb:20b0:1ba:9ee4:112b with SMTP id a92af1059eb24-1c9b8f0ccf4mr5658973c88.17.1798045330644;
+        Wed, 23 Dec 2026 09:02:10 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm41530175c88.12.2026.12.23.09.02.09
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 09:02:10 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] xfs: dispatch zoned write completions from the ioend
+Date: Thu, 24 Dec 2026 01:02:07 +0800
+Message-ID: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -88,32 +99,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 03:07:27PM -0500, Brian Foster wrote:
-> What's interesting is that I threw the patch I had posted on top of the
-> kernel I was testing to see if it made any difference, and then I was
-> able to reproduce the lockup warning. I saw runtimes between 17s-27s
-> depending on preempt=voluntary vs. preempt=none, but both actually
-> reproduce the warning.
+xfs_end_ioend_work() decides whether to use the zoned completion path
+by re-reading XFS_XFLAG_REALTIME from the inode.  A zoned buffered
+write drops its delalloc extents when submitted, before the real extent
+is recorded at completion, so xfs_inode_has_filedata() can be false and
+userspace can clear FS_XFLAG_REALTIME while the write is in flight.  The
+ioend then takes the non-zoned path, losing the write and leaking the
+open zone reference.
 
-Hi Brian,
+The zoned submission path is the only one that sets ioend->io_private,
+so dispatch on that value instead.  Also reject changing the realtime
+flag on a zoned inode while a cached open zone indicates outstanding
+zoned I/O.
 
-Thanks for trying the reproducer. We backported f3f7ae68a4ea ("xfs: skip
-flushing log items during push") to avoid calling iop_push() for items
-that are already flushing. Your reference patch preserves that shortcut
-by returning XFS_ITEM_FLUSHING from xfsaild_push_item() and restores
-accounting for those items. The patch also removes the count > 1000
-cutoff at an LSN boundary, which can let a single push scan more of the
-AIL before submitting buffers. Both changes could contribute to the
-longer runs under lockbus. 
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+---
+ fs/xfs/xfs_ioctl.c | 10 ++++++++++
+ fs/xfs/xfs_ioend.c |  2 +-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-Our stacks differ from run to run (part_in_flight, list_sort,
-xfs_iflush_fork, crc_pcl, ...) because the split lock slows down the
-whole xfsaild_push(). The watchdog just samples wherever it happens to
-be, more likely in a hot function.
-
-Could you confirm whether the xfsaild and lockbus vCPU threads ran on
-sibling logical CPUs of the same physical core during the long runs?
-
-Thanks,
-MingTao
+diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+index c76e36d..ea40d7e 100644
+--- a/fs/xfs/xfs_ioctl.c
++++ b/fs/xfs/xfs_ioctl.c
+@@ -562,6 +562,16 @@ xfs_ioctl_setattr_xflags(
+ 		if (xfs_inode_has_filedata(ip))
+ 			return -EINVAL;
+ 
++		/*
++		 * Zoned writes drop their delalloc extents on submission,
++		 * before the written extent is recorded on completion, so
++		 * xfs_inode_has_filedata() can be false while the write is
++		 * in flight.  The cached open zone keeps the inode tied to
++		 * the zoned device while I/O is outstanding.
++		 */
++		if (xfs_has_zoned(mp) && READ_ONCE(VFS_I(ip)->i_private))
++			return -EINVAL;
++
+ 		/*
+ 		 * If S_DAX is enabled on this file, we can only switch the
+ 		 * device if both support fsdax, and the zoned code does not.
+diff --git a/fs/xfs/xfs_ioend.c b/fs/xfs/xfs_ioend.c
+index 900e959..03c6ec3 100644
+--- a/fs/xfs/xfs_ioend.c
++++ b/fs/xfs/xfs_ioend.c
+@@ -284,7 +284,7 @@ xfs_end_io(
+ 			io_list))) {
+ 		list_del_init(&ioend->io_list);
+ 		iomap_ioend_try_merge(ioend, &tmp);
+-		if (xfs_is_zoned_inode(ip))
++		if (ioend->io_private)
+ 			xfs_end_ioend_write_zoned(ioend);
+ 		else
+ 			xfs_end_ioend_write(ioend);
+-- 
+2.50.1 (Apple Git-155)
 
