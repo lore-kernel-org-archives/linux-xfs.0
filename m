@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798017261;
-	b=G8uBvHLyn7RRcJYXuV1MGg8rxdU25m2VsEfc3vb/Uxe4KkVmkmpB5JcSgHYNoynw795g
-	 9HbjpnWVR2io8dRQViGDnA0TuIT8bMyoUEi5+KMaQ91JFFCbp/282243Zh+RcxGGX1xq0
-	 JMxiSVi/9eBpZhl6gysgd9JQcxRsnxENYYQXIW/LEBryCyIfuWFYGYH/XJOS7moPdQE/v
-	 cJWtnoVLBzmULvevZceKstD0XHhfObVEQDELGdT3WfC4eLPCp4Q3MZjb3pKIGXDdsDeyl
-	 p29MBmiT8E7iz8z79i9mgxwMRew0XzduBF1IHWtNUCGDpLBTI/N0Nh9WnfcTpLmfgLg==
+	t=1798024309;
+	b=t+ZlAlw1xKvQBLUQ70xrUNjJ4fEXsvSVFjnIMOvQaJQ2TxX+4boOlrH6Wd7P14ofC1SQ
+	 tG40zTtpNhxFwFicQmm6Ee/M98bQMg7YsngRkXQkLLlGe/g+2GaQvqR+ShqvRCag4mcz9
+	 5MIsZde4wVKjCc0dAq1KdlzsWFZ41+I66u7Rce54DYOpynlKWDmsDmYuHEfo4aRmFvPjJ
+	 13ujXq5DhLLUrtaxMJGhl8mtEQ4rDKogSwvOHqweFlO6+PpeolhQXc3R5avNbAtwN97X8
+	 rg9oRiEWL/QsI7UXzJPfN7TfhXaDLJl4JMeH2oa45BgbDbe6yTUIgbvKn1ovyzBGgIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798017261;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DMh4SnW8ilGqcp4Yr+fXUzHh/0FZgmriOAI6L9y7pdQ=;
-	b=X0r5ZW5+B76vIVicHwtxZ3ozzbdPoxeNqU6nZFf0d+J1lV8KtY395L6su6Mu3FyCz0Qi
-	 HpyztlxKhZOm0xQqz5GGa0M/L5GlLiz5VO5oxyZzS6UV0UbCG/P5RUyHevl5fR+BxZcOe
-	 CWafqeaYH1xeX6dZZH8++DkaNBScbwAWu1c+wAQxbQ3IJ2Cmd0KQXq+ztLGoXjKWlC4j7
-	 nxftOWIUFCKlD2nCd6b0E+vUvGhFdKO5JHtPTW0emi/DDe5iOcFAnR7TGQrQeG0DbrTox
-	 MJGqkA8A1KprusATwyICP6CzkcT/Ze0VQ/d2W/U3KsgO+KSQoBZvfVlJ/QpoeiacSsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024309;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dXI9HLnZ2L80iSX5Wf1l58jwSFnHSQzQJMLkkRBjjl0=;
+	b=xZ+DPoRQgD6WWbzQiNfpugeoakmSzDXuDdwF+dJaVKI0f8tINNZvsSzQ85DgPtbt8mxn
+	 9hn0p/QZWpqrrArrDYTJFVA0IN00TAZ7BHX+OEze9+7P//tJwBG6CWjaeDNjoc+tt5BT/
+	 AL0v0YQsHUKX8B5LbdWZZYfVcql6VJ83aP8IgTnwQcah4A8FWm+g+R8I2/nlgXG/oR9j0
+	 elWRdYkbbw17jSZu3a1GgAD5wO5GUkpNx9jps6wj84JPygbV3v7dPzyxxPTSN1Wf2Ya8t
+	 MYCTnMrOWj3sk3uMS8nI5gN0uKqsfEwEIIualV2mu3z/CFb9ADsHI7D2lf4kGZ/LkVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiOfFMQW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R2nxtp/h";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 935EC606A31A
-	for <linux-xfs@vger.kernel.org>; Wed, 23 Dec 2026 09:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D19606A31A;
+	Wed, 23 Dec 2026 11:11:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiOfFMQW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465341F000D9;
-	Wed, 23 Dec 2026 09:14:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2nxtp/h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BFE21F000D9;
+	Wed, 23 Dec 2026 11:11:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798017261;
-	bh=DMh4SnW8ilGqcp4Yr+fXUzHh/0FZgmriOAI6L9y7pdQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eiOfFMQWFO1KsfI8jBx/5EH1f2sUFsxCggA5jRl20F6Jzf9BVp6MDM4pVFMa9HJYq
-	 Ehp6bsIqOCYbXPlvH8tF2jnW/F/6Q12Ml/pnGkGO1LGPfaXXMRd8riTkpJXPv7DfNS
-	 9yiDuqPztuBuIub81YeDQJ/6JSP6GaQjNJA8GUi41ifZu0xGM5yk/C9RqLXuyfRY5V
-	 E2v7wvOg3a52iNXnTxhTeYvWC5bH7j5uPwsAjaTYma9X+n2eh3/h67bXYzbzItuRXT
-	 ovwFlDupjNyfh4YO47AMZHeNt+ydb9MaqGmGdwwQWIjsQcqPWeTWWuqII1uc4hMzH/
-	 j7oNWaagpMQHg==
-Message-ID: <sashiko-outbox-285856@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] xfs: test XFS_IOC_FSCOUNTS freedata underflow
-Reply-To: sashiko-reviews@lists.linux.dev
-To: shao.mingyin@zte.com.cn
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20261223165852519--obfDowMzvaIg-tK_-7F@zte.com.cn>
-References: <20261223165852519--obfDowMzvaIg-tK_-7F@zte.com.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798024309;
+	bh=dXI9HLnZ2L80iSX5Wf1l58jwSFnHSQzQJMLkkRBjjl0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R2nxtp/hlY1E25QLSEWISR34nDLLT9FuhsXRalSlW6hbERg6TqF2SLruGuYauMx47
+	 b6kwvha7EM8hRro79BcE9aQ0TJWqOl/cor9MsWzd22gzfXgE7VnJgsZCLV88shv0V7
+	 K6Rvaeftqnx1UueZ3NeChl0CjMXyzkHxjkFOJP7BHFnC/oLxyDzpn/JT2pO8DACASB
+	 RXGEWt2cPm38vaDtqhW7ZoRjXjEx1fNG+G1p5m0nk+5r09H5FVtU/6iAm86SkRBK8B
+	 J9k70+P8dcRII8m4+8vzjcnPNOmfzWVkhZk3K2L2F6CT4hlQDdZm08f/mB/tFJc4Le
+	 ReAmOqAvXksow==
+Date: Wed, 23 Dec 2026 13:11:45 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Xue He <xue01.he@samsung.com>
+Cc: bhelgaas@google.com, logang@deltatee.com, brauner@kernel.org,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] PCI/P2PDMA: Add interface for GPU DIO of sparse file
+Message-ID: <20261223111145.GD119829@unreal>
+References: <CGME20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d@epcas5p2.samsung.com>
+ <20261221112449.1079529-1-xue01.he@samsung.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,73 +58,62 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 09:14:20 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221112449.1079529-1-xue01.he@samsung.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] xfs: unset SCRATCH_RTDEV misses internal RT volumes and
-  harness checks
-- [Medium] xfs: unchecked _scratch_mkfs_xfs() status in xfs/843 with
-  redirected stderr
---
+On Mon, Dec 21, 2026 at 07:24:49PM +0800, Xue He wrote:
+> When an application performs an O_DIRECT read of a sparse file hole
+> into a buffer backed by PCI peer-to-peer memory, iomap_dio_hole_iter()
+> calls iov_iter_zero(), so the host CPU writes zeros across the PCIe
+> bus into the peer device's memory.  For hole-heavy workloads this
+> consumes both PCIe bandwidth and CPU time in the read path.
+> 
+> Add an optional per-device ->fill_memory() callback that lets the
+> device which owns the p2pdma memory zero it locally.
+> 
+> Signed-off-by: Xue He <xue01.he@samsung.com>
+> ---
+>  drivers/pci/p2pdma.c       | 122 +++++++++++++++++++++++++++++++++++++
+>  fs/iomap/direct-io.c       |  38 +++++++++++-
+>  include/linux/pci-p2pdma.h |  24 ++++++++
+>  3 files changed, 183 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+> index 45260423dfb0..8b603a816275 100644
+> --- a/drivers/pci/p2pdma.c
+> +++ b/drivers/pci/p2pdma.c
+> @@ -26,6 +26,8 @@ struct pci_p2pdma {
+>  	bool p2pmem_published;
+>  	struct xarray map_types;
+>  	struct p2pdma_provider mem[PCI_STD_NUM_BARS];
+> +	/* device-side memory fill operation callback */
+> +	const struct p2pdma_ops *ops;
+>  };
+>  
+>  struct pci_p2pdma_pagemap {
+> @@ -38,6 +40,126 @@ static struct pci_p2pdma_pagemap *to_p2p_pgmap(struct dev_pagemap *pgmap)
+>  	return container_of(pgmap, struct pci_p2pdma_pagemap, pgmap);
+>  }
+>  
+> +int pci_p2pdma_set_ops(struct pci_dev *pdev, const struct p2pdma_ops *ops)
+> +{
+> +	struct pci_p2pdma *p2pdma;
+> +
+> +	p2pdma = rcu_dereference_protected(pdev->p2pdma, 1);
+> +	if (!p2pdma)
+> +		return -ENODEV;
+> +	p2pdma->ops = ops;
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(pci_p2pdma_set_ops);
 
-commit 1569156392c03970d5eedc9b4db9ddd2ed961d6c
-Author: Shao Mingyin <shao.mingyin@zte.com.cn>
+Please post this patch as part of the series that adds the new
+EXPORT_SYMBOL_GPL() call.
 
-xfs: test XFS_IOC_FSCOUNTS freedata underflow
+The idea is understandable, you are providing a device-specific
+version of memset(). However, you do not explain what the device is
+expected to do if it can only zero memory but is given a value it cannot
+support.
 
-This commit adds a new xfstests regression test (xfs/843) that checks
-whether XFS_IOC_FSCOUNTS reports a wrapped freedata value after filling a
-filesystem, reserving all free blocks, and removing every other file.
-
-> diff --git a/tests/xfs/843 b/tests/xfs/843
-> new file mode 100755
-> index 0000000000000..e1e136c1cbf82
-> --- /dev/null
-> +++ b/tests/xfs/843
-> @@ -0,0 +1,82 @@
-
-[ ... ]
-
-> +# Use a 2 GiB filesystem with 4 AGs and 4 KiB blocks and no realtime dev=
-ice.
-> +unset SCRATCH_RTDEV
-
-[Severity: Medium]
-Does unsetting SCRATCH_RTDEV prevent internal realtime mounts or keep
-post-test harness checks consistent?
-
-On a zoned XFS filesystem (sb_rtstart !=3D 0), xfs_setup_devices() enables
-an internal realtime volume without an external SCRATCH_RTDEV.  When the
-root directory has XFS_DIFLAG_RTINHERIT, new files allocate on the
-realtime volume, leaving the data section untouched.
-
-In that setup, xfs_fs_statfs() reports realtime blocks in statfs.f_blocks
-while XFS_IOC_FSCOUNTS reports data blocks in counts.freedata.  Comparing
-them can false-pass on an unfixed kernel or false-fail on a fixed one.
-
-Unsetting SCRATCH_RTDEV also only changes the test subshell, so under
-USE_EXTERNAL=3Dyes the parent harness still runs post-test _check_scratch_fs
-with SCRATCH_RTDEV set against a filesystem formatted without one.
-Requiring a non-realtime, non-zoned configuration avoids both issues.
-
-> +_scratch_mkfs_xfs -d size=3D2g,agcount=3D4 -b size=3D4096 >> $seqres.ful=
-l 2>&1
-> +_scratch_mount
-
-[Severity: Medium]
-Can a _scratch_mkfs_xfs failure be silently ignored here and let
-_scratch_mount run against a stale filesystem?
-
-Both stdout and stderr are redirected to $seqres.full and the exit status
-is unchecked.  If mkfs.xfs fails (for example on a device with a logical
-sector size larger than 4096 bytes), the test falls through and mounts
-whatever filesystem was already on $SCRATCH_DEV.
-
-Checking the return status with || _fail, or probing with
-_scratch_mkfs_xfs_supported, avoids silently running on a stale
-filesystem.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223165852519--=
-obfDowMzvaIg-tK_-7F@zte.com.cn?part=3D1
+Thanks
