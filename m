@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798079357;
-	b=GSXMDmYD/gDZDNnsfD5iOTPAwivLoV+p8c7LJtNs0n3847q/43mpDRhF91qCDkIvwUe/
-	 pUoh2eIbhAIYc76IbkmNMzEqsDRkxSD+s+GAAllEQ5Iq2B4H8gOxnpS1445ew64s+yftk
-	 ThugrvAfbjn62zj3cPz0+5jW2pQaYaeesRQDdxceJ5nJXOetO5xRV2nCb5KyUOE/eDlNS
-	 3X/5cOOicyrfkMamxz8JVSQ2El1N6DsrjB3UZUgarshuHDBVGnOq7/0XayZIFDVp9TBXg
-	 wPDgW1ZuATeIXxLsucVL5hh5dZB6o7eygZnyefU3Szf1Uw5F7jMkZjpO49WMd8KxBgg==
+	t=1798081212;
+	b=uDLJKofas0XRF01Zbt92iPfKa1Awa5hyew46iW3r5yPPQfeNRJJ1olne60NO+sPNkMy/
+	 JdlrItYn4uPGjg0acvqe9oDxpDwMLpvlbt/zv0b++UD3GWnwa/E/+7eF0fu9BG0BUDTGQ
+	 pqDXuSeHbfRhd+8TCZRaPud9O3dZVW2VruqjjmNT+3AcUv7YO1SZ3u1DCU/okge+Uv6ct
+	 QP5k8K+/Br3qCsFiGU1YXxjrgldnQsTAn70DgrzWxB53vvYPCIx9kSuEaUiIFHobC+1KS
+	 pbmlytcMFEEwmzQStpcbO2NHzA+rSjjZwbo1cmyy+ohf3/ODVYA/ag6KJR4Nk0FGilw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079357;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=OWrQ4ahnn4bpJSdcTzCXP0bN/6+1ddxekId7Ro62ZVQ=;
-	b=07ov6Fftkex7oaoTV1GiVy7wuR0xt4uH4A2/XX1+CJ4Ygq82n36LDQbnFBKShyNnge6V
-	 aKoD0SBA86bK+bTBQW/xIuMipK4pxF4ZpJFGmzKbHv4Rg80x978ns/Q6tXK3Q2cG6uHv7
-	 Vz+gui6E1fDw1AksdAUvm1iButeWG4cm3+ni5CsICHl8KN0UF2gZjxEdGVhNg5604WK5V
-	 FG+lXQw1lmb7DYAccwxzuvZlKUxvj2WqL2xph49OV2biQQtLjofwCsqqBC1mQgFlkTFw9
-	 Fz+rKnjanyyWKxbyBuXp6W+AesaY86SoJ7cjwAPOa3Mgt+jwhT9rhpwL0uTZHEUi60A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798081212;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=C7ZVa1j85RYgSa4eyNbVPQ+gHyfL5UPm+h15/mtlxxM=;
+	b=G6Y8L9+ZrqFCZDFC7yPRRBQZRKXiIaRvEzZOf/ZDWN8AErJRrZxpY1v9gf41No7wlz6D
+	 cs5jTibCPUgJztSpKKZfmDs2tPPOYA2A8Aemkbd9+EBLwmerGrnFSZdCETYmtdwmWO4JQ
+	 I0gldfzlO+x7rJizoZJJWDTTXcN1FWjgZwd6yw7Ch8XsiPg9Q0r/P6CgPb6FeRtqEU/sy
+	 8iuOrp8nOo6DcRQ2XJXLTEXXYPyP8SjlCWKKsp4D5t+13oUuFF3gxuOrgqjTEZiyTOu1r
+	 YyhgMEcpt2lauda65xImsaQuATZhkZm95+Q6OGOh/V88ChpZWOXXnM5aNgllUASaaWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1DghXrK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y32ez10g;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F80F606A31A
-	for <linux-xfs@vger.kernel.org>; Thu, 24 Dec 2026 02:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1896606A31A
+	for <linux-xfs@vger.kernel.org>; Thu, 24 Dec 2026 03:00:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1896606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1DghXrK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5EED1F000D9;
-	Thu, 24 Dec 2026 02:29:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798079356;
-	bh=OWrQ4ahnn4bpJSdcTzCXP0bN/6+1ddxekId7Ro62ZVQ=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=H1DghXrKK+yZD4B/jd+rsVNNBdXmzJGr/MI/Nfmzh1qH1Z+Rmq1kAugdTwDmaIFRO
-	 tEml5PDGucd9PX5vbjBj0XipWQfCUJwEYiorY294Quz8Xeo4bQoQ8MQ5aPOnueMh5W
-	 J7EI2uRuKJ6U0CyFIRR3DwrXZpj28Dk0r+tuQ8ENX33VH3Q6nFs31wdb2fXDL4Ocyy
-	 tnKZQQP0ABscgY2eoDj96A8pcAmIeBuVMjA40ErX31XFVI7QOk9Ho175Pj6VgVznQW
-	 4zNu+vHpK5UqhoYs1ySjJMX4nB0gkV9LE2kj1Ok4FnA29IiZUB2YSEN2kUllbnSWbh
-	 1ivqpbPNqXS7g==
-Message-ID: <sashiko-outbox-286756@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] xfs: prevent realtime flag changes while zoned
- writes are in flight
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, linux-xfs@vger.kernel.org
-In-Reply-To: <20261224021325.57820-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261224021325.57820-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y32ez10g
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386bd881d39so2141357eec.1
+        for <linux-xfs@vger.kernel.org>; Wed, 23 Dec 2026 19:00:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798081211; x=1798686011; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=C7ZVa1j85RYgSa4eyNbVPQ+gHyfL5UPm+h15/mtlxxM=;
+        b=Y32ez10gDnywPKhINDRTPiOa1dhl/wBUYHZZ/VR74k4T99RAXNJ5Tkf0empRIQplpJ
+         0w7lJT3jG1Sroz3dP+rXK5GzO79Vbp/Xxb/Ua7Ya7zNImiy7rPsZM/9VxmiG1TDhWOPU
+         HWRc/BagbiwcqH65tQJ2HwTO/vDv2nmOjIlh5aD4rldJZmmNaSsHHkZ8JozEPuNOiVHa
+         9sRF9FLYhBv3wgB0gSfRWAFMqlBWYRqW7sQLaEKqJx3T7OKgx1Cd3wd49DKbFs9J5AFS
+         7iL1enESir7aQe9T5cX/IvBNlT5J8x8tOjRPtsBvV45KiDcguU2XaVSEyEkXXYylvBz+
+         COsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798081211; x=1798686011;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C7ZVa1j85RYgSa4eyNbVPQ+gHyfL5UPm+h15/mtlxxM=;
+        b=NFH+BueyCbLjS1Olf3R98Zmrlsg14fcZeGOOc31rxeU/SMj7q36w1fUi6XzM7V/L0O
+         Hkru7YvqlOwfMVNRxZkJVnM3PUJ7PcX5N3OU4SIrKVucrzJnYt5SOurql2IA0bVA8/ve
+         faecLwDAHxMMCwiPtGOf62mnXLc64l2aFm53wWWq160q2+O3f2NKyVWowSDRinFmgue+
+         8TjLBbs//ZpjS3lYolo0Q0+RD8RlgabkB+9Q2uFk0owqN2M6RV9YxYC1Eof4CSBYVqVU
+         MtFGCdotdinpEAo5Yf+cqPsvXP+9ddyYjitpVXgvimjiGaS+7BvsrhKOlGr6uS189ofD
+         9+dw==
+X-Forwarded-Encrypted: i=1; AL+hErF2Zwke1AmKIc6OgVFeBfVTKD75quZHe6MNfqr19pIFOqfX9/57kXg+ey/C1JDaFDscN3zzh46UFls=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGijEIh0uD67ajjDWbNpU3ZN1WPoNMmZB2AyhsevQuR/BsyOjfS
+	ATlyzUxYXmAn18zdX5Lum4RuHfcrmQAVZheqmnQe3v3UOECwQ+6VQX/t
+X-Gm-Gg: AZFdTZcuq5iOFOFM0B/yQoeadxk/aWnMnnfp47geGkyK4Yj8qvihIbBkigPt/3yKf6L
+	BxW4AkKZ2hY0omhrRG1ODCeOwXdsH8uuaekPutkklRYbmCWexQYAD8X7Y5cHATh5ML+z+TbWVoN
+	El3gshWP4h0pmPfav4/CJy3eKFkdyxcNW5afUt3Efe84xrqMC+mk+2B3z9zC7aSnACRyirYEucX
+	1YqT99QG+y8Gw58MVoQcfp4qFPYhoA4+5lUnujCKKtdRZya2Z9k7BEL9ySumJtRHOtVkhTVfGG1
+	4tH6ynEGQ8x8fzkeQLuRUR2nMM0RlOhUnJvUatZvN8ESkTjJlxboOE6Fixq2hHqVwTocn13OO6h
+	HjUFP+kPggK2w80RuUehvtX6PcAh0OWckC0Zcf7w2I3iRdvCIRn5ftBzejxWIHOcauqVr3D6QNJ
+	fKL3x6gF3Ar9YZIDeifM0YLlSUv9fp5WNW0EKQoJnnS/TR3QW32tGfg1HdQhp3uj7oaMRYdXkDl
+	ajYotIiPNP2yJOLnX+rvZfw2CqF5eQxTCrEd8bRetIxx/RjwQ8Bm1YVWJoss6LsAe1/SsmjUtDD
+	nVnU7To2T6RCu0WBaOAz0eBol8+vQc7oZK/+pATRfKLktD1nVTX80Nu05ukAHJ+iBfyuqAMHhan
+	e9pkwf/Wxq8y3nKZ5
+X-Received: by 2002:a05:7301:4181:b0:38a:3d57:ad5 with SMTP id 5a478bee46e88-38b2785b111mr11422154eec.11.1798081210966;
+        Wed, 23 Dec 2026 19:00:10 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm49954874eec.6.2026.12.23.19.00.09
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 19:00:10 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5] xfs: prevent realtime flag changes while zoned writes are in flight
+Date: Thu, 24 Dec 2026 11:00:06 +0800
+Message-ID: <20261224030007.47168-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,116 +97,59 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 02:29:16 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] xfs: inode_dio_wait() in xfs_fileattr_set() can deadlock with
-  zoned GC
-- [Low] xfs: Fixes trailer omits commit introducing zoned direct writes
---
+xfs_fileattr_set() checks xfs_inode_has_filedata() to decide whether
+the realtime flag can be changed.  Zoned writes drop their delalloc
+extents on submission and zoned direct writes only record the real
+extent on completion, so xfs_inode_has_filedata() can be false and
+userspace can clear FS_XFLAG_REALTIME while a zoned write is still in
+flight.  The zoned ioend then completes through
+xfs_end_ioend_write_zoned() on an inode that is no longer realtime, or
+takes the non-zoned completion path and loses the write and the open
+zone reference.
 
-commit 30209ffb33d11fe2709ad1d5c6ead5a3d4e50dba
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Do not wait for writeback or direct I/O while holding the inode lock
+and MMAPLOCK: doing so can deadlock with zoned GC, which needs those
+locks to free zones, or with direct I/O completion invalidating
+dirty page cache.  Instead, in xfs_ioctl_setattr_xflags() reject the
+realtime flag change under XFS_ILOCK_EXCL while the mapping still has
+pages under writeback or the inode still has direct I/O in flight.
+New writes and page faults cannot start while the VFS inode lock and
+MMAPLOCK are held.  Once the I/O finishes, the real extent is recorded
+or will make the existing filedata check reject the change.
 
-> xfs: prevent realtime flag changes while zoned writes are in flight
->
-> xfs_fileattr_set() checks xfs_inode_has_filedata() to decide whether
-> the realtime flag can be changed.  Zoned writes drop their delalloc
-> extents on submission and only record the real extent on completion, so
-> xfs_inode_has_filedata() can be false and userspace can clear
-> FS_XFLAG_REALTIME while the write is in flight.  The zoned ioend then
-> completes through xfs_end_ioend_write_zoned() on an inode that is no
-> longer realtime, or takes the non-zoned completion path and loses the
-> write and the open zone reference.
->
-> Fix this without starting or waiting for buffered writeback under the
-> inode lock and MMAPLOCK, which can deadlock with zoned GC that needs
-> those locks to free zones.  Wait for in-flight direct I/O when clearing
-> the realtime flag on a zoned inode with no extents, and in
-> xfs_ioctl_setattr_xflags() reject the flag change under XFS_ILOCK_EXCL
-> while the mapping still has pages under writeback.  Once writeback has
-> finished, the real extent is recorded or will make the existing
-> filedata check reject the change.
->
-> Fixes: 058dd70c65ab ("xfs: implement buffered writes to zoned RT devices")
->
-> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+Fixes: 058dd70c65ab ("xfs: implement buffered writes to zoned RT devices")
+Fixes: 2e2383405824 ("xfs: implement direct writes to zoned RT devices")
 
-[Severity: Low]
-This patch also fixes the race for zoned direct writes in
-xfs_fileattr_set(), which were introduced separately from buffered
-zoned writes.  Should this also include:
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+---
+ fs/xfs/xfs_ioctl.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-  Fixes: 2e2383405824 ("xfs: implement direct writes to zoned RT devices")
+diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+index c76e36d..59427e0 100644
+--- a/fs/xfs/xfs_ioctl.c
++++ b/fs/xfs/xfs_ioctl.c
+@@ -562,6 +562,18 @@ xfs_ioctl_setattr_xflags(
+ 		if (xfs_inode_has_filedata(ip))
+ 			return -EINVAL;
+ 
++		/*
++		 * Zoned direct I/O submits writes before recording the real
++		 * extent, and zoned buffered writeback drops the delalloc
++		 * extent before submitting the bio.  Refuse the realtime flag
++		 * change while either kind of zoned write is still in flight.
++		 */
++		if (xfs_is_zoned_inode(ip) &&
++		    (!inode_dio_finished(VFS_I(ip)) ||
++		     mapping_tagged(VFS_I(ip)->i_mapping,
++				    PAGECACHE_TAG_WRITEBACK)))
++			return -EINVAL;
++
+ 		/*
+ 		 * If S_DAX is enabled on this file, we can only switch the
+ 		 * device if both support fsdax, and the zoned code does not.
+-- 
+2.50.1 (Apple Git-155)
 
-> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
-> index c76e36dadf952..ff7679fe10de3 100644
-> --- a/fs/xfs/xfs_ioctl.c
-> +++ b/fs/xfs/xfs_ioctl.c
-
-[ ... ]
-
-> @@ -815,6 +826,25 @@ xfs_fileattr_set(
->  	if (isreg)
->  		xfs_ilock(ip, XFS_MMAPLOCK_EXCL);
-> =20
-> +	/*
-> +	 * Zoned direct I/O submits writes during submission and records the
-> +	 * real extent only on completion, so xfs_inode_has_filedata() can be
-> +	 * false while direct I/O is still in flight.  When clearing the
-> +	 * realtime flag on a zoned inode, wait for in-flight direct I/O
-> +	 * before checking the flag below.  Buffered writeback is checked
-> +	 * under XFS_ILOCK_EXCL in xfs_ioctl_setattr_xflags().
-> +	 */
-> +	if (isreg && fa->fsx_valid && xfs_is_zoned_inode(ip) &&
-> +	    !(fa->fsx_xflags & FS_XFLAG_REALTIME)) {
-> +		bool wait_dio;
-> +
-> +		xfs_ilock(ip, XFS_ILOCK_SHARED);
-> +		wait_dio =3D !ip->i_df.if_nextents;
-> +		xfs_iunlock(ip, XFS_ILOCK_SHARED);
-> +		if (wait_dio)
-> +			inode_dio_wait(VFS_I(ip));
-> +	}
-
-[Severity: High]
-Can inode_dio_wait() here still deadlock with zoned GC?
-
-If a zoned inode with an in-flight GC chunk is truncated to zero
-extents, an async direct write can be submitted while
-ip->i_df.if_nextents stays 0 and a concurrent buffered write or mmap
-fault dirties a folio in the same range.  Because iomap_dio_complete()
-invalidates the page cache before calling inode_dio_end(),
-inode_dio_wait() under XFS_IOLOCK_EXCL and XFS_MMAPLOCK_EXCL can
-transitively wait on zoned buffered writeback:
-
-CPU0              CPU1              CPU2               xfs_zoned_gcd
-----              ----              ----               -------------
-holds IOLOCK_EXCL
-  + MMAPLOCK_EXCL
-                                    folio_start_writeback()
-                                    xfs_select_zone()
-                                      wait zi_zone_wait
-inode_dio_wait()
-                  iomap_dio_complete()
-                    ...
-                    folio_wait_writeback()
-                                                       xfs_ilock(ip, ...)
-                                                         <-- deadlock
-
-CPU0: vfs_fileattr_set() -> xfs_fileattr_set()
-CPU1: iomap_dio_complete() -> kiocb_invalidate_post_direct_write() ->
-      invalidate_inode_pages2_range()
-CPU2: iomap_writeback_folio() -> xfs_zoned_writeback_submit() ->
-      xfs_zone_alloc_and_submit() -> xfs_select_zone()
-xfs_zoned_gcd: xfs_zone_gc_finish_chunk() ->
-      xfs_ilock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL)
-
-Because xfs_zoned_gcd is single-threaded, blocking it on ip prevents
-zone resets and wakeups on zi_zone_wait, wedging ip and stopping
-zoned GC across the mount.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224021325.5782=
-0-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
