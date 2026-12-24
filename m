@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798114266;
-	b=t3jHbVhjAaPFfi150Vr3kF23mija3MCL6fiq1+34l26aVd2dij2NqPD01qk13V8sf0Sy
-	 rEigWdDv2LNyOOGKJft8HEh4wtw4XNkJF/qYsCc04RrWqCHnPYjNQUO58K2iEEMisLkow
-	 GIk7VU8DxpbyTzRL+iUjxLd5H2amrpf6Z8HY7ru27Of4afWD0i1DKinGUOS7iTmPO4fy2
-	 98lZy/a6O+r3o6O+YpkInziEsyXYSv4ND5onYLv9LP1DlKPlDcEJClPA65R8LugpleUZM
-	 532osxw69ixRSIb+qxcjQKe0xej4tLkZ+44xxB4DLLzLwQEZaAt/bUC+/of7q+2NrAw==
+	t=1798114735;
+	b=B+g1noCUNDoVu4Mh7S1m/w/EGcZK4c11vOt8xRp9Rm+YijITFamEEuQKWuw88fb1MEP6
+	 V8nDXg8Qs8or7xgqqD5G/rS1OL/L6ZGMFS0VjLovYs0J10IMysCFniohp+4bGswb5T5fT
+	 n1HoA0ND4NVFkyes01IBZALlfKewWE9hj7ZXmPk58IGfhV/FQ435x9RudIANEmhtyHUjC
+	 o/4SG8cxdE3bh9wgcoY4ojYF1oyFQRbvpRO4TqUffcyBb1M9JQECs74+gOzlU+nYyT23q
+	 Si313o3oWN54ZMVO+9gULaS8etGVmdT28tRmjzTP24dkJ0UOWRrcLYncp5GQHgZN8lw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114266;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=lSyj4TgNyuOmb/LVxkaYQOyRLtKqG18uOCVLesG6iuU=;
-	b=bLwx3LYv0kWsEh+H01xYuKIZXy50bpgW+x8V9U1ouI1Qzycw6ZkesJD4daKiHI0qtdAO
-	 l+ceTcROz5rd5vG+01SR3Cy07qQ0WQoovAypx/jxo9fvSBXWwq/sd6P4ZuGtqThYvQTYf
-	 24xfqn016ZWBR3GZoRO5ieWHMY3+7kMGWAoHT2Wdk79M02ht3g3IMKEnV/eMgrzOw4ZNy
-	 3Kz2ty8Pvh27Va/0RqMi/Pj2Of/kSSrhaBtgRXIV/jNRIpG603gmnWsyb4/2bHTB2m0tZ
-	 tDLf57H5WZ7XFyaToyBQyTJbS8HlKuRtFb0j9+1io5pwF8E0GsE4A1+sCOzgq5GdY6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114735;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KQ8yt3OShn3Ub0CfZ8DGp+TFSim4V1lqntkxYHg/nf8=;
+	b=OOIjcKvjuGDxst42r8ymHu549qEOXfPN2qLfExsC2jUlkdjzooqDiVprbIhEZrI8FJp9
+	 iOrGBK7DitDq1P+TlhFOglxrjmKkvIcqqYNVHmzj3YD89Rtz3H64YM1/R0MvTXLWSI5ym
+	 8mG1puNDSOe9Sv73Jf2QHI7lboGNPS25khTmuBOq0UF05rg5BAxDEtGT69jnu3F8tejy6
+	 AtzWJw/dAQidMr+yySksSCzrRTJd4bEtoTSKFuK4EoCBg2FxjzIliBN4e/QUCA7l1NLon
+	 S3lJBolw2TwRtqS9YeFcgMDiEfMXGI+89gLQ7BRg6Yzsou9mMr2Sz5PBWQ5uLH5pPxQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9wkQMkO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLSYPk0d;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02298606A337;
-	Thu, 24 Dec 2026 12:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F60606A32A;
+	Thu, 24 Dec 2026 12:18:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9wkQMkO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLSYPk0d
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798114265;
-	b=MYkL7yMEQpKRZ0BVyd9Gyhyw70TYyPfClfOHSqnUIOzMZxICmS42qHOMaNms/kycfNUl
-	 P/8TDu4HMBuDbra34IWz97dlDhWZdRlhDsm4Hf2HNJZ1ETJv3V8kRod/nq1dq8ZFao60K
-	 v/e4ISIe5v1RmCYcvunjQsyU9HN2biy8z9XOc1RMR81HQpRXMu6+14q30f+vDYkB/lcSF
-	 v/aqjIDRy8mQYe1PmxY7pQ3gd0K8E5De6jcG6mzEJ6A265F8nB0wMvqBXeowkJtPGR8Er
-	 +1ttjsYsgklaiL65v3cpSuAUsm9LOnl4yxWeyRfJq90oXjLJo2gQEC5hazWpKk1ALXA==
+	t=1798114735;
+	b=Jscc9x0MwUQ7X5k3kZD73DYTyNBESJpDD27E3eBQHu13qnK7OvK0bvtEhY9buTD94FB/
+	 gNDOcfuFg3ZoK/adDcDciqNKsyIVZVuSMNggJZCBTLEiJyLpAl6q6Nt9wdih8PZaz9DMj
+	 EwZAkMC9d2LAmKpuG2MxQSgm1juhl3HfMmtV+0SG2Uz8+6Pw2FYUc1BTS4cTG/8P6yJ40
+	 g4PRxfZ5eawCj5Ydpp6MUgSwj6bHIlAe3/sdQRNl25bWxtHpNuFc5KeKljN4hYI0v4H7d
+	 ly/VmjSBe0sxf4Knm1NdfLMjg5xUPGCet4/GTcnIV3MN3iH7AT1FZX0vlR2v/9ICmdg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798114265;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=lSyj4TgNyuOmb/LVxkaYQOyRLtKqG18uOCVLesG6iuU=;
-	b=057FwkYOOFYt0RCjoj0YTOUUYrhmltClGo3OTr7JcEVYzkkgy0LJUjWSL7sn5Cfsp/0C
-	 rinIfy3GZH6uf95pSn4+IXtZE0+8/+NbjokdvKWKDwbaVVpi8VfI3mS4UgUJRQ7MrqiHO
-	 oQ+IW8CPweIxYpuPVt8u3fdRESanD8XubeXsDGhJhJWPU0ZVl8Q30srrjscGf6MFJ1GCE
-	 fy/lM8kDPb6GhpQSTQaqy1K7bF05QNE6e8Lkjri25V2pJkxLNh8KCnSaiPMx2N+Tj0OGb
-	 V7nFucdZNziBvTy/FYdiUq/U2Ift95TIfU8pAJc9ViL1amfRN7Rk/n3AM72PCC8MXwg==
+	c=relaxed/relaxed; t=1798114735;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=KQ8yt3OShn3Ub0CfZ8DGp+TFSim4V1lqntkxYHg/nf8=;
+	b=T6N+Km1wgXx5w1cvjrRlQ5Qc134HX8dQ/W7IKPRCcH2YlebAFfQO5KfLPk3NBpDDqjXl
+	 HpYP0ib8GBKeZEnZzEN7v89Y/t8UaXeLlerUaHmKB36bEktzecnL+c962w+3FScCTn34q
+	 DrClC0TPR6Z+tUmdyjz/vpURI1siYWKa4guPSq0z3Wfvnvedi55/CVgbnAs1fv1x132LZ
+	 17sQ7IKLAoEuLGcPKb06iUPx6lHynz95M8TK05+lwwB8PwUHV2ld/kJcZ0Ui8UgC+3ThD
+	 506N/+yG7Tl/WBkIJtpGeQ49leWosO6wNvUARqY3L7EZvUq/vPRIgcVfagNh972M+Lg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 178861F000DA;
-	Thu, 24 Dec 2026 12:11:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B2F201F000D9;
+	Thu, 24 Dec 2026 12:18:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114265;
-	bh=lSyj4TgNyuOmb/LVxkaYQOyRLtKqG18uOCVLesG6iuU=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=b9wkQMkOE9v2m5X2ddSI1gXNcUJCvT+ebyDLVBqhiusqcLnWXzMrgDNc1u6AnUncX
-	 8j6bU7zFK74w4T64DTVpP0hyGoTUBGbzd4wxDjE9w9yIcU2IxHoMjXVqcdBBW/o0jL
-	 g1Fvr3lteGbRE61CCupZwpkRp60zn5XqsuT5nfbhcZdJs0Sustv9pnOzXxUHB52X+h
-	 hyw45krtm0zKXjhMw5XeH7RhVVE4uyXrZwXfo9ID+SJW4fabP2skGIy93PQ/BAQm6F
-	 d8Q8Cr+89KUb6k0p96hIoLkwRqxA6rwiRFxLx/Z6818Yejkmox4GbemUeKC8EIuB3r
-	 v/092hn9kQSLg==
+	s=k20260515; t=1798114735;
+	bh=KQ8yt3OShn3Ub0CfZ8DGp+TFSim4V1lqntkxYHg/nf8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=mLSYPk0d6m7mLLJe2/dwe0niDIwXd9RO1OL/njRae7VfhPNYgUQkUKj30eU+5nb0I
+	 xisRLf2GhmHZmT1c+bujJILpW53613mrtdZjJmocwJ1WCHIQI79zUygWa5qtS4sHKz
+	 8X2hD5Yq0zEOU5kP3t5oHGbeiU5IJkmSDysFX8XwLglNxP/ngBRdUCtjJJkv5QiF3c
+	 omJqJe+BdAUnCB4IvhYHYa4KDO8MiaB8fK9uMlngAU79rjBqsUWpd7L+f6peV0hX8b
+	 dJTwommifAANupdg9JbHtJKVQiX2iUBo81owe8WajNqrbHFr0bBaKV+PSgNidTVecF
+	 TbabIQq6iTN+Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6424A57522;
-	Thu, 24 Dec 2026 12:11:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 148825750C;
+	Thu, 24 Dec 2026 12:18:54 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Subject: [PATCH 0/2] xfs: fix log recovery of exchanges that set the file
- sizes
-Date: Thu, 24 Dec 2026 21:11:03 +0900
-Message-Id: <20261224-xfs-exchmaps-recovery-sizes-v1-0-6a888d5dd4c2@samsung.com>
+Date: Thu, 24 Dec 2026 21:18:54 +0900
+Subject: [PATCH fstests] xfs: test recovery of an exchange of files with
+ different sizes
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -85,57 +84,122 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANcLLWsC/x3MQQqDQAwF0KtI1g04QUR6FXExjt+aRVUSkKni3
- R26fJt3kcMUTu/qIsOhrttaEF4VpSWuH7BOxSS1tEGk4Tw7I6flG3dnQ9oO2I9dTzi3MsYm1mP
- oukRl2A2z5v/eD/f9AFJC7eltAAAA
-To: Carlos Maiolino <cem@kernel.org>
-Cc: linux-xfs@vger.kernel.org, Dave Chinner <dgc@kernel.org>, 
- "Darrick J. Wong" <djwong@kernel.org>, Kyuwon Cho <kyuwon.cho@skku.edu>, 
- pdaejun@gmail.com, stable@vger.kernel.org, 
+Message-Id: <20261224-xfs-exchmaps-recovery-test-v1-1-e1dd86b3a04d@samsung.com>
+X-B4-Tracking: v=1; b=H4sIAK0NLWsC/x3MQQqDQAxG4atI1g3UIDO1VyldyPSfmkVVEpER8
+ e6ddvnB4x3kMIXTvTnIsKnrPFW0l4bSOExvsL6qSa4SWpGOS3ZGSeNnWJwNad5gO6/wlbs+hBh
+ uMfdRqA4WQ9bynz8o+69xep7nF9CRBrd1AAAA
+To: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
+Cc: "Darrick J. Wong" <djwong@kernel.org>, Kyuwon Cho <kyuwon.cho@skku.edu>, 
+ linux-xfs@vger.kernel.org, pdaejun@gmail.com, 
  Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798114263; l=1180;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798114733; l=3459;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=iaW9O3i9vj8QL9vfkdaye+OQUXpUtR5sreIZ/ZSEtb0=;
- b=wQe9mm0KGP27uKP1JNtUZNLQKlnN4Ws72WgmjRis3yuUoiXFtqT43g7gk7zd3GWqNrXvpGtbX
- 9whfMXdN1CMCGTChKnwx8R+a4huvGyWFnyQSQLs48Qg2AzZjRE3xH8R
+ bh=2uoh2Fh3LiBhxoP0fzkvU+opNyFax3icigGw9a/YUHY=;
+ b=MRNqcV6a01+XqLX6R/hxD+s2hyyqhrUFafhTo+DuZuW3FbJH3VKWGxxgIeh5plpOc8bYauOFl
+ kKtjk5szVSoCwxxosv/kdF0Cl3tRQthg1aHx449SvwFsbdFqF4/3err
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
  auth_id=1122
 X-Original-From: Daejun Park <daejun7.park@samsung.com>
 Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-If the system crashes during an exchange that sets the file sizes, the
-next mount can fail, or it can lose data of the file that grows.
+From: Daejun Park <daejun7.park@samsung.com>
 
-The failing mount is a regression in the v7.5 merge window. Patch 2
-fixes it, but without patch 1 that mount would then lose data. So both
-patches need to go into v7.5, in this order. I will send an fstest that
-covers both.
+Log recovery of an exchange of two files of different sizes set a wrong
+size on the file that shrank, lost data of the file that grew, or failed
+the mount. Stop such an exchange with an error tag after its first
+mapping, with either file growing, and check both files after recovery.
 
-Recovery still refuses an intent that has only post-op work left. That
-bug is older and needs a separate patch.
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+---
+On xfs for-next the mount fails. v7.1-rc5 has none of the three fixes.
+There the mount works, but both files have wrong contents. With only
+patch 1 of the kernel series [1] the mount still fails, and with only
+patch 2 the file that grew loses data. With both patches the test
+passes, also with 1k blocks, an external log, and realtime files with 4k
+and 64k realtime extents.
+
+[1] https://lore.kernel.org/linux-xfs/20261224-xfs-exchmaps-recovery-sizes-v1-0-6a888d5dd4c2@samsung.com/
+---
+ tests/xfs/851     | 53 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/xfs/851.out |  3 +++
+ 2 files changed, 56 insertions(+)
+
+diff --git a/tests/xfs/851 b/tests/xfs/851
+new file mode 100755
+index 0000000..f4baac5
+--- /dev/null
++++ b/tests/xfs/851
+@@ -0,0 +1,53 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Samsung Electronics Co., Ltd. All Rights Reserved.
++#
++# FS QA Test No. 851
++#
++# Test that log recovery finishes an exchange of two files of different sizes,
++# and that both files have the right size and data afterwards.
++#
++. ./common/preamble
++_begin_fstest auto quick fiexchange log
++
++. ./common/inject
++
++_fixed_by_kernel_commit b71ae66863e4 \
++	"xfs: actually recover intended file sizes in xfs_xmi_item_recover_intent"
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"xfs: set the incore file sizes when recovering a mapping exchange"
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"xfs: accept exchange intents that start beyond the new EOF"
++
++_require_scratch
++_require_xfs_io_command exchangerange
++_require_xfs_io_error_injection "bmap_finish_one"
++
++_scratch_mkfs >> $seqres.full
++_scratch_mount
++_require_xfs_has_feature "$SCRATCH_MNT" exchange
++
++# File a ends inside its first block. So after the first mapping, the rest of
++# the exchange starts beyond the new EOF of the file that shrinks.
++blksz=$(_get_file_block_size $SCRATCH_MNT)
++_pwrite_byte 0x61 0 100 $SCRATCH_MNT/a >> $seqres.full
++_pwrite_byte 0x62 0 $((8 * blksz)) $SCRATCH_MNT/b >> $seqres.full
++_scratch_sync
++
++# File a grows in the first exchange, file b in the second one.
++for i in 1 2; do
++	old_a=$(md5sum < $SCRATCH_MNT/a)
++	old_b=$(md5sum < $SCRATCH_MNT/b)
++
++	# Stop after the first mapping, so that log recovery does the rest.
++	$XFS_IO_PROG -x -c 'inject bmap_finish_one' \
++		-c "exchangerange $SCRATCH_MNT/b" $SCRATCH_MNT/a
++	_scratch_cycle_mount
++
++	test "$(md5sum < $SCRATCH_MNT/a)" = "$old_b" || \
++		echo "exchange $i: a does not have the data of b"
++	test "$(md5sum < $SCRATCH_MNT/b)" = "$old_a" || \
++		echo "exchange $i: b does not have the data of a"
++done
++
++_exit 0
+diff --git a/tests/xfs/851.out b/tests/xfs/851.out
+new file mode 100644
+index 0000000..ba3aab1
+--- /dev/null
++++ b/tests/xfs/851.out
+@@ -0,0 +1,3 @@
++QA output created by 851
++exchangerange: Input/output error
++exchangerange: Input/output error
 
 ---
-To: Carlos Maiolino <cem@kernel.org>
-Cc: linux-xfs@vger.kernel.org
-Cc: Dave Chinner <dgc@kernel.org>
-Cc: Darrick J. Wong <djwong@kernel.org>
-Cc: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: pdaejun@gmail.com
-
----
-Daejun Park (2):
-      xfs: set the incore file sizes when recovering a mapping exchange
-      xfs: accept exchange intents that start beyond the new EOF
-
- fs/xfs/xfs_exchmaps_item.c | 60 ++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 50 insertions(+), 10 deletions(-)
----
-base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
-change-id: 20261224-xfs-exchmaps-recovery-sizes-62ba4a0b188c
+base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
+change-id: 20261224-xfs-exchmaps-recovery-test-49667687f972
 
 Best regards,
 -- 
