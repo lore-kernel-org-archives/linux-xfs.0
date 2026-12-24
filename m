@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115441;
-	b=jZB0kk5vNfxspcOqAi9Kd8ctNBgj6zSRdBwfY4YJkPyKE7X/EXb26JQLKKwjW6zt6Yt4
-	 dKK0h9u2dzVGSrXrwb6hnBwiQGh88N0dR2dKmO2dmiCZxJloALab7u1dCvC7BftGh7sqa
-	 jj2EG+6X/lSXVdslguYGhw6EB182cWarrV/q6iOlIgCBaXQ8qHigFlYUmGU8NKeO83DlM
-	 SypbN+tqJNvBWsHFXPLH48IcJxHTFH7t4ziXlJkZpNyo6i3Y8MOlenEB0843V/1yI2k0E
-	 V692wA7t2juPp8VmTzrKMH3+Ny/gDlyrLdWfaOvFje66L5KqbeKQBoosMFLdKD64DFQ==
+	t=1798120964;
+	b=z3E8BFFXwWXhWI2L9SUgsWUMUIBQPsFPiLTLtfehPDIHfnoWmuc6oc8eLv6+eMA98yU6
+	 z/wNpl2glbw5uCtDl8f7DrNIewxMsxFG7vU48e8IgHKdteBeBEqrj0bEtl9VWxuUmtSON
+	 5cLfpZG0SRM8MLjc6Us8SI2ScdGKQTYu4WYjKwMhRg3nTeOTRAcdZay0QoBvjzrAxwU0e
+	 KaFus9BUben1FGEk2ZxyJbc5MRZGYefAD1H6ef/4yvg7fa5q79BaDrNdOWgrjLhIrofxX
+	 vtdJzq27RvNlw/iAmlC2WIn0l8dOfxHrOm2G/JIo5vDx9D3HKD3Wugo6WrbcRKbpG3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115441;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=20znmDBjYApPG6fk+HFJnVBxaI8dU9WUlfL67fRLM8g=;
-	b=suulGJmQATtNCAVjnaBoPkOUGrdY2QMjB6Ud2t85CSATpIq4qSCpQJkzfhPCkEIv+HyK
-	 TplKbBf0uQyJNiHyIhp8vUWXzwv7keC23INjZ3B3DVbEaecbU+h3MptY/EeefVKReRJnN
-	 EK6i8KsMYkHyfeH3GnqDxyUvczsy+6RlV+AyLgfFNKUVz4zA6/z0kDH4RgHV23l9pVxIU
-	 SdCHjfr5IVszv+RKnUvGiDvfUOrcidTtubgBF0hwLamIRudiM6h1tFQgI5HJIH4aDu1B0
-	 g0lQUpzy34pa8yCUF2R1zQzMU22AqvaChusFu41u/ut72YBDMgGMIel0IjluycQfA6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798120964;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=pqvf+D671MlwBCw4wLVxe5etmVkIH/DxeBvAZVcvFow=;
+	b=C6b9J5VXcaIUVCbayjSDMDNSMKxXVlejQZjcvbORfnfwd/Z3vbTecKybatiQmuA2rsaq
+	 BDnxbWCKTu+uLFeMjJHMv2YyJSSN7IFYT2s9l0EdEYIGQRWw4v4NMkSZQJoc54DGSDKD/
+	 Kbmglw9PX2v+0QycHl3+ahVZ5vtUhBpo1hSIfYJvjMQKswFl69mFja6QCgtD4pJQeDn/G
+	 sIMtLM0y3kPoVO1wHQVXk4E+82Lln6sGySOKj9PceSPS44X4i4IPsi+LElKOzTgiY5X86
+	 HaKj/U8ylzy1WUY5wojNEEg0kaxiz8oQ4PnqLVXl3DtiIxyffxuT2YCPnOO98dV/KqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUCa6sdE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=wFCGjp5C;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B8E606A322
-	for <linux-xfs@vger.kernel.org>; Thu, 24 Dec 2026 12:30:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B9F606A31A
+	for <linux-xfs@vger.kernel.org>; Thu, 24 Dec 2026 14:02:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B9F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUCa6sdE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90DC1F000D9;
-	Thu, 24 Dec 2026 12:30:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115441;
-	bh=20znmDBjYApPG6fk+HFJnVBxaI8dU9WUlfL67fRLM8g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IUCa6sdEoQ+aBargx5Z22Pq20ZHNsabKnhBb1PxLLECB89C6ooLRPPeUqKC+8turc
-	 q8GiLUKTPZnaz58YYoZAYx9UAtAjU9XzCOIPxEgKk0si4WbFF1gY3mT+7khsqMijbF
-	 xNrepRWST6pRrWKvGCcIB0rnmUkpU2HVTDxs0ldLNl0hbVf5Ety9GFnnZqKuq7oyoK
-	 GG7atq3MXDNVHBLNfanxgHNylkK8U5mcuoOFmVsp2QLMBE2ugujcQ+v1RKr+czv5lh
-	 nYQznWYFm+6t+Ot3U4dXQD8G3775GxyAuAIC5LbxO5CaWdFM7yGBi5tnUSD2COTHIk
-	 Vh1S+O74nUFHQ==
-Message-ID: <sashiko-outbox-287312@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] xfs: fix log recovery of exchanges that set the
- file sizes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Daejun Park" <daejun7.park@samsung.com>
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20261224-xfs-exchmaps-recovery-sizes-v1-0-6a888d5dd4c2@samsung.com>
-References: <20261224-xfs-exchmaps-recovery-sizes-v1-0-6a888d5dd4c2@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=wFCGjp5C
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jw9YC55Gjz5BNRf;
+	Thu, 24 Dec 2026 22:02:39 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798120959;
+	bh=ZsGHcrIogwskTnzx1jaL3LFwtC1xLwHPlzlUkVMCx+0=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=wFCGjp5CPpqLcL+u2IU/pzb+Zi8tWtcJcpnyhrrxODkB0Ok2WKsFPcSoaAh08V/V6
+	 Bomk3lg5jnKQJSUD3PfTWBUhnsQrUt88hWewmBjgDecgAkhgvJtt3QMk2LxOyOgsGz
+	 7YbkXmpo40soiCE2k7Mdobgwljzf9rwts8f++Jq/SBw0riQr/W5SD0Ic/nEH7SZkLW
+	 o/Ho7iac2YS/aYWj0diTcT9wOOx4fO5dPyaEjQDDPWN5asD+T9fkD/HM2rLLC6iMlI
+	 wCq7GeCKv9mA1KMKyxXChw/gX5aLNPOLS4l3L6OMOCTSIUhaHf5MZTIkRHtuaUmWeD
+	 M+jdHXE8ewOHg==
+Received: from xaxapp01.zte.com.cn ([10.88.99.176])
+	by mse-fl1.zte.com.cn with SMTP id 6BOE2RVR036856;
+	Thu, 24 Dec 2026 22:02:27 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp04[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Thu, 24 Dec 2026 22:02:30 +0800 (CST)
+X-Zmail-TransId: 2afb6b2d25f6482-85a7e
+X-Mailer: Zmail v1.0
+Message-ID: <20261224220230849zDhjc9UM9a72jDhrALaoh@zte.com.cn>
+In-Reply-To: <sashiko-outbox-285856@kernel.org>
+References: 20261223165852519--obfDowMzvaIg-tK_-7F@zte.com.cn,sashiko-outbox-285856@kernel.org
+Date: Thu, 24 Dec 2026 22:02:30 +0800 (CST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,17 +72,39 @@ List-Subscribe: <mailto:linux-xfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:30:40 +0000
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <sashiko-bot@kernel.org>
+Cc: <linux-xfs@vger.kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSCB2Ml0geGZzOiB0ZXN0IFhGU19JT0NfRlNDT1VOVFMgZnJlZWRhdGEgdW5kZXJmbG93?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BOE2RVR036856
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Thu, 24 Dec 2026 22:02:39 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2D25FF.000/4jw9YC55Gjz5BNRf
 
-Sashiko has finished reviewing this 2-patch series:
+> [Medium] xfs: unset SCRATCH_RTDEV misses internal RT volumes and harness
+> checks
 
-- Patch 1: no issues found.
-- Patch 2 ("xfs: accept exchange intents that start beyond the n..."): 1
-  potential issue (1 Medium)
+Agreed.  I'll replace unset SCRATCH_RTDEV with _require_no_realtime and
+require a non-zoned configuration (_require_non_zoned_device and
+_require_xfs_scratch_non_zoned), so zoned XFS with an internal realtime
+volume is rejected and the post-test harness check cannot run with
+SCRATCH_RTDEV against a filesystem formatted without it.
 
-A detailed review has been sent as a separate reply to patch 2.
+> [Medium] xfs: unchecked _scratch_mkfs_xfs() status in xfs/843 with
+> redirected stderr
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-xfs-exchma=
-ps-recovery-sizes-v1-0-6a888d5dd4c2@samsung.com
+_scratch_mkfs_xfs() in common/xfs already calls _notrun when mkfs fails
+(_try_scratch_mkfs_xfs $* || _notrun ...), so a failure exits the test
+instead of falling through to mount a stale filesystem.  No change is needed
+for this.
+
+I'll send v3 with the realtime/zoned requirement.
+
+Thanks,
+Shao
