@@ -1,93 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798074963;
-	b=wEn2LMcb6w9taFQwgkA0KxtUCslkgO+j3WkrHK2/DgjgxCWhqEwtQwq5pZAGeUfTy9Uv
-	 Kh2crFuwC6/13urDZN9Mw3EUR0wcSxsNy6Dxz8p4zyl0V3CYTLg4fcxFLmSg3s6DFr4na
-	 PJYn3y1t6p8eR/MDV2Rdxf1LFPgJhgu28J1Uw5sDinP23ZBhTKBeYJmji9QsD6k7bzSbj
-	 5WHT9J1FHrQtr1mq5JuOnV+N4R5XW+y/TjRwicMHy3KG9cgwJLfq3oFcEdPkDZf5UqtOz
-	 VHaaCO6wySKGBRXRHvm3YnRkvvJu1WOpGDG6nwEHdYZvHOEcR1Qx/wcADG0G4sxQgFA==
+	t=1798075125;
+	b=KMkcnxAfs2eV7wczKf0k7sgylVpjjikyNn8nXpiMfiqxSwdZq44JBqc9ilEbaPkvcA0K
+	 Fq/OpgjOzwH1Q/4WTOwkj17Q3nhT4t1v/zwonN9mug8NUMPEAMBZNfXugilxW/MNhY0KD
+	 +6sxmLn2AyKXUNxEqBI+rVa6k8zSL5n2KTbDkS7Zo/I/h3RAez/H+gGwexeNzJ4l9G86F
+	 Ka3Ab6yWbJWE/4aPQaZwnzU7vCIamZAKYXPw24SxRPtYCRXFyrK2oZ4Uetzfn6Lx1P/8O
+	 GG9UOcrIotmZB4/We79eBVgf3V9WTEVK2/i9HxrMSsq5svFTxQ69FM2CRURdzekF1vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074963;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fOCuiH/EjMBb2z6qzXPP5NRcsJ8cnTOoIGUjUbjsX/I=;
-	b=MOEK3Sr8mvGil5aRtHdzaec9jsbAgfpZcePvX3i9oCPuqUkk7w/FFqOSV5LAB715omfO
-	 Hy47c+C8E4/XqDI4LFnSb22LqZY4wTf0R0he6/dCM9ANChiXSiyrPS2L94opy3lt7Pa4o
-	 ATQPTF0e3k/DOCPuWM0Tibecze50s2ewoJLUCTrvevRw6Aj5vaR1r2DxbpkhaTBrYpVDX
-	 tGwRfIR33iN97qUvoYw1aNEHcho9GUmA2ghDxgGdbkQPOWU9rUChYO7uk+VaUOhqtD4K2
-	 Nmu1v+id7wI5hYB/9dt0jpVcVmIjtTnXKVsaoRFT8Rf5tXej4H/+YYHS4XkXl04lR5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075125;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=U5qiaiMzT0RFtv2q4IKxd67pAS6xyM8a5M3CJREm74s=;
+	b=OmMDoewGt4j6ULMuaq4sLadNT28jnvy6gWDMwYDJ7gs2rQeCWPFlPtSyVUODcbDbPVID
+	 mEM24YIKeonRLpyeqyQrVgLa9n2juYlBeKsBErPnZzUFEZUhxN4eQdTJdYRIT7fhdOoTy
+	 P1xOx0txwL7yclb04rodzN6hCTAmO+Sq2OnotlOVs+28Rd1vlLyxRc61auCvHmM32ln9v
+	 7rVjEueLRaNHZC+WUmUvvyL5eyqVel6QiOm5AcA39JCBmY1DSB6x7hANYSyTT3JMP6/G9
+	 lBvgV9eNpm+9EgNtUE5iuggSviAZnB5+LzExvZFO7d/mJulzg8gJYa9DWYJcw6NnWzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qL372Nft;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyTg8kG5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF717606A31A
-	for <linux-xfs@vger.kernel.org>; Thu, 24 Dec 2026 01:16:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF717606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759AF606A31F
+	for <linux-xfs@vger.kernel.org>; Thu, 24 Dec 2026 01:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qL372Nft
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso2344913eec.0
-        for <linux-xfs@vger.kernel.org>; Wed, 23 Dec 2026 17:16:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798074962; x=1798679762; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fOCuiH/EjMBb2z6qzXPP5NRcsJ8cnTOoIGUjUbjsX/I=;
-        b=qL372NftOHhE1ITCaR/4e+WGGTcETQ+dS7C/zQRiWkmP/8F/+oT3C/7JarpdWy9nQd
-         PhZJ8pKT6w0WgKUX//saiR6CylcHiid/fUkNtPKYb6sa+Dxrvn+NJyuY9gbVaTWphfpW
-         2LJBAMqQCpp+t6amMyForpn4j8WIluz9AjYhu/qQvboSBfeyisgtW+PjJnZKtjXGxXPJ
-         pV/vG4rG4xVU294K4M3Od3PZLj/sKELOGZ7zllJumHEazLg4XXIPDPTpyhcZL9WcTu4V
-         UhjVwoW1JjlS5DjvZGuSEv3GPjaKLKEyBcHeI5b4iyqwZwv9T8VW9pV6/m/0hREhI99j
-         Q9Jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798074962; x=1798679762;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fOCuiH/EjMBb2z6qzXPP5NRcsJ8cnTOoIGUjUbjsX/I=;
-        b=KIvQc2uwgMOADov1G+FU50JoKWr9CA9b1sbwiNnLQCdVnlR9+Cj8FVADfUKpPhqxbF
-         b6N5ir0FEz9rC5jClKDgVnyT0xJSRwxxjwNiIrhowe4POKN3eEQDqnf8CPbRw+BkMH5S
-         /JnmAOBctbfe4TJFjOiE4qt/PXRI6msU+4S9abYHnbQxUigYXtZPIEHxkYtleTBh7P+h
-         f4UINCLSN+rJXQiAIcUUftR8BTu3CC3ohExE7uCNMlHCtmA2R6DU/mC8DFoWnY/gneQC
-         64A5u7Ee/Pc/jY7LUSiBxDN8JcfhzFr4EyLTVll1cGDpzp68LaW3PU1st2jKbuKTFRn0
-         ZdTA==
-X-Forwarded-Encrypted: i=1; AL+hErHIaFspEHjjkdHWdQaUlpYUrQhq18xMzSeoWcseVDHdBLZ1wqX7l5nznMph75tJmejaksrNgom9pB8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFT8VZMDUwkoD6qc/adKLUP20DxwTTGUfNeEAfNonnVufi+n/Db
-	b/MHt6I2/InTYcfOl9+uXYDkNAJfIVUUaubwmvDca6acd6/h8BqDusHK4ILbqm3XNP4nSnzv
-X-Gm-Gg: AZFdTZeCGw1HOxyW+5c/qrY5bb2ioP7ceGwELpZJDNjbcdLoLMahBo/rVcEwdF+Soiv
-	L4F7fX8o9vg43kH+Y2uTUi5E59zFPBUbOoWDotIYr/aJu/MhHt/AqbBhK8/1joUmmLtIVL9odOl
-	BetrgloEnMHVrq/psj1CZb+eTinwN5OXXOtCYuOQh+8YqqSKtfYPgD9H25+ith+nnHcIqoGyXyD
-	s5HtVENS+iXM9A/ClO+5A13Yhmp5HWRUH6eZywR4q9J5vv1Gp8PYYtDXTYkV4ng0kuv0w+8PllO
-	R+QUnC3wZNuEjf4G9E00OD+el9g8y1Afmz6Hpd3YfY2f3ACYRLlmagHgdGNttfyvOktJ6KqBPio
-	DE+OmO02145wqp44qzB10+P10ltVZhvDea4aueKJqUJafJnwXUAsQmDaNFGyld0ldykZ0TqopDH
-	Q5mWScYBj/WunQmy6CzTMScTs7KA+XfgkEV2IWve1bR0SCzEGokdDtmnWmwgqlu8k72cG8eTyjG
-	URiIY7nfcp750nbSKh33WHc1qxpiYCHM3O74WKcMc0I9RBDdj5yrMBC7rPDULfybTVQ3Oz2dT3m
-	LMCjTUVOwpuGp+rTfjtS0c+0Dq/1yXCaSIM3ydJ0hbCCkLftFzfoKxjcnAjXbOw3otBsxk88wG2
-	iLWbDoYSUfUnGPSU=
-X-Received: by 2002:a05:7301:1484:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38b278cb80amr10257008eec.19.1798074961914;
-        Wed, 23 Dec 2026 17:16:01 -0800 (PST)
-Received: from localhost.localdomain ([128.14.31.134])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm46542996eec.18.2026.12.23.17.16.00
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 17:16:01 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] xfs: drain zoned writes before realtime flag changes
-Date: Thu, 24 Dec 2026 09:15:57 +0800
-Message-ID: <20261224011557.59398-1-zhuruofan.zrf@alibaba-inc.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyTg8kG5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F319D1F000D9;
+	Thu, 24 Dec 2026 01:18:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798075125;
+	bh=U5qiaiMzT0RFtv2q4IKxd67pAS6xyM8a5M3CJREm74s=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=OyTg8kG5XLGNMfLqZhlTvM0eEt598Zi2ZJ25iDsD5Z8hvLSFTjvfNH5L/feBvCkKH
+	 VTuf3eglBMp6eCVE1rHzc40Ph8vIM0y9MSYfaCH/pJFRpPIk3B8aYuHG3gClD/G0ov
+	 0GGvLHpoLkw95YmdrNpOYJDebzFnOWfEAUVP7mhyCmgjHfrPAYschCzkfRvr64mwFV
+	 spTnfAInvWOy/5I6mBpI4uaPx0jdySpFeE9YzUdONJx9epW+n17XhT4pJicgr5qn53
+	 dlSpuh2SHf9HrjjExxqSGaB7ZlShCXQFD7b59Lksre6xKcENgpWlSPHG0yqUQnxKr3
+	 B2hgPxDhrR4Pw==
+Message-ID: <sashiko-outbox-286692@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/4] xfs: fix incorrect tail lsn tracking when AIL is
+ empty
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daejun Park" <daejun7.park@samsung.com>, linux-xfs@vger.kernel.org
+In-Reply-To: <20261224-xfs-log-tail-v1-1-4d020fec59b8@samsung.com>
+References: <20261224-xfs-log-tail-v1-0-4d020fec59b8@samsung.com>
+ <20261224-xfs-log-tail-v1-1-4d020fec59b8@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -97,61 +60,119 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 01:18:44 +0000
 
-xfs_fileattr_set() checks xfs_inode_has_filedata() to decide whether
-the realtime flag can be changed.  Zoned buffered writes drop their
-delalloc extents on submission and only record the real extent on
-completion, so xfs_inode_has_filedata() can be false and userspace can
-clear FS_XFLAG_REALTIME while the write is in flight.  The zoned ioend
-then completes through xfs_end_ioend_write_zoned() on an inode that is
-no longer realtime, or takes the non-zoned completion path and loses
-the write and the open zone reference.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] xfs: malformed Fixes trailer with trailing comment in commit
+  message
+- [Low] xfs: unconditional xfs_ail_update_finish() in
+  xlog_cil_ail_insert()
+--
 
-When clearing the realtime flag on a zoned inode with no filedata, wait
-for in-flight direct I/O and already-submitted writeback while holding
-the inode lock and MMAPLOCK.  Do not start new writeback from here, as
-the VFS inode lock and MMAPLOCK are held and starting writeback could
-deadlock with zoned GC trying to acquire those locks.  Empty files can
-clear the flag once their in-flight I/O has completed.
+commit 01ec8623c4dcd37d52f41efb734ab9134360c82c
+Author: Long Li <leo.lilong@huawei.com>
 
-Fixes: 058dd70c65ab ("xfs: implement buffered writes to zoned RT devices")
+> xfs: fix incorrect tail lsn tracking when AIL is empty
+>
+> When the AIL is empty, we track ail_head_lsn as the tail LSN, where
+> ail_head_lsn records the commit LSN of Checkpoint N, the last checkpoint
+> inserted into the AIL. There are two possible scenarios when the AIL is
+> empty:
+>
+> 1. Items from Checkpoint N were previously inserted into the AIL, have
+>    been written back, and subsequently removed from the AIL.
+> 2. Items from Checkpoint N have not yet been inserted into the AIL, but
+>    the preparation for insertion is complete, and ail_head_lsn has already
+>    been updated to Checkpoint N's commit LSN.
+>
+> For scenario 1, the items in Checkpoint N have already been written to the
+> metadata area. Even in the event of a crash, Checkpoint N does not require
+> recovery, so forwarding the tail LSN to Checkpoint N's commit LSN is
+> reasonable.
+>
+> For scenario 2, the items in Checkpoint N have not been written to the
+> metadata area. If new logs (ie., Checkpoint N+1) are flushed to disk with
+> the tail LSN recorded as Checkpoint N's commit LSN, a crash would make it
+> impossible to recover Checkpoint N.
+>
+> Checkpoint N    start N       commit N
+>                    +-------------+------------+--------------+
+> Checkpoint N+1                           start N+1      commit N+1
+>
+> Scenario 2 is possible. I encountered this issue in the Linux 6.6, where
+> l_last_sync_lsn was used to track the tail LSN when the AIL is empty.
+> Although the code has been refactored and I have not reproduced this issue
+> in the latest mainline kernel, I believe the problem still exists.
+>
+> In the function xlog_cil_ail_insert(), which inserts items from the ctx
+> into the AIL, the update of ail_head_lsn and the actual insertion of items
+> into the AIL are not atomic. This process is not protected by `ail_lock`
+> or `log->l_icloglock`, leaving a window that could result in the iclog
+> being filled with an incorrect tail LSN.
+>
+> When the AIL is empty, the tail LSN should be set to Checkpoint N's start
+> LSN before the items from Checkpoint N are inserted into the AIL. This
+> ensures that Checkpoint N can be recovered in case of a crash. After the
+> items from Checkpoint N are inserted into the AIL, the tail LSN tracked
+> for an empty AIL can then be updated to Checkpoint N's commit LSN. This
+> cannot be achieved with ail_head_lsn alone, so a new variable,
+> ail_tail_lsn, is introduced specifically to track the tail LSN when the
+> AIL is empty.
+>
+> Fixes: 14e15f1bcd73 ("xfs: push the grant head when the log head moves fo=
+rward") # further than this
+> Signed-off-by: Long Li <leo.lilong@huawei.com>
+> [daejun: call xfs_ail_update_finish() after the insertion. If the AIL is
+>  empty by then, nothing else moves the tail and wakes the waiters for log
+>  space.]
+> Cc: stable@vger.kernel.org # v5.4
+> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 
-Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
----
- fs/xfs/xfs_ioctl.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+[Severity: Low]
+The trailing "# further than this" on the Fixes: tag breaks the standard
+Fixes: format expected by commit-parsing tools.
 
-diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
-index c76e36d..ff5a116 100644
---- a/fs/xfs/xfs_ioctl.c
-+++ b/fs/xfs/xfs_ioctl.c
-@@ -815,6 +815,25 @@ xfs_fileattr_set(
- 	if (isreg)
- 		xfs_ilock(ip, XFS_MMAPLOCK_EXCL);
- 
-+	/*
-+	 * Zoned writes drop their delalloc extents when submitted and only
-+	 * record the real extent on completion, so xfs_inode_has_filedata()
-+	 * can be false while zoned I/O is still in flight.  When clearing
-+	 * the realtime flag, wait for in-flight direct I/O and already
-+	 * submitted writeback to complete without starting new writeback
-+	 * while holding the inode lock and MMAPLOCK.  Starting new zoned
-+	 * writeback here could deadlock with zoned GC, which needs the same
-+	 * locks to free zones.
-+	 */
-+	if (isreg && fa->fsx_valid && xfs_is_zoned_inode(ip) &&
-+	    !(fa->fsx_xflags & FS_XFLAG_REALTIME) &&
-+	    !xfs_inode_has_filedata(ip)) {
-+		inode_dio_wait(VFS_I(ip));
-+		error = filemap_fdatawait(VFS_I(ip)->i_mapping);
-+		if (error)
-+			goto error_unlock;
-+	}
-+
- 	tp = xfs_ioctl_setattr_get_trans(ip, pdqp);
- 	if (IS_ERR(tp)) {
- 		error = PTR_ERR(tp);
--- 
-2.50.1 (Apple Git-155)
+Commit 14e15f1bcd73 ("xfs: push the grant head when the log head moves
+forward") also only refactored the existing l_last_sync_lsn update, whereas
+the ail_head_lsn tracking changed here came from 0dcd5a10d987 ("xfs:
+l_last_sync_lsn is really AIL state").
 
+Should the trailing comment be dropped, keeping any version notes in the
+commit body or Cc: stable tag?
+
+> diff --git a/fs/xfs/xfs_log_cil.c b/fs/xfs/xfs_log_cil.c
+> index b54a421cab636..55a3e6e8fbe9b 100644
+> --- a/fs/xfs/xfs_log_cil.c
+> +++ b/fs/xfs/xfs_log_cil.c
+
+[ ... ]
+
+> @@ -950,7 +951,9 @@ xlog_cil_ail_insert(
+> =20
+>  	spin_lock(&ailp->ail_lock);
+>  	xfs_trans_ail_cursor_done(&cur);
+> -	spin_unlock(&ailp->ail_lock);
+> +	ailp->ail_tail_lsn =3D ctx->commit_lsn;
+> +	/* xfs_ail_update_finish() drops the ail_lock */
+> +	xfs_ail_update_finish(ailp, NULLCOMMITLSN);
+>  }
+
+[Severity: Low]
+Does this need to call xfs_ail_update_finish(ailp, NULLCOMMITLSN) when the
+AIL is non-empty?
+
+Passing NULLCOMMITLSN bypasses the early return in xfs_ail_update_finish().
+When the AIL is non-empty, __xfs_ail_assign_tail_lsn() ignores ail_tail_lsn
+yet still dirties log->l_tail_space and log->l_tail_lsn, emits a duplicate
+trace_xfs_log_assign_tail_lsn() event, and calls xfs_log_space_wake().
+
+Under log-space pressure with waiters queued, xfs_log_space_wake() then tak=
+es
+l_write_head.lock and l_reserve_head.lock even though no space was freed.
+Calling xfs_ail_update_finish(ailp, NULLCOMMITLSN) only when
+list_empty(&ailp->ail_head) and unlocking directly otherwise avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-xfs-log-ta=
+il-v1-0-4d020fec59b8@samsung.com?part=3D1
