@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087608;
-	b=Kpo0CpN2DaU3vjEtQtkZoNcsvX3QkfcgcJmEw73P5ddYVVyXDeFKwKNa0XwonJbrQJKx
-	 JyOa4OkE02q2E/9aSLKbJMqywjSbznutb5cjPdcdTZ6l8a3OhGyaFUL/Bmm4XM1ckeoWF
-	 S0/eRwP356FJYb48my6iggeYeky5C+p3uFVHwbK5opQEJXPq3/LCO4DUg0vnGWuoH5lsS
-	 HYPzh9FqziNW2M2jMNx+/4IbMOn7Dfxy+S5C5f2DmX8+lsDDo11jFTenzoWxhoCwfQFyy
-	 By5oJ1WmET5/AAPAb4gNrIrsIwalwuwIFjLCEe3daVkS8VqjaugU478+6nxw/Vt8pUg==
+	t=1798087999;
+	b=qLBoqAKSP3RFLo+Bot5GwhREls7ZP6xdyn92rrXmHMLGJn220yhWvuoZlKfvpP3IEeKd
+	 VS8R8sMYMUUxk/iUrHi6rOFG6Lx5wgZyZHmzU/VNsi+B60xcuAiknHQ5a3E9DsfIGw9va
+	 WAOpD6BkrXjNMZidWBd/Xpbj7CFu3yRFaj+JfyWVWDMWiiESffiWei22O3CXVtD1wzMgn
+	 2NCJv5l0m1OknFEiCikxpmZWAVnreJVnL+AF8lKOeZkaIvJoUNDZlifh/r5QH72RFOItD
+	 42mApHsrCQfCz5HaZbMNxRcw3qO3bxOYlfxW3hdbP9sXZakMgeFJDw+FL57iYOgn5OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087608;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4lKpTSbz87kCLeGc1J6YTJQBA2z0O3qv3MEvrFnr5lo=;
-	b=NhAJ8yDpsTl8m5XE6oydIwj1R8SQIKiWqtdiTo9a6SYw/uhDa8MoS/6t7AYwYUzPn1ZI
-	 0RfP3SDhRdw0u24oK+PpcCIQi7eJ/WmJ58J1C/33aorYtcmyB+YZLT9okAz0b/ZXEkHEv
-	 TjgCJCn3/4SDN3Sr6zulR52UvYW20AWqzrptV/aLmcVVFexCFxUcPIP28PYI5mx9R/QEA
-	 dJFh/vtKz98s3zAtm4pRqIyxCqqCbnIjJdPzvgBU8avhxaYCetyw28Wtxttls5iJ+8vM6
-	 7upCGrMltdoIHQ9/QdU2NvBX2wH87r+pJD5opqw+bxqCtQf3CGio30quq+O/vDikUcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798087999;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=31QwC807BYDfq6SExVgDFMvc4Ml7SHzW9QWzcKTH+1E=;
+	b=vq0leAne8yuPFc4Zbzyy0ltLIXYO/7CEZfCleipNd/1Nf6OqXjwBlJBoGJkLSgp12qfV
+	 woG0RMx9vmMDtYm6QjuW5LJLEJwj3y91fEkJbz3FZbGm3ikNC6sFa/T1N3zmla0Eo+e+q
+	 4h6PFaMPukpO/DpxwDQstBCM/QP1ME1xjqW1s1gSdACXRHa3bB6uhYATjhPfECcewOsRT
+	 39mKARTfgc1BrdKFU4YyJNZbSU81gbSMkfYFH7LLrJLjNIb0fbsX0dAfJdQEKtUUWgFZL
+	 dFSI2yyoPLkMMMfYUmmMigw0Th/Uds9P+aXmb81Cm96PA05uk7U8A417a0OzD8ryvEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=wsAHDBqJ;
-	arc=none smtp.remote-ip=203.205.221.231
-Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMlLssmp;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C949606A31A;
-	Thu, 24 Dec 2026 04:46:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C949606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E468606A31F;
+	Thu, 24 Dec 2026 04:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E468606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=wsAHDBqJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798087603; bh=4lKpTSbz87kCLeGc1J6YTJQBA2z0O3qv3MEvrFnr5lo=;
-	h=From:To:Cc:Subject:Date;
-	b=wsAHDBqJ13UGId/sCVXi4B7+Q/TQl0jI6WM07l2wqcjzpvA1wesdDCzWxxsFa4ybm
-	 mchNdCAFY7epIDo/abS7J4iVbH06DpMsZbku++909qXzhqsNlD4ySvD+BflXjQ9sgg
-	 4McO4acFJO8oGNr7RKQQ1yqEudVsmKoi9J6zc7dY=
-Received: from localhost.localdomain ([14.116.239.37])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id BA925EF3; Thu, 24 Dec 2026 12:46:41 +0800
-X-QQ-mid: xmsmtpt1798087601tz81az3qd
-Message-ID: <tencent_22A34DB957BD16B884900ED9ED0369D33207@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499uRaHsZvmz/tR2cYyWSZjdPXiWOpz3DiNQ/xItgMbGn/Rim1CteI
-	 Eo3HHYugI/Jgl+bRn+GAgwXKaEYuIDPua1EeFg3aYFsWBFKSCBkbU4ONNt1jQEtOn8VZeE0955UI
-	 MFCQDJWbMKcCkT9BBpbX/nAjD8OV95xeu4rnY8iTe9ezCO+XorMdCZvuFxfGP83UWtby1+iQ+uV0
-	 uhoiDKeg3HGjCIIwpJNVnrRC/zFUt2AO0i+Blv6AfKqiqHora9W3HrW2LYe3yJkuPlcwU5x+3Gca
-	 OBpb9MWNW/kgIN80bG7ceVJiKxeXu9TL4P3lrddjTLAQFeitOTBgM4T9WjIayPKcUeQiMCdeomDN
-	 cCMdHXYKi3Ig2TMiDrue5IKSaHrhuSBEr1kJ1U4DMfjP5iWMQpVT9l37smyMOeT4GjwCDA1JlNNa
-	 7vhu0ia+YN1pa4LKbD0JzuDswjENqP4EqvjlZT91sE9a1/W0SdE5IF7gVCvkZUdagAXrEXvYpnL1
-	 bcrm3Smh2PzQokANDN+sp2Z+txStmHT3Hcoe7K7UTxMc+R6zz80IH9iVQwRZ5N+61QXEl3g0CwF/
-	 Pdv9tXmWhZrvbcXdp0zCuNvg98T0l3sFI+j9aJy03YAUqBFMBGJe3Nb060fBxLSyC9sIgTZo7cpk
-	 Jc/wkh8ZFidenCPPN/AnfVtlaOUqukjbI/0xcbAqit2eKEft6GCcXSJcOlfXxcVRP7FBCYKv/311
-	 PMUkPhvbwLO73kEYtpCZ+6INkkQhLYZ29kT+GhcEcNu6raKFcs8s70r6cqAGHjM3YEujYkWN6Cjg
-	 F2DFz1/JTxYuI87UapplcVwBWAazxr/yurxtjm5T40VM3RPEI5kedaxbvWDiSiGhExyZizdliaXs
-	 yS02jwtJvdD5MQSV2LPy+pE+XzHIC9zL97PST8JKTTdGROLCIDKOLvgquY5pSkC6rT0xqeYLT+AA
-	 7iwTM5awJAYt7seoZEctdwP6wKkdBKuwgyIJuq+wEedlz23dblTbb/e7teKqalVANTAFxWLHifil
-	 k6ezoUROfbBYnyWFbz3ASFgYKRTymJmuuvZ3LzXw==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: MingTao Huang <1037827920@qq.com>
-To: Carlos Maiolino <cem@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Brian Foster <bfoster@redhat.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Dave Chinner <dchinner@redhat.com>
-Cc: linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	MingTao Huang <mintaohuang@tencent.com>
-Subject: [PATCH] xfs: bound the blockgc scan on buffered write ENOSPC/EDQUOT
-Date: Thu, 24 Dec 2026 12:46:34 +0800
-X-OQ-MSGID: <20261224044634.2753812-1-1037827920@qq.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMlLssmp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798088000; x=1829624000;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=31QwC807BYDfq6SExVgDFMvc4Ml7SHzW9QWzcKTH+1E=;
+  b=jMlLssmpwxWjpEzfdaCAVvsTOHBtmUtJEdIbiUwMhPVjK8zuiAVNeaXq
+   eFIhPRmoDEXv3miRdxppK3Luw/jyqNjqtIoe8ib+lBmKqwy+2x+CsAO0E
+   E66j9A7NFt7sjOlI8fVaqvT9p9ICW5Y2wKDSN3SFIwbD+HoU4zEm3cRAv
+   jP7RUi/YoYOP7H3Ae0c8HWq4tRjA3qjSqVwlnD+cgex6ljCsUeVJCuKSi
+   WqvpACHeYOhdRQ+a1GnNNNUeQIDt/STqpHwnV79XfEHKSDKwOcv24k9g+
+   Zwls7iqXSnGOoZqAlPh+LrWhpgqOqa4Br0ndzv1nLAV9D4iVBG0L09vUg
+   w==;
+X-CSE-ConnectionGUID: G1Sw2R+GT7GgDXnN5eWMLg==
+X-CSE-MsgGUID: kw1CGOlLSMeTktlMw6X1vg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7174175"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7174175"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 20:53:00 -0800
+X-CSE-ConnectionGUID: TBKl5lOaSO+a67AKdvePGQ==
+X-CSE-MsgGUID: ldi9NNSYRJeZ+k4/lnzopA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="20136947"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 23 Dec 2026 20:52:58 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgaot-000000001hX-1dcF;
+	Thu, 24 Dec 2026 04:52:51 +0000
+Date: Thu, 24 Dec 2026 05:52:50 +0100
+From: kernel test robot <lkp@intel.com>
+To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xfs: dispatch zoned write completions from the ioend
+Message-ID: <20261224054920.lXOGDTsx-lkp@intel.com>
+References: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -81,166 +83,95 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
 
-From: MingTao Huang <mintaohuang@tencent.com>
+Hi Ruofan,
 
-When a buffered write fails with ENOSPC or EDQUOT,
-xfs_file_buffered_write() runs a synchronous blockgc scan before retrying
-the write once. The scan runs inside ksys_write(), which holds the file's
-f_pos_lock for the whole call.
+kernel test robot noticed the following build errors:
 
-xfs_icwalk_ag() restarts the AG walk whenever an inode could not be
-processed:
+[auto build test ERROR on xfs-linux/for-next]
+[also build test ERROR on linus/master v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-	if (skipped) {
-		delay(1);
-		goto restart;
-	}
+url:    https://github.com/intel-lab-lkp/linux/commits/Ruofan-Zhu/xfs-dispatch-zoned-write-completions-from-the-ioend/20261224-010207
+base:   https://git.kernel.org/pub/scm/fs/xfs/xfs-linux.git for-next
+patch link:    https://lore.kernel.org/r/20261223170207.76274-1-zhuruofan.zrf%40alibaba-inc.com
+patch subject: [PATCH] xfs: dispatch zoned write completions from the ioend
+config: sparc-randconfig-2001-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224054920.lXOGDTsx-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224054920.lXOGDTsx-lkp@intel.com/reproduce)
 
-In sync mode, xfs_inode_free_eofblocks() returns -EAGAIN and keeps the
-BLOCKGC tag whenever xfs_ilock_nowait(XFS_IOLOCK_EXCL) fails. If another
-task keeps the inode's IOLOCK_SHARED held, e.g. a FIEMAP loop, every pass
-skips the same inode and the scan never returns. The writer spins in D
-state forever, and every other writer of the same struct file blocks on
-f_pos_lock in fdget_pos() until khungtaskd fires.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224054920.lXOGDTsx-lkp@intel.com/
 
-This was hit in a stress run with stress-ng --fiemap on a full root
-filesystem. It reproduces on a 1 GiB loop-mounted XFS:
+All errors (new ones prefixed by >>):
 
-  1. Create a file with 8192 extents and post-EOF speculative
-     preallocation, so that it carries the BLOCKGC tag, and keep it open.
-  2. Run 4 threads that loop FS_IOC_FIEMAP on that file, which keeps its
-     IOLOCK_SHARED held.
-  3. Run 2 threads that share one fd on another file and write until the
-     filesystem is full.
+   sparc64-linux-ld: fs/xfs/xfs_ioend.o: in function `xfs_end_ioend_write_zoned':
+>> fs/xfs/xfs_ioend.c:175:(.text+0x598): undefined reference to `xfs_zoned_end_io'
+>> sparc64-linux-ld: fs/xfs/xfs_ioend.c:192:(.text+0x604): undefined reference to `xfs_open_zone_put'
+   sparc64-linux-ld: fs/xfs/xfs_ioend.c:195:(.text+0x61c): undefined reference to `xfs_open_zone_put'
 
-Once the filesystem is full, one writer loops in xfs_icwalk_ag() and the
-other blocks on f_pos_lock in fdget_pos(). khungtaskd reports the blocked
-writer once hung_task_timeout_secs expires. The looping writer is not
-reported, because delay(1) keeps it context switching. Stopping the
-FIEMAP threads lets both writes fail with ENOSPC immediately.
 
-Add a private icwalk flag, XFS_ICWALK_FLAG_WRITE_BOUNDED, and pass it
-only from the buffered write ENOSPC and EDQUOT branches. When it is set
-and a whole pass processed no inode, xfs_icwalk_ag() returns -EAGAIN
-instead of restarting. The tags stay set for the background blockgc
-worker, and the retried write fails with ENOSPC or EDQUOT instead of
-blocking.
+vim +175 fs/xfs/xfs_ioend.c
 
-remount-ro and XFS_IOC_FREE_EOFBLOCKS still need to revisit every
-skipped inode (see commit 089558bc7ba7 ("xfs: remove all COW fork
-extents when remounting readonly")), so they do not pass the flag and
-keep the unlimited restart. Non-sync scans never return -EAGAIN and are
-unaffected.
-
-Signed-off-by: MingTao Huang <mintaohuang@tencent.com>
----
- fs/xfs/xfs_file.c   |  6 ++++--
- fs/xfs/xfs_icache.c | 17 ++++++++++++++++-
- fs/xfs/xfs_icache.h |  9 +++++++++
- 3 files changed, 29 insertions(+), 3 deletions(-)
-
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index ae97e261b6295..7c96e40f6f2ea 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -1072,7 +1072,8 @@ xfs_file_buffered_write(
- 	 */
- 	if (ret == -EDQUOT && !cleared_space) {
- 		xfs_iunlock(ip, iolock);
--		xfs_blockgc_free_quota(ip, XFS_ICWALK_FLAG_SYNC);
-+		xfs_blockgc_free_quota(ip, XFS_ICWALK_FLAG_SYNC |
-+				XFS_ICWALK_FLAG_WRITE_BOUNDED);
- 		cleared_space = true;
- 		goto write_retry;
- 	} else if (ret == -ENOSPC && !cleared_space) {
-@@ -1082,7 +1083,8 @@ xfs_file_buffered_write(
- 		xfs_flush_inodes(ip->i_mount);
- 
- 		xfs_iunlock(ip, iolock);
--		icw.icw_flags = XFS_ICWALK_FLAG_SYNC;
-+		icw.icw_flags = XFS_ICWALK_FLAG_SYNC |
-+				XFS_ICWALK_FLAG_WRITE_BOUNDED;
- 		xfs_blockgc_free_space(ip->i_mount, &icw);
- 		goto write_retry;
- 	}
-diff --git a/fs/xfs/xfs_icache.c b/fs/xfs/xfs_icache.c
-index de8be344e987d..516dfe9d282c0 100644
---- a/fs/xfs/xfs_icache.c
-+++ b/fs/xfs/xfs_icache.c
-@@ -66,7 +66,8 @@ static int xfs_icwalk_ag(struct xfs_perag *pag,
- 
- #define XFS_ICWALK_PRIVATE_FLAGS	(XFS_ICWALK_FLAG_SCAN_LIMIT | \
- 					 XFS_ICWALK_FLAG_RECLAIM_SICK | \
--					 XFS_ICWALK_FLAG_UNION)
-+					 XFS_ICWALK_FLAG_UNION | \
-+					 XFS_ICWALK_FLAG_WRITE_BOUNDED)
- 
- /* Marks for the perag xarray */
- #define XFS_PERAG_RECLAIM_MARK	XA_MARK_0
-@@ -1752,12 +1753,14 @@ xfs_icwalk_ag(
- 	uint32_t		first_index;
- 	int			last_error = 0;
- 	int			skipped;
-+	int			processed;
- 	bool			done;
- 	int			nr_found;
- 
- restart:
- 	done = false;
- 	skipped = 0;
-+	processed = 0;
- 	if (goal == XFS_ICWALK_RECLAIM)
- 		first_index = READ_ONCE(pag->pag_ici_reclaim_cursor);
- 	else
-@@ -1820,6 +1823,7 @@ xfs_icwalk_ag(
- 				skipped++;
- 				continue;
- 			}
-+			processed++;
- 			if (error && last_error != -EFSCORRUPTED)
- 				last_error = error;
- 		}
-@@ -1844,6 +1848,17 @@ xfs_icwalk_ag(
- 	}
- 
- 	if (skipped) {
-+		/*
-+		 * Bounded callers must never spin here: an inode whose iolock
-+		 * is held by a long-lived reader would otherwise keep us in
-+		 * this loop forever.  If a whole pass made no progress at all,
-+		 * give up and leave the tags in place so that the background
-+		 * blockgc worker retries later.  The write(2) then fails with
-+		 * ENOSPC or EDQUOT instead of blocking.
-+		 */
-+		if (icw && (icw->icw_flags & XFS_ICWALK_FLAG_WRITE_BOUNDED) &&
-+		    !processed)
-+			return -EAGAIN;
- 		delay(1);
- 		goto restart;
- 	}
-diff --git a/fs/xfs/xfs_icache.h b/fs/xfs/xfs_icache.h
-index 905944dafbe53..2e0807871a586 100644
---- a/fs/xfs/xfs_icache.h
-+++ b/fs/xfs/xfs_icache.h
-@@ -31,6 +31,15 @@ struct xfs_icwalk {
- 					 XFS_ICWALK_FLAG_PRID | \
- 					 XFS_ICWALK_FLAG_MINFILESIZE)
- 
-+/*
-+ * Internal flag for callers that already hold a lock which must not be held
-+ * across an unbounded wait (e.g. the file's f_pos_lock in the buffered write
-+ * ENOSPC/EDQUOT paths).  When set, xfs_icwalk_ag() stops restarting the scan
-+ * as soon as a whole pass failed to process any inode, leaving the tags set
-+ * for the background blockgc worker.  Never set from userspace.
-+ */
-+#define XFS_ICWALK_FLAG_WRITE_BOUNDED	(1U << 25)
-+
- /*
-  * Flags for xfs_iget()
-  */
+6b855256eb9e652 Christoph Hellwig 2026-08-11  148  
+6b855256eb9e652 Christoph Hellwig 2026-08-11  149  static void
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  150  xfs_end_ioend_write_zoned(
+6b855256eb9e652 Christoph Hellwig 2026-08-11  151  	struct iomap_ioend	*ioend)
+6b855256eb9e652 Christoph Hellwig 2026-08-11  152  {
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  153  	struct xfs_inode	*ip = XFS_I(ioend->io_inode);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  154  	struct xfs_open_zone	*oz = ioend->io_private;
+6b855256eb9e652 Christoph Hellwig 2026-08-11  155  	struct iomap_ioend	*tmp;
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  156  	int			error = -EIO;
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  157  
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  158  	ASSERT(!(ioend->io_flags & IOMAP_IOEND_SHARED));
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  159  
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  160  	if (xfs_is_shutdown(ip->i_mount))
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  161  		goto done;
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  162  
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  163  	/*
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  164  	 * Zoned writes update the in-core open zone accounting before I/O
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  165  	 * submission.  A failed write leaves that state inconsistent, so shut
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  166  	 * down the filesystem instead of letting later writers wait forever for
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  167  	 * open zone space to become available.
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  168  	 */
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  169  	error = blk_status_to_errno(ioend->io_bio.bi_status);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  170  	if (unlikely(error)) {
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  171  		xfs_force_shutdown(ip->i_mount, SHUTDOWN_META_IO_ERROR);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  172  		goto done;
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  173  	}
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  174  
+0c94f5499d694a9 Christoph Hellwig 2026-09-24 @175  	error = xfs_zoned_end_io(ip, ioend->io_offset, ioend->io_size,
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  176  			ioend->io_sector, oz, NULLFSBLOCK);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  177  	if (error)
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  178  		goto done;
+6b855256eb9e652 Christoph Hellwig 2026-08-11  179  
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  180  	if (!(ioend->io_flags & IOMAP_IOEND_DIRECT) &&
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  181  	    xfs_ioend_is_append(ioend))
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  182  		error = xfs_setfilesize(ip, ioend->io_offset, ioend->io_size);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  183  done:
+6b855256eb9e652 Christoph Hellwig 2026-08-11  184  	/*
+90388d46b08ac8d Christoph Hellwig 2026-10-13  185  	 * Put the open zone references for all ioends merged into this one in
+90388d46b08ac8d Christoph Hellwig 2026-10-13  186  	 * addition to the main one they were merged into.  If the submission
+90388d46b08ac8d Christoph Hellwig 2026-10-13  187  	 * failed before xfs_zone_alloc_and_submit got called, there is no open
+90388d46b08ac8d Christoph Hellwig 2026-10-13  188  	 * zone and at least in theory that could also happen for merged ioends.
+6b855256eb9e652 Christoph Hellwig 2026-08-11  189  	 */
+90388d46b08ac8d Christoph Hellwig 2026-10-13  190  	list_for_each_entry(tmp, &ioend->io_list, io_list) {
+90388d46b08ac8d Christoph Hellwig 2026-10-13  191  		if (tmp->io_private)
+6b855256eb9e652 Christoph Hellwig 2026-08-11 @192  			xfs_open_zone_put(tmp->io_private);
+90388d46b08ac8d Christoph Hellwig 2026-10-13  193  	}
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  194  	if (oz)
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  195  		xfs_open_zone_put(oz);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  196  	iomap_finish_ioends(ioend, error);
+6b855256eb9e652 Christoph Hellwig 2026-08-11  197  }
+6b855256eb9e652 Christoph Hellwig 2026-08-11  198  
 
 -- 
-2.43.7
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
