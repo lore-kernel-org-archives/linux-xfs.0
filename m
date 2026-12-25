@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798199191;
-	b=mTkeqZoGR17m9xaps0M3pFYGLLkPyk4SOGxDTnhPrzoOMt//CYQ753DlbTB2kprVWM75
-	 MN8WvMRiOvxnRLBMrt0TMTlgAe+/12oQ6vEu0RLpf9ylZD4nZ4fPXS5wd4gE3IBc3PZu8
-	 zXCemjwhubhnhQv/tmvfMktL603h7A1XPijiw+QW+vsIElY95uiMxZhUJi0aJlN87uoJ5
-	 kmR94o5+doAHxv2xU+XsDIkw4skhadx17KPmTsQ7pwRaBo01oMRycFAWgfzreLoXre0B6
-	 5pgDPxkbvjsCddG9QcLvozqeHXxk2GlFpC9C06LL/iOaYLOOgX5+Ek2jpNEZsDZdFNA==
+	t=1798212572;
+	b=2EHKb1Jur4rra00vWOJRasH36Q4kf1VpL3KUrFmO554T7CZetBzFKWYmDa8Cw/IvSLM1
+	 YVbYQllvXgoYCWpoQ9mDfC6UvMog2JIgsGJbP1uvfGpYsQK1h7tXkmMCuUuq4s/lLpNWl
+	 KW3paeT/iAPN7kOUj88StdjHRHn59JguvV0qVOwu7bFprptsfnFJLQFc4HBOGSADpCaw8
+	 hox6Vz3dEHEWbQrgPQxAP9LbMEpOTiYyFuxVIotQioH0kMkMxsrDq3LBojcwA8RdN6kzb
+	 t1hTj8HOrVgZkmngzVBfPSnVL9H56jOZVBrXUgzyzwX4dPcciAFBQMxDPaFhf+ufeHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798199191;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iKIgnfVgqEEAwxA7myU1ScIyaqzEOmNLhlDBvMU7q7Q=;
-	b=xQ/8s2+6e1YvtcKmvts31KZlKOsJRgBsyIp3nHeKJbG6VEDXQnPd9mM7ugjgloyyjWF+
-	 kr+LMYFMnZGnpav85iGTJbpjCmM8SYyIIoj+hIYBCK2yVnJ+5vpezsGcv2fgIwtoMPhNi
-	 sYcf0WdMPZrqDOIE8Fi77fFojPE9TjyDvVqIIYlqz7GAz7xpDCgo+D9vsBShLksve4cob
-	 kKuWsPb2uqXpllJuQpv7OuJ2RzRQkhsYYTRKeDK92vRhdC3v0rqERnNKbGjZVpXS8z6hX
-	 8uiqZ8aOAcTD4rLKlm0wR5jEKfytSgiSY2AyUIdD1XS/hDmyQVdPz64E1JR68oUziqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798212572;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AZQLUi5IN1dUFwCcn7GuLjecb6vc10JMRW9t6RZcpic=;
+	b=GxxLZqg8e/e7r79VvB5Xthy4dxFqcYpaMlt2mBrELUmJMITUiayofW5x5Mj/kktlGUTn
+	 MQCnREI/+hQR6VtnDLExPUqHv/HyR44BBJZygfXbFSHD/tYKjab+MiPNlZvCRMWEGzUMJ
+	 AMaFmqghVg41Jm5RV/kvOxKCRrJBiizdcevm+TD/Px7ZwnC8wd6QEjPxzPDg7FZZgMY3s
+	 ARRYVQNdxeSE8pTMuWoiv9azNb1AWhwD0w8zht/IteEmN6IIiCptIBvMCuWBnTZrSGusX
+	 +XUxpwj0Wwium+m1fTZDq6Jqvd+2uCw/BIiyfKWl56lQvgLlw6HvsHJOXC+rLoeh+XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZIbnAsD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8E1ecfA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C71C606A31A
-	for <linux-xfs@vger.kernel.org>; Fri, 25 Dec 2026 11:46:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45631606A31A;
+	Fri, 25 Dec 2026 15:29:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZIbnAsD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 132C01F000D9;
-	Fri, 25 Dec 2026 11:46:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8E1ecfA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897721F000D9;
+	Fri, 25 Dec 2026 15:29:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798199191;
-	bh=iKIgnfVgqEEAwxA7myU1ScIyaqzEOmNLhlDBvMU7q7Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QZIbnAsDgMly15Utkwh/PdXR38o6HPReoM7iCJUb0oOu3eOndN9kpjuOygE9pbnrW
-	 /tzkyESRj5LqD6egF7dTY239CLVCN+QzmI/EM1eCxwRikrnMYGmgq4JuN+6d+ot2DZ
-	 p4nzWXKjDh5QGd/4VtmWrwNhbVw6olWT6gLUhcio9oSRfliap1NqHjbHBm5/FpIDDv
-	 IAgtmPu/gDz9nVIgHNKPd2MTszur71OXub51J1jhm3wZZP7Jc4E43jxFROznBVc4MN
-	 MviKCXSyoTGPZCmGg/umadNosO+NLabN4j48bdWRkfCemxxSu63NIg0GJtn/f1ghM1
-	 36K8LDwRjKuvA==
-Message-ID: <sashiko-outbox-288198@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] xfs: test XFS_IOC_FSCOUNTS freedata underflow
-Reply-To: sashiko-reviews@lists.linux.dev
-To: shao.mingyin@zte.com.cn
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20261225193247602ZB3D905hxfP4pNsivJgwQ@zte.com.cn>
-References: <20261225193247602ZB3D905hxfP4pNsivJgwQ@zte.com.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798212571;
+	bh=AZQLUi5IN1dUFwCcn7GuLjecb6vc10JMRW9t6RZcpic=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=l8E1ecfAPZQd4/wftpg2IrxlKhCdXYV0xjiYP6cCw3fe4nduA94IppmpBZudYIR0c
+	 zbooxCnxkdgt5xS88y8ihXc2zdY//Ulclmn6HdtPBFUu+fd9cuJ6M5x9XttLWd2ewL
+	 DySeCyxFYWhLMy/PXUi+apnroaFcvZ8Uar272zNgkfbXugmXWsC5plkeQdxj8PTayX
+	 3fu8StGV4UftZ3VVB22vjnbxyZ6BMbaLZgrNlcmSq2yXg0kqPzCUiPVd2PrT5sXe75
+	 vgtTI4IJompbOAmrPKzStPXKGch/qtFq9p9l9GpKMYqxbNrUu/lSLG2J005tNDmNLR
+	 C+jNwHeptmskA==
+Date: Fri, 25 Dec 2026 16:29:27 +0100
+From: Carlos Maiolino <cem@kernel.org>
+To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Cc: linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5] xfs: prevent realtime flag changes while zoned writes
+ are in flight
+Message-ID: <ay6L1zmhtbFMbH_y@cronus.toxiclabs.cc>
+References: <20261224030007.47168-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,81 +57,68 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 11:46:30 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224030007.47168-1-zhuruofan.zrf@alibaba-inc.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] xfs: _scratch_cycle_mount can still strand negative per-CPU
-  fdblocks deltas
-- [Low] xfs: unchecked _scratch_mkfs_xfs status with redirected stderr
-  in xfs/843
---
+On Thu, Dec 24, 2026 at 11:00:06AM +0800, Ruofan Zhu wrote:
+> xfs_fileattr_set() checks xfs_inode_has_filedata() to decide whether
+> the realtime flag can be changed.  Zoned writes drop their delalloc
+> extents on submission and zoned direct writes only record the real
+> extent on completion, so xfs_inode_has_filedata() can be false and
+> userspace can clear FS_XFLAG_REALTIME while a zoned write is still in
+> flight.  The zoned ioend then completes through
+> xfs_end_ioend_write_zoned() on an inode that is no longer realtime, or
+> takes the non-zoned completion path and loses the write and the open
+> zone reference.
 
-commit 0885acc6a5ea25d82bc7c6704ba97f07f3186bd6
-Author: Shao Mingyin <shao.mingyin@zte.com.cn>
+If you are going to spam the list with dozen versions of the same patch
+please save the maintainers some work and add a changelog to each patch.
+I don't want to go through 5 different versions of the same patch just
+to understand why you did send all 5 of them in a short period of time.
 
-xfs: test XFS_IOC_FSCOUNTS freedata underflow
-
-This commit adds fstest xfs/843 to check that XFS_IOC_FSCOUNTS does not
-underflow freedata when free blocks are reserved and freed extents grow
-the freespace btrees.
-
-> diff --git a/tests/xfs/843 b/tests/xfs/843
-> new file mode 100755
-> index 0000000000000..062dbf9dcf218
-> --- /dev/null
-> +++ b/tests/xfs/843
-> @@ -0,0 +1,90 @@
-
-[ ... ]
-
-> +# Use a 2 GiB filesystem with 4 AGs and 4 KiB blocks.  The requirements
-> +# above ensure that all allocations come from the data section.
-> +_scratch_mkfs_xfs -d size=3D2g,agcount=3D4 -b size=3D4096 >> $seqres.ful=
-l 2>&1
-> +_scratch_mount
-
-[Severity: Low]
-Should this check the exit status of _scratch_mkfs_xfs?
-
-_scratch_mkfs_xfs returns the mkfs.xfs exit code without calling _fail,
-and stderr goes to $seqres.full.  If mkfs.xfs fails (for instance on a
-device with sector size > 4096), _scratch_mount can mount a stale
-filesystem on $SCRATCH_DEV and give a silent false pass.
-
-[ ... ]
-
-> +# Filling the filesystem on multiple CPUs leaves negative deltas in the
-> +# per-CPU free block counters.  Cycle the mount so that the counters are
-> +# reinitialized from the on-disk superblock and cannot mask the underflo=
-w.
-> +_scratch_cycle_mount
-
-[Severity: Medium]
-Can _scratch_cycle_mount still leave negative per-CPU fdblocks deltas
-stranded on SMP, masking the underflow on an unfixed kernel?
-
-Unmount returns the per-AG reservations and the 8192-block default
-reserve pool to fdblocks, so sb_fdblocks stays above
-2 * XFS_FDBLOCKS_BATCH (2048).  On remount, xfs_mountfs() calls
-xfs_fs_reserve_ag_blocks() and then xfs_fs_unreserve_ag_blocks().
-
-For each AG, xfs_ag_resv_init() reads cold AGF/AGI buffers and subtracts
-XFS_AG_RESV_METADATA (about 915 blocks with default reflink and finobt).
-Because that is below XFS_FDBLOCKS_BATCH (1024), xfs_dec_freecounter()
-leaves the negative delta in the local CPU counter.
-
-If the mount task migrates while sleeping on AGF/AGI I/O,
-xfs_fs_unreserve_ag_blocks() calls xfs_add_fdblocks() with the smaller
-percpu_counter_batch on the new CPU.  That folds the positive blocks into
-global fbc->count while leaving the negative deltas on the earlier CPUs.
-
-Because XFS never calls percpu_counter_sync(), global fbc->count read by
-xfs_ioc_fs_counts() via xfs_estimate_freecounter() stays inflated by
-about 915 blocks per migrated AG, exceeding the roughly 38-block
-freespace btree growth from deleting 1500 files and allowing a silent
-false pass.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225193247602ZB=
-3D905hxfP4pNsivJgwQ@zte.com.cn?part=3D1
+> 
+> Do not wait for writeback or direct I/O while holding the inode lock
+> and MMAPLOCK: doing so can deadlock with zoned GC, which needs those
+> locks to free zones, or with direct I/O completion invalidating
+> dirty page cache.  Instead, in xfs_ioctl_setattr_xflags() reject the
+> realtime flag change under XFS_ILOCK_EXCL while the mapping still has
+> pages under writeback or the inode still has direct I/O in flight.
+> New writes and page faults cannot start while the VFS inode lock and
+> MMAPLOCK are held.  Once the I/O finishes, the real extent is recorded
+> or will make the existing filedata check reject the change.
+> 
+> Fixes: 058dd70c65ab ("xfs: implement buffered writes to zoned RT devices")
+> Fixes: 2e2383405824 ("xfs: implement direct writes to zoned RT devices")
+> 
+> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+> ---
+>  fs/xfs/xfs_ioctl.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+> index c76e36d..59427e0 100644
+> --- a/fs/xfs/xfs_ioctl.c
+> +++ b/fs/xfs/xfs_ioctl.c
+> @@ -562,6 +562,18 @@ xfs_ioctl_setattr_xflags(
+>  		if (xfs_inode_has_filedata(ip))
+>  			return -EINVAL;
+>  
+> +		/*
+> +		 * Zoned direct I/O submits writes before recording the real
+> +		 * extent, and zoned buffered writeback drops the delalloc
+> +		 * extent before submitting the bio.  Refuse the realtime flag
+> +		 * change while either kind of zoned write is still in flight.
+> +		 */
+> +		if (xfs_is_zoned_inode(ip) &&
+> +		    (!inode_dio_finished(VFS_I(ip)) ||
+> +		     mapping_tagged(VFS_I(ip)->i_mapping,
+> +				    PAGECACHE_TAG_WRITEBACK)))
+> +			return -EINVAL;
+> +
+>  		/*
+>  		 * If S_DAX is enabled on this file, we can only switch the
+>  		 * device if both support fsdax, and the zoned code does not.
+> -- 
+> 2.50.1 (Apple Git-155)
+> 
