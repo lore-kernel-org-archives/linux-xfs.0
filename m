@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798183396;
-	b=SrHmZrJkCYoGVuW/RdCT80X3IaXLcvS1ux2MYrovGO7KOP/uOSgGcOp0ectcmXb+502I
-	 TkmgvsThgrxibIiR+c3IU7UbVpmLvZzebRD/CJ/WPmYZqLvbSI7YH5f94H7AXA/mEkeL9
-	 7FouK2G716m9ZVurXea8Q1RKvfqkY5UKEXcdhtd7La9mfsHq8p2NcTpCqoM+F76hm2/1b
-	 Fo/WZmngTNa+dPHXkvBGi5QSwE/pIrauV9D4gTQFkJ9nLocqtKUtNGJHbZAxCYj+S1Du/
-	 +FZrKGpoTkB0GcQpCSVyFKPFnH3BDXcK+t1cLhEDg/lOj0pSVk/Pv0GQQI3yS14QBbw==
+	t=1798183394;
+	b=tXWIq75lkzExhhQfKilPpqo441FTTQ6CFa2V15OLoDpOI2KrTMjoGqd6xW8hJpUowPlr
+	 iJ6LMvgNj9anZ+5s9L7kdflH8iRqRa5a8gOkVjeYoeYq38f4vfTsAQg1wRpUX9wa1PnAT
+	 8wZh8UMKHYrxo/OFZA3FJQ98WvaAnhDj9Y4YDlKlzPkZDZ7TCD1UkTuEbCml8uzotelMw
+	 4GKHDTs5SHMdmP++6kFTjH/MW3Eel9rOcTMGqsIhJ3K+kGXl4GsdXhzEg5bV/XTLdj02y
+	 Wt0oo6onIIV4Tz3wtUREfNRuvSgQm3egZPFSnS7t6+qCll7Q+H/gOJS3INT83DrBgxA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183394;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=b8ypv5RQcg3+aTBjHNBdwpGCRJ1oV5NMVafOJP7IZwc=;
-	b=SE4r+bRXWbAuGK6twGUX0A9OBvjPgdnjMDI4W2NT9wROOsJaobsM0cKdx+o+k1XtmQzH
-	 w2LbRi2Y1xLQcEjUX0iux2OWoZac8P7j5I4tTkLlBRsjw7OLKVCJDhFsYJka6iewDiTaH
-	 YnbFhT7vg4KTObONHb2swzv3Q/oBLq8yYG9Fa1dL8UJApNF+xe1nm4p5qiloIoucLLdVg
-	 ZugXXAkBNDUQw/6IO4A+S1tk8QFZNep0jHWbsKCPM3wod8UGroq8zsGy2r3fkK7g0p2HJ
-	 1sh4VJBvfRZWr2u7Y0Os4HToVzaYVoKq9XuJBLuVotLB8R77s1mLWEBscb21CDbzCPg==
+	bh=GekgsdNRVA6LVZGQWwCz8MN3Ihlm7H/HrRiJ8hy+2oQ=;
+	b=a1L8jd7taFhamyJV1Nb23DyCbimf8qfMkXp4dUDKapumN23bo77qKMrMM9zdtgSBWUZj
+	 7sB0Ut+iPErm0jzXnwl3xxtCQ80lrYdOU+03ZOJAW7Gwae2z3ptGWy3l8UmFRFahWXa4G
+	 XvEo12NfaIfwzcMYazZmQBU0nr8eQUA+XSUzPqDNL2W+MBGXtAbFOd9MCmHgtZ4JwVeyM
+	 G8Vjzrjpvdid6PvIFo7jlF2rgXUn6Q9018sRaKEjC0PtD9f7pfTJzxIogbe1jOtxh2JsR
+	 dRTWme0wv9TKczvIMwSVX+RiLhKDNAvWmqNzq8cojpP2K+d9PkaxktqRy8LNx1BsIag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlM8P2PC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/QLW65A";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B69606A690;
-	Fri, 25 Dec 2026 07:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F5E606A324;
+	Fri, 25 Dec 2026 07:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlM8P2PC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/QLW65A
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798183396;
-	b=wZzimUgfYs3DY9Bj4rFQLVN+qqqj1WD2VXUrUvkqCtnI58Q/Qm58RDYtrC3Ox6r/SaVk
-	 i6nE6LJ4HHC4BZdTafZLcP8W8gM2l1NfRrbwNPLRydT3QOyiK3Nr/AzgVCQnCKezfzz41
-	 rCPXW7l4P+QaQInZiUME1KWCBuUTobcZEt1fl8DTUWS9BpMw63y6hl4e4hwZt5QOUiFeb
-	 x52jmipobgwltUtASbsTPrs3JgVRdsesfc46MhQHoU5/LR51lmtEfTDboof57cuKvGkVa
-	 Yu/zVncPJ4TYNhv5FzDTHATHWi+z6kf7ebEH38P5UlMTw1K2KU3W26y3Mm/RqoxhYFQ==
+	t=1798183394;
+	b=gjQGeZk1fjqh5kXplkZTlWJvnc3RCo30hAWa0ogWTZuyJTZLvkoiazAeJijmXo32vyxm
+	 E3Ugb4ntPXQG6ZJF+0ZwdOOzjhgFRZOsPDo4PyiVMvx48yM1TW+941sRgKH5gKh46D/hz
+	 6WoBF2w1WpubbCYSMWjAVo2x0uPyWt1JiV7jZC/YOaAXTqVhGFd9RRkQgy4AAPmUR9D3s
+	 AcdcFbZvdUh1MZa6HN4m+/qH5h2oPPRL6v2nHfpR8gx6VI1wrhEeYSyww8CciaCO9A7BI
+	 WAisw1Ewp4k1+tdBRItv/oEpU3T1luovergA7B4OiBWjbLXXEdIdvjZ2jsY3XOyDjGQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798183396;
+	c=relaxed/relaxed; t=1798183394;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=b8ypv5RQcg3+aTBjHNBdwpGCRJ1oV5NMVafOJP7IZwc=;
-	b=cJpYcYuZMbQ51uM8rHnwYNGYgekJ9bsohnw7nAFwlptTkNmIkap5nkaJHk6qtt/j3KBU
-	 umUx8cGWyiWSlWWy4XvD/GvJ8Eri3xpuMJ34kLfC+FprtZlQSMZRH7Jf1XdL52gU8+r41
-	 mLzC4OLzrch89Sa3qawLEUsKze/qb4zAz3sVe/jDGtPSQWuyjHsyEL40QGAkvxwcEgiU+
-	 7HnFm38z4mCFaLTiAGQq9nVjNAJDc4r0ppXdnncw7EaYRZVq/L1oOWBix+vBecCDh98kA
-	 jlQMFxFK/PavedMuU4iogBgYronQgyWPiG9yUNVVAkzK9JEwoZK/dbung2qZ/asiPlw==
+	bh=GekgsdNRVA6LVZGQWwCz8MN3Ihlm7H/HrRiJ8hy+2oQ=;
+	b=iRt/hXrsw3VhomygNuBtpVSxsmsc9y71p6ypnNxOepdGPxp/WKANCmr8fweC1gl3eBgv
+	 Yqws+j/g/Znpy+ID9w7ONBF8cCyxeiyb0KGylxnbONc1NNaJ7hxKuvQAM8rVfZwYDEnvl
+	 YJk6BTHfrHfoUlPZ1XZN0YO77vS8f7WZ0rXTbcJVEYClOT9w+Um/6lV/rrob812TGIMGf
+	 X+2bycVvVHKe1A0V3bHFd6mTx/nY151sZpgMpttfjB2RJf5CIANSLQAqB2gKQ2b4ZvW58
+	 KzWAkSfvvOiDJk93kj4mzOo5tj2CNvV/lmjh1/ZFZcjdeWXiOZR4GSAopH+bYX5cH0A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6250D1F000E4;
-	Fri, 25 Dec 2026 07:23:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6F7211F000DB;
+	Fri, 25 Dec 2026 07:23:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183396;
-	bh=b8ypv5RQcg3+aTBjHNBdwpGCRJ1oV5NMVafOJP7IZwc=;
+	s=k20260515; t=1798183394;
+	bh=GekgsdNRVA6LVZGQWwCz8MN3Ihlm7H/HrRiJ8hy+2oQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OlM8P2PC7apykm7IB4clzD7ogUghncc2t59Lv2XU1GaKZ3/6dSBQJ8PWJAiriVAs0
-	 GY7iXBuFwFDjqxeHkCw9NjK7tVl3kW6H7MjgVoEc3oOERnksObR7iuuJVU5cyg6PN4
-	 4ZGJYJZnkQ9YNN2Dmk6DW52p2sQjhtSCf5KCofjGjFI1/G+pXJAFbKHUMTjgjiaasZ
-	 JT0JvrufBV3ejhHo+y/lPVQHP6sGliScmyBCunDrdV7m40pr28wLsK0eyBAVizpK8p
-	 ib2+xL8zfnAQlYajfnTj4vF4PUEI3pFthAmNs/BwgIBn4Ck4sL680t84kYPQblyzh9
-	 GgXqbOMrcfWCQ==
+	b=Z/QLW65ACOapm0CBLyCb/4n/4FVFGF+bwwNLVXYxUCHkVXI4Osra2I7vE9pxAKFe7
+	 hXGTqV53zBvL5xFCT4aFJk5DBvDU0AfHayY5aA2xoBW9YVBxJyd8mWK0NeP1SoUslo
+	 kQUuDaXhcWJmpy/KP6h0C9yMc9KFnu+KXvTZO+Aul80nhikVaOSxkA1MOai7apOoHE
+	 zbsohpTEBEPDuDmfN9/PZdc88iO8WJ/LtnKRgI7K6WupTvryCSU2/EfCPEdh0y2oBz
+	 yWPD+LkepjmHv9BadK/W5lhsBKMcwbnO00fkpK33jS+Ixw1EOhlDQKyO13/lByKHor
+	 iMglpxZPu8GNw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E8C6C578C4;
-	Fri, 25 Dec 2026 07:23:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id F20A4578AC;
+	Fri, 25 Dec 2026 07:23:12 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Fri, 25 Dec 2026 16:23:19 +0900
-Subject: [PATCH 09/10] xfs: use cycle numbers to find an overwritten log
- tail
+Date: Fri, 25 Dec 2026 16:23:12 +0900
+Subject: [PATCH 02/10] xfs: fail the mount if the tail of a dirty log is at
+ its head
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-xfs-log-recovery-fixes-v1-9-7845129e2819@samsung.com>
+Message-Id: <20261225-xfs-log-recovery-fixes-v1-2-7845129e2819@samsung.com>
 References: <20261225-xfs-log-recovery-fixes-v1-0-7845129e2819@samsung.com>
 In-Reply-To: <20261225-xfs-log-recovery-fixes-v1-0-7845129e2819@samsung.com>
 To: Carlos Maiolino <cem@kernel.org>
@@ -95,11 +95,11 @@ Cc: linux-xfs@vger.kernel.org, Brian Foster <bfoster@redhat.com>,
  syzbot+b7dfbed0c6c2b5e9fd34@syzkaller.appspotmail.com, pdaejun@gmail.com, 
  stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798183391; l=14063;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798183391; l=1714;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=nRDFEmDYy5343Adw3vQU9UPatbAhZyO83onVu3EiaAo=;
- b=nwEKZXpykVtjFy3uGyfCWv+QKnV3929uAx8Gh0FFGV0O9Js981GO7ehZq49xbc+IdIvYDNSyU
- MDSJXhYQrJSCARFN5Wd79wNNrCiOzP/LvGOGiziIZV91TpqySGhVqC0
+ bh=ZPHe1mTX3a/8wmt3E8oBNmIxj/X+JLP1PLCrF4Jxduw=;
+ b=E2QjHb9W1FDr18mmTjayROJSAyEhqAO1sLU7yD4Wts6uoj+MPnxv6E2TJ2N2tPu1pGK8n4/Yc
+ jOfadOWkd//DAMbi65srWg+pZl6E/2I2ooHIWjUbg1TBLKJwcS1uCGK
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
@@ -110,411 +110,56 @@ Content-Transfer-Encoding: 7bit
 
 From: Daejun Park <daejun7.park@samsung.com>
 
-Log writes in flight at a crash can overwrite the log tail. Recovery
-then looks for a new tail by CRC, and can pick a wrong one or search
-forever. The mount fails, or fsynced changes are lost.
+Recovery can find the tail of a dirty log at its head, for example if
+the log is full. It then takes the log as empty. On a read-only device,
+the mount succeeds without the changes in the log. With a corrupt tail
+LSN, this can happen on any device.
 
-Find the overwritten blocks by their cycle numbers, before the head
-check can walk into them. A corrupt tail that was not overwritten now
-fails the mount, unless the head check removes it as a torn write.
+Fail the mount instead.
 
-The exception for the unmount record of an old mkfs is not needed any
-more.
-
-Cc: <stable@vger.kernel.org> # v4.14
-Fixes: 4a4f66eac468 ("xfs: fix log recovery corruption error due to tail overwrite")
-Fixes: a4c9b34d6a17 ("xfs: handle -EFSCORRUPTED during head/tail verification")
+Cc: <stable@vger.kernel.org> # v4.5
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
-Three kinds of logs still do not recover:
-
-- If 2 MiB or more in a row are lost (256 KiB on a v1 log), recovery
-  does not find the log writes past them. If these have overwritten the
-  tail, the mount fails. If not, a later recovery can still fail, replay
-  them or lose changes. The base kernel recovers a few of these.
-- If the last good record reaches its own tail, the mount fails. Patch 3
-  describes how a kernel can write such a record.
-- If a new write over the old tail is torn inside 512 bytes, the mount
-  fails. On a small log, it can also lose changes. The base kernel
-  recovers a few of these, too.
-
-Stale blocks that an older kernel left in the log can still make the
-mount fail, lose changes or replay newer records, as before.
-
-A tail LSN that does not point at a record header is refused now.
-
-A corrupt cycle number that is one too high looks like a new write. Up to
-2 MiB past the head, recovery now drops the records before it. Until now
-it failed the mount beyond eight times the h_size. One that is too low
-looks like a lost write, see patch 8.
-
-The series applies before or after "xfs: keep the log tail behind
-everything that recovery needs" [1]. That one fixes a tail LSN that is
-already wrong in the log, and keeps the metadata behind a skipped tail
-stable.
-
-The exception for an old mkfs from patch 7 goes away, because the tail is
-now checked after the second xlog_check_unmount_rec() call.
-
-[1] https://lore.kernel.org/r/20261224-xfs-log-tail-v1-0-4d020fec59b8@samsung.com
----
- fs/xfs/xfs_log_recover.c | 255 +++++++++++++++++++++++++++++++----------------
- 1 file changed, 169 insertions(+), 86 deletions(-)
+ fs/xfs/xfs_log_recover.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
-index c4f5c94a1c..91ef765e63 100644
+index ea4292dfb6..ad7c8a0f4e 100644
 --- a/fs/xfs/xfs_log_recover.c
 +++ b/fs/xfs/xfs_log_recover.c
-@@ -956,116 +956,102 @@ xlog_seek_logrec_hdr(
- }
+@@ -959,6 +959,13 @@ xlog_verify_tail(
+ 	if (*tail_blk != tmp_tail)
+ 		*tail_blk = tmp_tail;
  
- /*
-- * Calculate distance from head to tail (i.e., unused space in the log).
-+ * Calculate distance from head to tail (i.e., unused space in the log). The log
-+ * is dirty, so it is full if the tail is at the head.
-  */
--static inline int
-+static inline xfs_daddr_t
- xlog_tail_distance(
- 	struct xlog	*log,
- 	xfs_daddr_t	head_blk,
- 	xfs_daddr_t	tail_blk)
- {
--	if (head_blk < tail_blk)
-+	if (head_blk <= tail_blk)
- 		return tail_blk - head_blk;
- 
- 	return tail_blk + (log->l_logBBsize - head_blk);
- }
- 
- /*
-- * Verify the log tail. This is particularly important when torn or incomplete
-- * writes have been detected near the front of the log and the head has been
-- * walked back accordingly.
-- *
-- * We also have to handle the case where the tail was pinned and the head
-- * blocked behind the tail right before a crash. If the tail had been pushed
-- * immediately prior to the crash and the subsequent checkpoint was only
-- * partially written, it's possible it overwrote the last referenced tail in the
-- * log with garbage. This is not a coherency problem because the tail must have
-- * been pushed before it can be overwritten, but appears as log corruption to
-- * recovery because we have no way to know the tail was updated if the
-- * subsequent checkpoint didn't write successfully.
-+ * We have to handle the case where the tail was pinned and the head blocked
-+ * behind the tail right before a crash. If the tail had been pushed immediately
-+ * prior to the crash and the subsequent checkpoint was only partially written,
-+ * it's possible it overwrote the last referenced tail in the log with garbage.
-+ * This is not a coherency problem because the tail must have been pushed before
-+ * it can be overwritten, but appears as log corruption to recovery because we
-+ * have no way to know the tail was updated if the subsequent checkpoint didn't
-+ * write successfully.
-  *
-- * Therefore, CRC check the log from tail to head. If a failure occurs and the
-- * offending record is within max iclog bufs from the head, walk the tail
-- * forward and retry until a valid tail is found or corruption is detected out
-- * of the range of a possible overwrite.
-+ * Therefore, the first record to recover is past all stale blocks that follow
-+ * the head. If these reach over the tail, move it to the next record.
-  */
--STATIC int
--xlog_verify_tail(
-+static int
-+xlog_skip_stale_blocks(
- 	struct xlog		*log,
- 	xfs_daddr_t		head_blk,
- 	xfs_daddr_t		*tail_blk,
--	int			hsize)
-+	int			stale_blks)
- {
- 	struct xlog_rec_header	*thead;
-+	xfs_daddr_t		orig_tail = *tail_blk;
- 	char			*buffer;
--	xfs_daddr_t		first_bad;
--	int			error = 0;
- 	bool			wrapped;
--	xfs_daddr_t		tmp_tail;
--	xfs_daddr_t		orig_tail = *tail_blk;
-+	int			error;
-+
-+	if (stale_blks <= xlog_tail_distance(log, head_blk, orig_tail))
-+		return 0;
- 
- 	buffer = xlog_alloc_buffer(log, 1);
- 	if (!buffer)
- 		return -ENOMEM;
- 
--	/*
--	 * Make sure the tail points to a record (returns positive count on
--	 * success).
--	 */
-+	*tail_blk = head_blk + stale_blks;
-+	if (*tail_blk >= log->l_logBBsize)
-+		*tail_blk -= log->l_logBBsize;
-+
-+	/* skip to the next record; returns positive count on success */
- 	error = xlog_seek_logrec_hdr(log, head_blk, *tail_blk, 1, buffer,
--			&tmp_tail, &thead, &wrapped);
-+				     tail_blk, &thead, &wrapped);
-+	kvfree(buffer);
- 	if (error < 0)
--		goto out;
--	if (*tail_blk != tmp_tail)
--		*tail_blk = tmp_tail;
-+		return error;
- 
--	/* A dirty log is not empty. */
--	if (XFS_IS_CORRUPT(log->l_mp, orig_tail == head_blk ||
--				      *tail_blk == head_blk)) {
--		error = -EFSCORRUPTED;
--		goto out;
--	}
-+	xfs_warn(log->l_mp,
-+		"Tail block (0x%llx) overwrite detected. Updated to 0x%llx",
-+		 orig_tail, *tail_blk);
-+	return 0;
-+}
- 
--	/*
--	 * Run a CRC check from the tail to the head. We can't just check
--	 * MAX_ICLOGS records past the tail because the tail may point to stale
--	 * blocks cleared during the search for the head/tail. These blocks are
--	 * overwritten with zero-length records and thus record count is not a
--	 * reliable indicator of the iclog state before a crash.
--	 */
--	first_bad = 0;
--	error = xlog_do_recovery_pass(log, head_blk, *tail_blk,
--				      XLOG_RECOVER_CRCPASS, &first_bad);
--	while ((error == -EFSBADCRC || error == -EFSCORRUPTED) && first_bad) {
--		int	tail_distance;
-+/*
-+ * Verify the log tail. This is particularly important when torn or incomplete
-+ * writes have been detected near the front of the log and the head has been
-+ * walked back accordingly.
-+ */
-+STATIC int
-+xlog_verify_tail(
-+	struct xlog		*log,
-+	xfs_daddr_t		head_blk,
-+	xfs_daddr_t		*tail_blk,
-+	int			stale_blks)
-+{
-+	int			error;
- 
--		/*
--		 * Is corruption within range of the head? If so, retry from
--		 * the next record. Otherwise return an error.
--		 */
--		tail_distance = xlog_tail_distance(log, head_blk, first_bad);
--		if (tail_distance > BTOBB(XLOG_MAX_ICLOGS * hsize))
--			break;
-+	if (XFS_IS_CORRUPT(log->l_mp, *tail_blk >= log->l_logBBsize))
-+		return -EFSCORRUPTED;
- 
--		/* skip to the next record; returns positive count on success */
--		error = xlog_seek_logrec_hdr(log, head_blk, first_bad, 2,
--				buffer, &tmp_tail, &thead, &wrapped);
--		if (error < 0)
--			goto out;
-+	error = xlog_skip_stale_blocks(log, head_blk, tail_blk, stale_blks);
-+	if (error)
-+		return error;
- 
--		*tail_blk = tmp_tail;
--		first_bad = 0;
--		error = xlog_do_recovery_pass(log, head_blk, *tail_blk,
--					      XLOG_RECOVER_CRCPASS, &first_bad);
--	}
 +	/* A dirty log is not empty. */
-+	if (XFS_IS_CORRUPT(log->l_mp, *tail_blk == head_blk))
-+		return -EFSCORRUPTED;
- 
--	if (!error && *tail_blk != orig_tail)
--		xfs_warn(log->l_mp,
--		"Tail block (0x%llx) overwrite detected. Updated to 0x%llx",
--			 orig_tail, *tail_blk);
--out:
--	kvfree(buffer);
--	return error;
-+	/*
-+	 * Run a CRC check from the tail to the head. A failure is corruption
-+	 * now, not an overwrite.
-+	 */
-+	return xlog_do_recovery_pass(log, head_blk, *tail_blk,
-+				     XLOG_RECOVER_CRCPASS, NULL);
- }
- 
- /*
-@@ -1079,7 +1065,7 @@ xlog_verify_tail(
-  * range as torn writes as a matter of policy. More records can be unflushed,
-  * but one further back that is torn inside a sector fails the mount. In the
-  * event of CRC failure, the head is walked back to the last good record in the
-- * log and the tail is updated from that record and verified.
-+ * log and the tail is updated from that record.
-  */
- STATIC int
- xlog_verify_head(
-@@ -1159,11 +1145,7 @@ xlog_verify_head(
- 		*head_blk = first_bad;
- 		*tail_blk = BLOCK_LSN(be64_to_cpu((*rhead)->h_tail_lsn));
- 	}
--	if (error)
--		return error;
--
--	return xlog_verify_tail(log, *head_blk, tail_blk,
--				be32_to_cpu((*rhead)->h_size));
-+	return error;
- }
- 
- /*
-@@ -1185,6 +1167,87 @@ xlog_wrap_logbno(
- 	return mod;
- }
- 
-+/*
-+ * Is this an empty record header that recovery wrote to clear this block? The
-+ * LSN tells it from a new header that is torn over an empty block.
-+ */
-+static bool
-+xlog_is_cleared_block(
-+	struct xlog_rec_header	*rhead,
-+	xfs_daddr_t		blk)
-+{
-+	return rhead->h_magicno == cpu_to_be32(XLOG_HEADER_MAGIC_NUM) &&
-+	       !rhead->h_len &&
-+	       be64_to_cpu(rhead->h_lsn) ==
-+			xlog_assign_lsn(be32_to_cpu(rhead->h_cycle), blk);
-+}
-+
-+/*
-+ * Find the stale blocks past the head and return how far they reach.
-+ *
-+ * These are blocks of log writes that were in flight at the crash, when a write
-+ * before them was lost. Every log block has a cycle number, and only a write
-+ * that is newer than the head has the one that the next write to the same block
-+ * will use. This finds torn writes, too.
-+ *
-+ * Blocks that a previous recovery has cleared count as well, because they can
-+ * cover the tail that is in the last record.
-+ *
-+ * Look within max iclog bufs from the head. More iclogs than that can be
-+ * unflushed, so look as far again past each stale block. If that much is lost
-+ * in a row, the writes past it are not found.
-+ */
-+static int
-+xlog_find_stale_blocks(
-+	struct xlog		*log,
-+	xfs_daddr_t		head_blk,
-+	int			*stale_blks)
-+{
-+	struct xlog_rec_header	*rhead;
-+	const int		bufblks = XLOG_REC_SHIFT(log);
-+	char			*buffer;
-+	char			*offset;
-+	xfs_daddr_t		blk;
-+	uint			cycle;
-+	int			step = bufblks;
-+	int			i, j, count;
-+
-+	*stale_blks = 0;
-+	buffer = xlog_alloc_buffer(log, bufblks);
-+	if (!buffer)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < *stale_blks + XLOG_TOTAL_REC_SHIFT(log) &&
-+	     i < log->l_logBBsize; i += count) {
-+		blk = xlog_wrap_logbno(log, head_blk + i);
-+		count = min_t(int, step - (blk & (step - 1)),
-+			      log->l_logBBsize - max_t(int, blk, i));
-+
-+		/*
-+		 * Skip the sectors that are not readable, so that a media error
-+		 * in the free part of the log does not fail the mount.
-+		 */
-+		if (xlog_bread(log, blk, count, buffer, &offset)) {
-+			if (step > log->l_sectBBsize) {
-+				step = log->l_sectBBsize;
-+				count = 0;
-+			}
-+			continue;
-+		}
-+
-+		cycle = log->l_curr_cycle + (blk < head_blk);
-+		for (j = 1; j <= count; j++, offset += BBSIZE) {
-+			rhead = (struct xlog_rec_header *)offset;
-+			if (xlog_get_cycle(offset) == cycle ||
-+			    xlog_is_cleared_block(rhead, blk + j - 1))
-+				*stale_blks = i + j;
-+		}
-+	}
-+
-+	kvfree(buffer);
-+	return 0;
-+}
-+
- /*
-  * Check whether the head of the log points to an unmount record. In other
-  * words, determine whether the log is clean. If so, update the in-core state
-@@ -1304,6 +1367,7 @@ xlog_find_tail(
- 	int			error;
- 	xfs_daddr_t		rhead_blk;
- 	xfs_lsn_t		tail_lsn;
-+	int			stale_blks;
- 	bool			wrapped = false;
- 	bool			clean = false;
- 
-@@ -1373,6 +1437,16 @@ xlog_find_tail(
- 	if (!clean) {
- 		xfs_daddr_t	orig_head = *head_blk;
- 
-+		error = xlog_find_stale_blocks(log, *head_blk, &stale_blks);
-+		if (error)
-+			goto done;
-+
-+		/* keep the head check out of the stale blocks */
-+		error = xlog_skip_stale_blocks(log, *head_blk, tail_blk,
-+					       stale_blks);
-+		if (error)
-+			goto done;
-+
- 		error = xlog_verify_head(log, head_blk, tail_blk, buffer,
- 					 &rhead_blk, &rhead, &wrapped);
- 		if (error)
-@@ -1388,9 +1462,20 @@ xlog_find_tail(
- 						       &clean);
- 			if (error)
- 				goto done;
-+
-+			error = xlog_find_stale_blocks(log, *head_blk,
-+						       &stale_blks);
-+			if (error)
-+				goto done;
- 		}
- 	}
- 
-+	if (!clean) {
-+		error = xlog_verify_tail(log, *head_blk, tail_blk, stale_blks);
-+		if (error)
-+			goto done;
++	if (XFS_IS_CORRUPT(log->l_mp, orig_tail == head_blk ||
++				      *tail_blk == head_blk)) {
++		error = -EFSCORRUPTED;
++		goto out;
 +	}
 +
  	/*
- 	 * Note that the unmount was clean. If the unmount was not clean, we
- 	 * need to know this to rebuild the superblock counters from the perag
-@@ -3049,12 +3134,10 @@ xlog_valid_rec_header(
- 		/*
- 		 * h_size gives the size of the header, which has to fit too.
- 		 * With some log stripe units, a record is longer than h_size.
--		 * But the header needs a cycle number for each block, except
--		 * in the unmount record of an old mkfs.
-+		 * But the header needs a cycle number for each block.
+ 	 * Run a CRC check from the tail to the head. We can't just check
+ 	 * MAX_ICLOGS records past the tail because the tail may point to stale
+@@ -1085,17 +1092,9 @@ xlog_verify_head(
+ 		 * Reset the head block to the starting block of the first bad
+ 		 * log record and set the tail block based on the last good
+ 		 * record.
+-		 *
+-		 * Bail out if the updated head/tail match as this indicates
+-		 * possible corruption outside of the acceptable
+-		 * (XLOG_MAX_ICLOGS) range. This is a job for xfs_repair...
  		 */
- 		if (XFS_IS_CORRUPT(mp, h_size > bufsize ||
--			    (hlen > round_up(h_size, XLOG_HEADER_CYCLE_SIZE) &&
--			     rhead->h_num_logops != cpu_to_be32(1))))
-+			    hlen > round_up(h_size, XLOG_HEADER_CYCLE_SIZE)))
- 			return -EFSCORRUPTED;
+ 		*head_blk = first_bad;
+ 		*tail_blk = BLOCK_LSN(be64_to_cpu((*rhead)->h_tail_lsn));
+-		if (*head_blk == *tail_blk) {
+-			ASSERT(0);
+-			return 0;
+-		}
  	}
- 
+ 	if (error)
+ 		return error;
 
 -- 
 2.43.0
