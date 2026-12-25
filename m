@@ -1,69 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798197924;
-	b=Rndet17BDDBLNrd1vkP6nJ21oa6dz3JRltCXrkp9vZBy01SrpFlkfQlLEOV6+B2Wzlhj
-	 qdY+QNiKgIdBRBlfU+TZ/BkHuX4vKdCtPB09Ap2g6CMP9LyScriSPg+ZDs1+gyzCJgQj3
-	 HO5SHPFpZIoAFwnCo9GpviOk3d6DwH7FkXaNEcfri1PjHWH0+pbPHhfqW7W+BzjoVK5vA
-	 QQyHBlWjvczX9RWGKk9ugG7qpvbanqVpJUmEL9JdfjtmdQM8JFgwMoI7+izplhk43T5NH
-	 xxfl2JZVNHWaMdjKsX9DmssZ9T6SnWQMwgXGV/34BZdeStvZhozAkeQR71Xp4xzyhdw==
+	t=1798198382;
+	b=K1jt5Em/vZThPjcTga5sE006xzt1dpy7iNA+X65ciVExRc+jXjOQ6F6lKqa81g/xqry5
+	 toE836wr6mQ2czyjCBeajWdlpxW9FNFbHrrC7DJBA1u9PLjnGp6KrhzZzOjkmrOnqGNOd
+	 epemPs9AhGpqYwYuFgB9t31r0hErPUIX0S5noGqH1GvQ1dWRCUKPo70mtdXHjFAIubFl1
+	 3woUcs7uP7gRw/p9ca2Ovmk1mVloLTLh7AeJDqWAcjQmBj/AdH3aMld5m5rXONAd7nhDc
+	 ktHR1Almyhh7KRyBz1n/J+hELEHGinf3XpEmFtInPdJURU6kOtG+jpxTCIEf8PdFafg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798197924;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=xt04o802TDdK12xTi6mk2NCq14JticG06KEPiJiZ4MU=;
-	b=glgqwDflNY7C8TC44JW8DyJrpP8SFVuNLQKwuHS0IysbMmPk6PLkmhFDgtycmfsCVmpr
-	 MQvqL591oZpGO9uwwcjo/TNRxt1/8qyQ7DkuyK3itvICW8hiyokwgk8hLKPcoO/VzbKco
-	 nv5o+vGWbUrW7KdhIadOBAt1n+nM14aNjfAPFaA8LAd1K53Vaie9NCqhIBrsyVMLbKcHt
-	 YjRqJlUSGpHACbD2/mZj/uQ1sAIiIEjV45ltgM+d207MDip51vfQNZya3Bv9HatNzUJq+
-	 zNe9Sh1gzTO6yZO6r4WtHUdTlhsJLIZo4sQnio4vlcCN+dq0bo1KgzBHyJTjx+fCH9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798198382;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=mqvHTzdYgg61PxKgvQvHBnB35aJ6Y72CTgE1UX9g3yE=;
+	b=iuCH+4HNgK6g7B7KrKTGzrx7xMA9HZ36rquIocLfZZa0nBQ4zgeRYfW/4KU5YNEeWqun
+	 miGAoIFg4Xy9kQdPyAWKHWivIuYr4JEmkDRVBFsICJ8kY2CcN8jLXEMp9rKBcqJgY3Yyv
+	 wGiiURTyCYee8FZnZAQc1qjlKCiKjeULNIWNuIRSLhlUe7rfTsGnKYrcCdIhNpiXaX1QS
+	 hZOxHRdoqB8F1Fxiqf+/Myg5gOYtwQ6NTLsYKvSo3SuHlin1s/EOj+EXnYT8P8MgcRMF8
+	 LIIDUB+/+G7cs5M8D8sjcak02jGqyjrdX0IFEd038xD1LhrJopEuqnS0oXW97W/4fGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zte.com.cn;
 	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=TiORvBwU;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=rEXgrWAi;
 	arc=none smtp.remote-ip=160.30.148.34
 Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F288606A31A
-	for <linux-xfs@vger.kernel.org>; Fri, 25 Dec 2026 11:25:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F288606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFFBA606A31A;
+	Fri, 25 Dec 2026 11:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFFBA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=TiORvBwU
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=rEXgrWAi
+Received: from mxct.zte.com.cn (unknown [192.168.251.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jwkB30Hp9z5BNRf;
+	Fri, 25 Dec 2026 19:32:59 +0800 (CST)
 Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jwk1C4G5Vz4yjjD;
-	Fri, 25 Dec 2026 19:25:19 +0800 (CST)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jwk9r3BcSz5B7RM;
+	Fri, 25 Dec 2026 19:32:48 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798197919;
-	bh=S5Evu83Ev1z8+y4KQxuY3l/neUoQHE7xHbaunFq175o=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=TiORvBwUBUB3/sD3unjN1JPPpg8DNuoeiNR4Y+PGO3BzlFRYDiQKvKrhrZkqqX3hL
-	 em49tslx0/l0zr+yfVut+be3T672l+iIFkmtwzu10OdoKgIYK/+XexXeH0rCWiTSAV
-	 IpGaRwA+k8wR5k5z8JdmKc+a0lckUWQGZpbyYG5Occ6VszDkWrVvgqNQ/8PGzg1666
-	 HdbOJzzJOA00Lkdu2zJR1QCQiT6GTGw1Ije1L+DT3lmCGCY/JL9AThtzQVjmP2DFMB
-	 Ylj4aiplWEukmg7LQXWvSoYVpk/NXqLJrkA6Q0p/LE8lZpWAv/C5jQjQoNWnvucQ6l
-	 hZvRtVclKXirg==
+	s=z202610; t=1798198368;
+	bh=F9Dmlm54w2JBnKMX+FRpYQDwxEcnENZpdM+EECTAO9s=;
+	h=Date:From:To:Cc:Subject;
+	b=rEXgrWAiUKppzaqUMUTMWrHpN/E3RFxt/WWFk61mNod3GnnlWPOKg0UP0UBntPPBk
+	 R6ms8A3gjJOfljDWDe8M3LXCRxLQRjiXM5OffhaV0+2nqk4apFYmkxUyUciUZk7HX8
+	 vvLaGCnM1qFA9a1nN3iritZy5hp4uvYuRow1/faNL0jVwpIvjOUbhvFZPZ/NDCvdj4
+	 JOgLa8ijpsZVvwPn3fFGUzG+RJfUmkeh3bF//QU3G1/BFgJ3DNHqf3T9Ixrw4vfGDz
+	 K/N9lNj/Ucchit9vv2RCnXkLPRjMo8v3ajZ7a/+3D5VaE0mv4d/vOf4/DfHVY0EUvP
+	 O1wdb++ZBO3UA==
 Received: from xaxapp05.zte.com.cn ([10.99.98.109])
-	by mse-fl1.zte.com.cn with SMTP id 6BPBPA4r089630;
-	Fri, 25 Dec 2026 19:25:10 +0800 (+08)
+	by mse-fl1.zte.com.cn with SMTP id 6BPBWi2o093071;
+	Fri, 25 Dec 2026 19:32:44 +0800 (+08)
 	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
+Received: from mapi (xaxapp01[null])
 	by mapi (Zmail) with MAPI id mid32;
-	Fri, 25 Dec 2026 19:25:13 +0800 (CST)
-X-Zmail-TransId: 2afb6b2e5299ed2-acdae
+	Fri, 25 Dec 2026 19:32:47 +0800 (CST)
+X-Zmail-TransId: 2af96b2e545f591-d7442
 X-Mailer: Zmail v1.0
-Message-ID: <20261225192513714xXjUKseYm_XsszgWTOZH9@zte.com.cn>
-In-Reply-To: <sashiko-outbox-287420@kernel.org>
-References: 20261224220436747C_h2XuUG52yHlZtXRwQEz@zte.com.cn,sashiko-outbox-287420@kernel.org
-Date: Fri, 25 Dec 2026 19:25:13 +0800 (CST)
+Message-ID: <20261225193247602ZB3D905hxfP4pNsivJgwQ@zte.com.cn>
+Date: Fri, 25 Dec 2026 19:32:47 +0800 (CST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -74,47 +77,162 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 From: <shao.mingyin@zte.com.cn>
-To: <sashiko-bot@kernel.org>
-Cc: <linux-xfs@vger.kernel.org>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSCB2M10geGZzOiB0ZXN0IFhGU19JT0NfRlNDT1VOVFMgZnJlZWRhdGEgdW5kZXJmbG93?=
+To: <fstests@vger.kernel.org>
+Cc: <linux-xfs@vger.kernel.org>, <hch@infradead.org>
+Subject: =?UTF-8?B?W1BBVENIIHY0XSB4ZnM6IHRlc3QgWEZTX0lPQ19GU0NPVU5UUyBmcmVlZGF0YSB1bmRlcmZsb3c=?=
 Content-Type: text/plain;
 	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BPBPA4r089630
+X-MAIL:mse-fl1.zte.com.cn 6BPBWi2o093071
 X-TLS: YES
 X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Fri, 25 Dec 2026 19:25:19 +0800
+X-SOURCE-IP: 192.168.251.13 unknown Fri, 25 Dec 2026 19:32:59 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2E529F.001/4jwk1C4G5Vz4yjjD
+X-Fangmail-MID-QID: 6B2E546B.000/4jwkB30Hp9z5BNRf
 
-Before the technical reply, I would like to share a comment on the
-Sashiko review process.  While Sashiko occasionally reports false
-positives, its feedback is genuinely useful and helps improve the code.
-The difficulty is that each revision tends to uncover issues that were
-already present in v1 rather than problems introduced by the revision
-itself.  Will sending v4 simply prompt another round of findings about
-v1?  It would be much more efficient if all concerns could be raised in
-one pass.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-As things stand, the review cycle becomes unnecessarily cumbersome,
-even though the suggestions themselves are beneficial.  It would help
-considerably if contributors could get Sashiko's feedback independently,
-iterate on the code until no further issues remain, and then submit the
-patches along with a report showing that the Sashiko review is clean.
-That would avoid a great deal of repetitive work.
+xfs_ioc_fs_counts() computes freedata as the estimated free block count
+minus the number of blocks unavailable for allocation.  The subtraction
+is performed in unsigned arithmetic and wraps when the free block
+counter drops below the unavailable count, so the ioctl reports a value
+close to 2^64 instead of zero.
 
-> [Medium] xfs: SMP per-CPU counter drift can cause xfs/843 to
-> false-pass
+Add a regression test that creates many small files on a 2 GiB
+filesystem, fills the remaining space, remounts the filesystem to reset
+the per-CPU free block counters, reserves all free space with
+XFS_IOC_SET_RESBLKS, deletes every other small file, and verifies that
+freedata returned by XFS_IOC_FSCOUNTS never exceeds the total number of
+filesystem blocks.
 
-Agreed.  Filling the filesystem can leave negative deltas in the
-per-CPU free block counters, and XFS_IOC_FSCOUNTS reads only the global
-counter through xfs_estimate_freecounter(), so those deltas can hide
-the underflow.
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
+Changes in v4:
+- Cycle the mount after filling the filesystem and before reserving free
+  space so that per-CPU free block counter drift cannot mask the
+  underflow on SMP systems.
 
-I'll call _scratch_cycle_mount after the sync and before
-_scratch_resvblks.  Unmounting writes the exact counter sum to the
-superblock and remounting reinitializes the per-CPU counters from it,
-so the reserve step starts with zeroed per-CPU deltas.
+v3: https://lore.kernel.org/all/20261224220436747C_h2XuUG52yHlZtXRwQEz@zte.com.cn/
+v2: https://lore.kernel.org/all/20261223165852519--obfDowMzvaIg-tK_-7F@zte.com.cn/
+v1: https://lore.kernel.org/all/20261222200223643d0wSft9x0T5aOZbZIaRgd@zte.com.cn/
 
-Thanks,
-Shao
+I ran ./check xfs/843 with a 2 GiB scratch device on x86_64 QEMU (TCG)
+with v4 of the test.  On an unfixed 7.4.0-rc5-next-20261204 kernel the
+test fails with:
+
+  freedata 18446744073709551578 exceeds filesystem blocks 521728
+
+With the XFS_IOC_FSCOUNTS clamp applied it passes.
+---
+ tests/xfs/843     | 90 +++++++++++++++++++++++++++++++++++++++++++++++
+ tests/xfs/843.out |  2 ++
+ 2 files changed, 92 insertions(+)
+ create mode 100755 tests/xfs/843
+ create mode 100644 tests/xfs/843.out
+
+diff --git a/tests/xfs/843 b/tests/xfs/843
+new file mode 100755
+index 0000000..062dbf9
+--- /dev/null
++++ b/tests/xfs/843
+@@ -0,0 +1,90 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Shao Mingyin <shao.mingyin@zte.com.cn>
++#
++# FS QA Test No. 843
++#
++# Test that XFS_IOC_FSCOUNTS does not report a wrapped freedata value.
++#
++# xfs_ioc_fs_counts() computes freedata as the estimated free block count
++# minus the number of blocks unavailable for allocation.  The subtraction is
++# performed in unsigned arithmetic and wraps when the free block counter drops
++# below the unavailable count.  A filesystem can enter that state by reserving
++# all free space with XFS_IOC_SET_RESBLKS and then freeing blocks: the freed
++# blocks refill the reserve pool while freespace btree growth increases the
++# unavailable count.
++#
++# The test fills a filesystem with many small files, remounts it, reserves
++# all free space, deletes every other small file, and checks that freedata
++# never exceeds the total number of filesystem blocks.
++#
++. ./common/preamble
++_begin_fstest auto enospc
++
++. ./common/filter
++
++_require_no_realtime
++_require_scratch_size $((2 * 1024 * 1024)) # 2 GiB in KiB
++_require_non_zoned_device $SCRATCH_DEV
++# resblks is an expert-mode command; _require_xfs_io_command probes "help"
++# without -x, so probe it directly.
++if $XFS_IO_PROG -x -c "help resblks" 2>&1 | grep -q "not found"; then
++	_notrun "xfs_io resblks support is missing"
++fi
++_require_xfs_io_command "statfs"
++_require_xfs_spaceman_command "prealloc"
++
++# Use a 2 GiB filesystem with 4 AGs and 4 KiB blocks.  The requirements
++# above ensure that all allocations come from the data section.
++_scratch_mkfs_xfs -d size=2g,agcount=4 -b size=4096 >> $seqres.full 2>&1
++_scratch_mount
++_require_xfs_scratch_non_zoned
++
++nr_files=3000
++for i in $(seq 0 $((nr_files - 1))); do
++	$XFS_IO_PROG -f -c "pwrite 0 64k" $SCRATCH_MNT/s$i >> $seqres.full 2>&1 || \
++		_fail "failed to create small file $i"
++done
++
++# Fill the remaining space so that the reservation pins the free block
++# counter at the unavailable count.
++dd if=/dev/zero of=$SCRATCH_MNT/big bs=1M >> $seqres.full 2>&1
++[ -f $SCRATCH_MNT/big ] || _fail "failed to fill the filesystem"
++sync
++
++# Filling the filesystem on multiple CPUs leaves negative deltas in the
++# per-CPU free block counters.  Cycle the mount so that the counters are
++# reinitialized from the on-disk superblock and cannot mask the underflow.
++_scratch_cycle_mount
++
++# Reserve far more blocks than are free.
++_scratch_resvblks 100000000 >> $seqres.full 2>&1 || _fail "resblks failed"
++
++# Free every other small file.  The freed blocks refill the reserve pool while
++# the freespace btrees grow, increasing the unavailable block count without
++# increasing the free block counter.
++for i in $(seq 0 2 $((nr_files - 1))); do
++	rm -f $SCRATCH_MNT/s$i
++done
++sync
++
++# Flush pending inodegc work so that all freed extents have updated the
++# freespace btrees before we read the block counters.
++$XFS_SPACEMAN_PROG -c "prealloc -s" $SCRATCH_MNT >> $seqres.full 2>&1 || \
++	_fail "failed to flush inodegc"
++
++freedata=$(_xfs_statfs_field $SCRATCH_MNT counts.freedata)
++f_blocks=$(_xfs_statfs_field $SCRATCH_MNT statfs.f_blocks)
++[ -n "$freedata" ] || _fail "could not read counts.freedata"
++[ -n "$f_blocks" ] || _fail "could not read statfs.f_blocks"
++echo "freedata=$freedata f_blocks=$f_blocks" >> $seqres.full
++
++# freedata can never exceed the total number of filesystem blocks.
++if [ "$($AWK_PROG -v f="$freedata" -v b="$f_blocks" \
++	'BEGIN { print (f > b) ? 1 : 0 }')" -eq 1 ]; then
++	echo "freedata $freedata exceeds filesystem blocks $f_blocks"
++fi
++
++echo "Silence is golden"
++status=0
++exit
+diff --git a/tests/xfs/843.out b/tests/xfs/843.out
+new file mode 100644
+index 0000000..87c1350
+--- /dev/null
++++ b/tests/xfs/843.out
+@@ -0,0 +1,2 @@
++QA output created by 843
++Silence is golden
+-- 
+2.27.0
