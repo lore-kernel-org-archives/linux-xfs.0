@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798157901;
-	b=QcvjcUehWyAo7wfhdeg+o3ucLdSzhEotYkFj9egv11UFTZUtjlsvPzS5bEgZb/HeoAl0
-	 PtafQfCKrX/98wMIvyo9VMbkcg8hhhSrEoe775y+rSivpRkYzy306eF5iDPICb70+ee6I
-	 WfXYPZM4aufuoIUHi5pE2h7sqhhVyBUp2M8dMMITScOSbAIexShi+eyEp0Kj0i6TBd6WF
-	 7StdcvJ3+lUQRMksHDRh3eAvUMpIWaaPaPVwFY/dscqMw9i+ohzMLAbflcq+hB+V8QiIL
-	 jER82lkkMXiajEYZvxhrzg0yqv0v6hvKe1C6C+IK3mX/zLMNoTSZVYbwJ8p7ZA66tZw==
+	t=1798157900;
+	b=ml4VHTppn5BdUkhHkQo5w+hmHX333EL1JiwzFhEh2reoFENQIfT7LNSP9Vm6pBFKGBxe
+	 xtTSmmlqF8j2o0yurD7owYDlp32LRkRIkQuFPO9p4toq6LTWmJM8+ANEG3DQiepgCn4NJ
+	 LJ+Z9SKKErYl+lbt/AIg84cm3Mb/G30pdt2+G/+0Li7AAfyNZUP/lBbIZUcFJnEvpwAOG
+	 nzYhZx3Mlt7KLWT8LMQ6tPbijrdRSFSe4cjZhyI8XZiYvljRkVkSl+1CxcjECebr3M9yL
+	 ZML7sCcq6fiH5GyG4gLcinjOjfQxZL0hT7ekrcK2fAqCvWupi2VeAJ7dnXeO+vn2mOQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798157901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798157900;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+ZmcWg2Yet8s+J/4VQZA9UkpBkn6JA6upXXxcgVx3Vk=;
-	b=tYNJdM1HcT//SqmTbIarS1FxvVEdxcpX+1pzxBUnf/oh/vizeHR7DF4KjuCVj6vA8Fw2
-	 Ix5n7asqDU9a0/EL3etcN+2zgp/nYdy1r58qu4egH0dUGccOCZJezqDtrDC9U7TByHfWP
-	 RVwX43fw1KKJfieu1vcRe31yNt2ZSSVVmhuGT0NMJR9yLZZe5LtuTiMtQYlcZwQaLzgjm
-	 2VEwG26Ogu0DbQQyIqqOkdKAAKXnakTjWiVbAMwtUQyL1gJS0Dmsp8ix3TFdbgOsCzski
-	 B94CseqRSlEH1zXx/1+2sNX4Y6jln2IFP+h3WfBmSR1+iiuZ+Ts4lLC0S4Xp/IuI0gQ==
+	bh=O5FqPYjSsZ2fvoAV3ZqCq88uGML85SXerqSyC098RcM=;
+	b=MoX70hw0ZO+pBbf/KRH0DWAdtTr7OqbGFewpB/qqS2b0xDkVy1SuZY52HwganWxue5gW
+	 EKjYOkQNc9CDjo+Qn16zHKXUs7QwZ40b/+HmoFlnZWtHZ1UnLgAqj+Aw4hEJrHAA5Lvyg
+	 m98Dj4eWxQlAUXfg4q1/0mKCQQ9ESlOYVBeXVOR0In8YfpekmTmhKpkkAxukey5pGnY/j
+	 LmryJTOKykas7jvMfA8mNqIqSSniO9bbKnks+IQOVFHmgfr+m9xo8yuRzKUopM54u6UyN
+	 BrWA9mHsioEdkFswzS0lVCOu0IrCnFcMYEpB1HiI0s8F9HBCDlB9/hO0xDjl7BBL6Eg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVm24sUX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbW9NtgR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76610606A333;
-	Fri, 25 Dec 2026 00:18:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE54606A336;
+	Fri, 25 Dec 2026 00:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVm24sUX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbW9NtgR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798157901;
-	b=sIcRU4WsgF/Fjesnn0Ap1YrIfgaqNmKbkePUB9ZHllLrRwIsNND9SNGsWJ8L9fj05s+O
-	 +Qw+BW0e/aNCid7JvW5rfEB46YKM+vapR+x4fLzPqXkOF3UwHUusQ0Qhq43f/W+q/qiEq
-	 +ftb7shSi3e5JxJkfwnJPNNKXAggd5SxzWUfObG7f3U8K0N5bveUefHUMSrK3FchUbZn+
-	 tkcSwpIwCY73Ozitw1lqZyMje4zYe6h+kkAdB1x7EtJ6jXg46jijzhWNw90BjKM1Zb4jZ
-	 6Y2Icl56MRJey/3eycB6FGijd69HFhANirNj7a3xQ85bjY9Ia0nFQi+O4cMIlG1VQmw==
+	t=1798157899;
+	b=rFSt/PDK5SupFvgHTxoD3b6UM7/8BffsoJ8Tmu0A3rpphAeB5UHCiprbz24xrVhagpOy
+	 FVQK6nbTwW/be4QFpXBqq/mvJcfbn9jUlUUAEzRPK18IbDM/RUsnDk7uF71H1LFzGVZRp
+	 qlmho/kgfrNaSAzLCrSvdRQVc6qZHbV0b8WZD4mQ1wwotOBI/hnT++reDfHzI1k7B/IRi
+	 jnlqBgj+fYpIlY1vJhRfBvQYwB5onduxf0eqn9XOEZXVyooEUmySDSwyw/7j5YsL7qS6U
+	 Uxk6K9e9mO/sd49CZrN6ZtQy1yi85uAguSsWZnD01On+VNHEVWkkRqDVLMcbnuTz0jw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798157901;
+	c=relaxed/relaxed; t=1798157899;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+ZmcWg2Yet8s+J/4VQZA9UkpBkn6JA6upXXxcgVx3Vk=;
-	b=F6Vs6W21ION9jILIGPWzJi24OTkVBG3smrP1HKmPqapVQon22goy4QHbjSeq1viqrGFB
-	 kcYL1B1eM0SKpUx8NYEYDzcty5etP0edzo5m3Lh538+dYVhrwr7NiWzV94J+KeMUuN/U9
-	 3TX+JV8oHrPLQz1eRnaHdI6//m2EpzbxqVmzp0bDpYncDGbuwdLbM+6TDv+2u4EKebxDy
-	 x37cWztSVqcqFAXGXnjBcumpnPV0s/54oiFfkLCVBcV3xqvS8AVPEGsXPTkhUS1TnWGI3
-	 tIp75deh6pDUlyimYGTbtSK118tBJfD65zjFAxkfVWoy99AjxMZjc6NBOWzrqcAbiDg==
+	bh=O5FqPYjSsZ2fvoAV3ZqCq88uGML85SXerqSyC098RcM=;
+	b=KkeE0kue+c8Td/p8hRT0Xs3QvyNA4wtg1E0uxN5Ck9NqB/QuVyOrC+Sqsi6vsPh6PzP6
+	 YSR/G0+zZ3X5xa8phFRIz8XheJorufipeLCtKa2eDUH2PEujhyOsKj12sBv2fAL1HZwPB
+	 2b6e1QQrSmV9tnDZp4oR0Qi1NyxU5j0ylTqXykeInzFcH6ltBFn8V/eZiNfz8yXC13+Jd
+	 r9zUETV3GEUys8eO3F31uCZIdaM3Jfv+w762oTlYM7tGzx/9Mp1V7qOL5yKgkCwWb10sF
+	 THcTRphJO7NHqAnw6+MYXE7PCjwAe4EFfqXdic76rXbYgF69ErN9vmX1wGD8LxgcHIA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 053DE1F000DA;
-	Fri, 25 Dec 2026 00:18:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798157901;
-	bh=+ZmcWg2Yet8s+J/4VQZA9UkpBkn6JA6upXXxcgVx3Vk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IVm24sUXV5WCLjnNUjHLbjSuNOGEabh5dI0tqf+4wWSFlVXBeG7fM1LrxXQmjo6SX
-	 +uKcuTSbM1YnnRHwmlhMDLiLGT1bWD/3C0qvoXGAKmAEqc1bHktw1svmCnC3eqsQvd
-	 F5hkOITz+FT6iH5B3SrNE78ulktnefNatPNWWS17XavdgOHxXFkkF8Vns6tj3T0Y5W
-	 IF5cPbJ1iOsojUZzpE2zbFsgnVL7b0rmUAc2ry//kb8PAzVnTbqAMBUztuOqp8wJxC
-	 2emd0wPNx3Nta+e1UoAJlHNCbpVjjexX1zl/DUb0mU8FRIPNRhrCYmskeot+pOyrl4
-	 fWdBxLyU9dWqA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 86E8857772;
+	by smtp.kernel.org (Postfix) with ESMTPS id 058101F000DB;
 	Fri, 25 Dec 2026 00:18:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798157899;
+	bh=O5FqPYjSsZ2fvoAV3ZqCq88uGML85SXerqSyC098RcM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=VbW9NtgRMEZXxpuU8fJpxfNm++oTd5WGoC/YC0DSJ9//czYaTpYVOafo/U8hY1dUC
+	 BPQvC9xHmX7NDK2A4U/CugA5oleAUx6peOefNPyOghuiH0FUrHcNT3jbPFLxmUJv5A
+	 KBsoF7FKSP21ip3iy7zLB53wDw2xcxOU4jpJ8Zih/9LT3eSJVKHtAchcXE21QzW9RS
+	 uHskdKftpW9VhXj7X2HF8vNd+m857RWu71FT7u4iIYL5nLyZNElXC51exfqDNSmCkb
+	 mqtspqXs9tT6NAzXSPONZOTuwJEjAmtGz81FOjsX5mg0tSSNgTap+mtkzFgZI/yt9b
+	 3VekA9ClWhnBg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8A45C5775E;
+	Fri, 25 Dec 2026 00:18:18 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Fri, 25 Dec 2026 09:18:23 +0900
-Subject: [PATCH fstests 6/6] xfs: test realtime growfs with a too large rt
- extent size
+Date: Fri, 25 Dec 2026 09:18:19 +0900
+Subject: [PATCH fstests 2/6] common/xfs: add helpers to mount a realtime
+ filesystem on loop devices
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-xfs-growfs-rt-test-v1-6-8a91d7182578@samsung.com>
+Message-Id: <20261225-xfs-growfs-rt-test-v1-2-8a91d7182578@samsung.com>
 References: <20261225-xfs-growfs-rt-test-v1-0-8a91d7182578@samsung.com>
 In-Reply-To: <20261225-xfs-growfs-rt-test-v1-0-8a91d7182578@samsung.com>
 To: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
@@ -92,11 +92,11 @@ Cc: linux-xfs@vger.kernel.org, "Darrick J. Wong" <djwong@kernel.org>,
  Christoph Hellwig <hch@lst.de>, Dave Chinner <dgc@kernel.org>, 
  pdaejun@gmail.com, Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798157897; l=2531;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798157897; l=6216;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=l/hbd07MMHC0FXt5cbbkFwOGYHQdavlw53+bZMBIb30=;
- b=/g43Buyzs1MPHlf0IXHGzBkko8WiikK8wxQ84oyWPOuslgltJNLXENF3gzjow+MUiL4CMjZuZ
- GgewNykPp2bC/lKNkIgOvtgCTd+RHrwdZPRum/wjEH6QjW98jZlrH7l
+ bh=Dxa2uP7jbjWAcET1VdBBBPM8zMjZ79Y7cGYGRUqZ8dc=;
+ b=l0DavcGMpdG99E3OW5/kkSKCmfUeN4fA76Ea/68dhEZVMX8MHJoxGY32LzJthGgDGICoU4z3q
+ ziOAu3ztKxlD9ZbHxCnuKGXdk43q7CMOw0MeVJIrJFdN7/vlFuxq4FS
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
@@ -107,76 +107,174 @@ Content-Transfer-Encoding: 7bit
 
 From: Daejun Park <daejun7.park@samsung.com>
 
-growfs can set the rt extent size when it adds the realtime section. A
-large extent size can make the realtime groups bigger than the maximum.
-A broken kernel shuts down the filesystem and cannot mount it again.
+Some realtime tests need a fixed geometry or a device that is larger
+than SCRATCH_RTDEV. Add helpers that format and mount a realtime
+filesystem on two sparse files in TEST_DIR. They ignore MKFS_OPTIONS
+and MOUNT_OPTIONS.
 
-Also check that growfs accepts the largest extent size that fits.
+Use them in xfs/185, which left a file in TEST_DIR.
 
 Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
- tests/xfs/843     | 44 ++++++++++++++++++++++++++++++++++++++++++++
- tests/xfs/843.out |  2 ++
- 2 files changed, 46 insertions(+)
+ common/xfs    | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ tests/xfs/185 | 45 ++++++++++++++-------------------------------
+ 2 files changed, 58 insertions(+), 31 deletions(-)
 
-diff --git a/tests/xfs/843 b/tests/xfs/843
-new file mode 100755
-index 0000000..0d85a87
---- /dev/null
-+++ b/tests/xfs/843
-@@ -0,0 +1,44 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Samsung Electronics Co., Ltd. All Rights Reserved.
+diff --git a/common/xfs b/common/xfs
+index d569566..abf3738 100644
+--- a/common/xfs
++++ b/common/xfs
+@@ -2041,6 +2041,50 @@ _require_xfs_parent()
+ 	_scratch_unmount
+ }
+ 
++# Make an XFS filesystem with a realtime device on two loop devices in $TEST_DIR
++# and mount it. This sets rtloop_mnt, rtloop_data and rtloop_rt. It ignores
++# MKFS_OPTIONS and MOUNT_OPTIONS because they might not work with the geometry.
 +#
-+# FS QA Test No. 843
-+#
-+# Set the rt extent size when growfs adds the realtime section. mkfs fixes the
-+# number of rt extents in a realtime group even without a realtime section, so
-+# growfs has to refuse an extent size that makes the groups too large.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick realtime growfs
++# $1: size of the data device, $2: size of the realtime device, the rest: mkfs
++# options. Returns an error if any step fails. Each call removes the filesystem
++# of the previous one. Call _xfs_rtloop_destroy in _cleanup.
++_xfs_rtloop_mount()
++{
++	local data_img=$TEST_DIR/$seq.data
++	local rt_img=$TEST_DIR/$seq.rt
 +
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"xfs: check the rtgroup size when growfs sets the rt extent size"
++	_xfs_rtloop_destroy || return 1
 +
-+_require_external_realtime_device
-+_require_non_zoned_device $SCRATCH_RTDEV
-+_require_xfs_scratch_metadir
-+_require_command "$XFS_GROWFS_PROG" xfs_growfs
++	rtloop_mnt=$TEST_DIR/$seq.mnt
++	mkdir $rtloop_mnt || return 1
++	truncate -s $1 $data_img && truncate -s $2 $rt_img || return 1
++	shift 2
++	rtloop_data=$(_create_loop_device $data_img) || return 1
++	rtloop_rt=$(_create_loop_device $rt_img) || return 1
 +
-+echo "Silence is golden"
++	$MKFS_XFS_PROG -K -r rtdev=$rtloop_rt "$@" $rtloop_data \
++		>> $seqres.full 2>&1 || return 1
++	_mount -o rtdev=$rtloop_rt $rtloop_data $rtloop_mnt \
++		>> $seqres.full 2>&1
++}
 +
-+# Format without a realtime section. A group has 2^24 rt extents and can have up
-+# to 2^31 - 1 blocks, so the largest extent size is 127 blocks. Reflink needs an
-+# rt extent size of one block, so turn it off.
-+SCRATCH_RTDEV="" _scratch_mkfs -m metadir=1,reflink=0 \
-+		-r rgsize=1t,extsize=64k >> $seqres.full 2>&1 || \
-+	_fail "mkfs failed"
-+_scratch_mount
++# Returns an error if the filesystem is still mounted. This looks up the loop
++# devices by file because a test can stop before it knows their names.
++_xfs_rtloop_destroy()
++{
++	local mnt=$TEST_DIR/$seq.mnt
++	local img dev
 +
-+# The extent size is one block too large. A broken kernel shuts down the
-+# filesystem and cannot mount it again.
-+$XFS_GROWFS_PROG -r -e 128 $SCRATCH_MNT >> $seqres.full 2>&1
-+_scratch_cycle_mount
++	$UMOUNT_PROG $mnt &> /dev/null
++	for img in $TEST_DIR/$seq.data $TEST_DIR/$seq.rt; do
++		for dev in $(losetup -n -O NAME -j $img 2> /dev/null); do
++			losetup -d $dev
++		done
++		rm -f $img
++	done
++	rm -fd $mnt
++}
 +
-+# The largest extent size works. This also shows that growfs refused the other
-+# one because of its size.
-+$XFS_GROWFS_PROG -r -e 127 $SCRATCH_MNT 2>&1 >> $seqres.full
-+extsize=$(_xfs_statfs_field $SCRATCH_MNT geom.rtextsize)
-+test "$extsize" = 127 || echo "expected extent size 127, found $extsize"
-+
-+# success, all done
-+_exit 0
-diff --git a/tests/xfs/843.out b/tests/xfs/843.out
-new file mode 100644
-index 0000000..87c1350
---- /dev/null
-+++ b/tests/xfs/843.out
-@@ -0,0 +1,2 @@
-+QA output created by 843
-+Silence is golden
+ # Extract a statfs attribute of the given mounted XFS filesystem.
+ _xfs_statfs_field()
+ {
+diff --git a/tests/xfs/185 b/tests/xfs/185
+index a224e9f..564bd0f 100755
+--- a/tests/xfs/185
++++ b/tests/xfs/185
+@@ -22,11 +22,7 @@ _cleanup()
+ {
+ 	cd /
+ 	rm -r -f $tmp.*
+-	umount $SCRATCH_MNT
+-	test -n "$ddloop" && _destroy_loop_device "$ddloop"
+-	test -n "$rtloop" && _destroy_loop_device "$rtloop"
+-	test -n "$ddfile" && rm -f "$ddfile"
+-	test -n "$rtfile" && rm -f "$rtfile"
++	_xfs_rtloop_destroy
+ }
+ 
+ _require_test
+@@ -36,48 +32,35 @@ _require_xfs_io_command "fpunch"
+ _require_xfs_io_command "fsmap"
+ 
+ # Synthesize data and rt volumes that as needed to trigger the bug
+-ddfile=$TEST_DIR/data
+-rtfile=$TEST_DIR/rt
+-rm -f "$rtfile" "$ddfile"
+-
+ ddsize="$((100 * 1048576))"
+ rtsize="$((200 * 1048576))"
+ 
+-$XFS_IO_PROG -f -c "truncate $ddsize" $ddfile
+-$XFS_IO_PROG -f -c "truncate $rtsize" $rtfile
+-ddloop="$(_create_loop_device $ddfile)"
+-rtloop="$(_create_loop_device $rtfile)"
+-
+-test -z "$ddloop" && _fail "Could not create data loop device"
+-test -z "$rtloop" && _fail "Could not create rt loop device"
++_xfs_rtloop_mount $ddsize $rtsize || \
++	_notrun "mount with injected rt device failed"
+ 
+ # dataloop must have a smaller device number than rtloop because fsmap sorts
+ # the output by device number. stat prints the numbers in hex.
+-ddmajor=$((0x$(stat -c '%t' "$ddloop")))
+-rtmajor=$((0x$(stat -c '%t' "$rtloop")))
++ddmajor=$((0x$(stat -c '%t' "$rtloop_data")))
++rtmajor=$((0x$(stat -c '%t' "$rtloop_rt")))
+ test $ddmajor -le $rtmajor || \
+ 	_notrun "Data loopdev major $ddmajor larger than rt major $rtmajor"
+ 
+-ddminor=$((0x$(stat -c '%T' "$ddloop")))
+-rtminor=$((0x$(stat -c '%T' "$rtloop")))
++ddminor=$((0x$(stat -c '%T' "$rtloop_data")))
++rtminor=$((0x$(stat -c '%T' "$rtloop_rt")))
+ test $ddminor -le $rtminor || \
+ 	_notrun "Data loopdev minor $ddminor larger than rt minor $rtminor"
+ 
+-$MKFS_XFS_PROG -r rtdev=$rtloop $ddloop  >> $seqres.full
+-mount -o rtdev=$rtloop $ddloop $SCRATCH_MNT >> $seqres.full || \
+-	_notrun "mount with injected rt device failed"
+-
+ # Create a file that we'll use to seed fsmap entries for the rt device,
+ # and force the root directory to create only data device files
+-rtfile="$SCRATCH_MNT/rtfile"
++rtfile="$rtloop_mnt/rtfile"
+ $XFS_IO_PROG -R -f -c 'stat -v' $rtfile | grep -q 'fsxattr.*xflags.*realtime' || \
+ 	_notrun "could not create realtime file"
+-$XFS_IO_PROG -c 'chattr -t' $SCRATCH_MNT
++$XFS_IO_PROG -c 'chattr -t' $rtloop_mnt
+ rtextsize="$(stat -c '%o' $rtfile)"
+ 
+ # Make sure the data device is smaller than the rt device by at least a few
+ # realtime extents.
+-ddbytes="$(stat -f -c '%S * %b' $SCRATCH_MNT | bc)"
++ddbytes="$(stat -f -c '%S * %b' $rtloop_mnt | bc)"
+ rtbytes="$(stat -f -c '%S * %b' $rtfile | bc)"
+ 
+ test "$ddbytes" -lt "$((rtbytes + (10 * rtextsize) ))" || \
+@@ -95,9 +78,9 @@ $XFS_IO_PROG -c "falloc 0 $((alloc_rtx * rtextsize))" $rtfile
+ # log a bunch of geometry data to the full file for debugging
+ echo "rtbytes $rtbytes rtfreebytes $rtfreebytes rtextsize $rtextsize" >> $seqres.full
+ echo "allocrtx $alloc_rtx falloc $((alloc_rtx * rtextsize))" >> $seqres.full
+-$XFS_IO_PROG -c statfs $SCRATCH_MNT >> $seqres.full
++$XFS_IO_PROG -c statfs $rtloop_mnt >> $seqres.full
+ 
+-total_rtx=$(_xfs_statfs_field $SCRATCH_MNT geom.rtextents)
++total_rtx=$(_xfs_statfs_field $rtloop_mnt geom.rtextents)
+ expected_end="$(( (total_rtx * rtextsize - 1) / 512 ))"
+ 
+ # Print extent mapping of rtfile in format:
+@@ -169,10 +152,10 @@ END {
+ }'
+ 
+ $XFS_IO_PROG -c 'bmap -elpv' $rtfile >> $seqres.full
+-$XFS_IO_PROG -c 'fsmap' $SCRATCH_MNT >> $seqres.full
++$XFS_IO_PROG -c 'fsmap' $rtloop_mnt >> $seqres.full
+ 
+ fsmap() {
+-	$XFS_IO_PROG -c 'fsmap' $SCRATCH_MNT | \
++	$XFS_IO_PROG -c 'fsmap' $rtloop_mnt | \
+ 		grep -v 'EXT:' | \
+ 		tr ':.[]' '    ' | \
+ 		while read junk major minor physoff physend junk; do
 
 -- 
 2.43.0
