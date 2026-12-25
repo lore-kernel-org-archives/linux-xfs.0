@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798157900;
-	b=pL31jk1mIXzbUoa+tSbbwoRFLrICsgUA7hQ0XrJCJ6vYzL8WU1aWMQFgpi7NK7ap6Uk9
-	 8YUcjIWmijLz8b7DKdiyrc87TAXOKO7+VnSp5DntJCEhFuhKtAWvLLquxrBe/8edgEdvJ
-	 oLC5aticjqIqWDe4q+Oy3VRE0apeZutud5tQzvO8I5M+GSP8dea/1h2V2luuvOLEfCpdr
-	 7ytnNcaF2FAF2bejgJLGNGJ2IyWv/ijRQ8rrrgjc6xHubDVmS00e+AcZUogsFrAT6lAD0
-	 HpcP2+i1nrFX92EvFTX2LVMhFcZENkcQX7HyuFNWRCCNmqEv+o5OAKQ69zs/MTwaN2A==
+	t=1798157901;
+	b=fjgARiJccqRfFiSQJhBsuZSSFHATbo0GPFxQJvzwMn3DulnwdRpspj9K+V8hRS+nlz+Q
+	 uV0LDsSVa64R+kF2O7PN1w2g/Ggg6pxLSRuAFCyuPtpd1AXr8U0n2Zc680ohIMvkSPcHe
+	 Bnf4ZVN2eb3vBLJqX84PRrU+805qXeXB5Q+QXNH/uEX3RxkSXTiIIqx+ChOK/vblu68Bn
+	 RmOry/aBS8F6NMJMeldbzugbkIKvflfh8FCerg8d0kAXQudCBw4lpqzGk5snEy/W6xi/H
+	 qg/wnGzDVjoFlRNTEJb9vFe7J9Q+K/wFN5yHkgTYHNGDuGuCIraGdZqJHMOZWpzATpQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798157900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798157901;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qLJwP2CmrSQGTyPChVVgYPOovueXMdmm6y6p317jcPw=;
-	b=t22xvZgxbe5A9pQlKRH/0Hk92jLXYuiCFOscOZM/5+uTk3mqglXMSNYNF+d3QWOXgHiQ
-	 NOBOEtduzy6QSqltU2xzOsS4TJr1XibJn33vqWa1Q6g4VweXiJZtbAYI0EUS9d79Z3wiq
-	 sx/v/p1rgcckBodIHqR0ghSeT7eA/zPZMEpUL6N4XI88jfdeJzrnBdBUB2p2pP9tuSMTZ
-	 uiMWGeU89O8K1J0TVeTzedUTvVAjujA7MOMF0J1rQw6B3iiPcWYb/Y6V4X3Qnt4MKAlGP
-	 1OKQAndRkTuRyy2/NQBAHUwgFnjbsu2XCaO/nn2Qi6AOh71sBxhnzObjD42szS3kCSQ==
+	bh=6qx+vlyCSjr6kh4ikuR6PAjYABcdlISdxTvF/kK27is=;
+	b=UtHa1V96yn+3KH3jL3SpN9eY+XZWDtj0fXryphES3DTX6exODOxHPUZZv9X5I3cRHXH7
+	 OLKMLVvKKzMs+bhlWfppcFC8UGacxXwWE4r04hs4zACX7sDX9N57ZbbwujrB6FwpD5tLs
+	 42IrVFoUcBfEFZDbmdKsKFMzBWHVGhFCJnDTaVLPTesLLEvMykWWj29bpA2Jo6doX/zsC
+	 pfNyPe2dov37b6JWxpLEQI9Dl2NBx8V5vUOkrjAyx2YG03yBOLdybL5P0QvnZjgPtDc9u
+	 SOPkcgAJSBQYnHFQVgeZpODOZ93bmtpDc+cF69RK892qLf93driuMYyZe0AtVpGnQzg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2ukCVYd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBQKh928;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7DA606A339;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38865606A322;
 	Fri, 25 Dec 2026 00:18:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2ukCVYd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBQKh928
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798157900;
-	b=z2LAGGO8pt1bbqu7yfZSByRSrx6uBYGa2TPvD4/NwQl/i74KYsJyNuoJw8ZfVKVsLsBI
-	 nZGT6VXeiGP93OtU96XB/lNpPt/ZVSNzoQ1j82/qYryx4vIyurCRwn8+oR1FfY2hNBE8X
-	 ffW2accoHwGTejG2yUgPwZzYMR+Zi3zoPo6hp0E0cniYWmGcKtlB7ROofIpYEjYV1eGH1
-	 Q5Pr6Wx+cEOZ/2e4nvzrGyBuOVhgMHHvv6GxIF+Dhu04Unx4w8DEuf9kjtL+/OrYu5m3x
-	 Ec9YekioaaJpmAmIdOVX0PPCKhpFxoBHFCs34Y0Wzz+21LaWaz6M6BRj1p5zZ4/rbtw==
+	b=vqq03dgH6LAPYmo0LyRiRPIA704Ubm/pv/GQ0VMGpsRnQaGaFuvrlr6/q9nHEOSN0MVX
+	 wsNgGaC3lnsFthQABgM5WXSMRO3xaLtmLJ8Bzfr0E4QyfLO2nAYBRcD1//wVEJiDaIjA/
+	 YCrldPmvZnnt1JkTXbO58Q1MY3TEMc/qZv/Zf14aKl0kavJa2cGfNLRnaScoLCMcIayzJ
+	 DF9+zUcHygltLs3rtwh3b6QYCPOtLEaiUhh/pJW2YUq/b5cP4XPRAcprcOA0V21cnRpcN
+	 4XWa3lcsQ5xo+p+p2RwQX8JvsPmyDvoqnSGrtcNPE5/W2MGLT5xgX+ceEnHRAYCzF7Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798157900;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qLJwP2CmrSQGTyPChVVgYPOovueXMdmm6y6p317jcPw=;
-	b=TeU/WM+PEgJSpvD0f713fH6inxXoGfC4VjuIcBf2wYa0AwfhNXchduv6Nnpaeo1rd9c2
-	 y97n2V2215oZmKaOnVXTBeJFoacOc02FBKKNl/pPvD9fJTzVFGI85rIXs14J4WUQ3GU+z
-	 RXdS6MnnqynyePP619Eam3gki9CQh+9ZDEQKj47WJhlScuJWhWN6mgjkA+h9MmA6N8sLn
-	 hL0aIEfnyF7gkg+wO5gpaBiUrn1kZ8dUWYgUhdwK/RFoPXeQf+VwnUnkMfY+MJIGJ2nan
-	 QJVEhvtfmhe+vai6lzlPe4XSuBZMgz5rUPxUlOuaQXj+p0933hj5WAN8DZrEp433tNg==
+	bh=6qx+vlyCSjr6kh4ikuR6PAjYABcdlISdxTvF/kK27is=;
+	b=A4BlcA7THe2FXz99v0GTdfvCnhhkwdxwWnjGkHo+oMiMeCY/LAAUeRj92YX5FJ7XbKAA
+	 9drjc/E4uhDLypoQTSyLx1sELspM4YMtIf/LsDH1iJ7E2VLUJfiOxjfB0anIkYZNcQGzS
+	 n9Z7HyKVPGn+gqrFRhkq+kGSS9qpK4rFZYpoU5RbUxS0Hkhy57h6NsdL6AZmEyTMMtp64
+	 GKhID6k/bsvGyYaaTz1EYPUqv7/w/F4wAz+DgoJ3l+hrP7x5fW8Xw6f/dbZCaUHsMIoco
+	 yNPEJ/V/cHyh/jldltPSYVAY8VXyUhNVAVJSKIG80lRfY9Hfu7+X90daSrryKViMJ2g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BB8881F000E7;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7E9531F000D9;
 	Fri, 25 Dec 2026 00:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798157900;
-	bh=qLJwP2CmrSQGTyPChVVgYPOovueXMdmm6y6p317jcPw=;
+	bh=6qx+vlyCSjr6kh4ikuR6PAjYABcdlISdxTvF/kK27is=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=W2ukCVYdoRpbNx3Leq9TlvPXZSGR4mKdzw+SuR7ypkBTNcz5dh9c4zzpnKQc23p+R
-	 TI9dp4Z/kK7kCtw4gq3VyRBRGuOewcBO5Fk5gkq9d00Cptw/c+IrKA+mYUBCvXQJee
-	 N3eZBRgLAPU/+Ss/TIuWFWxEiTUbmSA+KeDY7KgZHln6kwH9QBonH0SFc5EwOFpUe+
-	 zqEP1zwo/CVcnCD/pl4quMTbez0m3kAnzAQmUdRGw+JKRNQlTvRRspdDJTBGMVuoFb
-	 NUP50Ovi4Yd/IYMg/0J6gKR+uh77u87/ajaZcfExpMHDnj8jCGQAM/aV0JPat/8OM0
-	 TM+AXxsfZFweA==
+	b=oBQKh928pFNJfZQNERuEvQ/OOQFTeQPfLXaz/her2BwLmbZtXj+W8Jd5cGQN7UyUJ
+	 D1oNX0XavJwdAQjRhL8swwFtnlbu1W1+FwBCDjoQZ/VpYzv97MN4EqWucDlpOL8Eua
+	 5VfJ7DNAeiRxJNCfX3QqJqBbPLT8zAK0ws2y0TSA0fFrumHDz6FLfDR11llKtliRJ9
+	 9svz3kpFtfksws8NreV1ZmSEWoYUPWEEnt9NELzm07vTOI8pQXkrOdZQYn17Jnz8Qj
+	 VGkYulVdEZMbx5tBB1oU4kCyXWTSuLElF7l90VFGDgmCBvfti7hDePFbIt9rhA9JxR
+	 DzfKdDZw47V4w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4BD0D5776F;
+	by lkml.kernel.org (Postfix) with ESMTP id 0F4CF5776B;
 	Fri, 25 Dec 2026 00:18:19 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Fri, 25 Dec 2026 09:18:22 +0900
-Subject: [PATCH fstests 5/6] xfs: test shutdown while growfs adds a
- realtime group
+Date: Fri, 25 Dec 2026 09:18:21 +0900
+Subject: [PATCH fstests 4/6] xfs: test realtime growfs with realtime groups
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-xfs-growfs-rt-test-v1-5-8a91d7182578@samsung.com>
+Message-Id: <20261225-xfs-growfs-rt-test-v1-4-8a91d7182578@samsung.com>
 References: <20261225-xfs-growfs-rt-test-v1-0-8a91d7182578@samsung.com>
 In-Reply-To: <20261225-xfs-growfs-rt-test-v1-0-8a91d7182578@samsung.com>
 To: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
@@ -92,11 +91,11 @@ Cc: linux-xfs@vger.kernel.org, "Darrick J. Wong" <djwong@kernel.org>,
  Christoph Hellwig <hch@lst.de>, Dave Chinner <dgc@kernel.org>, 
  pdaejun@gmail.com, Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798157897; l=3169;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798157897; l=4667;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=Dni20H9ruvFXiYcKXChg+DHy9T9CbQOk1VV5x7/IaPM=;
- b=XUOJWZghqWSVCbMGzJL4nobr/DWpo+lSFBuIKT/tiUZ/b6ePwJ9ek6NlO/m+xBrr27i8ZKBU9
- sNldB0Am9VdCZUi/Tz9mT+vqeglCC+8IOueNRV6n0RDDus3HOWdLhoQ
+ bh=zNE0eSNQd85Bv25gXKgeiv9vfKY9OAkpgPQiM97FUBQ=;
+ b=nWTJcD23av2F65F3Hvy6JWkj/0l74lUu0k8pBuyzBZryb4OMODkQQBS9F0X+6MsdHS59Xgy4K
+ ANjWEunnHrwA5BgUoDVgIJOMpSsCG7Azei58qAcL2cUdu90YO2TBRdj
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
@@ -107,48 +106,60 @@ Content-Transfer-Encoding: 7bit
 
 From: Daejun Park <daejun7.park@samsung.com>
 
-growfs adds a realtime group in many transactions, and the superblock
-counts the group after the first one. Shut down the filesystem after
-that. A broken kernel frees the group anyway. Unmount can then crash.
+On a broken kernel, growfs with realtime groups can
 
-The test asks the kernel for the group, because an unmount that skips
-missing groups does not crash.
+- return success although the group count does not fit into 32 bits,
+
+- access memory past the end of the rt summary cache, if the new group
+  is smaller than the others (KASAN reports it),
+
+- give up the metadata btree reservation, if there is no space for a
+  larger one,
+
+- add an empty group for less than one rt extent.
+
+Test these four cases.
 
 Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
- tests/xfs/848     | 67 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/xfs/848.out |  2 ++
- 2 files changed, 69 insertions(+)
+ tests/xfs/849     | 86 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/xfs/849.out |  2 ++
+ 2 files changed, 88 insertions(+)
 
-diff --git a/tests/xfs/848 b/tests/xfs/848
+diff --git a/tests/xfs/849 b/tests/xfs/849
 new file mode 100755
-index 0000000..3233ce9
+index 0000000..4ce3b88
 --- /dev/null
-+++ b/tests/xfs/848
-@@ -0,0 +1,67 @@
++++ b/tests/xfs/849
+@@ -0,0 +1,86 @@
 +#! /bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (c) 2026 Samsung Electronics Co., Ltd. All Rights Reserved.
 +#
-+# FS QA Test No. 848
++# FS QA Test No. 849
 +#
-+# Shut down the filesystem while growfs adds a realtime group. The superblock
-+# counts the group after the first of many transactions. A broken kernel frees
-+# the group anyway when growfs fails. Unmount can then crash.
++# Grow a realtime section that has realtime groups: to 2^32 groups, by a group
++# that is smaller than the others, with little free space, and by one group and
++# less than one rt extent.
 +#
 +. ./common/preamble
-+_begin_fstest auto quick realtime growfs shutdown dangerous
++_begin_fstest auto quick realtime growfs dangerous
 +
 +_cleanup()
 +{
 +	cd /
-+	test -n "$growfs_pid" && wait $growfs_pid
 +	_xfs_rtloop_destroy
 +	rm -rf $tmp.*
 +}
 +
 +_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"xfs: keep an rtgroup that the superblock counts when growfs fails"
++	"xfs: size the rt summary cache for the whole bitmap in growfs"
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"xfs: grow the realtime section by whole rt extents"
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"xfs: check the new rtgroup count in 64 bits in growfs"
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"xfs: keep the metadata btree reservation if it can't be resized"
 +
 +_require_test
 +_require_loop
@@ -157,49 +168,63 @@ index 0000000..3233ce9
 +
 +echo "Silence is golden"
 +
-+_xfs_rtloop_mount 1g 512g -b size=4k -m metadir=1 \
-+		-r size=256g,rgsize=256g || \
-+	_notrun "cannot mount a filesystem with realtime groups"
++# Grow to 2^32 groups. The group count in the superblock has 32 bits.
++_xfs_rtloop_mount 1g 32t -b size=4k -m metadir=1 -r size=16k,rgsize=8k || \
++	_notrun "cannot mount a 32TiB realtime device with realtime groups"
++$XFS_GROWFS_PROG -R $((1 << 33)) $rtloop_mnt >> $seqres.full 2>&1 && \
++	echo "growfs to 2^32 groups succeeded"
 +
-+$XFS_GROWFS_PROG -r $rtloop_mnt > $tmp.growfs 2>&1 &
-+growfs_pid=$!
-+rtblocks=67108864
-+while test "$rtblocks" = 67108864 && test -n "$(jobs -r)"; do
-+	rtblocks=$(_xfs_statfs_field $rtloop_mnt geom.rtblocks)
++# Add a group that is smaller than the first one and allocate all of it. The
++# first allocation of a file starts in the next group each time. The second file
++# does not fit in the new group, so the allocator looks at every bitmap block
++# there. A broken kernel accesses memory past the end of the rt summary cache,
++# which needs a memory checker like KASAN to see. falloc does not work with
++# reflink if always_cow is set.
++_xfs_rtloop_mount 1g 4648m -b size=4k -m metadir=1,reflink=0 \
++		-r size=4g,rgsize=4g || \
++	_fail "cannot mount the filesystem with a large group"
++$XFS_GROWFS_PROG -r $rtloop_mnt >> $seqres.full
++for i in 1 2; do
++	$XFS_IO_PROG -f -R -c "falloc 0 600m" $rtloop_mnt/$i
 +done
++# The new group is 552m and starts at sector 8388608.
++$XFS_IO_PROG -c "bmap" $rtloop_mnt/2 | grep -q ": 8388608\.\.9519103$" || \
++	echo "the second file did not fill the new group"
 +
-+# Check that the kernel still has the new group when growfs has failed. The
-+# directory cannot be opened after the shutdown, so the same xfs_io does this.
-+# With an unknown terminal, xfs_io can print a complaint of libedit.
-+{
-+	echo "shutdown"
-+	while kill -0 $growfs_pid 2> /dev/null; do sleep 0.1; done
-+	echo "rginfo -r 1"
-+} | TERM=dumb $XFS_IO_PROG -x $rtloop_mnt >> $seqres.full
-+wait $growfs_pid
-+cat $tmp.growfs >> $seqres.full
++# Grow when the free space is too small for the larger reservation of the
++# realtime rmap btrees. A broken kernel then also gives up the old reservation,
++# and the free space grows.
++_xfs_rtloop_mount 1g 16g -b size=4k -m metadir=1,reflink=0 \
++		-r size=1g,rgsize=256m || \
++	_fail "cannot mount the filesystem with four groups"
++free=$(stat -f -c %f $rtloop_mnt)
++$XFS_IO_PROG -f -c "falloc 0 $(((free - 25600) * 4))k" $rtloop_mnt/a
++before=$(stat -f -c %f $rtloop_mnt)
++$XFS_GROWFS_PROG -r $rtloop_mnt >> $seqres.full
++after=$(stat -f -c %f $rtloop_mnt)
++echo "free blocks: $before before growfs, $after after" >> $seqres.full
++test $after -le $before || echo "growfs freed $((after - before)) blocks"
 +
-+# growfs prints the new size even if it fails. The bug needs a group that is
-+# only partly added.
-+rtblocks=$(sed -n 's/^realtime blocks changed from 67108864 to //p' $tmp.growfs)
-+test "$rtblocks" = 134217728 && \
-+	_notrun "growfs added the whole group before the shutdown"
-+test -n "$rtblocks" || echo "growfs did not add a group"
-+
++# Grow by one group and less than one rt extent. A broken kernel also adds an
++# empty group, and the superblock counts too many free extents.
++_xfs_rtloop_mount 1g 2g -b size=4k -m metadir=1 \
++		-r size=1g,rgsize=512m,extsize=8k || \
++	_fail "cannot mount the filesystem with small groups"
++$XFS_GROWFS_PROG -R 393217 $rtloop_mnt 2>&1 >> $seqres.full
++rtblocks=$(_xfs_statfs_field $rtloop_mnt geom.rtblocks)
++test "$rtblocks" = 393216 || echo "expected 393216 blocks, found $rtblocks"
 +_unmount $rtloop_mnt
-+
-+# Do not check the filesystem here. After log recovery the superblock might not
-+# count the new group although its inodes exist, and xfs_repair reports them.
++_check_xfs_filesystem $rtloop_data none $rtloop_rt
 +
 +# success, all done
 +_exit 0
-diff --git a/tests/xfs/848.out b/tests/xfs/848.out
+diff --git a/tests/xfs/849.out b/tests/xfs/849.out
 new file mode 100644
-index 0000000..23f6740
+index 0000000..beb08d9
 --- /dev/null
-+++ b/tests/xfs/848.out
++++ b/tests/xfs/849.out
 @@ -0,0 +1,2 @@
-+QA output created by 848
++QA output created by 849
 +Silence is golden
 
 -- 
