@@ -1,80 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798183394;
-	b=hA6pvvzbyd92ZzwUMnDUBjdacuW4RW/ZUKmV+xG/Ke0LRjpBPPBzb76CpK9RQlaoF8Uu
-	 jflhJlUEFBzemq6jcRdldgHMksN3haGMtQ57aBnlR8lH/RaGaGB6iaeclpnvlWdj9YRyb
-	 RK2vWzCc1Q1IzoN7fqjlkU8fEp9CWaaTAmwDihZX7ShP4SpMv6qZJXnZlni98yoodrBVJ
-	 fJ9k0CngFGpZ2oKrYAu6/Xuid+125ko+la3SuxkTPUz8enf3Zo7rTkMr9JfOYwEOndJCl
-	 6EJ32KvCMXo3slRJr+MGXgNeYREYDz7emrNRdMIUz7P+AZ7oWw9Od0b6MMrFTib6Ycg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183394;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=I68e1WvKA3B82prvQR+wF/gjI7Rzetdp9T8ISLKduL4=;
-	b=gjFXk2Ra9Xw6wTW771qCp9Os37EXPenmMppsfZLuogjg1oRk9JVqeY6VvYB6sEE8AqNU
-	 l5vBjn3+1zV/AOqgs/cMmWNdGgqTEJsGQNzh3ojoTtifweVVsYsKDnFPLskRuQXvF0RHI
-	 4fuGPVsBdhHgOjgP/wtnx9iXWI/6AvGS9JRvv0yD5mHUbWretV9RDFT8ShnDm1Hgtz1+/
-	 1bQ+88eQro99G77OTfkibPvPNHn29SsUgpM1NXr0Rr03srjCVbchO+3UsqJONoi/r0E55
-	 TS8SECH2fwxXft/IAgJMBJMby6sZVJnd+lI9mNae2fQm6mVXqzVwLLHToEp0mE28Rbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYBcqYTQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1688606A31F;
-	Fri, 25 Dec 2026 07:23:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYBcqYTQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798183393;
-	b=H7VQYW58TyWNTQmPAb2d7/SEx9BsjieuCYQ98X9V5of3WHL2iDlFm4ziF5/7YhUdyY/j
-	 lYozt79Pd1+COpYfEsyBhhWXqigRTdTS44lSiAJRmiOr6XRGqenV88LbslDjuoFcylA6j
-	 hfxkp8rFX2snmH1LCUsYGsSDXspcjPT6S0GPHpVhqRLecG2sGhwzVOam0NQ6puggx95tV
-	 pdh1+cgNKfwhqWJGZREJknYdTTGzXGdeNFFWlWTVoym2tHv/QXOPyUbnbz602obfqL+Aq
-	 jLSmqcNysRpOSm3jV2QXw3ySJWvMcVOk3cmUYOQomWHu/pJ6Zm4fr7MROVlS8ZCVvrA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798183393;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=I68e1WvKA3B82prvQR+wF/gjI7Rzetdp9T8ISLKduL4=;
-	b=bmtXCaV1r9pt+7668myMZ9yXqX+WhY6w6+IT/oLUONP602Uv/50jFgYSdOJHaABHcRa8
-	 ajr4E6RaJOvhMyUAynHlu7g7O8eV6xYXH9eRx3OXhyfXyu4kF0NdliZeB6YHmvMrZE47J
-	 ZJGV8n2mEq1Dkp91ee2Pg3dM0cXfF+huQiz5cx78wMcLqURMaccZWcJlwpvRyK6iTIl14
-	 YnsnOurBUCjibEXhoWq7bsiIMlpVDW2K3TyEGWaMkzq0GcerXRtIduKscJfxNGoaKfstM
-	 t7oIKlqJwej1TeMbjrsB9/WKEFYDBgaGUEaOWYApibYfTlyCd9UYM+KOnTT1kGw1K+g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798184663;
+	b=p8SRph54lVB3CxJEcwd7OVDdOUs0MzZSf/ZGuouhvDjXwezBp83yyd+Z2ahPs6F1WVf9
+	 bL+NBgoXUmruWXfX0can63+IXEUd3zUWIr3L+LaQq1fI54DsUUX6v6vtr+SBnddHrO4NW
+	 RizBrPFQj/lXLbOHfPvC2ixZpT14e4AKBvELKtT54iuUKVwytSBIUkNc/oww2U/dxqLGz
+	 avVEr8SUoVQK3juMVcEBke72sAlfzNYkQAjaWqmiubRnkbmAkWvtVqzFVRZTnA/QoBFOF
+	 YSR9zHRmhmHxllmtY8Mh+B0ha+iqC4Cjn5u01mZhY5GJvOOwllVbiZu4yOCZgrv6qCQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184663;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ESuTObmSNQUpzlVp2LpWPj2xVlpdf0OLfI07yfKtMq4=;
+	b=2Goac73qdHcoXPEgjT6WjRNWcurCGHMP/v3tg9svMt+joTMZSh4lUvyb9tzhvACzM/K5
+	 ZaRUiWkdrYIkNAxESg+0orWehdycOH/fCelLh6f/1H0QOVfSi9mlWDHomdIxPmJQNQy8h
+	 YBjxViHndVi6/G+7+tV2cPQ9E8dAxef07gLErAUELw4FegtqIiOhocb/h8x+tDOSN40rc
+	 RBP8jA4pmPf1o5XbiIPDi5HH9zG8F2lHvyo5FXD+lIVYDWcp/uRoDLdQUoVF86goUAn/F
+	 l8t9B/EonhW7FLIdya0DPEJUwwC24E5ryJGf4iOFmal6rpaylW7eG6V9xPPLPV/Y4BA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NI67biRG;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 106A21F000D9;
-	Fri, 25 Dec 2026 07:23:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183393;
-	bh=I68e1WvKA3B82prvQR+wF/gjI7Rzetdp9T8ISLKduL4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=RYBcqYTQNyLOaD2Bj+a33zDmVXvoCRpCkMtNVU7QhKBk0CoXes1EODZB0Z9Hq+3Wb
-	 BfsLlpWYkJS9kUVyxqamgGRdUGuDvyqmrxJk/cYFjXdRuGXgCURxqLG4Hk/sFK3LrR
-	 EaugIpMWeN8HjOujGANiGv4toEnzBWzHebQmFNYxmDqWi9fRBCWz9G7fAZTc4NIHAL
-	 j2l3L8A3BiZMk0fG8ggZLhmGtybW40FxkswBRXNJWe66Cv1SFqC0zVqn3tEikk2Yc5
-	 +k1w1rKPtQpZsSkVyQrrweIWJyE2G6T2Zes9R/yEJ/DXGUuQYF+I0kZQw/asU9CWnP
-	 ijWxLf0tQo5YA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 637A25789F;
-	Fri, 25 Dec 2026 07:23:12 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Subject: [PATCH 00/10] xfs: fix log recovery when new writes have
- overwritten the tail
-Date: Fri, 25 Dec 2026 16:23:10 +0900
-Message-Id: <20261225-xfs-log-recovery-fixes-v1-0-7845129e2819@samsung.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8570D606A31F
+	for <linux-xfs@vger.kernel.org>; Fri, 25 Dec 2026 07:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8570D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NI67biRG
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1c00498b978so1941568c88.0
+        for <linux-xfs@vger.kernel.org>; Thu, 24 Dec 2026 23:44:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798184661; x=1798789461; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ESuTObmSNQUpzlVp2LpWPj2xVlpdf0OLfI07yfKtMq4=;
+        b=NI67biRGdSybsud+Yyq7EveYL3oA+rzJzKQsMMWjrDcCRzia6+lHPHwPttl1Mr+Fe5
+         VstD1czLLh72y6YLcV0+VMyyFmkP2EdI4dqPyaTDiyuFZRnDd3Gjnt1bbS7rqRsWTPRL
+         gVn6/fZ0Z5Lu+O9Fxc+YiD8GKGbPp9Sr/zJ+cYXIDCTHVeGOpjRpJd+VnyUq/39kv/ay
+         vWSRz56q7UyJef29zrZwOo5Do+a/TRcuNFNkhXkrU+b3kGbJ3dmQ3yLCaJLzsxAThBe6
+         cOGnAYmZ7MdqDh58ZkaOTjdSsleE996WDsXydLbL9Pzsqu6U9x+yrWf4D8SxyXU89SXs
+         Dplw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798184661; x=1798789461;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ESuTObmSNQUpzlVp2LpWPj2xVlpdf0OLfI07yfKtMq4=;
+        b=z18QM5P0Utl4JdCyybw9O3J1abn3aRbAAhy7vBn44e4wxOphUVjXI/FdzEO5iQnh67
+         TwTaGXZG8L8fL4phF8dMxlNZC0p20z3I4SepwN00ziec30sSEY+Ja2uSWs3j0U0YkKAu
+         ti8qH3fi8DMGuMr1IORHOZPgbdcds60hGbjTRV7biBORcESjspFQh6A4ilZCL6kyu1G4
+         q7DEEHiw3b4XA215GXnEH14KgSnTfA0V0gxmiMZTCFlMYnuVfDuSDeFmBJZ2T4M5aWuC
+         efwqSKFPePCqphnyC5YjG0z6jzUxWC6H1PDSZkWqgDhYESXRne3zSYF69/lRd0RrESEi
+         eJfw==
+X-Gm-Message-State: AB4q+uG367YMYL/dc6Ga56lNU/SfbkpPBbNOpf3HC54z0SRM5PVcmltU
+	2/E/hxPVh4dyH0EcjHiI566F3Zfvl6+VtSKytXiFKQIe615erIRQvSYVWYMDew30
+X-Gm-Gg: AZFdTZcZS5LRpvKd7GeaEEwUiO6VEpYmMx0jvK9KANizrxTFfWPqpaW66ZHJCQDVM4j
+	ueeYUeAyGLwGxR7zBSH3bWsprZyqQQVFYwazzhHQrLx/he5iFFU7RQc0BVX2Tiw0wQ3z17FMQxl
+	DRe5nx1KvzyNLL9CB3dhN+kDIt4ygPBbB9JpSq5rA0DHYSZKYgCrkF1pmiuVVXH1+rSmFZtABRl
+	Qabhk06Kh+ASLVKFUyHyRLz0wPsQcYJv+YkRngCtLhDKtpHvJafliPdMIx5MuUmSmEYrcihCeuy
+	0nRtUDnJ1FhJUOhsMiXBsxeoKmeyHm30VeRpNVpaLeMokEgzRH7vLcSU1lcnY+Dmi+uOQTrfqCJ
+	+L4Gcgicyer80Gk3y13N3vpUSMgCA1QKs7OzaLUTW3zcpaqWHbnlLrSnYrd8I+Zsh67xcxfH+Np
+	LFw2k3OFTEAgtOxZ+o5PxD3ZBFjQdFN6a9Epddz1JEodpAFRlJeoZoignccI6FxQrEfRCBiCJpS
+	kopkFTXciEgO0FMFVquMP90RC03UuK+1WLJAIYpEYHFcA8rH8Tcoch+V+fG1WuOXOvaEfqqlRi9
+	PhGsa7a1iheb2bfc+SPCwhPFC0Gh9KjpjzxtZftvbE4yeTlikpX8SWWtuvD4nPiNWVfCkxlH7YV
+	dWe3Wu3sA67Gx3ou7Cm7I8EbvoCce6ZeHwqYupfr2
+X-Received: by 2002:a05:701a:6945:20b0:1b2:6d4d:9d8a with SMTP id a92af1059eb24-1c8aec7ae6cmr12002654c88.2.1798184661461;
+        Thu, 24 Dec 2026 23:44:21 -0800 (PST)
+Received: from Soun.skbroadband ([211.176.214.155])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm59731802c88.10.2026.12.24.23.44.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 23:44:20 -0800 (PST)
+From: Kyungjae Lee <holyting07@gmail.com>
+To: cem@kernel.org
+Cc: linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] xfs: check the source mapping of a reflink again under the ILOCK
+Date: Fri, 25 Dec 2026 16:44:16 +0900
+Message-ID: <20261225074416.2028101-1-holyting07@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -84,76 +93,260 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAN4ZLmsC/x3L3QpAQBBA4VfRXJti/IRXkQvWYEpWM7WRvLvN5
- dfpPGCswgZd8oByEBN/RORpAm4bj5VR5migjOqcqMJrMdz9isrOB9YbF7nYsHFTS+VUU5ERxPl
- U/kN8++F9P+9zZMFoAAAA
-To: Carlos Maiolino <cem@kernel.org>
-Cc: linux-xfs@vger.kernel.org, Brian Foster <bfoster@redhat.com>, 
- Ravi Singh <ravising@redhat.com>, Dave Chinner <dgc@kernel.org>, 
- Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, 
- eadavis@qq.com, alhouseenyousef@gmail.com, 
- syzbot+b7dfbed0c6c2b5e9fd34@syzkaller.appspotmail.com, pdaejun@gmail.com, 
- stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798183391; l=2109;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=tmsuSvfTiQqlmWS5zBMahmMyCDtpnaqw0jqxt9R4i0Q=;
- b=sq4OrBK/LrA86Tuuyn2W2AN4ow2pQ3hbXjgcx79if1I1aeGeprfZa5dNSQ4HhWGiOaAv9W5JZ
- Sl8I/TW098VBU4Awo+rMg3nSJYwzihYdYdCqlFS6n/2QV8Dhr+AEzHA
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 8bit
 
-Log writes in flight at a crash can overwrite old records at the tail of
-the log. When recovery then finds the wrong head or tail, the mount
-fails, or it succeeds with fsynced changes lost or metadata corrupt. The
-same happens if a crash tears a 4k log sector, or if the log has records
-of different sizes.
+xfs_reflink_remap_blocks() reads an extent of the source file, drops the
+ILOCK, and adds the extent to the destination file in a transaction after
+that.  It relies on the source extents not changing in between, because
+the caller holds the IOLOCK and the MMAPLOCK, and has flushed the dirty
+pages.
 
-Patches 1 to 3 refuse logs that recovery would get wrong. The others find
-the right head and tail and clear the records past the head. Patches 8 to
-10 belong together.
+But writeback doesn't take these locks, and a page can still get dirty,
+if it was pinned with FOLL_WRITE before the flush, and is released with
+unpin_user_pages_dirty_lock().  If the source file has blocks for this
+range in the COW fork, writeback then replaces the old blocks, and frees
+them.  The reflink increases the refcount of free space, and maps it into
+the destination file.  Another file can get the same blocks.  With
+rmapbt=1, XFS notices this in some cases, and shuts down:
 
-Patch 9 moves the tail check past the second xlog_check_unmount_rec()
-call, which Brian Foster and Ravi Singh are discussing [1]. Patch 8 lets
-a lost log write at any distance from the head drop the changes after it.
+  XFS (vdc): Internal error LEFT.rm_startblock + LEFT.rm_blockcount > bno (-117) at line 1299 of file fs/xfs/libxfs/xfs_rmap.c.  Caller xfs_rmap_convert+0x7e2/0x11a0
+  XFS (vdc): Corruption of in-memory data (0x8) detected at xfs_defer_finish_noroll+0x309/0x470 (fs/xfs/libxfs/xfs_defer.c:735).  Shutting down filesystem.
 
-I tested crash states made with dm-log-writes, dm-delay, shutdown and
-copies of a mounted device, also with crc=0 and 4k log sectors. The base
-kernel does not mount many of them, or loses changes. With this series,
-all recover except the logs from the text below patch 9.
+This is one more case of the pattern that is described in the link below.
 
-fstests -g auto shows no new failure, except one EBUSY from umount in
-xfs/217. It did not repeat in three runs.
+Lock the source and the destination in the transaction, and read the
+source mapping again.  xfs_reflink_end_cow() needs the ILOCK to replace
+blocks.  If the mapping has changed, start again with the current one.
+Join both inodes to the transaction, because it's rolled with the locks
+held.
 
-[1] https://lore.kernel.org/r/ayPxqxMPIxFqAwrQ@bfoster
+An AI assistant was used to find the bug and to write the fix.
 
+Link: https://lore.kernel.org/linux-xfs/20260819001442.1451892-1-dgc@kernel.org/
+Fixes: 862bb360ef56 ("xfs: reflink extents from one file to another")
+Cc: stable@vger.kernel.org # 4.9+
+Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
 ---
-Daejun Park (10):
-      xfs: never replay a log record that is newer than the head
-      xfs: fail the mount if the tail of a dirty log is at its head
-      xfs: fail the mount if the last log record contains its own tail
-      xfs: fix clearing of an unaligned stale log block
-      xfs: read all blocks of an unaligned log read
-      xfs: factor out reading a log record header
-      xfs: recover log records of different sizes
-      xfs: handle more than eight unflushed iclogs in log recovery
-      xfs: use cycle numbers to find an overwritten log tail
-      xfs: clear all stale log blocks that recovery finds
+Tested on mainline in VMs with a reproducer that I'll send to the
+maintainer privately.  With the patch, 1200 attempts didn't hit the race,
+and 400 more with lockdep didn't either.
 
- fs/xfs/xfs_log_recover.c | 674 +++++++++++++++++++++++++++--------------------
- 1 file changed, 391 insertions(+), 283 deletions(-)
----
-base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
-change-id: 20261225-xfs-log-recovery-fixes-8cb924b62302
+If the source changes during a dedupe, the destination now gets the new
+extents, which haven't been compared.  Pinned pages can change a source
+extent in place after the comparison, too, this patch doesn't change that.
 
-Best regards,
+The source ILOCK is taken exclusively now, so cloning the same file many
+times in parallel gets slower.
+
+ fs/xfs/xfs_reflink.c | 128 +++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 118 insertions(+), 10 deletions(-)
+
+diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
+index 466415a2fe..48ba55a560 100644
+--- a/fs/xfs/xfs_reflink.c
++++ b/fs/xfs/xfs_reflink.c
+@@ -33,6 +33,7 @@
+ #include "xfs_rtrefcount_btree.h"
+ #include "xfs_rtalloc.h"
+ #include "xfs_rtgroup.h"
++#include "xfs_rtbitmap.h"
+ #include "xfs_metafile.h"
+ #include "xfs_errortag.h"
+ #include "xfs_error.h"
+@@ -995,7 +996,8 @@ xfs_reflink_end_cow(
+ 	 * remapping and truncate.  Reflink remapping prevents races with
+ 	 * writeback by taking the iolock and mmaplock before flushing
+ 	 * the folios and remapping, which means there won't be any further
+-	 * writeback or page cache dirtying until the reflink completes.
++	 * page cache dirtying until the reflink completes, except through GUP
++	 * pins.  So it checks the source mapping again under the ILOCK.
+ 	 *
+ 	 * We should never have two threads issuing writeback for the same file
+ 	 * region.  There are also have post-eof checks in the writeback
+@@ -1346,12 +1348,99 @@ xfs_reflink_ag_has_free_space(
+ 	return error;
+ }
+ 
++/*
++ * Is this still the mapping of the source file?  The caller must hold its
++ * ILOCK.
++ */
++static int
++xfs_reflink_check_src(
++	struct xfs_inode		*src,
++	xfs_fileoff_t			srcoff,
++	const struct xfs_bmbt_irec	*dmap)
++{
++	struct xfs_bmbt_irec		imap;
++	int				nimaps = 1;
++	int				error;
++
++	error = xfs_bmapi_read(src, srcoff, dmap->br_blockcount, &imap, &nimaps,
++			0);
++	if (error)
++		return error;
++	if (imap.br_startblock != dmap->br_startblock ||
++	    imap.br_blockcount != dmap->br_blockcount ||
++	    imap.br_state != dmap->br_state)
++		return -EAGAIN;
++	return 0;
++}
++
++/*
++ * Like xfs_trans_alloc_inode() for the destination of a reflink, but also lock
++ * the source.  Both are joined to the transaction, because it will be rolled.
++ */
++static int
++xfs_reflink_remap_trans_alloc(
++	struct xfs_inode	*src,
++	struct xfs_inode	*ip,
++	unsigned int		dblocks,
++	unsigned int		rblocks,
++	struct xfs_trans	**tpp)
++{
++	struct xfs_mount	*mp = ip->i_mount;
++	struct xfs_trans	*tp;
++	bool			retried = false;
++	int			error;
++
++	if (src == ip)
++		return xfs_trans_alloc_inode(ip, &M_RES(mp)->tr_write, dblocks,
++				rblocks, false, tpp);
++
++retry:
++	error = xfs_trans_alloc(mp, &M_RES(mp)->tr_write, dblocks,
++			xfs_extlen_to_rtxlen(mp, rblocks), 0, &tp);
++	if (error)
++		return error;
++
++	xfs_lock_two_inodes(src, XFS_ILOCK_EXCL, ip, XFS_ILOCK_EXCL);
++	xfs_trans_ijoin(tp, src, 0);
++	xfs_trans_ijoin(tp, ip, 0);
++
++	error = xfs_qm_dqattach_locked(ip, false);
++	if (error) {
++		/* Caller should have allocated the dquots! */
++		ASSERT(error != -ENOENT);
++		goto out_cancel;
++	}
++
++	error = xfs_trans_reserve_quota_nblks(tp, ip, dblocks, rblocks, false);
++	if ((error == -EDQUOT || error == -ENOSPC) && !retried) {
++		xfs_trans_cancel(tp);
++		xfs_iunlock(ip, XFS_ILOCK_EXCL);
++		xfs_iunlock(src, XFS_ILOCK_EXCL);
++		xfs_blockgc_free_quota(ip, 0);
++		retried = true;
++		goto retry;
++	}
++	if (error)
++		goto out_cancel;
++
++	*tpp = tp;
++	return 0;
++
++out_cancel:
++	xfs_trans_cancel(tp);
++	xfs_iunlock(ip, XFS_ILOCK_EXCL);
++	xfs_iunlock(src, XFS_ILOCK_EXCL);
++	return error;
++}
++
+ /*
+  * Remap the given extent into the file.  The dmap blockcount will be set to
+  * the number of blocks that were actually remapped.
+  */
+ STATIC int
+ xfs_reflink_remap_extent(
++	struct xfs_inode	*src,
++	xfs_fileoff_t		srcoff,
+ 	struct xfs_inode	*ip,
+ 	struct xfs_bmbt_irec	*dmap,
+ 	xfs_off_t		new_isize)
+@@ -1399,12 +1488,10 @@ xfs_reflink_remap_extent(
+ 		dblocks = resblks + dmap->br_blockcount;
+ 		rblocks = 0;
+ 	}
+-	error = xfs_trans_alloc_inode(ip, &M_RES(mp)->tr_write,
+-			dblocks, rblocks, false, &tp);
++	error = xfs_reflink_remap_trans_alloc(src, ip, dblocks, rblocks, &tp);
+ 	if (error == -EDQUOT || error == -ENOSPC) {
+ 		quota_reserved = false;
+-		error = xfs_trans_alloc_inode(ip, &M_RES(mp)->tr_write,
+-				resblks, 0, false, &tp);
++		error = xfs_reflink_remap_trans_alloc(src, ip, resblks, 0, &tp);
+ 	}
+ 	if (error)
+ 		goto out;
+@@ -1431,6 +1518,17 @@ xfs_reflink_remap_extent(
+ 
+ 	trace_xfs_reflink_remap_extent_dest(ip, &smap);
+ 
++	/*
++	 * The source mapping can have changed since the caller has read it.
++	 * The IOLOCK and MMAPLOCK don't keep out writeback of folios that were
++	 * dirtied through a GUP pin, and if that is a copy-on-write, the old
++	 * blocks are free now.  Check it again.  The ILOCK is held until the new
++	 * reference is committed.
++	 */
++	error = xfs_reflink_check_src(src, srcoff, dmap);
++	if (error)
++		goto out_cancel;
++
+ 	/*
+ 	 * Two extents mapped to the same physical block must not have
+ 	 * different states; that's filesystem corruption.  Move on to the next
+@@ -1474,8 +1572,8 @@ xfs_reflink_remap_extent(
+ 	 * before we started.  That should have removed all the delalloc
+ 	 * reservations, but we code defensively.
+ 	 *
+-	 * xfs_trans_alloc_inode above already tried to grab an even larger
+-	 * quota reservation, and kicked off a blockgc scan if it couldn't.
++	 * xfs_reflink_remap_trans_alloc above already tried to grab an even
++	 * larger quota reservation, and kicked off a blockgc scan if it couldn't.
+ 	 * If we can't get a potentially smaller quota reservation now, we're
+ 	 * done.
+ 	 */
+@@ -1557,8 +1655,10 @@ xfs_reflink_remap_extent(
+ 	xfs_trans_cancel(tp);
+ out_unlock:
+ 	xfs_iunlock(ip, XFS_ILOCK_EXCL);
++	if (src != ip)
++		xfs_iunlock(src, XFS_ILOCK_EXCL);
+ out:
+-	if (error)
++	if (error && error != -EAGAIN)
+ 		trace_xfs_reflink_remap_extent_error(ip, error, _RET_IP_);
+ 	return error;
+ }
+@@ -1617,8 +1717,9 @@ xfs_reflink_remap_blocks(
+ 
+ 		/* Remap into the destination file at the given offset. */
+ 		imap.br_startoff = destoff;
+-		error = xfs_reflink_remap_extent(dest, &imap, new_isize);
+-		if (error)
++		error = xfs_reflink_remap_extent(src, srcoff, dest, &imap,
++				new_isize);
++		if (error && error != -EAGAIN)
+ 			break;
+ 
+ 		if (fatal_signal_pending(current)) {
+@@ -1626,6 +1727,13 @@ xfs_reflink_remap_blocks(
+ 			break;
+ 		}
+ 
++		/* The source mapping has changed, look at it again. */
++		if (error == -EAGAIN) {
++			error = 0;
++			cond_resched();
++			continue;
++		}
++
+ 		/* Advance drange/srange */
+ 		srcoff += imap.br_blockcount;
+ 		destoff += imap.br_blockcount;
+
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
 -- 
-Daejun Park <daejun7.park@samsung.com>
-
+2.43.0
 
