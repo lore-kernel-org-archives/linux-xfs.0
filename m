@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798183396;
-	b=fVf2ZIWvZuDTaw5KLiN+zedwoN2ZSNu6SZieuU4EV3TCC3A3CNKjjwcwWy+XU+UVSfbA
-	 xdxMSgiRz+poI/yNM9xLy4jI78ETok5LjUwdRQVT7/K6IeYFbdKD1DLzSCBNKsP1hf4ib
-	 QgrPss3Kfnyn0qPGvqjK1h8g4plRerYv7kQ65SUnBk2TtP1HcpsWmiuACqBTiu8uYCXTw
-	 FJKL6vYzJTe1cWb0kJq2C7/a7dJKlCcXjup+xX6nWO4HnniYCIAq+i0/iwoWbINSz+xa9
-	 eX+tfbaBf4Xs71Vc79R6gBWH2alF+x0tVXCHvTZO6xcMT5YcxMJifWiRlmkW3LJrhjg==
+	b=kAEikdZdLuu5f3+J49t07jV6rwDtm8yIdhQwJB8AXXerTrNse3ciJexZRzy9ZbJuMnc3
+	 3bDPHOCn6VnkkH/R1VcQU5kCYGRE/PiQvUdEtlTN8zpBUdj51nst5e3bFU+ce226tu+U0
+	 zy+1KbFEwqaxA59qKPOq/PZTw3brClrZy1Vt1eh6ip19DUJnNzprlzIN7xw0twt9WbNLv
+	 XJwoJbXbc6MOY0epJB1k/QdyAX5hUmJFOZiR7zhZ5kXK+C8qrMEreS65ULZ2JnPdti2Sy
+	 Af/Slp/G5OlGy53G2nohFvTMQCPXan/iIM8FdjdsiijBEtRgf/QieTs4EihEihH3CHA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798183396;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JhQFAc5Jn211lVtQRC1xkEJALoP9qlksiQESN7JbmiE=;
-	b=wF9f2rDcSN8t1a/vv3b1piP9t9Q1BuRQiJUykJ9O0Q5Zo23P5M1ppBbGnm89WRffEcjN
-	 Z/y0+Kg4s9fxmxm4YrgsTXIJQ/j0t4tnkdNqM4m17C9stpJzEnpyuEQRLvRz5LMvS1rwz
-	 fOi0b5aSMxVvrgAguBXijevAnMuuH9m3rFm6A3uEAL4+XJ3qs6jZBacyngPCtv4QJk9pY
-	 QMjCtmGtjZAuM8jh1quN66QHlq29JwT3Af9hcfRkipNpZE8pF1KIvOyyLUYOxdtLMoGUx
-	 Sh9a9z+V55Z50dGSvCztjjSfPK9vECEZtX7yrf9l7Eb1PZ/rjyGQ3cn67EyThl/0Iqg==
+	bh=JGuPaztGdNV/LDzgNrrk7SvCRBZPobWaFhFjqrnZDnY=;
+	b=THiTzQqdEJvz6fvERDJm3yBACeyoIil0bqhfVONgszfVofGqz9Pdn9qPWIiynQwgXzuz
+	 FtrOTZjTirXdAy0qmaUHYKZZ6iRhLxrGpqY9524smu1w5bMkRvIxNOf9ndnufseRC/Eyj
+	 PI1gKgSegiDyVVhjuWLniqDtSwjGfZxRqtfg4wQbAPzVL3a59skXNAYy8E8vYG99DsnhT
+	 ePJyVfg8glqxV4f87+ZXtOhPkwCnTa4M4lanrTG6jP+vWsUF4T4RPwSqIFi6xSuL9SNaP
+	 BU0CX3VnmMvcbKlbGg/O9i3xhzpj1HwvOi3HIDFX3pxteMsegvoLrM0k5+XFpxiUANw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AoAiRRrq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELmLSRf3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DC4606A68A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C78606A322;
 	Fri, 25 Dec 2026 07:23:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AoAiRRrq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELmLSRf3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798183396;
-	b=SHtDAd5b+1lt69ZGG/esBZ8edPZRJD80YFudzGPt+MpOdIXAHsg+aJp591FU4vKHJUBw
-	 KdZPAqVZuMNgG9UV3n+5+8fZH24On5yq5+9hHZeX2ZkkmZfL5NaBqy6gDt+pWXCaH+a+R
-	 W37Zx3x2sbcwYN3gEHvFwCUAeWBWWVJSerTEanQ/f3w9r82y1t4PvapHWWSfx3HCldwJn
-	 SNDZhZVTY4a7bW2zTcwNL6sFxlTUHRdwmvn29NCX6N1jkkTpto8OudSjRfHq+5NLKRoMF
-	 6blYcvEkykBADJmV8FGkZ5usRsH8kDkjSx7TB6y++r68Kic+/5CvEvdEYiTfdpfkQCQ==
+	b=Z5EdQDTfl9JjBf0AqCkha8Uy0Gjd5BhoBqA2ZPPnax8j4N/mIDL+rSwV8Sv6WhM0WebH
+	 ipB/8bPkbkONVCidS80ySalRuYkr/zFy4hNhLkGsuvDGpjdYIJ8bGNbBSbXdVZarLPaHI
+	 Dpj20K/yRESGMltMiy7edvLQ1z9lW8zyuGjxqysnKbVORIwG0EwGBtzJ78kpd5t378GPA
+	 D+PQ02Ig1nMcGDNGJzi4fyWNFP7ltkgXprZBI8W3Zv6U88Lwh4mx1UtQ6ZYJk6Dd/Nu6l
+	 KmDtDW5uv7Z38XOWLKb5u+rOUrnOOx7tERJ4nTJSSZfmC1z4WHx8UkxqvCrWEHJv4iw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798183396;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JhQFAc5Jn211lVtQRC1xkEJALoP9qlksiQESN7JbmiE=;
-	b=yyQ84V38cJeo0SorjO0GmAlAfBJPeGtVjk+fpyOZpOQMENCf9lRBSfCnfEsT7IK6SA9Z
-	 p/GlYu1rCq/0v7iA6T97RllkgxvGxQkFVSlja98HKqpaswarGmrDmJjOH9G/Pnr3DncWu
-	 34hpmqCBlx02A0RVcN6QoFkEIEursYNcyII9x6deoMaUCvlRvRonhhkH9QQpGx2QvVvkT
-	 PJ5m6jc8coV08pnBboICbjJ7sRVN+i7EkxfNOARW6A0xrXKyo3g5bXfHJib57C/GE6Io1
-	 qwc9sLxJIjfd4RCFqfvbO6K3APu2qiku4KW9LUU7R9140xy8oWBkM/ySaIftD+OIH3A==
+	bh=JGuPaztGdNV/LDzgNrrk7SvCRBZPobWaFhFjqrnZDnY=;
+	b=oUQQfGDtRgjBaJcmN4J8XQrcb0g45QRGUT4wKwRFZDevtbNgnGgdMFvHuPBp7XPDJVzG
+	 c32D3bmmBDB1URPyWRHSckim2fOtTKYHgH+YMLW3XXE8z3IE8NVIYkxQ7FeOE/Dx/JHf3
+	 sq7MDpRLMuASjEJ4vKL3fTtKerHsmCtaOmT6IZFIUQ/cbDwGx/gLYPMAJKcxvjwT5XmR8
+	 91IGq5736KR5zDQ97t6YV3J4QfOcUFZQtvpxQK34WLO8JJ94XXkcfcqlr/lLPO/v9bKjB
+	 qPs8e9sGxZn8MvlPeL7neBQfqP+8DIfVC2uUMBLrnwB9dom5Hn1j0dcisIBswzLmdrw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1FAFF1F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id A95491F000DB;
 	Fri, 25 Dec 2026 07:23:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798183396;
-	bh=JhQFAc5Jn211lVtQRC1xkEJALoP9qlksiQESN7JbmiE=;
+	bh=JGuPaztGdNV/LDzgNrrk7SvCRBZPobWaFhFjqrnZDnY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AoAiRRrq8mMv97hg5mUpgl7vmxCtbhSFdXlq0dTkNL1srA9xk2AS7cPHYp+OewwZv
-	 k16PzBa7Sl1GkKhdN2tQm9d+2/QatPubdYUf/Wkzrg/UGmCzcNNCoO9Wo6nRVjkBqO
-	 y5sqjRf4O7x8tMsCdY+pEPgMRZotmCyYWJcgNnENLsJZttbJyDTCb0BlJIzCKBk1No
-	 g7UCe1uKYTe2o/sBZfVRgqadP2nxj0nzQUL3YC4RnKcB3pcYulzqgXUJYm5tfAMpz1
-	 AI1c/B7cnb1h2A4vtS41JW3Te5jpuU4GeyP1Jmmyn8k8jtTiKW/9yJQnSnQSvTPkg3
-	 m5903tbDxjPfg==
+	b=ELmLSRf3K3qqXrwRPivByAFvB1ksqnzi2WcXNuzsfymh5oxr8ruBV508IgjcN/zt1
+	 Q8pfaEhZuqhATVtu/GJbezB9ual9w7Zf0ZyZ+vbiuWnXOiiMp2V53QdyRPBvaao1ji
+	 ylNMqFugYdIOP+Vkq0y14DKTgEan6IeMVV+Wp85rwus15YhR6Bgwy2Tnfc8wPkchHd
+	 vjyBImafaTaSUu00dfRiRt/HAtUZLRy+BRTLNuOWOFRb3OLXpTGZaR1BwHnuVwgreN
+	 qk/kJCTRRiM2dpEQIpDWBL7mSCeQYfik9feZhotpz2vEPUiBZtXqUqj/VWoFmJ7d5x
+	 IBdXIbg0Ed9mA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A5E64578C0;
-	Fri, 25 Dec 2026 07:23:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3B90F578C7;
+	Fri, 25 Dec 2026 07:23:15 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Fri, 25 Dec 2026 16:23:18 +0900
-Subject: [PATCH 08/10] xfs: handle more than eight unflushed iclogs in log
- recovery
+Date: Fri, 25 Dec 2026 16:23:20 +0900
+Subject: [PATCH 10/10] xfs: clear all stale log blocks that recovery finds
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-xfs-log-recovery-fixes-v1-8-7845129e2819@samsung.com>
+Message-Id: <20261225-xfs-log-recovery-fixes-v1-10-7845129e2819@samsung.com>
 References: <20261225-xfs-log-recovery-fixes-v1-0-7845129e2819@samsung.com>
 In-Reply-To: <20261225-xfs-log-recovery-fixes-v1-0-7845129e2819@samsung.com>
 To: Carlos Maiolino <cem@kernel.org>
@@ -95,11 +94,11 @@ Cc: linux-xfs@vger.kernel.org, Brian Foster <bfoster@redhat.com>,
  syzbot+b7dfbed0c6c2b5e9fd34@syzkaller.appspotmail.com, pdaejun@gmail.com, 
  stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798183391; l=9022;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798183391; l=3692;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=sAIx3EbtA5ErnIqyVwmaTQM/ySRXweHQy3qqifXklV0=;
- b=BE7hmXuiUMGW1LgeAxpWd6DgvxdTCoXYlUA/PlUo3lZLaeX23e0LY8UOHV1MhZd0r7aELKYSn
- NaKnPDJ7kbBBBBZeuULpf4OCAZYUMyyD3Wt1kJJy7EKEA/qMPqZl33M
+ bh=yhH8RMrHkpjKD2+fHrDale6HrF//2fPZCTbnMGEfI64=;
+ b=MptWYZDuCWCeyrbLidxjiWZAw1Vq8/qgaHEUUAJsDQVFmdi8RTl+9pRuxywny5IlGog9dVyNM
+ OWDESqPFDrkCrZbn1NVWGZwhHQEFQfvp+S9uMwzminaqKZf64zGWgIe
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
@@ -110,227 +109,111 @@ Content-Transfer-Encoding: 7bit
 
 From: Daejun Park <daejun7.park@samsung.com>
 
-Recovery looks for a lost log write only within 2 MiB of the head. But a
-checkpoint flushes the log device only before its first and its commit
-iclog. If the first lost write is further back, the mount fails or
-replays the wrong records.
+Recovery clears the blocks past the head, so that another recovery never
+replays the newer records there. It stops after 2 MiB or at the old
+tail, even if it has moved the tail forward.
 
-Look back to the tail LSN of the last record, too, and warn if this scan
-finds a lost write. If the device loses a flushed write, recovery now
-drops the changes after it at any distance from the head.
+Clear all stale blocks that the tail check found. Look for them past a
+clean log, too, because a crash soon after a mount can leave them there.
 
-Cc: <stable@vger.kernel.org> # v5.14
+Cc: <stable@vger.kernel.org> # v4.14
+Fixes: 4a4f66eac468 ("xfs: fix log recovery corruption error due to tail overwrite")
 Fixes: eef983ffeae7 ("xfs: journal IO cache flush reductions")
 Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
-A mount that recovers the log now reads the blocks from the tail to the
-head four times, not three times. With the whole series, every mount
-also reads at least 2 MiB past the head, and 2 MiB past the last stale
-or cleared block that it finds there.
----
- fs/xfs/xfs_log_recover.c | 122 ++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 89 insertions(+), 33 deletions(-)
+ fs/xfs/xfs_log_recover.c | 34 +++++++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
 diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
-index 6457dcfece..c4f5c94a1c 100644
+index 91ef765e63..9341da860e 100644
 --- a/fs/xfs/xfs_log_recover.c
 +++ b/fs/xfs/xfs_log_recover.c
-@@ -287,7 +287,8 @@ xlog_find_cycle_start(
- 		if (error)
- 			return error;
- 		mid_cycle = xlog_get_cycle(offset);
--		if (mid_cycle == cycle)
-+		/* cycle - 1 is a lost write in the last half */
-+		if (mid_cycle == cycle || mid_cycle == cycle - 1)
- 			end_blk = mid_blk;   /* last_half_cycle == mid_cycle */
- 		else
- 			first_blk = mid_blk; /* first_half_cycle == mid_cycle */
-@@ -326,11 +327,13 @@ xlog_find_verify_cycle(
+@@ -38,7 +38,8 @@ xlog_find_zeroed(
+ STATIC int
+ xlog_clear_stale_blocks(
+ 	struct xlog	*,
+-	xfs_lsn_t);
++	xfs_lsn_t,
++	int);
+ STATIC int
+ xlog_do_recovery_pass(
+         struct xlog *, xfs_daddr_t, xfs_daddr_t, int, xfs_daddr_t *);
+@@ -1424,6 +1425,14 @@ xlog_find_tail(
+ 	if (error)
+ 		goto done;
+ 
++	/*
++	 * Look for stale blocks when the in-core head is set, because that
++	 * tells which blocks are stale.
++	 */
++	error = xlog_find_stale_blocks(log, *head_blk, &stale_blks);
++	if (error)
++		goto done;
++
+ 	/*
+ 	 * Verify the log head if the log is not clean (e.g., we have anything
+ 	 * but an unmount record at the head). This uses CRC verification to
+@@ -1437,10 +1446,6 @@ xlog_find_tail(
+ 	if (!clean) {
+ 		xfs_daddr_t	orig_head = *head_blk;
+ 
+-		error = xlog_find_stale_blocks(log, *head_blk, &stale_blks);
+-		if (error)
+-			goto done;
+-
+ 		/* keep the head check out of the stale blocks */
+ 		error = xlog_skip_stale_blocks(log, *head_blk, tail_blk,
+ 					       stale_blks);
+@@ -1504,7 +1509,7 @@ xlog_find_tail(
+ 	 * We can't recover this device anyway, so it won't matter.
+ 	 */
+ 	if (!xfs_readonly_buftarg(log->l_targ))
+-		error = xlog_clear_stale_blocks(log, tail_lsn);
++		error = xlog_clear_stale_blocks(log, tail_lsn, stale_blks);
+ 
+ done:
+ 	kvfree(buffer);
+@@ -1662,11 +1667,13 @@ xlog_write_log_records(
  
  	/*
  	 * Greedily allocate a buffer big enough to handle the full
--	 * range of basic blocks we'll be examining.  If that fails,
--	 * try a smaller size.  We need to be able to read at least
--	 * a log sector, or we're out of luck.
-+	 * range of basic blocks we'll be examining, but not more than
-+	 * for max iclog bufs. If that fails, try a smaller size. We
-+	 * need to be able to read at least a log sector, or we're out
-+	 * of luck.
+-	 * range of basic blocks to be written.  If that fails, try
+-	 * a smaller size.  We need to be able to write at least a
+-	 * log sector, or we're out of luck.
++	 * range of basic blocks to be written, but not more than for
++	 * max iclog bufs. If that fails, try a smaller size. We need
++	 * to be able to write at least a log sector, or we're out of
++	 * luck.
  	 */
--	bufblks = roundup_pow_of_two(nbblks);
-+	bufblks = roundup_pow_of_two(min_t(int, nbblks,
+-	bufblks = roundup_pow_of_two(blocks);
++	bufblks = roundup_pow_of_two(min_t(int, blocks,
 +					   XLOG_TOTAL_REC_SHIFT(log)));
  	while (bufblks > log->l_logBBsize)
  		bufblks >>= 1;
  	while (!(buffer = xlog_alloc_buffer(log, bufblks))) {
-@@ -352,6 +355,9 @@ xlog_find_verify_cycle(
- 			cycle = xlog_get_cycle(buf);
- 			if (cycle == stop_on_cycle_no) {
- 				*new_blk = i+j;
-+				xfs_warn(log->l_mp,
-+"Lost log write detected at log block 0x%llx. Truncating head block.",
-+					 *new_blk);
- 				goto out;
- 			}
- 
-@@ -482,6 +488,64 @@ xlog_find_verify_log_record(
- 	return error;
- }
- 
-+/*
-+ * Return how many blocks before the head can contain a lost log write. This is
-+ * not more than scan_blks.
-+ *
-+ * Iclogs can reach the disk in any order, and a checkpoint flushes the log
-+ * device only before its first and its commit iclog. So there is no fixed limit
-+ * for the number of unflushed iclogs. But a commit iclog uses FUA, and flushes
-+ * the other iclogs of its checkpoint first. The tail only moves over
-+ * checkpoints that have completed in order. Hence no write before the tail of
-+ * the last record is lost, unless an earlier recovery moved the tail past
-+ * writes that were only in the cache of the log device. So do not return less
-+ * than max iclog bufs.
-+ *
-+ * Skip an old header in the place of a lost write. Its tail is so old that the
-+ * scan would read blocks which recovery does not need. If there is no header in
-+ * max iclog bufs, check all blocks.
-+ */
-+static int
-+xlog_find_scan_blks(
-+	struct xlog		*log,
-+	xfs_daddr_t		head_blk,
-+	uint			cycle,		/* of the block before head */
-+	char			*buffer,
-+	int			scan_blks)
-+{
-+	const int		limit = min_t(int, scan_blks,
-+					      XLOG_TOTAL_REC_SHIFT(log));
-+	struct xlog_rec_header	*rhead;
-+	char			*offset;
-+	xfs_daddr_t		blk;
-+	xfs_lsn_t		tail_lsn;
-+	u64			blks;
-+	int			i;
-+
-+	for (i = 1; i <= limit; i++) {
-+		blk = head_blk - i;
-+		if (blk < 0)
-+			blk += log->l_logBBsize;
-+		/* If the scan needs this block, it returns the error. */
-+		if (xlog_bread(log, blk, 1, buffer, &offset))
-+			return limit;
-+
-+		rhead = (struct xlog_rec_header *)offset;
-+		if (rhead->h_magicno != cpu_to_be32(XLOG_HEADER_MAGIC_NUM) ||
-+		    be32_to_cpu(rhead->h_cycle) != cycle - (blk > head_blk))
-+			continue;
-+
-+		/* A corrupt tail LSN can give any number here. */
-+		tail_lsn = be64_to_cpu(rhead->h_tail_lsn);
-+		blks = (u64)(cycle - CYCLE_LSN(tail_lsn)) * log->l_logBBsize +
-+				head_blk - BLOCK_LSN(tail_lsn);
-+		if (blks && blks < scan_blks)
-+			return max_t(int, blks, limit);
-+		break;
-+	}
-+	return scan_blks;
-+}
-+
- /*
-  * Head is defined to be the point of the log where the next log write
-  * could go.  This means that incomplete LR writes at the end are
-@@ -616,18 +680,13 @@ xlog_find_head(
- 	}
- 
- 	/*
--	 * Now validate the answer.  Scan back some number of maximum possible
--	 * blocks and make sure each one has the expected cycle number.  The
--	 * maximum is determined by the total possible amount of buffering
--	 * in the in-core log.  The following number can be made tighter if
--	 * we actually look at the block size of the filesystem.
-+	 * Now validate the answer. Scan back to the tail of the log, or max
-+	 * iclog bufs if that is further, and make sure each block has the
-+	 * expected cycle number.
- 	 */
--	num_scan_bblks = min_t(int, log_bbnum, XLOG_TOTAL_REC_SHIFT(log));
-+	num_scan_bblks = xlog_find_scan_blks(log, head_blk, stop_on_cycle + 1,
-+					     buffer, log_bbnum);
- 	if (head_blk >= num_scan_bblks) {
--		/*
--		 * We are guaranteed that the entire check can be performed
--		 * in one buffer.
--		 */
- 		start_blk = head_blk - num_scan_bblks;
- 		if ((error = xlog_find_verify_cycle(log,
- 						start_blk, num_scan_bblks,
-@@ -1014,13 +1073,13 @@ xlog_verify_tail(
-  *
-  * Storage without sector atomicity guarantees can result in torn writes in the
-  * log in the event of a crash. Our only means to detect this scenario is via
-- * CRC verification. While we can't always be certain that CRC verification
-- * failure is due to a torn write vs. an unrelated corruption, we do know that
-- * only a certain number (XLOG_MAX_ICLOGS) of log records can be written out at
-- * one time. Therefore, CRC verify up to XLOG_MAX_ICLOGS records at the head of
-- * the log and treat failures in this range as torn writes as a matter of
-- * policy. In the event of CRC failure, the head is walked back to the last good
-- * record in the log and the tail is updated from that record and verified.
-+ * CRC verification. We can't always be certain that CRC verification failure is
-+ * due to a torn write vs. an unrelated corruption. Therefore, CRC verify up to
-+ * XLOG_MAX_ICLOGS records at the head of the log and treat failures in this
-+ * range as torn writes as a matter of policy. More records can be unflushed,
-+ * but one further back that is torn inside a sector fails the mount. In the
-+ * event of CRC failure, the head is walked back to the last good record in the
-+ * log and the tail is updated from that record and verified.
-  */
+@@ -1731,7 +1738,8 @@ xlog_write_log_records(
  STATIC int
- xlog_verify_head(
-@@ -1395,7 +1454,7 @@ xlog_find_zeroed(
- 	char		*offset;
- 	uint	        first_cycle, last_cycle;
- 	xfs_daddr_t	new_blk, last_blk, start_blk;
--	xfs_daddr_t     num_scan_bblks;
-+	int		num_scan_bblks;
- 	int	        error, log_bbnum = log->l_logBBsize;
- 	int		ret = 1;
- 
-@@ -1433,16 +1492,12 @@ xlog_find_zeroed(
- 		goto out_free_buffer;
- 
- 	/*
--	 * Validate the answer.  Because there is no way to guarantee that
--	 * the entire log is made up of log records which are the same size,
--	 * we scan over the defined maximum blocks.  At this point, the maximum
--	 * is not chosen to mean anything special.   XXXmiken
-+	 * Validate the answer. Scan back to the tail of the log, or max iclog
-+	 * bufs if that is further. Only a log in its first cycle has zeroed
-+	 * blocks.
+ xlog_clear_stale_blocks(
+ 	struct xlog	*log,
+-	xfs_lsn_t	tail_lsn)
++	xfs_lsn_t	tail_lsn,
++	int		stale_blks)
+ {
+ 	int		tail_cycle, head_cycle;
+ 	int		tail_block, head_block;
+@@ -1792,8 +1800,12 @@ xlog_clear_stale_blocks(
+ 	 * We take the smaller so that we don't overwrite the tail and
+ 	 * we don't waste all day writing from the head to the tail
+ 	 * for no reason.
++	 *
++	 * But clear all stale blocks that were found. If they reach over this
++	 * tail, recovery starts past them.
  	 */
--	num_scan_bblks = XLOG_TOTAL_REC_SHIFT(log);
--	ASSERT(num_scan_bblks <= INT_MAX);
--
--	if (last_blk < num_scan_bblks)
--		num_scan_bblks = last_blk;
-+	num_scan_bblks = xlog_find_scan_blks(log, last_blk, 1, buffer,
-+					     last_blk);
- 	start_blk = last_blk - num_scan_bblks;
+ 	max_distance = min(max_distance, tail_distance);
++	max_distance = max(max_distance, stale_blks);
  
- 	/*
-@@ -1452,7 +1507,7 @@ xlog_find_zeroed(
- 	 *                       ^ binary search ends here
- 	 */
- 	if ((error = xlog_find_verify_cycle(log, start_blk,
--					 (int)num_scan_bblks, 0, &new_blk)))
-+					 num_scan_bblks, 0, &new_blk)))
- 		goto out_free_buffer;
- 	if (new_blk != -1)
- 		last_blk = new_blk;
-@@ -1461,6 +1516,7 @@ xlog_find_zeroed(
- 	 * Potentially backup over partial log record write.  We don't need
- 	 * to search the end of the log because we know it is zero.
- 	 */
-+	start_blk = max_t(xfs_daddr_t, 0, last_blk - XLOG_REC_SHIFT(log));
- 	error = xlog_find_verify_log_record(log, start_blk, &last_blk, 0);
- 	if (error == 1)
- 		error = -EIO;
+ 	if ((head_block + max_distance) <= log->l_logBBsize) {
+ 		/*
 
 -- 
 2.43.0
