@@ -1,51 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.226.36.233
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167253;
-	b=3NX8AiBoHUR8KVUfyq9CX297IV+bxB0e+BPXwNLHh+mqZNoQLvH6uo4SuY8jl5dvi1L/
-	 G7+WNGyUBrFtQSC+YSbbubOfofaKncX0zzel4xBM7BcoydEsd7nxNfOen9f3/oq1iVrOE
-	 63S+WXEX8TCXsRXnjXXiLkwhnXwN7N/ab55G+yDB4mF2th7W1aaQpUx5hlzSXmuWMBjKj
-	 Lt+T6H6O0hlEyjQwpiDMFNrWNx/V5Dumm/BdiB9wyYUFxiarq6DYDJha8uH8fpf4P5SIZ
-	 H8aUmxRrH4e/kV00GCG7e93Qf7qLdyPsWL2BShFsqrvIDkkOFqqwqKAzRU446PhCVvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167253;
-	h=DMARC-Filter:X-Virus-Status:Received:DKIM-Signature:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date:From:To:Cc:Subject:
-	 Message-ID:X-Sender:User-Agent;
-	bh=UGjME8xD3Agnxwa9YmJz3eh89aU8yKQ9NhuQWPE+0RU=;
-	b=oVLETWxqrFJO8N+VWWfYHPrN/XG1+4rTQffJlf8IeAwmbuD/mddHRM+4GBEBhLRpw5XT
-	 YLKofRB09+w3TVv0NeLQVgY0yUff1BbFZS/jXcKqQJnWPZTzv+BVMVjRnqHZGCXhkVjn2
-	 woxYPG9uwYY2GpGd43roaqipMHABjsw4oDz6i/P9fGL8NQ/mlDJxrYU18lExxBtI8CMYb
-	 R/dYKhePdE7oMM7sr2x9za23Lvo3J+GJKRXQ1yZNzPFu1EKPMm6zrOaQ8l/MPbgBY6c/I
-	 kUoN+370UsgQ6ccLwF6tWENf8hWCJVtUsIHC/nF5EzUNuCji19marEnCj7PtiSX+djA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xserver.co.jp;
-	spf=pass smtp.mailfrom=xserver.co.jp;
-	dkim=pass header.d=xserver.co.jp header.i=@xserver.co.jp header.a=rsa-sha256 header.s=default header.b=JhgExguZ;
-	arc=none smtp.remote-ip=202.226.36.233
-Received: from dsv0.sixcore.ne.jp (dsv0.sixcore.ne.jp [202.226.36.233])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798183394;
+	b=SULJHQb1QNzRFpKrgco61MhCfV699qq5juOIJpUnY4dqxz2Ge5leiiF5/vs/IAmFrOsH
+	 oiLDZsFWypxGlR92ICuMpCinWjZtEIrd3yKrKX/BuMKprlOhSnK5ovmLtr+uffUjoDf+R
+	 0yU6KNCkp1sF02c/WYlW0FgXukfb3/wdJukBTFesoU4JY8RNOS46T9kHz1fjiiHGwDEXH
+	 Ol3MGePPyJWrTcoiYgX2SlkK8p0P0oTb0hcN8m7G/AjWSrxmvb5YgcXyUAFWaKfgARIak
+	 LDe1g0pwpv64NobUtgpDIKHQC1DeDHlrxj3F4B1OWsF81IpQZHlNWQEVCmvoz09TqmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183394;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uwXNNixjNkrtBoGds5TxXX4Vu8PCEsxkzcVN3rufDEY=;
+	b=A1NffxNdgvr/1h78o6G/WC5NLN05UHx8YyMjUWnwVmTnHF/wkbVQL5aHwYq/iussM/R5
+	 zI5d7bIRttsNG0/BYZagO9htMtwBgL2SxcVPsasXO3L64mV2YOwqlkmaLIlB9jT89yi0g
+	 qiBNFMu66+X3Dny2NYlbGrOxUpc4FI9I8jtIJe++sAWQ0DYJwN6sGNczlP5nXBPax1pYN
+	 J5YPoE92KtFe3DEdCsxb6qTpIBi9cydmZGRoU1nbwjqzgO1q70UcDfrm/9100iJlVK/ZE
+	 XTWWc9xavI5N2JqRg6eIcwFbJHdOkiQ/uxYOBrofQ5zSjkADUwmMS2RMCa0Lnb4loSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqN84tNJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108B4606A31A
-	for <linux-xfs@vger.kernel.org>; Fri, 25 Dec 2026 02:54:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 108B4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=xserver.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xserver.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1627606A31A;
+	Fri, 25 Dec 2026 07:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xserver.co.jp header.i=@xserver.co.jp header.a=rsa-sha256 header.s=default header.b=JhgExguZ
-X-Virus-Status: scanned (With Secure/Atlant/virusgw101.sixcore.ne.jp/)
-Received: from dsv0.sixcore.ne.jp (localhost.localdomain [127.0.0.1])
-	by dsv0.sixcore.ne.jp (Postfix) with ESMTP id C1BB2980275;
-	Fri, 25 Dec 2026 11:54:03 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xserver.co.jp;
-	s=default; t=1798167243;
-	bh=UGjME8xD3Agnxwa9YmJz3eh89aU8yKQ9NhuQWPE+0RU=;
-	h=Date:From:To:Cc:Subject:From;
-	b=JhgExguZE7ikL24UlmjZpM249txblr5g0mAUR9IcDQ5R1LEpgkOLT2zMPj4JQtsvK
-	 SI3ha8ZIX7qVp8D16ySOU+mpKeiW1cBHAsfqzga9CFSvQDj0s3V4yFz0nf6iFjTFWb
-	 j4Vbm8L/6EkSXybec3m6R6BeELfXj3vNxbJs+IUC37YELyhU/ShqGCNfM9f8bUkR66
-	 ABSVnBKn5+5YrdDFj+Myz/poE65iwJPniaohXK/AiRLJGaxAULVqMPLWz0glZkas95
-	 W0Ole6iIA/2OShxTbvSpSShqczBG24VqLn+XGG9S12Rq0I8Pm7Is9+vvCA+cFwbeGc
-	 EEJL8Yjj62dbw==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqN84tNJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798183393;
+	b=e4Dqm27a/hVTEYxfn4qa1r/aGfO+Wzxpqn+xEJrgMzbdavpLBNOc+xuTQFpaByQNWNU1
+	 /lRfB3tj1yCJEc+omx1xa5i/TYVBxy9wcPJ405fdXLBS6492BSoPgie/iLiXUd8nHFUpG
+	 q8v2FuZP4oI1tnHl41+/K0xybuMYuPGt3Aqhz285nlbwz5tzjJK12xfa36/hpkFwdMiBQ
+	 Ou/vBlX4rqFszvz7AVtX2TuNzzaRoqruJR55m26ELf5TS44A66QhqefS8piDSLynFwPNE
+	 Uc1OWsK8G4cyT63IudjyUrbu/BHbVWn3YhY53cwYbR1Fd1h6/F7+xxd7YPB2EduzFQQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798183393;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uwXNNixjNkrtBoGds5TxXX4Vu8PCEsxkzcVN3rufDEY=;
+	b=OfQaHx4x7MWz9k8GFgqoXfgEcQybxsai/h8WCikEj4lr77XkMPFgtPWMB0iUiTP5q1xU
+	 76oRqTFfP3H5yqQRxjI9Fw9fz6KzuQy67MS9nEPxX5wn7Nm8m+Lx3dgP/Dumvuwdavi4p
+	 Oci9D2lcP9ubeCuF4b924Wn0iMpD+uvB04z7GEA0JIlc1EzM0MmFKyDDBQpp2mMWfdUrG
+	 JKATcUIJ+BKx90cb4YSvcjXbTjfpOW16snjaQzmHuhnhFC8bIK/XuZZ5dbxbOFEUhswMM
+	 zjTtGOHR794INY9IBMvLYjq1C0YF0zQfrznxsJBD0N6177SHRy/klEFUajg9V/MhuyA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2E8EE1F000DA;
+	Fri, 25 Dec 2026 07:23:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798183393;
+	bh=uwXNNixjNkrtBoGds5TxXX4Vu8PCEsxkzcVN3rufDEY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GqN84tNJS+lZcaFCaLMwQAWnZgzCyuVieh/+WBUckfONwWhbQDHk0kiEcR0Ov6F5H
+	 1Cc7TQRLHhmdchzHcl1ggCB86il8ZOGY/v/SZInFfx/d4Z6SgWoXD8Hhz0RHq07DLe
+	 EccEvkNHfiPP1t9JsnTB84k2is2BZTcwvDYGmWKk1PRviriLmCfiy6IOCoRf919yN1
+	 7Xc+qz59X8XlQTt/x7whNVbkzZlwsIXOoA9I8zt5uTuvF5JMQrQJRGmD8Homx53DDB
+	 Pb5ul13QI79DKSXwY4DGllnS06aIEySoGZNk0gDH7aqXP7DRF7ygfwXiz3kPY9ua7H
+	 S5qlCICSdxwFQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B15B5578AA;
+	Fri, 25 Dec 2026 07:23:12 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Fri, 25 Dec 2026 16:23:11 +0900
+Subject: [PATCH 01/10] xfs: never replay a log record that is newer than
+ the head
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -55,173 +83,66 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-xfs-log-recovery-fixes-v1-1-7845129e2819@samsung.com>
+References: <20261225-xfs-log-recovery-fixes-v1-0-7845129e2819@samsung.com>
+In-Reply-To: <20261225-xfs-log-recovery-fixes-v1-0-7845129e2819@samsung.com>
+To: Carlos Maiolino <cem@kernel.org>
+Cc: linux-xfs@vger.kernel.org, Brian Foster <bfoster@redhat.com>, 
+ Ravi Singh <ravising@redhat.com>, Dave Chinner <dgc@kernel.org>, 
+ Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, 
+ eadavis@qq.com, alhouseenyousef@gmail.com, 
+ syzbot+b7dfbed0c6c2b5e9fd34@syzkaller.appspotmail.com, pdaejun@gmail.com, 
+ stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798183391; l=1109;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=6jagJgGpXQf8v6oi8ZRLB0q6OfmaE4lmmt4zXx3mEN4=;
+ b=jZoz9S7pVUmeRTgBzjhbIG3zc09/s7X4M2sTJzhYymmjKlMdbHntl3GJPuvh9N/4nfXe5SRMc
+ itAv+i90oTHC2L8BRZoHYGkElXno98+pF6qlRbR/izgJ1DWcPsl77AQ
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
 Content-Transfer-Encoding: 7bit
-Date: Fri, 25 Dec 2026 11:54:03 +0900
-From: Takumi Kamada <t.kamada@xserver.co.jp>
-To: <linux-xfs@vger.kernel.org>
-Cc: Carlos Maiolino <cem@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>,
- Brian Foster <bfoster@redhat.com>
-Subject: [PATCH RFC] xfs: stop bnobt locality scan past the best candidate
-Message-ID: <3c9ba05625d58d42b465dbbb55292249@xserver.co.jp>
-X-Sender: t.kamada@xserver.co.jp
-User-Agent: Sixcore Webmail/0.2
 
-Commit fec0afdaf498 ("xfs: reuse best extent tracking logic for
-bnobt scan") moved the locality check after the minlen check.
-In xfs_alloc_cur_check(), undersized free extents are skipped
-without deactivating the bnobt cursor. Even after finding a usable
-candidate, the opposite-direction scan can therefore continue
-to the edge of the AG, causing severe CPU-bound write latency
-on heavily fragmented filesystems.
+From: Daejun Park <daejun7.park@samsung.com>
 
-On an affected test filesystem with no free extents larger than
-63 blocks, 18 of 1,036 measured locality search intervals (1.7%)
-followed cur_left with minlen=63 and accounted for 99.3% of the
-measured search time. In a separate run, 600 of 603 occurrences
-of this path reached the AG end despite having a usable candidate.
+If a crash loses a log write, the records after it stay past the head,
+and can cover the tail of the last good record. If recovery reads them,
+it replays changes without the ones that they depend on. That corrupts
+metadata.
 
-Restore early termination before the minlen check. Once a
-candidate exists, deactivate a bnobt cursor if the minimum
-possible distance from its raw extent to the target exceeds
-acur->diff. Subsequent nonoverlapping records in that direction
-cannot be closer, and acur->diff never increases when a candidate
-is accepted. A strict comparison retains equal-distance candidates.
+Fail the mount instead.
 
-This is intended to preserve candidate selection without extra
-alignment or busy extent lookup. This is similar in spirit to
-commit 3ef22684038a ("xfs: Reduce unnecessary searches when
-searching for the best extents"), which optimizes the size-mode
-search.
-
-On the same filesystem, 256 MiB O_DIRECT writes with 252 KiB and
-1 MiB blocks went from 36.6 s and 37.6 s to 0.21 s and 0.17 s
-(median of three runs), and xfs_alloc_cur_check calls dropped from
-about 160 million and 168 million to about 3,000.
-
-This patch and report were prepared in part with LLM assistance.
-
-Fixes: fec0afdaf498 ("xfs: reuse best extent tracking logic for bnobt 
-scan")
-Signed-off-by: Takumi Kamada <t.kamada@xserver.co.jp>
+Cc: <stable@vger.kernel.org>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
+ fs/xfs/xfs_log_recover.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Test environment:
-
-   Kernel:       locally built, based on Ubuntu 6.8.0-149
-   Storage:      md RAID10, 10 NVMe SSDs, 256 KiB chunk
-   FS geometry:  4 KiB blocks, 32 AGs of 152,612,736 blocks (nominal)
-   Stripe:       sunit=64, swidth=320 (filesystem blocks)
-   Mount option: allocsize=2048k
-   Free space:   ~70.3 million extents, 98.7% of them (99.9% of free
-                 blocks) 32-63 blocks long; none of 64 blocks or more
-
-Historical observations on the unpatched kernel (earlier runs in a
-different directory, not part of the A/B test below):
-
-   dd bs     count   elapsed    cur_check events
-   252 KiB    1040     3.53s          14,815,845
-   256 KiB    1024     0.31s               5,119
-     1 MiB     256     3.31s          10,804,601
-
-   In those 252 KiB tracepoint runs, the slow path was cur_left
-   with minlen=63: mean 77.7 ms, maximum 146.9 ms (elapsed lookup
-   intervals, not CPU time). The AG-end trace showed the final
-   free record ending exactly at block 152,612,736 (exclusive).
-
-Before/after measurements on the affected filesystem:
-
-   Both kernels are local builds of the same Ubuntu 6.8.0-149 source;
-   apart from this patch they differ only in unrelated local patches
-   outside fs/xfs. All writes went to the same directory, whose files
-   are allocated starting near the beginning of AG 11 (agbno 879,617
-   in both runs), so each pathological walk covers almost the whole
-   AG. Each size was run three times; files were removed after the
-   nine runs. Elapsed times are as reported by perf stat counting
-   xfs:xfs_alloc_cur_check. Median (range):
-
-   dd bs     elapsed (s)                              cur_check events
-             before               after               before        
-after
-   252 KiB    36.63 (30.6-126.7)   0.211 (0.208-0.220) 160,127,923   
-3,059
-   256 KiB    0.262 (0.260-0.350)  0.264 (0.262-0.265)       5,122   
-5,122
-     1 MiB    37.64 (13.5-49.0)    0.167 (0.167-0.174) 168,188,437   
-3,342
-
-   Almost all of the time was sys time on the unpatched kernel
-   (e.g. 35.5 s of 36.6 s).
-
-   Tracepoint runs (252 KiB, 1,040 writes each):
-
-     minlen=63 cur_left:  415 before, avg 131,031 us (54,378 ms total)
-                          415 after,  avg       8 us (     3 ms total)
-     Near-AG-end reaches (separate run, bnobt records >= agbno 
-152,500,000):
-                          981 of 989 before, 0 of 992 after
-     256 KiB: no minlen=63 cur_left occurrences before or after.
-
-- Allocation selection: both 252 KiB traced runs recorded 1,041
-   xfs_alloc_cur events. The 415 minlen=63 cur_left occurrences in
-   each run had identical distributions of selected extent offsets
-   relative to the target:
-   375 at -127, 23 at -191, 11 at -255, 3 at -383, and one each
-   at -319, -831 and -959 filesystem blocks. In every case the
-   selected extent was to the left of the target, despite the
-   additional right-hand scan on the unpatched kernel.
-
-   Absolute allocation positions differed between the runs.
-   The initial free-space state was not identical.
-
-Validation and remaining work:
-
-- Upstream: the patch is against xfs-linux for-next (22d6f14a698a,
-   "xfs: check the disk address for hardware atomic writes"); it was
-   compile tested there (x86_64 defconfig with XFS_FS=m, and W=1 for
-   xfs_alloc.c with no warnings). Runtime testing was done only on
-   the 6.8-based kernel above.
-- No fstests run yet.
-- I have reviewed the patch and the measurements above, and can
-   run further tests on this filesystem if that would help.
-
-The patch addresses scan cost, not fragmentation itself.
-
-  fs/xfs/libxfs/xfs_alloc.c | 18 ++++++++++++++++++
-  1 file changed, 18 insertions(+)
-
-diff --git a/fs/xfs/libxfs/xfs_alloc.c b/fs/xfs/libxfs/xfs_alloc.c
-index bb5e83232f..d51fd034b6 100644
---- a/fs/xfs/libxfs/xfs_alloc.c
-+++ b/fs/xfs/libxfs/xfs_alloc.c
-@@ -1014,6 +1014,24 @@ xfs_alloc_cur_check(
-  		return -EFSCORRUPTED;
-  	}
-
-+	/*
-+	 * Once we have a candidate, stop walking bnobt records when
-+	 * their minimum possible distance exceeds the best distance.
-+	 * Later nonoverlapping records in the same direction cannot
-+	 * be closer. Keep equal-distance candidates eligible.
-+	 */
-+	if (isbnobt && acur->len) {
-+		xfs_agblock_t	last = bno + len - 1;
+diff --git a/fs/xfs/xfs_log_recover.c b/fs/xfs/xfs_log_recover.c
+index b370346302..ea4292dfb6 100644
+--- a/fs/xfs/xfs_log_recover.c
++++ b/fs/xfs/xfs_log_recover.c
+@@ -2926,6 +2926,12 @@ xlog_recover_process(
+ 		return 0;
+ 	}
+ 
++	/* Never replay a record that is newer than the head. */
++	if (XFS_IS_CORRUPT(log->l_mp, XFS_LSN_CMP(be64_to_cpu(rhead->h_lsn),
++			   xlog_assign_lsn(log->l_curr_cycle,
++					   log->l_curr_block)) >= 0))
++		return -EFSCORRUPTED;
 +
-+		if ((cur == acur->bnogt && bno >= args->agbno &&
-+		     bno - args->agbno > acur->diff) ||
-+		    (cur == acur->bnolt && last <= args->agbno &&
-+		     args->agbno - last > acur->diff)) {
-+			deactivate = true;
-+			goto out;
-+		}
-+	}
-+
-  	/*
-  	 * Check minlen and deactivate a cntbt cursor if out of acceptable 
-size
-  	 * range (i.e., walking backwards looking for a minlen extent).
+ 	/*
+ 	 * We're in the normal recovery path. Issue a warning if and only if the
+ 	 * CRC in the header is non-zero. This is an advisory warning and the
 
-base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
 -- 
-2.34.1
+2.43.0
+
+
