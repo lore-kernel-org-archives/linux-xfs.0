@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798157856;
-	b=goyr4x/VIAY7/R2eMxe+QC4ZrSKbUC/CTxzTLAgwgGKx8tYrbwu9GeTCaHYAttIEwyQp
-	 0t2++UmxS9bK5al+U08SQ7lWZ45J2f7i4a5OxKLro/8K62gEW9Q7yiDbvZW/c1AFnxRPm
-	 sxQ5VpuJXFlYM9u5Mmb+4B78e0o+9otjWytsPF34BroQP29/ymfpRq2vKllAhZ3xAyTZB
-	 j1tsgdPN9qemZ+Spbtm4zxvVcIaKa0TV3NY9MANe61cykLIXDRWxgXdRqh4pzeH5JHgGF
-	 zOmq2VcY+Uk4R5PL5RSUxWFvgl+1A46cnB0MImPjqL3HwrTb6xUbPU/UtzB7PI+EPUg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798157853;
+	b=XQNc4eVPOUztzDGYn/u1os7/eMUMO6pyLojfUnvWZ/S67/5OkXlzAJXijT40wSoh7lAq
+	 UGjZfBdo7VJadZ42Ylj738LGJUnqjSXJFkcexi0I7oVX67BfXKtsk8gYFNAAgIvv+JB6N
+	 UD1acYe0xVb1GVvrLVCzfV4olI1/N9vT1yTcrZS7j8IwFC8HtrPnhpCOikDc4aDNNJD0l
+	 xjpR9DoewyblqU5ruZMPYvPzIZxuK3jcoEoZx9hzLM9Hf6au4ZH5l4ERLaWSTMEDwmT6z
+	 pcTd/s1nlnV61taszKECS53kBDN+xL8hAtHnnArCkK74TwTQjc857dZPU6wiuRRtrcg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798157856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798157853;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PpFi5ln1jFI10k+t0jxu89X3OD3fkMgzSZZlnpv/cSY=;
-	b=voBDZsivx4Kn0F99i62uFIP02V+cqAL+E27uxp6VFjR96ZHbwc6oNKV1ymYW2p4rrAQA
-	 l+wP/R5AU/5PglePe1uwSKeKwsd22R2tHhGPpHn+kqnuC46Fcbp+xJOLuGeslHgrAqIAi
-	 npFDP2v1y19JlfBQs+4xplCc7skECjlUI6sA1p+kKAXPs5l4Pjb6uRqwMgDg45hDjiHgl
-	 dc7/qzWXPE/9tuabO7XT54GsKt149Sz1wO/PbD9XRFdJZeOXvla8QA77d4qcRXjIpLw26
-	 I2GB48XJ3PFiae6FAWzjI0wmmBxJwhHGy4tVPPGezCJIWuLkYMgqJPfRf80ETkZp8SQ==
+	bh=V0Q8/Ocb+YCX8kmwmt1D/OQB52tKbB3DkSNHD57C2lM=;
+	b=J1CMa8PnwtHzYo0ZOJiNrnA/2iZ42ERxxmkkw7CIo7l+tEvPEhqEd3LQ6E9MHg7F4jR/
+	 RlT+EHvFUXUgDNvLEPr5UiYCC3oJdIeduatNVTglXsXnYEUHb+rP2DFlapJnaXjVqJ5jm
+	 aTa/2bgJN2t5ZMNklgDS3dPr9IKKu57QnrPf1bofkN1QF8aJ1NyOurk7qbnKM4BzvpHt2
+	 aXjgTUOLQKaq+7aSJy10GTeFOwtwpbqth53dzQXtKS8jtW850r7liaR3En25g8nn5tQAx
+	 Yw43rdGjbKsRZhs1zl+vzsXFpj5R6ugXhap/tpDy0wFDOCDtMhhC/FjmaUFqE/uqrng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcFmHrwZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=daWAMYAb;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1553D606A69A;
-	Fri, 25 Dec 2026 00:17:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7EC606A31A;
+	Fri, 25 Dec 2026 00:17:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcFmHrwZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=daWAMYAb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798157855;
-	b=HeChMiWPJ9bGn0KyNBNXXmnosNz0RH0DETHz6dP8uRf+w0S4lCglKsTbfZEkG66KVHoL
-	 KxfDqwQRM8rGIxjEalj5hLpFBv6tor6DR3P/X0y5/1g0ub0UTH0e5nGSDJMJn/yn6elGz
-	 5P3uJexc1taG9EssyBVmnrn66ob8XZGaNpwPTW8Skz3hwE2KETaRgqEnejQg9c2TVohWW
-	 fC6khrrhmk6O/52iUgGNKeYoAR4JSelq+SfO/zGiD5ynO2Pk5nkVG2JmPUnDp0WGZekhs
-	 mNBjtxAkzsBsHKo2kCBSdAa6szKEZaiWeLUkfmOcBiqFFTbIK3Don8Q34ZeqnddAjgg==
+	t=1798157853;
+	b=hvYqaVUpsyYAQtzcyQdaASMjGjgAOnkr5a3wioRr3Fw5URca7mmIlO8+fJ6cbY2tpVAP
+	 mkmnx0cS9TJjGdQYhaifklYUxnaQ+hWW6c++5zx04qKEUVe5ALPjRceHCvwL6IZ3nvSGx
+	 9c5sZX191RAjthFwJ3157HNtHYpMWt+JJFwiAUUgM9nY2IpXgzQ2dffD/Y6kfi9v/6kCq
+	 yCYWsbyLcZ7aokQlU8i4qsKoGuBZzQK3vdgo1bHRrUAZ1rtD+itV3Q+Bpsckq2zOhavNZ
+	 tSkvw7TX6KUJK+v1SvG8JlAtAlM1V3kJtrDENB6bnKkmD637vhYax1v/9/hoPtADGLw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798157855;
+	c=relaxed/relaxed; t=1798157853;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PpFi5ln1jFI10k+t0jxu89X3OD3fkMgzSZZlnpv/cSY=;
-	b=Ylcp4iguhyLVWWaYhxfEefwbYLXF/7pnClHujXYA8sm1Al0f9HzU7GuV5qwFFnRc9Gu7
-	 3OFLdnbKOrIUjmVFP+QMGyghZ6GPQN69uc1bYcevroJPtE3yQ9BIwTm4CM+BgLjsGP/Hk
-	 FJG27xearVIaDFEuzrzOBrhv+SIcPLqmI00pwn+JiZwu6MXRDMxhg1FXJ6P5ox8ZMX5aI
-	 EIOcFT0KYYBLEPEcRY4Ke2I7vLaST/qk+a9KdGdM56DU2HI9KhRJsTIByzApLVOwKIDRZ
-	 RbWjtCO0k3AHwtYjwTCsLwPYrUzLWcpE+PzBchi3npPTOixyZsXrPjV6aGxdN+hc3rw==
+	bh=V0Q8/Ocb+YCX8kmwmt1D/OQB52tKbB3DkSNHD57C2lM=;
+	b=cfAjFzmyk8wgzNJ1SbeMtAx97L6Bm/gE0AC/g+Z2AP43Rb4J9Q/31Or7W7srrDa+legh
+	 hhoMDBAtxJMQEXbZeegEv2QE3o9+hmimv9KXTjz/TCKuK2pze+5ey84wb9GAo3pRbwNVP
+	 ZOsftPCWNEhbqiT+K1k9855bbWqjoD8kRd7avp5P6KJRQqIiKW43WALLLn7GiDJBO9bhd
+	 v1FUXY70U1rLRUMKSaJf4w8bMZTyoPLPLJNJ5c8JvuH0d5OVM+iPpUhbFj1duUDek3VVd
+	 IB5tMnq7YaE4BzoznpIz/X2OAAdzibrs5pX+9V87YC7/MNrREUKVSYCGhh3kxs4z8Qg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E768B1F000DC;
-	Fri, 25 Dec 2026 00:17:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E3ADC1F000D9;
+	Fri, 25 Dec 2026 00:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798157855;
-	bh=PpFi5ln1jFI10k+t0jxu89X3OD3fkMgzSZZlnpv/cSY=;
+	s=k20260515; t=1798157853;
+	bh=V0Q8/Ocb+YCX8kmwmt1D/OQB52tKbB3DkSNHD57C2lM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WcFmHrwZXqYygzjoFgA/vjqhD23I4PQAQghJeGwKl8670b/dlaJdoiqctnpUBHbJ+
-	 pH4CtrBkrpTSvs7ym435YZe15qjLNnvkCvL+O1J4bqbDnI3wvdPctJz9HDT7xRW7dq
-	 z6aIywFFIGPl8JRtlxGA7my9xqc4jJLULG84fT+RvMGAQ7nrM5eDOZq9h0K0po4FTL
-	 aCEXcGyF5wPcoakEZj3y8TcoeafNHzBefFF1NAzV2G6zHBrs3mrR74RZJgaHpuagex
-	 MxAEHb1qR9ThwlOxg77ppTXQ5Dpv44JS2oNdNuIfrVsvH5E+I7By/8nMi0nd701vJG
-	 VhKI8kju3veuQ==
+	b=daWAMYAbPzGhoi+yOYDXUbMaCVtB8XuqdyD1TrpeuxlbiLG8jhjUTTLEjJfOewFJy
+	 h05h9s9qtaHjGmFwLnpV4tFTRhK1IA0Lc+M+fGPSO5Gd7dauZ+QUaz1TAXHfESk2ba
+	 SwOJ+SCvgM2TMB+aXOnpGrPDC6qNxsjTQ2Nw68TbtdbTXSRr0Q9b/lhRm4SdAVFqye
+	 080NCfI1vp8qiS6+6RrdK24lX8YuuKzqE8kBcV6n9ZCQQSkH3I6Ip9/GfxOJlvPPue
+	 47a5UfU9Cg2pH5neS0/fveZjS9VWNxJhAxg+en+3Hl7QqD6i8ptSCNG7RGpgH5+vQV
+	 D1Zl/6qZp8nOA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 77FAA57757;
-	Fri, 25 Dec 2026 00:17:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6F91D5773C;
+	Fri, 25 Dec 2026 00:17:32 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Fri, 25 Dec 2026 09:17:40 +0900
-Subject: [PATCH 10/12] xfs: check the new rtgroup count in 64 bits in
- growfs
+Date: Fri, 25 Dec 2026 09:17:32 +0900
+Subject: [PATCH 02/12] xfs: keep the new rt summary cache when growfs fails
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-xfs-growfs-rt-fixes-v1-10-57918f3ac3bc@samsung.com>
+Message-Id: <20261225-xfs-growfs-rt-fixes-v1-2-57918f3ac3bc@samsung.com>
 References: <20261225-xfs-growfs-rt-fixes-v1-0-57918f3ac3bc@samsung.com>
 In-Reply-To: <20261225-xfs-growfs-rt-fixes-v1-0-57918f3ac3bc@samsung.com>
 To: Carlos Maiolino <cem@kernel.org>
@@ -93,11 +92,11 @@ Cc: linux-xfs@vger.kernel.org, Dave Chinner <dgc@kernel.org>,
  pdaejun@gmail.com, stable@vger.kernel.org, 
  Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798157850; l=1227;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798157850; l=2804;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=uRJlKGPaV7YW9yiei8+9ak6xjollZCoUXANulzLRvAM=;
- b=P89uHtgP3KqYyzG10yRpuOEalnDLceWo7NfflCblXVCNkFwnmZ/MfvAHMvdm38327uQd/QDly
- y59v8oyq0zpA8+asI2dBlfeB0rgW/OqkZUPFjHMtSgyKjUNvviMPIBJ
+ bh=TwnjHhkXe3ywJOg5djMW5Te6xiuzKJAqFr0cxBiMSB0=;
+ b=WT16fdcXEAtcdv2uctZr0BQO49SnQM9JRWCS7KYH2THJ6Kuww24jC4/pJhnK4oK6GuJ/TfGtS
+ n1WwEW1fBE9CkV70PjpgE4neGk5TIzRNtYKz5ITskSMAUCnUqbGzhGF
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
@@ -108,40 +107,94 @@ Content-Transfer-Encoding: 7bit
 
 From: Daejun Park <daejun7.park@samsung.com>
 
-growfs stores the new rtgroup count in 32 bits before it compares it
-with XFS_MAX_RGNUMBER, so the check never fails. With 2^32 or more
-rtgroups, growfs then shuts down the filesystem, or returns success
-after it added only part of the space or none.
+growfs leaks the old rt summary cache if it cannot allocate a new one.
+If it fails later, it puts the old one back, although the superblock may
+already have more bitmap blocks. KASAN then reports a slab-out-of-bounds
+access in xfs_rtmodify_summary().
 
-Compare the 64-bit count.
+Keep the new cache and swap it under the bitmap lock, because the
+allocator may use the old one. With rtgroups the new cache can be too
+short, which the next patch fixes.
 
-Fixes: ee321351487a ("xfs: grow the realtime section when realtime groups are enabled")
-Cc: <stable@vger.kernel.org> # v6.13
+Fixes: 65eed012d1f2 ("xfs: reallocate realtime summary cache on growfs")
+Fixes: 3cb30d516229 ("xfs: make the RT rsum_cache mandatory")
+Cc: <stable@vger.kernel.org> # v5.0
 Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
- fs/xfs/xfs_rtalloc.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ fs/xfs/xfs_rtalloc.c | 27 +++++++++++++++++----------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
 diff --git a/fs/xfs/xfs_rtalloc.c b/fs/xfs/xfs_rtalloc.c
-index b2a09da5b8..2bd7ab4004 100644
+index 2f2eb6ea6f..b5e7d913d9 100644
 --- a/fs/xfs/xfs_rtalloc.c
 +++ b/fs/xfs/xfs_rtalloc.c
-@@ -1338,11 +1338,13 @@ xfs_growfs_rt_prep_groups(
- 	xfs_extlen_t		rextsize,
- 	xfs_rgnumber_t		*new_rgcount)
+@@ -676,14 +676,28 @@ xfs_alloc_rsum_cache(
+ 	struct xfs_rtgroup	*rtg,
+ 	xfs_extlen_t		rbmblocks)
  {
-+	uint64_t		rgcount;
- 	int			error;
++	uint8_t			*rsum_cache;
++
+ 	/*
+ 	 * The rsum cache is initialized to the maximum value, which is
+ 	 * trivially an upper bound on the maximum level with any free extents.
+ 	 */
+-	rtg->rtg_rsum_cache = kvmalloc(rbmblocks, GFP_KERNEL);
+-	if (!rtg->rtg_rsum_cache)
++	rsum_cache = kvmalloc(rbmblocks, GFP_KERNEL);
++	if (!rsum_cache)
+ 		return -ENOMEM;
+-	memset(rtg->rtg_rsum_cache, -1, rbmblocks);
++	memset(rsum_cache, -1, rbmblocks);
++
++	/* Without an old cache, nobody else uses the rtgroup yet. */
++	if (!rtg->rtg_rsum_cache) {
++		rtg->rtg_rsum_cache = rsum_cache;
++		return 0;
++	}
++
++	/* Take the lock so that nobody uses the old cache when it is freed. */
++	xfs_rtgroup_lock(rtg, XFS_RTGLOCK_BITMAP);
++	swap(rtg->rtg_rsum_cache, rsum_cache);
++	xfs_rtgroup_unlock(rtg, XFS_RTGLOCK_BITMAP);
++	kvfree(rsum_cache);
+ 	return 0;
+ }
  
--	*new_rgcount = howmany_64(rblocks, mp->m_sb.sb_rgextents * rextsize);
--	if (*new_rgcount > XFS_MAX_RGNUMBER)
-+	rgcount = howmany_64(rblocks, mp->m_sb.sb_rgextents * rextsize);
-+	if (rgcount > XFS_MAX_RGNUMBER)
- 		return -EINVAL;
-+	*new_rgcount = rgcount;
+@@ -1208,7 +1222,6 @@ xfs_growfs_rtg(
+ 	xfs_rfsblock_t		nrblocks,
+ 	xfs_agblock_t		rextsize)
+ {
+-	uint8_t			*old_rsum_cache = NULL;
+ 	xfs_extlen_t		bmblocks;
+ 	xfs_fileoff_t		bmbno;
+ 	struct xfs_rtgroup	*rtg;
+@@ -1235,7 +1248,6 @@ xfs_growfs_rtg(
+ 		goto out_rele;
  
- 	/* Make sure the /rtgroups dir has been created */
- 	if (!mp->m_rtdirip) {
+ 	if (bmblocks != rtg_mount(rtg)->m_sb.sb_rbmblocks) {
+-		old_rsum_cache = rtg->rtg_rsum_cache;
+ 		error = xfs_alloc_rsum_cache(rtg, bmblocks);
+ 		if (error)
+ 			goto out_rele;
+@@ -1248,7 +1260,6 @@ xfs_growfs_rtg(
+ 			goto out_error;
+ 	}
+ 
+-	kvfree(old_rsum_cache);
+ 	goto out_rele;
+ 
+ out_error:
+@@ -1257,10 +1268,6 @@ xfs_growfs_rtg(
+ 	 */
+ 	xfs_rtgroup_calc_geometry(mp, rtg, rtg_rgno(rtg), mp->m_sb.sb_rgcount,
+ 			mp->m_sb.sb_rextents);
+-	if (old_rsum_cache) {
+-		kvfree(rtg->rtg_rsum_cache);
+-		rtg->rtg_rsum_cache = old_rsum_cache;
+-	}
+ out_rele:
+ 	xfs_rtgroup_rele(rtg);
+ 	return error;
 
 -- 
 2.43.0
