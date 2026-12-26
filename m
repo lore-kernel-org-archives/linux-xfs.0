@@ -1,93 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798263835;
-	b=IVSvCL9XJ5ech+XG55yuLEOaYwnu3G3YZrqnfzhbQuiLiaiYIsrU+PKslmfm8DqlVEux
-	 Z/dB7PWgzoXuSoecNBNoGU7F8n6qXnmlOPBqw/xh+OOrh5pzgp4UrUf1iteVXLMhQ8Oii
-	 LJiy+a4QdFGi9fsK7eVFvNjgz5IXeBc75XGWG4LD2fMT5aQpFfaazYFEZ0Jvf+XMCYPU1
-	 8mysAm3kZFRvY45QofCSPjGm4+vIboT+Nrj1z/h2OZR2rOX/wDfRtMz5pLpEiTRAf+ADm
-	 vb/MeDbM1uz2EFlpRvi3nJUyCm9E/w5hV/EWZyPt0g7K5QhBKexweV213I9F2PONUyg==
+	t=1798265011;
+	b=xQVkYAlocDfSpKFbA77ErNSUtQSlN/tmt2MAFf3+xUBXEbhN7lUEwP3C9RztP37og9kr
+	 rBX+9goiAz1wa5I6xaK9jWq+QEVo1xQNfxb8BMv7jPjPFQRNj/rH7f27G1PFvXoq0ioxM
+	 Ue6WybFl3PlRe1yL16xAlFzoTWy8m4wd/Agm1ORXVqkZ+TV96NNHZf1XZ83eLNN/wFb9N
+	 sAKR1NhZ3uxf9sIBf8QTxpiCaHvWxZQlpu9pxeMATpvPG6P6tyh+l4lLmLVvXPnWkvSEM
+	 DFQ1ovNJsWV849O+DuzWS9TmrSqM02g8TNKJe77sjYp/0mgLppmJZ43YGBT4HEBACIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798263835;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IMjohLbocFDP41O6LW4j/kb32Kwi4Db/XwagoMoJXHs=;
-	b=hujybYmTIhiNy09v78GdbMIJWgnaoxlg9+3xMjkMTAhd6Vc7cQuwNNNvTXI5V/UhkNx4
-	 vd4xK4ihuxS1pFbx6RT2Eb9c3Tc/w6gbhMIAI26REnyhKAZpnwPxN+q5SR3KkVbgpDCHH
-	 I23p+d5KFhjYpDQldXyN2jlG45zmWOQ0S8A3D78qc1V0fOzA+1FOxCHlwaRH5xIJOlMhG
-	 gVTdJStIaR8mB0lUkfCLuO3ye3nImbO+Y0wWYhKxTIhoHqndOTHvP3PVAo1kpUuIEBERi
-	 qdBGpPSSCZ0aaPn/F8ERLNTAIghvYa8C+MkU+DIm7ilPEbHtb1cIXTrnGoKlhwD/yUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798265011;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=g6NnWu0UchIQml0EO6w5JmmOKQ4rqgUPQHcIdH0isyQ=;
+	b=zw0jimYGkuhvCrjEaUAykAGaVTY2tKpYcq06kF/Q2I7AdhD2zNEStoPwgCkG7V4R4Zip
+	 PjCmstOaetC0/pp0ntOgh9hYDih4duuI2UAHnscW/z6KqSdJuMs3Mr+Y7+/f8JF2McB1D
+	 wRFfPhjBgqOweijNh+SeTJe8FTaHa4MnIAWQDPXe/J6FkkkiXKceuZbxEdSP8TvxLr5SH
+	 +eRHfXYlyKwfwLl+sihEzpziEdwVpRIxeOfu0dhvdtuJW5QcjCwGKi87BOQJSfQ669rvN
+	 /8kyKxWWIdiGupHAEsv+5yNbFnjPfgFxGlxL4Zy+6qrBNez+4DTtjyDUUV+LX2lYOEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uvdx4V3y;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFtFcf3f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C0AA606A326
-	for <linux-xfs@vger.kernel.org>; Sat, 26 Dec 2026 05:43:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C0AA606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06971606A31A
+	for <linux-xfs@vger.kernel.org>; Sat, 26 Dec 2026 06:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uvdx4V3y
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8999158eec.0
-        for <linux-xfs@vger.kernel.org>; Fri, 25 Dec 2026 21:43:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798263833; x=1798868633; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IMjohLbocFDP41O6LW4j/kb32Kwi4Db/XwagoMoJXHs=;
-        b=Uvdx4V3yuQjclyVF2HoJtChmcOrlDepSw/ZGV2nY7dLmgT70roJDDakUX7ZPqovQ2Q
-         lVkIK5TKaN/bLeqgIsynJcmzEvHhbruD3Jo0gKT36T1ZXMPr0lgj8Xa9Nwu3+PIMn/5i
-         TR/yuCy4KXBk5IMBIABxA5Nzi1gUmz1ZB74c2PS1pGCOaZwIrOuQ8bneYoX6x4ENqF1m
-         A7CYOFLFTpP3cGJHp2af2qOnyR7FgKLjKPjOOCTgiBrWgapyJ08t9DAlCZ+LgkmUvLey
-         CvXcZ2U9sjTulkeFpA/0qdQm39x81w80RyEawgIJgFWzxeeOMEMmIS+Qv2qzgV4eBy5V
-         qBFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798263833; x=1798868633;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IMjohLbocFDP41O6LW4j/kb32Kwi4Db/XwagoMoJXHs=;
-        b=R9LYPMA/b/j4JLYb3x76msQihBr77VPsxeMxLNE4gPOUg0/A7kY0+Y6dNyuhIshUB0
-         XvG4V5Xk6DjYiEgBNXjcxs6TXm9istO4gChXsLHpc+6P6DdvnURTHtVTb9sMx0BKz668
-         fvbyoatigX0GnMRcYDAZ+kcfp71wB9vTD/M3sCFo2j6v9zaiRORr8FAWJ75yA8a8QCmL
-         J3xI/XiVmGSoDyOh2RyyA+4yCNG1cAnBeollO4GA7IQxRZ4sbRBQnaLlUoeShxeqFcPr
-         KjDUoPt6bxD0KDQgqPTAUWztTiZlCKkD1Nu+lq/cRo9K+ExwJLV0CYHg3mK66YXyb0T0
-         Z9lQ==
-X-Forwarded-Encrypted: i=1; AL+hErFGAxNoKzzGUsT42o+Dlma5QROAXPhVGp3XUgv5mGQFDFZXDR/BPJ1JyvE8/kgUUmKvX/mUYtPZWIo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQZcErqnP2aUjEWTmW3cSPy72PrZTp5NdcwDHGbSAn2apSFVpD
-	3eBYHzoBodUxCA1kusj18SM4rcnnXht8vzepTaTgqSFZxCdr0fOF1LRw
-X-Gm-Gg: AZFdTZfURS9izunjHcU/cGGka5EaLBY+iMNUnBSWlO3DocgZAy15vD13ny4hdYLcaiQ
-	Ceq2a9PLRu8vO9eGMi8DgJkrYNOQZ8ruCc46N1w1yQxpubh5mWpYBOHD/TL4ANATHtuE76AWNiz
-	rpf9A3gyv5QcBGgDCMUw2BYpnjTGivy0j8oRrMa5m37+QFuITTw0v0/cWZB+O5w+vTl3HwZbzdT
-	FKhZS/j5T+JBXGSmfADT5UVAZOKT7H1bT4j21IAXeE4X8V7X1wIl9F/TrubxoM8UpRb6iDBnK3a
-	unmmSpyqlhwg7WsP6ArnaJpVYHoWrlNzTOsaidsYIzuqn3EmJXWfq4rtjs2cP5MDI6AWRALM05h
-	uC0vSIFSnMNR1CHi5BTQ1m3j+1mgvigGy0IGswuWbwWQTYaLznrd1oQLfetu1cKOwFUPAtZ1Dot
-	lKxg9G/GcWelqByCGB6sNEs57iYtFPQPtFRB4ouctfsqpmPenTKWRo43PjCp6mGPAEMgETWFvrn
-	ZuJ4C5wyWLMIRwDTk5tf731vSbIlKRQbbEXnYRE0/82sPhwOEMhYganr7x1+2fUt6u2EMMF+qFn
-	SVoXM3gcFUkgvRW3GH3jCAFraAKQ9BDYnKzWCuf+BkycI49pIO+g7R0/n3RkDYRZN1PxtAycVyV
-	5pOHP3w3YlCK+IizCBl1ISdTniZQ=
-X-Received: by 2002:a05:7301:2f85:b0:38a:abc3:9e67 with SMTP id 5a478bee46e88-38b27967bf8mr20830825eec.27.1798263833404;
-        Fri, 25 Dec 2026 21:43:53 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm21069515eec.2.2026.12.25.21.43.51
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 21:43:52 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] xfs: flush zeroed page cache data on synchronous fallocate
-Date: Sat, 26 Dec 2026 13:43:43 +0800
-Message-Id: <20261226054343.55369-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFtFcf3f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEC661F000DA;
+	Sat, 26 Dec 2026 06:03:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798265010;
+	bh=g6NnWu0UchIQml0EO6w5JmmOKQ4rqgUPQHcIdH0isyQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JFtFcf3frGRd6tFlSHMc5bVLFsYNdOBMioNTIvFqB8Pvd9a2TAJYaxahbMIAOgGoT
+	 4XVAC5LOMgc8DSLvqU53SKMdEcfUQIIVpD97wpoYeL4H+twhfvx9L8f4JJXx1YPnDx
+	 iW0p7huIEELJBpoxBevH4XT/lLLYq99Z1+E1eB7wYmM3+Ni9dDWlIdMEyLL3/5w9f4
+	 ef1mXTOHoqjbhIyF+GDTikhPJOK4JrES2g1jfZ8/8iFClQrqEihIfpMPtm76cUwfsG
+	 a3mugYQrpZXgQzIDL33lvRZTysP1k5t9Sq+NC6gOM0Gqw8eNJ8wZRU8cDweuygwNG1
+	 eooyLo1ta/IfQ==
+Message-ID: <sashiko-outbox-288691@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] xfs: flush zeroed page cache data on synchronous
+ fallocate
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jingbo Fan" <fanjingbo1@gmail.com>
+Cc: linux-xfs@vger.kernel.org
+In-Reply-To: <20261226054343.55369-1-fanjingbo1@gmail.com>
+References: <20261226054343.55369-1-fanjingbo1@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -97,60 +60,121 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 06:03:30 +0000
 
-When fallocate() is invoked with FALLOC_FL_PUNCH_HOLE,
-FALLOC_FL_ZERO_RANGE, or FALLOC_FL_WRITE_ZEROES on an O_SYNC, O_DSYNC,
-IS_SYNC, or wsync file, XFS zeroes partial unaligned edge blocks (and
-full ranges when forced) in the page cache via iomap_zero_range(),
-leaving those zeroed pages dirty in memory.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] xfs: xfs_file_fsync() under iolock in __xfs_file_fallocate()
+  deadlocks GC
+- [Medium] xfs: zoned space reservation held across xfs_file_fsync() in
+  fallocate
+- [Medium] xfs: __xfs_file_fallocate() holds exclusive iolock/mmaplock
+  across fsync
+- [Medium] xfs: spurious blkdev_issue_flush() in __xfs_file_fallocate()
+  sync path
+--
 
-At the end of __xfs_file_fallocate(), XFS only calls
-xfs_log_force_inode(ip, false, NULL) when xfs_file_sync_writes(file)
-is true.  That neither writes back the dirty zeroed page cache pages
-nor flushes the data device cache when the log force is a no-op (for
-example, a partial-block punch whose metadata is already durable), so
-a power failure after a synchronous fallocate() returns 0 can resurrect
-the pre-zeroing contents on disk.
+commit b1367f792a7e067dbb18e6d2a515245579981816
+Author: Jingbo Fan <fanjingbo1@gmail.com>
 
-Call xfs_file_fsync(file, offset, offset + len - 1, 0) for those three
-synchronous zeroing modes so dirty zeroed pages are written back with
-per-file writeback error reporting, metadata is forced to the log, and
-the data device cache is flushed when the log force is a no-op.  Keep
-xfs_log_force_inode() for the remaining fallocate modes.
+xfs: flush zeroed page cache data on synchronous fallocate
 
-Discovered and verified with a KVM power-cut crash-consistency harness
-on mainline (isolated unaligned and sub-block O_SYNC
-PUNCH_HOLE crash-recovery tests plus GCC/Clang W=1 =y and =m builds).
+This commit changes __xfs_file_fallocate() to call xfs_file_fsync()
+instead of xfs_log_force_inode() for FALLOC_FL_PUNCH_HOLE,
+FALLOC_FL_ZERO_RANGE, and FALLOC_FL_WRITE_ZEROES on synchronous files.
 
-Fixes: 3c2bdc912a1c ("xfs: kill xfs_zero_remaining_bytes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
----
- fs/xfs/xfs_file.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+> index f55a2de84552b..416bf3e5daa00 100644
+> --- a/fs/xfs/xfs_file.c
+> +++ b/fs/xfs/xfs_file.c
+> @@ -1702,8 +1702,14 @@ __xfs_file_fallocate(
+>  		break;
+>  	}
+> =20
+> -	if (!error && xfs_file_sync_writes(file))
+> -		error =3D xfs_log_force_inode(ip, false, NULL);
+> +	if (!error && xfs_file_sync_writes(file)) {
+> +		if (mode & (FALLOC_FL_PUNCH_HOLE | FALLOC_FL_ZERO_RANGE |
+> +			    FALLOC_FL_WRITE_ZEROES))
+> +			error =3D xfs_file_fsync(file, offset, offset + len - 1,
+> +					       0);
+> +		else
+> +			error =3D xfs_log_force_inode(ip, false, NULL);
+> +	}
+> =20
+>  out_unlock:
+>  	xfs_iunlock(ip, iolock);
 
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index f55a2de84..416bf3e5d 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -1702,8 +1702,14 @@ __xfs_file_fallocate(
- 		break;
- 	}
- 
--	if (!error && xfs_file_sync_writes(file))
--		error = xfs_log_force_inode(ip, false, NULL);
-+	if (!error && xfs_file_sync_writes(file)) {
-+		if (mode & (FALLOC_FL_PUNCH_HOLE | FALLOC_FL_ZERO_RANGE |
-+			    FALLOC_FL_WRITE_ZEROES))
-+			error = xfs_file_fsync(file, offset, offset + len - 1,
-+					       0);
-+		else
-+			error = xfs_log_force_inode(ip, false, NULL);
-+	}
- 
- out_unlock:
- 	xfs_iunlock(ip, iolock);
--- 
-2.53.0
+[Severity: High]
+Can calling xfs_file_fsync() while holding XFS_IOLOCK_EXCL and
+XFS_MMAPLOCK_EXCL deadlock with xfs_zoned_gcd on zoned XFS?
 
+On a zoned mount under space pressure, xfs_file_zoned_fallocate() reserves
+with XFS_ZR_RESERVED, which can succeed when no open user zone has space
+and zi_nr_free_zones is below XFS_MIN_FREE_GC_ZONES.  If xfs_zoned_gcd is
+relocating a victim zone with an extent of the same inode:
+
+CPU0                              xfs_zoned_gcd
+__xfs_file_fallocate()
+  xfs_ilock(ip, iolock)
+  xfs_file_fsync()
+    ...
+      xfs_select_zone()
+        wait on zi_zone_wait
+                                  xfs_zone_gc_handle_work()
+                                    xfs_zone_gc_finish_chunk()
+                                      xfs_ilock(ip, iolock)
+                                      <-- deadlock
+
+xfs_select_zone() sleeps uninterruptibly on zi->zi_zone_wait until
+xfs_zoned_gcd runs xfs_zone_gc_finish_reset() to free a zone, but
+xfs_zoned_gcd blocks on ip's iolock first, halting zone GC for the mount.
+
+Moving the sync to xfs_file_fallocate() after xfs_iunlock() and
+xfs_zoned_space_unreserve(), matching xfs_file_buffered_write_zoned(),
+avoids this deadlock.
+
+[Severity: Medium]
+Does calling xfs_file_fsync() here hold unused zoned space reservations in
+ac across blocking writeback and device flushes?
+
+xfs_file_zoned_fallocate() reserves blocks with XFS_ZR_RESERVED, drawing
+from res_avail in XC_FREE_RTEXTENTS and XC_FREE_RTAVAILABLE, and only
+calls xfs_zoned_space_unreserve() after __xfs_file_fallocate() returns.
+
+Because xfs_zone_gc_alloc_blocks() relies on those same res_avail pools to
+relocate chunks and free zones, pinning unused blocks in ac.reserved_blocks
+across xfs_file_fsync() can starve zone GC under reserve-pool depletion.
+
+[Severity: Medium]
+Should XFS_IOLOCK_EXCL and XFS_MMAPLOCK_EXCL be dropped before calling
+xfs_file_fsync()?
+
+Neither xfs_file_fsync() nor xfs_log_force_inode() requires those locks,
+and other sync write paths such as xfs_file_buffered_write() unlock before
+syncing.
+
+Holding both locks across file_write_and_wait_range() and
+blkdev_issue_flush() stalls all concurrent reads, writes, and page faults
+on disjoint ranges of the file, affecting workloads like SCSI FILEIO
+O_DSYNC backing files issuing PUNCH_HOLE for UNMAP.
+
+[Severity: Medium]
+Will calling xfs_file_fsync() unconditionally trigger spurious
+blkdev_issue_flush() calls when no page-cache data was dirtied?
+
+xfs_file_fsync() issues blkdev_issue_flush() whenever
+xfs_log_force_inode() leaves log_flushed as 0, which happens on no-op
+punches over existing holes and when xlog_force_lsn() coalesces onto an
+iclog in XLOG_STATE_WANT_SYNC or XLOG_STATE_SYNCING.
+
+For block-aligned PUNCH_HOLE or ZERO_RANGE calls that dirty no pages, such
+as SCSI FILEIO UNMAP requests on O_DSYNC backing files, this adds
+unnecessary device cache flushes and defeats log force coalescing.
+
+Tracking whether xfs_zero_range() dirtied pages via its did_zero parameter
+would allow keeping xfs_log_force_inode() when no page data needs flushing.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226054343.5536=
+9-1-fanjingbo1@gmail.com?part=3D1
