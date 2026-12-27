@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798282356;
-	b=hiaAwwe9cNb6tyvoI8kspy+VfMeaNRa+iVnEcl6ZNmlhwiDVjnGtXeGmcvF0cBnz7b0R
-	 Ezjmr4ozrLeDl+cKDz6t/x487ocYnisvZhYnVjtff4xtq5EmoMEzQsZrR376OgDKdbAxA
-	 rfyVxf8Zzi71LubW7yzbKjYtGJRaWX4ga6U/MMslPPvVkHI5FzQH3PPBa69jr+KlDZJFi
-	 I3Nf0j3TLgMy7JEpRAf4JLqzW19sNrDN3aSNryFNbs1eO7JWXDt9DTxfzmd679yu7QSTu
-	 nKxPN+qo9lHo3tYp/hAriYXB/jJxJ2eNfnHA7O/yHjjNk0nnIrg/a7x4Zxshy+duG9w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798282356;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ihLxg6IxpRmoAVbfJYldvf3NvH9hIHBnriBXnof3Izg=;
-	b=Nu721wq5qbLkE4n9wWFfsR5dG/Io0qqxbpBZAwJMHbyf7CVcb1ysugWqyP+IDlQEE/lB
-	 ZsPTx0SH4/2y65Kqz6AaBBS9VeUD1wjz/fRNQjj3Owek8ziXME5TCw6si46o0WlAl+ukU
-	 d1K3cuVeOTqlzpnsn71jVBOf+Lvwv1FdlKZqThHQDxQ1SyPMJ94B5lmLkGNUh8iB7y2uQ
-	 ymObr4bTX6nc+ONrRwUD32MVjDZjGYjIzgmHef1dpM+9mR3t+TaQBpLuQFyw8c1vvrDD3
-	 k3SxO1WQiFuvuO53/VSx/Cx9DtQZn692IUGJXl6b2/0GzAfAYAG32D5to0QJSo/lrOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSDzQ4P9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798378720;
+	b=KBM3bUOzF0d3cDwjMtZxl+CcRUMWl4PcDs1KTqabqOLaiByR/rHuGUXLNNBHhpSFfQgw
+	 ytHN6gyIgNiTAUGkFYdA66PuPw66WOMzsl4HfG9oHM60nH/Kzjn+rAd+oyww7UlO/vFMh
+	 xpKOK6+GlzONarSyutT2tIY9z4yCz/HZal0bHJh5XJKfnNOyR4jHQZ0dOL9TE2FDTLvAy
+	 wG3BRVSkiGansy8UUwtQDhiZpIR1ITo+j3fJuqsrezTiTtscvC2xu+7sVEwhdnR5Gymv6
+	 Ex3mlDtslk0fmHq0fN+Y/Lwn4LNMzZrndr7COw80KaV9IiCKXNEeCooedGItybQuZuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798378720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=KGO9YXF2+jQWcw6UE22kq3NoHkDRBFNce6dIS+MTkqY=;
+	b=lJERu0AqcIU642NPdd0u53X1D+d5MJYQtqRCbfxhWyg4/WWyRK3t2KMp/mxoaa2lvG/k
+	 lmYQ3+hgYs0gh7JuKPv4Gt0aFv3i11Kl6pB2nI8ePbi0Albs5q+CPAdsQEu17rz5/dMS2
+	 ZKtATB4t+YH1lULvrBCtax96y0HnTte6NeO0UmKBMw+Jq6TznrjUz2LIGZ9V4loMMeFHu
+	 UV2E+bsMFBDjkI8ii0y1DZ/Z/VgdpyVpMfS0CmaO7dJrFRo5keN9/Q/M0GrL+rD7BXIOX
+	 /nHXor+Gdj3Oi2bweh3ISm/IrfGSDojuM62ffDwooRFaxKI1IjF66U2ep4RnCOzEDtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jatLL1O7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF17606A31F
-	for <linux-xfs@vger.kernel.org>; Sat, 26 Dec 2026 10:52:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6350E606A31F
+	for <linux-xfs@vger.kernel.org>; Sun, 27 Dec 2026 13:38:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6350E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSDzQ4P9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59A341F000D9;
-	Sat, 26 Dec 2026 10:52:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798282356;
-	bh=ihLxg6IxpRmoAVbfJYldvf3NvH9hIHBnriBXnof3Izg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FSDzQ4P9k5UJLoMEXRCOgT4fvDv3+9Ki26uywvJgGzlQZuGj5dUH5Z3WDATG9pxUR
-	 6DQTvX7IizlSa5bVCrmfdiTrttD24muVbmBJx1z15tPPrUg7IT6utimL2hDN7h0Ffa
-	 T2ewRmHEFeTPaQJjOdPleMETBNJueKWvE53widvrIcf0OEDn9vszHPsbXpMplZDzKN
-	 R6gUq8I2yodIDzTcLA2JrjrMECT3Bl6YrbKzv1XPVAP8Y5jG90AzTJ2/mr1ciN95FM
-	 UoCTOnwhJ9bFV6DmMfuatDsnqt3Dqr+eMamjFzx19emHbLp3opoI7hrpDFz484bmgZ
-	 7bxBDkHIMoBaw==
-Message-ID: <sashiko-outbox-288828@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] xfs: flush zeroed page cache data on synchronous
- fallocate
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jingbo Fan" <fanjingbo1@gmail.com>
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20261226104018.43384-1-fanjingbo1@gmail.com>
-References: <20261226104018.43384-1-fanjingbo1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jatLL1O7
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-682570df1feso431064d50.1
+        for <linux-xfs@vger.kernel.org>; Sun, 27 Dec 2026 05:38:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798378719; cv=none;
+        d=google.com; s=arc-20260327;
+        b=B3fWm/sC4TtU9D/9yXBGZT72p0KbWogycXuv8hHoHkVcq2h66KCtHCqXO9xciNTrSZ
+         +7FKkHYJ+bdn4vN2oNjEZf4e/SuvE/d0/9UmRFK7tERqS/zI1UQ61KFn2T6cVxIQD90J
+         zBJCOLhkZItPBvn9N6c+qBzSzq0y2CVj//KZU+5lkapJgTFwIOkrh8wymvH1OCxE7dqd
+         u70QCMth8m3Ds6nkb0NjElsgDG777mJVfHsPd15V0PR3qG9aMWvWTPEAlbvfJFWHX7sN
+         NSk07QGcKRkk9vCwptuVW1P9v8ahgEioImwPhZEcCaF8Z84P9RZxCaZShCY9SsTJw7To
+         bDfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=KGO9YXF2+jQWcw6UE22kq3NoHkDRBFNce6dIS+MTkqY=;
+        fh=FVtc7ieBnsL3rq1QT8koNHpshkOM1BN4PDS1O9mz1Bs=;
+        b=rmPPcernqmSlB5dNGgnWi/1PiqgtRiaMfrebuJOcG4pPtmf60vlNKcDTQvCu3o9ELN
+         hnDEUR7XPhA+lA02XxZlS6gQkRxf4iICdrxlen56LagojzHKlw8aKvNKc5PRghHTQKF4
+         dKRtWX/yi/cDN/eidqjuoRZ/Y+iWziuHp29zke7F/OgXmotpRuv5UnNW3S4PzrdmiANC
+         6NsGNn6VdWFcPfdX4lOuOvHVXtUfqUDSC1qEmMUBx8Zw2nzQpkvwJLqkl2Hg0NKGAtwW
+         fOKgAu+CdxNB3OD9Js0ldBRKbr98VDJfGsAeD5MSBoFFPm6uYQPTW5BtkbCSkoqd9d84
+         ZH/w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798378719; x=1798983519; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KGO9YXF2+jQWcw6UE22kq3NoHkDRBFNce6dIS+MTkqY=;
+        b=jatLL1O7F3xXkiCNGgZwHT6J2C3yPpZfbWQjVRb/m6RlIjcggKP/Ar8MfY8xmrl9T7
+         zswq/AsUgU143/SQIogFjR1jLeVytY/Q1Y5/IqmlRRsEroq7e4ENZlIYIjMj7gOQ9C9b
+         qDC6qoPmETzo6i93GtzlzDRMMFBu8uoTugYktEm0RfkZfvUsF1IU0hSzWAx4a5OTJOgn
+         g2KbwYuBolUYPQAHbNfclHCYAbgGr84ZSZJIDGHxdFXNq1R2DjsI/8SsHPADjPAtnUd8
+         IFaUkwH97kE7w3kQhTQ6nYqgTsVDUc2zoZYIZcj0eFMfCbiyB+6J6xDnI+d3b4EO7q8w
+         zq6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798378719; x=1798983519;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KGO9YXF2+jQWcw6UE22kq3NoHkDRBFNce6dIS+MTkqY=;
+        b=kHgDzIYwkTDKnJ0WPYMEGZPDqqSXyB8EZ7zQWNNo4R8tD98YA9uNOv/j1ULXO9+A7m
+         1Aede6A02irKyzx2PBKMdVdadi/zFAmaASDBio3djsMSr9D7d4gRtVxCzJ4GawBbuNd1
+         7wHsKxQdaj+M7wWgVzApBWNn0Inrg8eihavTeKiU1Du9vz98wgvyaNME3ESWx62FH3Oq
+         xX5mIkJ5i02Qe3vtEqmWyT/FMWMhkiKNJCtrBIeHwbDuBPAQ1X257L4PVquyNF/XXRZf
+         sha0RMtDCUyW9rbByfpOjUjBifGevzaoqARECpwtIKDF3JnlrhWKi1n0HK5U4xfTiTd/
+         h7/w==
+X-Forwarded-Encrypted: i=1; AL+hErEGte3QU2kA0e/uIHlr17zSKhP71ORpiV255oJpL/UCbHHLJgarD90HZacigLlr2d/9PvT41Hznbzg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDKoeLGNlGiFkD7VHKitEv9RNYUe8hqC1VfDQin1M+mI8oauiz
+	AU0kbWqrD79iS/gm8Y+m4R1vGPOWUHSH6iHzUATgA0KI76RJr6fpaTbNDQuXE+2OemF37G1BDxU
+	K8Ro0I6ekO1MsOrp65MYZd9SnkKZSqms=
+X-Gm-Gg: AZFdTZeVsLxTqhmjTw1voticEhLXuV+ruTjUGhAgXvNjvBWLPGVSiFDJ9czowPWaSeP
+	6ZlBsHTSzkkMPVAsx/hXAwVlgQkKXPt3QgYdumUwxJi3JymzP6dZ2bwnUoEAhk5Xd8/k5Go6sRG
+	nwmN2UCmo/1uVkAKzfG318lYQxxtbje8evbBJDCvJdhKOjMR+k6D+TL4Byxz50YGVQ2D/mm1p2o
+	EpFnaX1ZLb8IXshLItskAOXTlDVZRIJQD/pFHOwyU2Q64ljLHKYRwXL+ETNmNc/DHhQgOzL4wzf
+	ssvrMTEJmc8HLnKNKA3ZPLb/+EF7UVVQEMNapQDHSwXjLjqM3rxKbifBLSM3ypPJEiRJVGE/8dK
+	T9xtEJuVSwwhfYLXmNVMpbsoMFJlUDZQpP6PdTC5URGPrlhs2ry8ksllolR5YWw3+Hhz14vLmH8
+	KuP5eih8TK+R/9oU8QF8SeEBpfMDSxmY5ljiPVaNgAbwX/JUOIngzzPJ1uzf7HlEwAa07EP0G/L
+	I95sajIKAvcf7qiuMe0X83fNFRxyEKW+xI=
+X-Received: by 2002:a05:690e:130e:b0:682:9b3:e741 with SMTP id
+ 956f58d0204a3-6820eb724cemr6275003d50.64.1798378719395; Sun, 27 Dec 2026
+ 05:38:39 -0800 (PST)
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -60,62 +103,70 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 10:52:35 +0000
+From: Valerio Ruggeri <valerio.ruggeri@gmail.com>
+Date: Sun, 27 Dec 2026 14:38:03 +0100
+X-Gm-Features: Aa3M54pPaUqreDeCqiWu6IqDsVHSp8Sthe4EsLnPcDNj6AIihOoQWzmfjH8zcz8
+Message-ID: <CAEhxtxZRke8OZdQg6_6arv+qPaMTWXFiPmJkRPTUJ+MLbXMuTw@mail.gmail.com>
+Subject: [6.1.y, 6.6.y regression] xfs: file system shutdown in
+ xfs_iomap_write_direct, please backport 21255afdd729
+To: leah.rumancik@gmail.com, djwong@kernel.org, chandanbabu@kernel.org
+Cc: stable@vger.kernel.org, linux-xfs@vger.kernel.org, hch@lst.de, 
+	cem@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] xfs: direct xfs_file_fsync() in xfs_file_fallocate() skips
-  sync_lazytime()
---
+Hi,
 
-commit 127fc32d41e0339155f8cb1685fd70123a05e3eb
-Author: Jingbo Fan <fanjingbo1@gmail.com>
+(I am sending this again as plain text. The lists refused my first copy
+because it had an HTML part. Nothing else changed.)
 
-xfs: flush zeroed page cache data on synchronous fallocate
+6.1.y since 6.1.138 and 6.6.y since 6.6.58 have a regression: a direct
+write can shut down an XFS file system that is healthy. What was not
+synced is lost. xfs_repair finds nothing wrong afterwards.
 
-This commit propagates did_zero from xfs_zero_range() through the
-fallocate helpers and, on synchronous files, calls xfs_file_fsync()
-after releasing the iolock and zoned space reservation instead of only
-calling xfs_log_force_inode().
+  XFS (vda): Internal error xfs_trans_cancel at line 1096 of file
+    fs/xfs/xfs_trans.c.  Caller xfs_iomap_write_direct+0xe1/0x1b0
+  XFS (vda): Corruption of in-memory data (0x8) detected at
+    xfs_trans_cancel+0xde/0xf0 (fs/xfs/xfs_trans.c:1097).  Shutting
+    down filesystem.
 
-> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-> index f55a2de84552b..2f97cfbb35c0c 100644
-> --- a/fs/xfs/xfs_file.c
-> +++ b/fs/xfs/xfs_file.c
+It came with the backport of 6773da870ab8 ("xfs: fix error returns from
+xfs_bmapi_write"): ddbfb6adb059 in 6.1.y, f43bd357fde0 in 6.6.y. Since
+then xfs_bmapi_write() can return -ENOSR, xfs_iomap_write_direct() does
+not expect it, and cancels a dirty transaction.
 
-[ ... ]
+Mainline is safe because of 21255afdd729, which is in neither branch.
+These three commits, in this order, apply to both:
 
-> @@ -1762,8 +1777,22 @@ xfs_file_fallocate(
->  	 * completely full file system.
->  	 */
->  	if (xfs_falloc_needs_zoned_resv(XFS_I(inode), mode))
-> -		return xfs_file_zoned_fallocate(file, mode, offset, len);
-> -	return __xfs_file_fallocate(file, mode, offset, len, NULL);
-> +		error =3D xfs_file_zoned_fallocate(file, mode, offset, len,
-> +						 &sync);
-> +	else
-> +		error =3D __xfs_file_fallocate(file, mode, offset, len, NULL,
-> +					     &sync);
-> +	if (error)
-> +		return error;
-> +
-> +	switch (sync) {
-> +	case XFS_FALLOC_SYNC_DATA:
-> +		return xfs_file_fsync(file, offset, offset + len - 1, 0);
+  9d06960341ec ("xfs: don't open code XFS_FILBLKS_MIN in xfs_bmapi_write")
+  2a9b99d45be0 ("xfs: pass the actual offset and len to allocate to
+                 xfs_bmapi_allocate")
+  21255afdd729 ("xfs: do not allocate the entire delalloc extent in
+                 xfs_bmapi_write")
 
-[Severity: Medium]
-Does calling xfs_file_fsync() directly bypass sync_lazytime() on
-SB_LAZYTIME mounts?
+What I ran, on vanilla kernels in a VM:
 
-On a lazytime mount, file_modified() only marks I_DIRTY_TIME without
-logging a transaction.  For a synchronous sub-block FALLOC_FL_PUNCH_HOLE
-within an already-written block, no metadata transaction runs, so the
-mtime and ctime updates stay unjournaled and are lost on a power cut.
+  6.1.137                              ENOSPC, the file system stays up
+  6.1.137 + ddbfb6adb059               shutdown
+  6.1.196                              shutdown
+  6.1.196 + the three commits          ok
+  6.6.166                              shutdown
+  6.6.166 + the three commits          ok
+  6.12.123                             ok
+  6.12.123 with 21255afdd729 reverted  shutdown
 
-Calling vfs_fsync_range(file, offset, offset + len - 1, 0) instead would
-run sync_lazytime() -> xfs_vn_sync_lazytime() before forcing the log,
-matching generic_write_sync().
+6.1.196 with the three commits, 7e51399bf330, XFS_DEBUG and
+XFS_ASSERT_FATAL ran 500 random programs with no assertion.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226104018.4338=
-4-1-fanjingbo1@gmail.com?part=3D1
+d69bee6a35d3 ("xfs: fix xfs_bmap_add_extent_delay_real for partial
+conversions"), of the same series, is already in both branches.
+
+Please take 7e51399bf330 ("iomap: cap DIO reads at the last block of the
+file") together with the three. Without it, they make a false -EIO of
+direct reads easier to hit. I asked stable@ for it in a separate message.
+
+I send the reproducer to the maintainers only.
+
+This was found and tested with the help of an AI assistant (Claude Code).
+
+Thanks,
+Valerio Ruggeri
