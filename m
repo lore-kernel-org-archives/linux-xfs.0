@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469717;
-	b=XnLJ7VXJNpYNgR9wQBA/yvxI1+krP4mMcBiwllF2KULrKaJMl+x5KSOTpR0zQHHt7f1S
-	 n+9m7cD3zt7oxdBoDp5g8qbXM5g18Em1RmwT/sbhFARZaZMa1AUxVPLOVwTdCllb1hLSh
-	 Xq11qpxbtN9y7IC7JxXx/L+TS/vETXRCLEhHbRjrovXy55lNqEWsUUMsCjKfFFrEe/cZX
-	 cwP2yMsDctesvnd4GkkfJaxzRRuxIYfxizaqkvVkXUYJlns3Ro+sL0+t93YpEqjAstEYF
-	 zSFXQSw/wO18oIKYmU0UrqTz8HePYCvOZnQXe5BOui5A3elULcx8TMvFL+1fkjzVMbg==
+	t=1798469722;
+	b=YDW5DwWuOcgKnCC3z3r+snLAI9nyKiPZCIHrQVaZusUlyh9iqP46w8WkfLjRDia1zvp2
+	 XdOidwI9Blk9V2AZQwtg3NpO1N8Cyw5TmVSRqlnJYEMyoS09dCbbt9YEISOQ2dUMzgCyr
+	 x94eP2JXQB+CPvraowcpfiqehQSV8AcUTBaMX313s7geiGnP5Y441Ny0mt/2lx6zWlbQF
+	 SfSM4KQ+zE/wR68NFwr4S3pQjVin4Tw6k3S58bLrGEYB+kya4ILN8+mRBUe5Aa9jrQqc/
+	 hyzmSYt0ht6hQMHDjD1K/boJJzXs++TZ927uRfFn67u8IZzF0LawlH3sfM0dpW6MIhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469717;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469722;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fP/GPcVvfEsNJsSASkSarsrMMKB/ShWJvcaJr3wYyNQ=;
-	b=s1J7IqtyQowyuwPn0JkGeO9dQohlovhroC57q2nFOL2IKKWaGrw14LKLjcRwRpSq8DWq
-	 DcVkys4UmzNXiWogOIeruAG/IEoyLWWr4bL76cyS8zuRjEfhU8/PugcxB76+p997Ftbpf
-	 JNXiZVsihzCpdRrJRYUXKtTFVhnaJYn5ba89fbFt/dHh64mnifBrlLEcsw+yHDf2H1RLv
-	 RGJ/GvvoTW3gFub6L7gC2GYZVIRNLDptYUvG0Q5flCVO5rJSCTnvcC0RulUKJdv8vCz0B
-	 kauVatSQyJ7Mk/WB2wni/uBpp9JgJ3/xmFnthDNuR2wc7UIIsbaXaRLmBtE3wfvdGsA==
+	bh=9PopkKPjUWpd9hWU72TEvI96rwqyd80AxcwB/4YImdU=;
+	b=eLq5gyDL76JFDBnmhSdeLtzYASq5X+i9znuebt7o3HvtMnrwkFaNLaxfdfRCjJ7aOprp
+	 uotYhxBaauNVZu+enMysRUvSf3Dz2p3GW619D3Ch/eOnpA0OLmLNPC3cDIMN3N1iHPMf2
+	 EK1oTSuS/xl3ENrykdX4gp1Um8Kfetwlsql7rYfpXB72/vh/+O1h/mRd5pw3iAaiAy4Y/
+	 RyMtl+5CSMaUIvI1xJM6WPd/ND/LHYMAfHQGG7ZzCOvKSmFQd45oelLstspVAz72lb1Vs
+	 UuTPKP/079F69aCQF3X2Tzv3TGwnbyW6nFsJjFRSSBX9cQvW8/hz7VuUg4u0+E+mluA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccI2cb5l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdkE5B6u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489C3606A690;
-	Mon, 28 Dec 2026 14:55:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B01B606A682;
+	Mon, 28 Dec 2026 14:55:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccI2cb5l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8541B1F000DE;
-	Mon, 28 Dec 2026 14:55:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdkE5B6u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DB71F000E7;
+	Mon, 28 Dec 2026 14:55:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469716;
-	bh=fP/GPcVvfEsNJsSASkSarsrMMKB/ShWJvcaJr3wYyNQ=;
+	s=k20260515; t=1798469722;
+	bh=9PopkKPjUWpd9hWU72TEvI96rwqyd80AxcwB/4YImdU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ccI2cb5lL+P8HOxwjRIhqkkknwsMhLD77N5+hZ1+7xRFQC/vDix5u2C2gdLUdp+aH
-	 XulA3aqZ+FRf9Rpg2hNGwI2aJhwl9kU75Owp5zHTuJalBA0agwX7i8XgU3DumlAdQD
-	 fmc5Pk0G5Ju5AhapVlZOREUOmm8cFM/YHwM/iARvqQpDDA1UUzBLGWQBQ14eNxxWhE
-	 ez1Sb9mKdhQgo8m5SwasrHJ+utM/6Rscsqq0Uo7/xtFJvwVY/s6nmm38yr2i8/dQ3p
-	 adUCqKOmMC3F8L+p4ZQUW8Rc48AghgdBE7eZm8YT7jhI5dDNNtTIwCkX9Aa0e6FVV2
-	 avGVwrzo4OUmQ==
+	b=RdkE5B6uQGd+1iq0tHz7k/r0zvloU7wGFwNi32is2ceBL8GUnMnjUpjQuOCwuF71C
+	 eO4JqDMm+d6n3OkdvBwKYsisOqmaMpask0EGbrUzHrNgGHu8C+8bdpfub2Q5q68LVq
+	 /Rv6tK37VCzomedwIq5MJuTIkJctGJ8eCNQpN4tB9JPNtWRCTVWmpvgbscFQtDsCu/
+	 40XRwQucn9ZBoFRSldGpYeDOFbK/PZeU7rBeWmriNk1QJqVS9pKhcbO05VxDTlJsJJ
+	 /OTiXGGoKrEiTIp9MUzl0ksjJFWMHgOXba21pbeQU4cTkQkd7oOqx1enwzYnyvv6fJ
+	 oOLT/rjH46HWg==
 From: Anand Jain <asj@kernel.org>
-Date: Mon, 28 Dec 2026 22:54:49 +0800
-Subject: [PATCH v4 13/19] fstests: introduce _require_metadata_uuid()
- helper
+Date: Mon, 28 Dec 2026 22:54:52 +0800
+Subject: [PATCH v4 16/19] fstests: generic/744: use new helper
+ _require_clone_mount()
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-f_fsid-v4-13-91121a707594@kernel.org>
+Message-Id: <20261228-f_fsid-v4-16-91121a707594@kernel.org>
 References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 To: fstests@vger.kernel.org
@@ -63,55 +63,80 @@ Cc: zlang@kernel.org, linux-btrfs@vger.kernel.org,
  linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
  linux-xfs@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1231; i=asj@kernel.org;
- h=from:subject:message-id; bh=b1loG3t8rGlXpM/8Ppd3s0pygPcRyz1Hpwc+9KvJ+a0=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKiwiRH7FM7yautbyYv/zg3lHF3rWeStdj3z5+LazE
- gNn4vVZHaUsDGJcDLJiiixzPxrHv+uZ0Wh1fuINmDmsTCBDGLg4BWAiM/wZGfquzp+99H3qM7mE
- iP6/m5T8r4aJe5TuKa1RmsSVWzm3wY3hf1jcWymObYlTrcv6a7lm6PJM6Fx9aFeDc9zhh+k/Jju
- YcAIA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1958; i=asj@kernel.org;
+ h=from:subject:message-id; bh=1hS69vqdorL7z/nkcGaOlY9yejWTbDgeofmbrqjww0s=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKix5bsqWr/+mxqx0UnWjopWay0r7HZ9/OkVIR7pPy
+ NyRvHlVRykLgxgXg6yYIsvcj8bx73pmNFqdn3gDZg4rE8gQBi5OAZjItKMM/8u4N1/LWuKp+mPG
+ keyF++8Wv7po/dTN869GreXM6m9iGkoM/32Of6zqfKZdqeT4S6mP8eWf/pywY4d9ji6d3i5cOzH
+ 7IScA
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
 
-Add _require_metadata_uuid() to common/rc to check for the required
-userspace tools (xfs_admin and btrfstune) on XFS and Btrfs, and verify
-kernel metadata_uuid feature support on Btrfs before testing filesystem
-UUID changes.
+Replace _require_duplicate_fsid() with the newly introduced
+_require_clone_mount() helper to verify kernel support for mounting
+cloned block devices with duplicate UUIDs.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ common/rc         | 14 --------------
+ tests/generic/744 |  8 ++++----
+ 2 files changed, 4 insertions(+), 18 deletions(-)
 
 diff --git a/common/rc b/common/rc
-index e1ba510e5d28..d6ddd7464dab 100644
+index 1b69312ad969..1c243e322228 100644
 --- a/common/rc
 +++ b/common/rc
-@@ -6582,6 +6582,24 @@ _require_unique_f_fsid()
- 	esac
+@@ -6304,20 +6304,6 @@ _random_file() {
+ 	echo "$basedir/$(ls -U $basedir | shuf -n 1)"
  }
  
-+_require_metadata_uuid()
-+{
-+	case $FSTYP in
-+	xfs)
-+		# The xfs_admin utility is required to modify the filesystem UUID.
-+		# Kernel support for metadata_uuid has been present since 4.16, so
-+		# it is assumed to be available.
-+		_require_command "$XFS_ADMIN_PROG" "xfs_admin"
-+		;;
-+	btrfs)
-+		_require_fs_sysfs_feature_attr metadata_uuid
-+		_require_command "$BTRFS_TUNE_PROG" "btrfstune"
-+		;;
-+	*)
-+		_notrun "Require filesystem with metadata_uuid feature"
-+		;;
-+	esac
-+}
+-_require_duplicate_fsid()
+-{
+-	case "$FSTYP" in
+-	"btrfs")
+-		_require_fs_sysfs_feature_attr temp_fsid
+-		;;
+-	"ext4")
+-		;;
+-	*)
+-		_notrun "$FSTYP does not support duplicate fsid"
+-		;;
+-	esac
+-}
+-
+ # Can we find a program in the $PATH?
+ _have_program() {
+ 	command -v "$1" &>/dev/null
+diff --git a/tests/generic/744 b/tests/generic/744
+index cda10e0f66ba..330d86ce826a 100755
+--- a/tests/generic/744
++++ b/tests/generic/744
+@@ -25,8 +25,7 @@ _cleanup()
+ . ./common/filter
+ . ./common/reflink
  
- # Computes a percentage of the available space in a filesystem and
- # returns that quantity in MB. The percentage must not contain a percent
+-# Modify as appropriate.
+-_require_duplicate_fsid
++_require_clone_mount
+ _require_test
+ _require_block_device $TEST_DEV
+ _require_test_reflink
+@@ -66,11 +65,12 @@ loop_dev2=$(_create_loop_device "$loop_file2")
+ clone_filesystem ${loop_dev1} ${loop_dev2}
+ 
+ # Mounting original device
+-_mount $loop_dev1 $mnt1
++_mount $(_common_dev_mount_options) $(_clone_mount_options) $loop_dev1 $mnt1
+ $XFS_IO_PROG -fc 'pwrite -S 0x61 0 9000' $mnt1/foo | _filter_xfs_io
+ 
+ # Mounting cloned device
+-_mount $loop_dev2 $mnt2 || _fail "mount of cloned device failed"
++_mount $(_common_dev_mount_options) $(_clone_mount_options) $loop_dev2 $mnt2 \
++					|| _fail "mount of cloned device failed"
+ 
+ # cp reflink across two different filesystems must fail
+ _cp_reflink $mnt1/foo $mnt2/bar 2>&1 | _filter_test_dir
 
 -- 
 2.43.0
