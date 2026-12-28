@@ -1,32 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.87.16.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478206;
-	b=CuZE/GWl1igCv5cQgLGY+v/mQEBo8eAzIYkqwgol0Ruv1nH5gypX7+GqgX2etGuCGf0b
-	 pnfJd4qUmQVHsYDK1bkSAF/JkIRPc8k6GML4zJhJGa/fbIYqpjZnDI5Fx4c5ODLQpuzv/
-	 /MxX077qzkzdYEEbe+kOkCmDTEC6ASoIdz38d6BTpoU+QN2QWh6xf2bP/rfXGsrJNycYu
-	 DLI1e9qpgKlX2s0XueGgM11nMNkCqH3BD4s7EXcGxLEEx7KDCmolWSY1i3OR0PsHMPf6d
-	 ZN1EX93uEcIIkdTVFHK5HAvlxR6c6Ak9QVRvHofe3cQliJHcKR46eP/WNgmO0T1wIvg==
+	t=1798478290;
+	b=4YhgJKqAb/z/s+54Y1EYCeaVnNcrLc3+11NLBlopV6p+ipzZTlUoObbTqcxG+jGpvbdj
+	 TlOSMwmpbsAWN+QW3SXYE8RxbYq5RlSeFmsziUQCEYbUFmToTrJS7mTpwvf3Yb8F4ccqq
+	 dRBTAI9Ct+oKMrEwHzGfqYYrCDx4qtuhyF+9TxORFsEYcc3Do547xJatqAA6o5wN4XuqO
+	 8z0PL5K0EODwJQf6tKkqbhMsFOp5KngGNfh9pmTwGOjucRKqhmDNVbYBkiIjumdk2eS4e
+	 I3SpElNs7WWJyuzabx/3pwV/l0ZR8j4eq1xIgnwYE1Oi8jKwxhZeDqxDhkbinSF4g4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478206;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478290;
+	h=DMARC-Filter:Received:X-Loop:Subject:Reply-To:Resent-From:Resent-To:
+	 Resent-CC:X-Loop:Resent-Date:Resent-Message-ID:X-Debian-PR-Message:
+	 X-Debian-PR-Package:X-Debian-PR-Keywords:References:
+	 X-Debian-PR-Source:Received:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:X-Spam-Bayes:Received:Received:Received:
+	 DKIM-Signature:Date:From:To:Cc:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
 	bh=TlWfAnKDMlm4llHZcnVthIIF3XGVEKCEaqQbDHJHFrs=;
-	b=U+5m+TUzCLFyk5KVGyUnFjZxTzk0wqmhuKo50OULcvH4iYxX9G7n5uPPVfUFz+dLYz43
-	 Y2o8OYZciYEG+JYX1JEMWf4xcg8boovDsoQ7dlvGgBtQn4c8QDSdpmxL+T5+lsHpKxktM
-	 B75zs1BT6+emN2TZjeOWlaH3yr/r7110qulA0W2/9YO4iQzHLSy2YRbq2XM6dnoaJiT+1
-	 1McV2g++d9Zo1G9Q4oyfpQeWb8eP/dMQoXn9yzed2+8AJsm5k28FScWemSkHUWJAubGOg
-	 XPWkBoDirhR9lX9j4QrrqRzwhiahxYIXs031OehWRabilTRbY/4WCt/g8DOo82gIHfg==
+	b=wxFXCDgKj26UTY+aFy7Hlvx4PaofvkAUXauessIAAhxufR0wGh2egfBsBXBysfMbaKLS
+	 hh3L015glXVfTbLWJDx2cZdZ0nJtKDX0eHy8Hvvz09tYOMfp4HuH/ClumhysyT5gMkxHk
+	 pX4AwvJgo49JrS6f+RyssyU/GaYgoyJdBjPbDv10nynBFxopDsSu15X84S6BaFwGWC9wB
+	 g+cogWkIfyfZZVrtBeqQ+OvKdN17Yoh0jOkJtircwxNzU9gJ9VuoktYDGftSfXlXnN2mG
+	 YxUx/AXeCcx3QuS1I70v1wFW4qu5h66Xt+31Y0t6watk8a7Q53QE06cl4kpKjSFMOlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7wIfEe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=buxtehude.debian.org;
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7wIfEe;
+	arc=none smtp.remote-ip=209.87.16.39
+Received: from buxtehude.debian.org (buxtehude.debian.org [209.87.16.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A8D2C606A682
-	for <linux-xfs@vger.kernel.org>; Mon, 28 Dec 2026 17:16:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5372606A31F
+	for <linux-xfs@vger.kernel.org>; Mon, 28 Dec 2026 17:18:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5372606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buxtehude.debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7wIfEe
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7wIfEe
+Received: from debbugs by buxtehude.debian.org with local (Exim 4.96)
+	(envelope-from <debbugs@buxtehude.debian.org>)
+	id 1xiEMD-00Ewvv-2k;
+	Mon, 28 Dec 2026 17:18:01 +0000
+X-Loop: owner@bugs.debian.org
+Subject: Bug#1156637: [PATCH] debian: remove xfs_healer@-.service install override entirely
+Reply-To: "Darrick J. Wong" <djwong@kernel.org>, 1156637@bugs.debian.org
+Resent-From: "Darrick J. Wong" <djwong@kernel.org>
+Resent-To: debian-bugs-dist@lists.debian.org
+Resent-CC: linux-xfs@vger.kernel.org
+X-Loop: owner@bugs.debian.org
+Resent-Date: Mon, 28 Dec 2026 17:18:01 +0000
+Resent-Message-ID: <handler.1156637.B1156637.17984782103562538@bugs.debian.org>
+X-Debian-PR-Message: followup 1156637
+X-Debian-PR-Package: xfsprogs
+X-Debian-PR-Keywords: 
+References: <179660816398.11164.14987502874685250247.reportbug@fornost.bigon.be>
+X-Debian-PR-Source: xfsprogs
+Received: via spool by 1156637-submit@bugs.debian.org id=B1156637.17984782103562538
+          (code B ref 1156637); Mon, 28 Dec 2026 17:18:01 +0000
+Received: (at 1156637) by bugs.debian.org; 28 Dec 2026 17:16:50 +0000
+X-Spam-Level: 
+X-Spam-Bayes: score:0.0000 Tokens: new, 30; hammy, 150; neutral, 145; spammy,
+	0. spammytokens: hammytokens:0.000-+--systemctl, 0.000-+--prerm,
+	0.000-+--Signed-off-by, 0.000-+--Signedoffby, 0.000-+--U*bigon
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25]:51562)
+	by buxtehude.debian.org with utf8esmtps (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <djwong@kernel.org>)
+	id 1xiEL4-00Ewla-2p
+	for 1156637@bugs.debian.org;
+	Mon, 28 Dec 2026 17:16:50 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id CFC2261286;
+	Mon, 28 Dec 2026 17:16:46 +0000 (UTC)
 Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 77E091F000DA;
 	Mon, 28 Dec 2026 17:16:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
@@ -43,7 +88,6 @@ Date: Mon, 28 Dec 2026 09:16:45 -0800
 From: "Darrick J. Wong" <djwong@kernel.org>
 To: Andrey Albershteyn <aalbersh@redhat.com>
 Cc: bigon@debian.org, 1156637@bugs.debian.org, linux-xfs@vger.kernel.org
-Subject: [PATCH] debian: remove xfs_healer@-.service install override entirely
 Message-ID: <20261228171645.GA51435@frogsfrogsfrogs>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
@@ -56,6 +100,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Message-ID: <20261228171645.TfTE9ZAiCzqQEKSOoEp4GqtX43xsaTYCwa1BTL4ZQS0@z>
 
 From: Darrick J. Wong <djwong@kernel.org>
 
