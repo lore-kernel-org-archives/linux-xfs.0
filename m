@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469722;
-	b=YDW5DwWuOcgKnCC3z3r+snLAI9nyKiPZCIHrQVaZusUlyh9iqP46w8WkfLjRDia1zvp2
-	 XdOidwI9Blk9V2AZQwtg3NpO1N8Cyw5TmVSRqlnJYEMyoS09dCbbt9YEISOQ2dUMzgCyr
-	 x94eP2JXQB+CPvraowcpfiqehQSV8AcUTBaMX313s7geiGnP5Y441Ny0mt/2lx6zWlbQF
-	 SfSM4KQ+zE/wR68NFwr4S3pQjVin4Tw6k3S58bLrGEYB+kya4ILN8+mRBUe5Aa9jrQqc/
-	 hyzmSYt0ht6hQMHDjD1K/boJJzXs++TZ927uRfFn67u8IZzF0LawlH3sfM0dpW6MIhw==
+	t=1798469724;
+	b=bE8jntozg4kp57X6JLy8rwVrfjMFuCPIeU6L8H0ulXbWXM98HrAycsBcQG0b/645pfIA
+	 vWlpEFS8iggef85nGxvREZHaUP1FW8XZ74hHqTvZgqoIu1CyUIex8+9kZaAZYlnCwHsGK
+	 zBraaN55i8YlgGSRB22FQk0NjmCIHZUjRH6/XNiNCFXXpYL75nA/Lk/pnK/8tNMHHSPyK
+	 XIk5U+hLVhbVtXkTKatTjPtMYgps4B0P4Np6aQ9u7wjvmoMQxmapcHqrbJsP08TwHiaZ4
+	 JfqklOaCO/fF/KFNaPKNIgTxoor7BIL+sCa8CxptZekGxrWHDtdGrTqXtZ4eS/tckkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469724;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9PopkKPjUWpd9hWU72TEvI96rwqyd80AxcwB/4YImdU=;
-	b=eLq5gyDL76JFDBnmhSdeLtzYASq5X+i9znuebt7o3HvtMnrwkFaNLaxfdfRCjJ7aOprp
-	 uotYhxBaauNVZu+enMysRUvSf3Dz2p3GW619D3Ch/eOnpA0OLmLNPC3cDIMN3N1iHPMf2
-	 EK1oTSuS/xl3ENrykdX4gp1Um8Kfetwlsql7rYfpXB72/vh/+O1h/mRd5pw3iAaiAy4Y/
-	 RyMtl+5CSMaUIvI1xJM6WPd/ND/LHYMAfHQGG7ZzCOvKSmFQd45oelLstspVAz72lb1Vs
-	 UuTPKP/079F69aCQF3X2Tzv3TGwnbyW6nFsJjFRSSBX9cQvW8/hz7VuUg4u0+E+mluA==
+	bh=J95hVPSQWiyRJPTJ7+NZGQEegBLZpKQSgW3mUc7HtgE=;
+	b=I44g6IClajeNSVfFAgD4kvd/u1HMJleH152CgEHtkquytgR3njs79JOJ+LdwlOESdSqY
+	 HpOmmPpBAhm2+FyvsjKDfWEQtKypOP3zBxN9W+qnkt9CEPuUULdLgE+sbLmmlBGGK8/sW
+	 lcdlgxfASTwbpGLgU6/D+Pirb3bvmN0ebgHHSXDKxTA0gOLIyyZzqxduoRsoTJbN4qYLN
+	 yqsuMHkhhYeDQo8KOPhIlRoHMgRjNYBUHnsZXa+Qmcbn0cLrZBcsS1gu713lov4zZRqq9
+	 zJU6ZpEq6wj0E2cJDIoiYXSZiHkhiUnIWuoVa4TQm5raWysYB4E+65r/s748W6wJbnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdkE5B6u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEzWhbzs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B01B606A682;
-	Mon, 28 Dec 2026 14:55:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65EA7606A698;
+	Mon, 28 Dec 2026 14:55:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdkE5B6u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DB71F000E7;
-	Mon, 28 Dec 2026 14:55:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEzWhbzs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E005E1F00936;
+	Mon, 28 Dec 2026 14:55:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469722;
-	bh=9PopkKPjUWpd9hWU72TEvI96rwqyd80AxcwB/4YImdU=;
+	s=k20260515; t=1798469724;
+	bh=J95hVPSQWiyRJPTJ7+NZGQEegBLZpKQSgW3mUc7HtgE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=RdkE5B6uQGd+1iq0tHz7k/r0zvloU7wGFwNi32is2ceBL8GUnMnjUpjQuOCwuF71C
-	 eO4JqDMm+d6n3OkdvBwKYsisOqmaMpask0EGbrUzHrNgGHu8C+8bdpfub2Q5q68LVq
-	 /Rv6tK37VCzomedwIq5MJuTIkJctGJ8eCNQpN4tB9JPNtWRCTVWmpvgbscFQtDsCu/
-	 40XRwQucn9ZBoFRSldGpYeDOFbK/PZeU7rBeWmriNk1QJqVS9pKhcbO05VxDTlJsJJ
-	 /OTiXGGoKrEiTIp9MUzl0ksjJFWMHgOXba21pbeQU4cTkQkd7oOqx1enwzYnyvv6fJ
-	 oOLT/rjH46HWg==
+	b=cEzWhbzsvr7uLezXK+KGMHT6pcohE0RkpjbsSPiMWeGYrzH1nI7fGzSsmJCB5Lfzd
+	 6aoQ7ZRZ4zt4qIYe4FBGvmpDhj8yWCN+cq0r2QvI2qfPtvporH+rv2z49M3zOl0Wgb
+	 zGlXrIBH5CgEi7NIqAWugaSQZcfUUg6PLcL+aTgv5rvFrjnrKoLkTN80OJTgBi9aDa
+	 58ftD+O9gKR5yaAlZZXlHgzFyc58t6DpTL2SDKu2GbcvAsZ66mZ1iuLj6eBAxl89Bp
+	 0MjOWamH1m3cq0vHppnL0HAwYgpLN1mrVyYmY/Ih7bV5UIyCopzarYTU+AV+WcnfiG
+	 4sB/+hCbdwRGA==
 From: Anand Jain <asj@kernel.org>
-Date: Mon, 28 Dec 2026 22:54:52 +0800
-Subject: [PATCH v4 16/19] fstests: generic/744: use new helper
- _require_clone_mount()
+Date: Mon, 28 Dec 2026 22:54:53 +0800
+Subject: [PATCH v4 17/19] fstests: generic/744: migrate to
+ _create_cloned_loop_devs()
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-f_fsid-v4-16-91121a707594@kernel.org>
+Message-Id: <20261228-f_fsid-v4-17-91121a707594@kernel.org>
 References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 To: fstests@vger.kernel.org
@@ -63,80 +63,128 @@ Cc: zlang@kernel.org, linux-btrfs@vger.kernel.org,
  linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
  linux-xfs@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1958; i=asj@kernel.org;
- h=from:subject:message-id; bh=1hS69vqdorL7z/nkcGaOlY9yejWTbDgeofmbrqjww0s=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKix5bsqWr/+mxqx0UnWjopWay0r7HZ9/OkVIR7pPy
- NyRvHlVRykLgxgXg6yYIsvcj8bx73pmNFqdn3gDZg4rE8gQBi5OAZjItKMM/8u4N1/LWuKp+mPG
- keyF++8Wv7po/dTN869GreXM6m9iGkoM/32Of6zqfKZdqeT4S6mP8eWf/pywY4d9ji6d3i5cOzH
- 7IScA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3212; i=asj@kernel.org;
+ h=from:subject:message-id; bh=qFGLZU9CXWMzMBbTsBQDCAMaTBvWPxrPlpmlhjIG0f0=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKqy+rDQveisZcLf+0x+L/xmL93M+FvpnVvOYx/csR
+ /1Vb9a0jlIWBjEuBlkxRZa5H43j3/XMaLQ6P/EGzBxWJpAhDFycAjCRR2mMDOvSbMv+niyLtVU/
+ Ole9ZFv6zRlb1ZKXJAVqS7WuTkxym8Hwv0Dr98xrz5cv2yL8xb+FLcVqjVhAnqCZ71ZzlpnHTl8
+ 8yg4A
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
 
-Replace _require_duplicate_fsid() with the newly introduced
-_require_clone_mount() helper to verify kernel support for mounting
-cloned block devices with duplicate UUIDs.
+Switch generic/744 to use the common _create_cloned_loop_devs() helper
+to format, modify, and clone the underlying loop devices, avoiding
+open-coded clone setup and teardown logic.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc         | 14 --------------
- tests/generic/744 |  8 ++++----
- 2 files changed, 4 insertions(+), 18 deletions(-)
+ tests/generic/744 | 70 +++++++++++++++++++++----------------------------------
+ 1 file changed, 27 insertions(+), 43 deletions(-)
 
-diff --git a/common/rc b/common/rc
-index 1b69312ad969..1c243e322228 100644
---- a/common/rc
-+++ b/common/rc
-@@ -6304,20 +6304,6 @@ _random_file() {
- 	echo "$basedir/$(ls -U $basedir | shuf -n 1)"
- }
- 
--_require_duplicate_fsid()
--{
--	case "$FSTYP" in
--	"btrfs")
--		_require_fs_sysfs_feature_attr temp_fsid
--		;;
--	"ext4")
--		;;
--	*)
--		_notrun "$FSTYP does not support duplicate fsid"
--		;;
--	esac
--}
--
- # Can we find a program in the $PATH?
- _have_program() {
- 	command -v "$1" &>/dev/null
 diff --git a/tests/generic/744 b/tests/generic/744
-index cda10e0f66ba..330d86ce826a 100755
+index 330d86ce826a..c522d6f46713 100755
 --- a/tests/generic/744
 +++ b/tests/generic/744
-@@ -25,8 +25,7 @@ _cleanup()
+@@ -10,71 +10,55 @@
+ . ./common/preamble
+ _begin_fstest auto clone volume tempfsid
+ 
+-_cleanup()
+-{
+-	cd /
+-	rm -r -f $tmp.*
+-
+-	_unmount $mnt2 &> /dev/null
+-	_unmount $mnt1 &> /dev/null
+-	[ -b "$loop_dev2" ] && _destroy_loop_device $loop_dev2
+-	[ -b "$loop_dev1" ] && _destroy_loop_device $loop_dev1
+-	[ -n "$seq" ] && rm -rf $TEST_DIR/$seq
+-}
+-
  . ./common/filter
  . ./common/reflink
  
--# Modify as appropriate.
--_require_duplicate_fsid
-+_require_clone_mount
+-_require_clone_mount
  _require_test
  _require_block_device $TEST_DEV
  _require_test_reflink
-@@ -66,11 +65,12 @@ loop_dev2=$(_create_loop_device "$loop_file2")
- clone_filesystem ${loop_dev1} ${loop_dev2}
+ _require_cp_reflink
+ _require_loop
+ 
+-clone_filesystem()
++_cleanup()
+ {
+-	local dev1=$1
+-	local dev2=$2
+-
+-	_mkfs_dev $dev1
+-
+-	_mount $dev1 $mnt1
+-	$XFS_IO_PROG -fc 'pwrite -S 0x61 0 9000' $mnt1/foo >> $seqres.full
+-	_unmount $mnt1
++	cd /
++	rm -r -f $tmp.*
+ 
+-	# device dump of $dev1 to $dev2
+-	dd if=$dev1 of=$dev2 conv=fsync status=none || _fail "dd failed: $?"
++	_unmount $mnt2 &> /dev/null
++	_unmount $mnt1 &> /dev/null
++	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
+ }
+ 
+-[ -n "$seq" ] && rm -rf $TEST_DIR/$seq
+-mkdir $TEST_DIR/$seq
++add_foo()
++{
++	local orig_dev="$1"
++	local temp_mnt="$TEST_DIR/$seq/temp_mnt"
++
++	mkdir -p $temp_mnt
++	_mount $(_common_dev_mount_options) $(_clone_mount_options) $orig_dev $temp_mnt
++	$XFS_IO_PROG -fc 'pwrite -S 0x61 0 9000' $temp_mnt/foo >> $seqres.full
++	$XFS_IO_PROG -c 'fsync' $temp_mnt/foo
++	_unmount $temp_mnt
++}
+ 
++rm -rf $TEST_DIR/$seq 2>/dev/null
++mkdir -p $TEST_DIR/$seq
++# Setup base loop device and its clone
++devs=()
++_create_cloned_loop_devs devs add_foo
+ mnt1=$TEST_DIR/$seq/mnt1
+ mnt2=$TEST_DIR/$seq/mnt2
+-mkdir -p $mnt1 $mnt2
+-
+-loop_file1="$TEST_DIR/$seq/image1"
+-truncate -s 300m "$loop_file1"
+-loop_dev1=$(_create_loop_device "$loop_file1")
+-
+-loop_file2="$TEST_DIR/$seq/image2"
+-truncate -s 300m "$loop_file2"
+-loop_dev2=$(_create_loop_device "$loop_file2")
+-
+-clone_filesystem ${loop_dev1} ${loop_dev2}
++mkdir -p $mnt1
++mkdir -p $mnt2
  
  # Mounting original device
--_mount $loop_dev1 $mnt1
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) $loop_dev1 $mnt1
+-_mount $(_common_dev_mount_options) $(_clone_mount_options) $loop_dev1 $mnt1
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1
  $XFS_IO_PROG -fc 'pwrite -S 0x61 0 9000' $mnt1/foo | _filter_xfs_io
- 
+-
  # Mounting cloned device
--_mount $loop_dev2 $mnt2 || _fail "mount of cloned device failed"
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) $loop_dev2 $mnt2 \
-+					|| _fail "mount of cloned device failed"
+-_mount $(_common_dev_mount_options) $(_clone_mount_options) $loop_dev2 $mnt2 \
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 \
+ 					|| _fail "mount of cloned device failed"
  
  # cp reflink across two different filesystems must fail
  _cp_reflink $mnt1/foo $mnt2/bar 2>&1 | _filter_test_dir
+ 
+-# success, all done
+-status=0
+-exit
++_exit 0
 
 -- 
 2.43.0
