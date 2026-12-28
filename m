@@ -1,53 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446707;
-	b=DOtkzlx5XvkBPTzo+uMV89x9OOS3eRaTQF5nxP1kKcLUrKuCQwuU+7XkfnQaI+N/lMVl
-	 WPwPqX0STY6VFBFF09rZl4wqVSXA/aZvI5gHyG8H7S0h0V535doDDiLBeU3P4dyUHqdLT
-	 Qm1TY4DwjBOo8Gorc7uN7tf2dh+96I5vneD7kPKSEcTo3MMYM9ZLx26qBZg2RQSPfZNHl
-	 dyiYKhdd0AjZYRv+k9Gd+Z2AdpSPM/Z/drg7VvR1wDPDhTBkgWNRJQWpgwtlUSQBUB8OY
-	 6dZowYiGybQihefUzNX6nQgG6y+KkMdiU3vwMNHTWXMAGx+upEaCbsFEVmvXB4Ky5Vg==
+	t=1798462418;
+	b=KK25YrXNdWtiB0XIbL2+4DUnNaPltK/HwT5nLp2t64c20Iqj1TVLGkt+olpi5b+ygrtZ
+	 yGAuue3X8VKFSFotov0AGYu9ecPTFAsd2nVw/BtfCfmhwVUejLr2t7m8K1wh3TxyIKl2J
+	 g0qvhpKBvpC0b7wAHjdssDXXd0yAL36n83uGJdCi6Ghbsty9FHvHjcGtzuosqUGm7kQBp
+	 pLn7zMVhYloGWVnwxVOIlaDMgFIWz/rt6GabU46JMiPFa53WsrgBYibqhidmDdX9AX+C5
+	 0noM82ywWM+288b72xgCS0JTRVItEBSZbBWI6CDUcTxY8iredmiMsXKFu1yBVEM9K6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446707;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=qawL7LBI8yW1rrx69qre9Uvt9eAz0HJyYSxppMINk6Y=;
-	b=OeMILsi2VUDBtSTipEMFTeWiZSQRLhR3lsQmeZ2tAY1DuWnWYeV3YylsOqGm5NgtPEdH
-	 TGqMr9TqNRzVkWctgp0by/fR3UmvuB3K2fRI6dlXvOOwUl0fWQLpA8R0EBVLAtXtu/xkD
-	 wyttIMAbeu3JDDzRdSM2ykzowzIhL6YszXCsScHSegsv49KuLseQzYbagjTXjv91BjvFJ
-	 5Egto5ELyAD2vJ99ugkcSPyj0XL9jZ/eovfPq/wewSz85hUgHrAsWy02+OcI37F2fS7zE
-	 hBDeKPssCno3Qx9oI4oyz3r6f5v2FNWa5fIF5AokDeOlLj70Noz4PXsGCczWmk8S0QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462418;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yRRZ4/yfCTH21/P2mmQ07bapRVRHV9jiMN2NWtvoeQ8=;
+	b=aGaibyOuwJ0PbFlJZn5AFm7nwsxTnrhFTge9rku6u03NEuyKe1o7S/M0LVtzhrUhfhQt
+	 Zy1xhi1HvAOnS5Lde7xkB924PKICc44zBKJztCUHZew6G8v6NmxMelprs4e6PUtKTXdvJ
+	 3dT/qsvQdVqtOsFLDgir42YNtOScGUFfBhkbQnVCkY/B8mOj/Tp5GiT4t3jfZP4juJqBZ
+	 ivJTlnYtA0cnosH04zF2uQzwbv04MIpRV/BOa8++dlO2PoKjphMM/H069WKl++i6EcoAL
+	 7CEABQKARH2YXfHLLZ9k4m+jhVbEa4ZWgOiCiYT2qWcoQUUyaO3LSgdccGat2zKoWZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ghi4CWAz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="r1HrD/Xi";
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F88606A31F;
-	Mon, 28 Dec 2026 08:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DE0606A31F
+	for <linux-xfs@vger.kernel.org>; Mon, 28 Dec 2026 12:53:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79DE0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ghi4CWAz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93F901F000D9;
-	Mon, 28 Dec 2026 08:31:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798446706;
-	bh=qawL7LBI8yW1rrx69qre9Uvt9eAz0HJyYSxppMINk6Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ghi4CWAzUaKNfcgFDWwZZgzJMF4xkl5T6TsqYLDNYiPkGZCSPAyU4W6MjOUbHS+Ov
-	 izdjn8+DKUrZ7aWK8deqKMvtmpw3tYzxlpp09AJhGw5raH1wefRI4KKvyAGmmXULnh
-	 nlzwp6oLxhghOidcL3h9NFUVnIDwx18Ok+jJpAaSKZJlAK53g4Es/vSpiWMFHDNSLZ
-	 SF+B0zSp5sXZ6lIfC5cb6SCgZfcSoZGs4mBPwYqXIW0akyTLVr2rtNapNm8lJ51NNJ
-	 iorJx3DQfKwhQhMR4Y4p+YwDb5JvSObc/W1IMxP0P9ZWewYRy54VOK2v6pLcHNaucX
-	 LqjOT8JY06kzQ==
-Date: Mon, 28 Dec 2026 09:31:42 +0100
-From: Carlos Maiolino <cem@kernel.org>
-To: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] xfs: slab-out-of-bounds read in
- xfs_btree_lookup_get_block()
-Message-ID: <azIebjOYOZAJtHpq@cronus.toxiclabs.cc>
-References: <41033B0C-C61B-424C-837D-03CC3D12D178@m.fudan.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r1HrD/Xi
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f776e574d7so50085115ad.2
+        for <linux-xfs@vger.kernel.org>; Mon, 28 Dec 2026 04:53:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798462418; x=1799067218; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yRRZ4/yfCTH21/P2mmQ07bapRVRHV9jiMN2NWtvoeQ8=;
+        b=r1HrD/Xi+v6+u1FRZ1egHHnln/wGRjPmcHCs2NjBLLEDCyf69mzvGY/nc18f7OyZZA
+         w+I8hsZdchFCB6E13qUDJ+49hhGUGn5Qkb95SXnDwZrrTHzetU+S0gLOjyVFICWfwETw
+         GvCDp2jkp3BLQy/TF4rSOfMAzxO4WxFM7gMiMpEnTyL1koa/1n3ChqwF+h6WsvSA3FOw
+         7acxdB9PfNzt8Zc4jsgKoreaG0qnHv3O3hc1/fAahpZJfmSRDaTWbxN+2yfhqL3IE05z
+         qzQSc3c9xXNtMpPy24FxdvU9JjI0CxTKAXXvwPLxirQL3Oi2ISJuQ4PLxW2LE8Ib3n2C
+         XONg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798462418; x=1799067218;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yRRZ4/yfCTH21/P2mmQ07bapRVRHV9jiMN2NWtvoeQ8=;
+        b=v01JkIe34VzKMY0FEXhB58ffqCbXzO6rP6fEHPEucW0E2ARrM2+AxXv/+o8XHnmKm0
+         zeFeJbw/HgOgASlpB9RqV00olN8WuPKya/egHWebNkuXFXagv6FSPiWZSrrWBXLgDjnK
+         A1IbeGs/xQC08A2wJ8otzwHUkkZ7SWNpcYq3zI9QgHhIbW6YWyghNnN4Nd/seufQ6LOg
+         s+ReDxWhIzwh59SpXst9V9AS7z2c5Z/o05t6g89VHCQvx3JHzaZpERzozPx13VAX9qA8
+         vKBjnS5O13e2XzDDcjHRtnciMJTwvVfDKQyVXo28GJU/lsHuD/KxRbx8NxYkLPA1re+t
+         SRXg==
+X-Gm-Message-State: AB4q+uH4ZVctBgVAMpSBT0tE5vkRdg8LgusMMg2hC6GP8zP+bPrB6HH7
+	K+TqSBmAzIXtsghIldKzuLRFVte9jN4C26Enn5kPqzwFvAXHPem0AqOl
+X-Gm-Gg: AZFdTZcGCokmXNPbveJEUpfI/CPt4HAG8hdre/Gs3pE5UuVBGXbR6+16vi0v09Lo6ft
+	Wa7Xy1qdhgcpSyyIGlLQ4Nfd24B7XYQz4E1JizwhIJLNSyfccI+hbbKBHxofxk1jnTGgG/4K6/Y
+	Pu7bJ47M2GNIZc968HYF8Y7CCDoy1Od4YPj+wAMC6vY/TKvdjGAF/YjMPJX7nqziPqhC2ZX8thv
+	JVXrl3t4pZKsbtaWuLiRqx6ViDcewPHzaepI/u9KCly45PtJ5SONEY341W8exI1rb5JBPSZyO1F
+	WjXFWSbMNveA7n8L14oXNshC3I3oJ70YTYDngnrcZyqJyRPp4rxYIa7MnvntUcU5cGlHN+kiFVo
+	b9yXMS2Sobr0R4A+LmD12G2Rxifg8k2tb6d7xncs42/hvp5nABfUo7Xz9ZGDVD/xzgP0qL6vkPW
+	deHg1Zl7r5WwiXIFmD2UDhsiMGSn6SxkVKKuG4a7xclhDs3tGItTxjNMAVSxmso3GZi6B6dzMWj
+	PgdErc3KtLtKU6GSW5Xi6qnqz3IeVs096E90Mg76ymV24p+QcakjZrXKJqbRu8SQsb+H382oa10
+	Xxp7C3Ka9hdEDUeBxtQWRs82i6SXKoQYtFXc1lyysh0NBbRfQ4rOHOags70YbCe8Toq9x+slIxm
+	y9q0vTZnWXmUplIydbPhVpgKb+/8iZKZcHA6YmaIyOZDi30KwH7w+gA==
+X-Received: by 2002:a17:903:950:b0:2f7:2723:668d with SMTP id d9443c01a7336-2f7721290c0mr168690895ad.32.1798462417764;
+        Mon, 28 Dec 2026 04:53:37 -0800 (PST)
+Received: from yafangs-Air ([240e:46d:2200:6d39:dd1f:d1be:3c1b:87f6])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7a4f45381sm92686675ad.14.2026.12.28.04.53.35
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 28 Dec 2026 04:53:37 -0800 (PST)
+From: Yafang Shao <laoar.shao@gmail.com>
+To: cem@kernel.org,
+	dgc@kernel.org
+Cc: linux-xfs@vger.kernel.org,
+	Yafang Shao <laoar.shao@gmail.com>,
+	Christoph Hellwig <hch@lst.de>
+Subject: [PATCH] xfs: preserve XBF_READ_AHEAD for buffer backing memory allocation
+Date: Mon, 28 Dec 2026 20:53:21 +0800
+Message-ID: <20261228125321.24568-1-laoar.shao@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -57,106 +95,59 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <41033B0C-C61B-424C-837D-03CC3D12D178@m.fudan.edu.cn>
 
-On Sat, Dec 19, 2026 at 09:00:02PM +0800, 胡焜 wrote:
-> Hi Carlos,
-> 
-> Mounting a crafted XFS image triggers an 8-byte slab-out-of-bounds read
-> in xfs_btree_lookup_get_block() during mount-time CoW leftover recovery
-> on next-20261217 (4ec6bc80cce1).
-> 
-> During xfs_mountfs -> xfs_log_mount_finish -> xlog_recover_finish ->
-> xfs_reflink_recover_cow -> xfs_refcount_recover_cow_leftovers,
-> xfs_refcountbt_init_cursor() allocates a 216-byte cursor from
-> xfs_refcbt_cur. When xfs_btree_lookup() descends via
-> xfs_btree_lookup_get_block(), reading cur->bc_levels[level].bp at
-> fs/xfs/libxfs/xfs_btree.c:1898 accesses 8 bytes right past the end of
-> the allocated cursor object.
-> 
-> Tested on:
->   linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
->   x86_64 QEMU, gcc 11.5.0
+Commit 1ec1207722c8 ("xfs: call xfs_buf_alloc_backing_mem from _xfs_buf_alloc")
+moved xfs_buf_alloc_backing_mem() after stripping transient lookup flags
+(including XBF_READ_AHEAD) from flags.
 
-Did you try older versions?
+As a result, when allocating backing memory for a newly allocated readahead
+buffer, xfs_buf_alloc_backing_mem() never sees XBF_READ_AHEAD and fails to
+set __GFP_NORETRY. Under memory pressure, readahead allocations therefore
+cannot fail fast: small allocations are forced into __GFP_NOFAIL, and
+larger allocations fall back to an unbounded vmalloc retry loop.
 
-> 
-> Config & reproducer:
->   https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261217.config
->   https://raw.githubusercontent.com/pghk13/poc/main/xfs-xfs_btree_lookup_get_block/repro.c
-> 
->   gcc -O2 -pthread repro.c -o repro && ./repro
-> 
-> KASAN report:
-> 
-> BUG: KASAN: slab-out-of-bounds in xfs_btree_lookup_get_block.part.0 (fs/xfs/libxfs/xfs_btree.c:1898)
-> Read of size 8 at addr ffff888101f2adf8 by task poc/255
-> 
-> CPU: 0 UID: 0 PID: 255 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 PREEMPT(lazy)
-> Call Trace:
-> <TASK>
-> dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-> print_address_description.constprop.0 (mm/kasan/report.c:378)
-> print_report (mm/kasan/report.c:482)
-> kasan_report (mm/kasan/report.c:595)
-> __asan_report_load8_noabort (mm/kasan/report_generic.c:381)
-> xfs_btree_lookup_get_block.part.0 (fs/xfs/libxfs/xfs_btree.c:1898)
-> xfs_btree_lookup (fs/xfs/libxfs/xfs_btree.c:2058 fs/xfs/libxfs/xfs_btree.c:2018)
-> xfs_btree_simple_query_range (fs/xfs/libxfs/xfs_btree.c:5056)
-> xfs_btree_query_range (fs/xfs/libxfs/xfs_btree.c:5296)
-> xfs_refcount_recover_cow_leftovers (fs/xfs/libxfs/xfs_refcount.c:2049)
-> xfs_reflink_recover_cow (fs/xfs/xfs_reflink.c:1118)
-> xlog_recover_finish (fs/xfs/xfs_log_recover.c:3562)
-> xfs_log_mount_finish (fs/xfs/xfs_log.c:700)
-> xfs_mountfs (fs/xfs/xfs_mount.c:1178)
-> xfs_fs_fill_super (fs/xfs/xfs_super.c:1999)
-> get_tree_bdev_flags (fs/super.c:2111)
-> get_tree_bdev (fs/super.c:2134)
-> xfs_fs_get_tree (fs/xfs/xfs_super.c:2046)
-> vfs_get_tree (fs/super.c:2171)
-> fc_mount (fs/namespace.c:1295)
-> do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
-> path_mount (fs/namespace.c:4508)
-> __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 fs/namespace.c:4725 fs/namespace.c:4725)
-> </TASK>
-> 
-> Allocated by task 255:
->  __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
->  kmem_cache_alloc_noprof (include/linux/kasan.h:258 mm/slub.c:4769 mm/slub.c:5093 mm/slub.c:5107)
->  xfs_refcountbt_init_cursor (fs/xfs/libxfs/xfs_btree.h:688 fs/xfs/libxfs/xfs_refcount_btree.c:366)
->  xfs_refcount_recover_cow_leftovers (fs/xfs/libxfs/xfs_refcount.c:2045)
->  xfs_reflink_recover_cow (fs/xfs/xfs_reflink.c:1118)
->  xlog_recover_finish (fs/xfs/xfs_log_recover.c:3562)
->  xfs_log_mount_finish (fs/xfs/xfs_log.c:700)
->  xfs_mountfs (fs/xfs/xfs_mount.c:1178)
->  xfs_fs_fill_super (fs/xfs/xfs_super.c:1999)
->  get_tree_bdev_flags (fs/super.c:2111)
->  get_tree_bdev (fs/super.c:2134)
->  xfs_fs_get_tree (fs/xfs/xfs_super.c:2046)
->  vfs_get_tree (fs/super.c:2171)
->  fc_mount (fs/namespace.c:1295)
->  do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
->  path_mount (fs/namespace.c:4508)
->  __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 fs/namespace.c:4725 fs/namespace.c:4725)
-> 
-> The buggy address belongs to the object at ffff888101f2ad20
-> which belongs to the cache xfs_refcbt_cur of size 216
-> The buggy address is located 0 bytes to the right of
-> allocated 216-byte region [ffff888101f2ad20, ffff888101f2adf8)
-> 
-> The buggy address belongs to the physical page:
-> page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x101f2a
-> 
-> Memory state around the buggy address:
->  ffff888101f2ac80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->  ffff888101f2ad00: fc fc fc fc 00 00 00 00 00 00 00 00 00 00 00 00
-> >ffff888101f2ad80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
->                                                                 ^
->  ffff888101f2ae00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->  ffff888101f2ae80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-> 
-> Thanks,
-> Kun
+Fix this by only masking out transient flags when assigning bp->b_flags,
+keeping flags intact for xfs_buf_alloc_backing_mem(). It only inspects
+XBF_READ and XBF_READ_AHEAD, so leaving the other transient flags in flags
+is harmless.
+
+Fixes: 1ec1207722c8 ("xfs: call xfs_buf_alloc_backing_mem from _xfs_buf_alloc")
+Signed-off-by: Yafang Shao <laoar.shao@gmail.com>
+Cc: Christoph Hellwig <hch@lst.de>
+---
+ fs/xfs/xfs_buf.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/fs/xfs/xfs_buf.c b/fs/xfs/xfs_buf.c
+index 6c93b4f5629c..77d5878d7d08 100644
+--- a/fs/xfs/xfs_buf.c
++++ b/fs/xfs/xfs_buf.c
+@@ -309,11 +309,6 @@ xfs_buf_alloc(
+ 	bp = kmem_cache_zalloc(xfs_buf_cache,
+ 			GFP_KERNEL | __GFP_NOLOCKDEP | __GFP_NOFAIL);
+ 
+-	/*
+-	 * We don't want certain flags to appear in b_flags unless they are
+-	 * specifically set by later operations on the buffer.
+-	 */
+-	flags &= ~(XBF_TRYLOCK | XBF_ASYNC | XBF_READ_AHEAD);
+ 	lockref_init(&bp->b_lockref);
+ 	sema_init(&bp->b_sema, 1); /* unlocked */
+ 	atomic_set(&bp->b_lru_ref, 1);
+@@ -323,7 +318,11 @@ xfs_buf_alloc(
+ 	INIT_LIST_HEAD(&bp->b_li_list);
+ 	bp->b_target = target;
+ 	bp->b_mount = target->bt_mount;
+-	WRITE_ONCE(bp->b_flags, flags);
++	/*
++	 * We don't want certain flags to appear in b_flags unless they are
++	 * specifically set by later operations on the buffer.
++	 */
++	WRITE_ONCE(bp->b_flags, flags & ~(XBF_TRYLOCK | XBF_ASYNC | XBF_READ_AHEAD));
+ 	bp->b_rhash_key = map[0].bm_bn;
+ 	bp->b_length = 0;
+ 	bp->b_map_count = nmaps;
+-- 
+2.52.0
+
