@@ -1,54 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475852;
-	b=ZsKbYoWGC3BPtqqgqN768O2O9t5zTD5TKuwRZDXd5Rt7zUV2ktFHi2CHUKXWtmiI92I9
-	 EZ818Km02t8HCs2lScUIprMQmOQ/dkPSm9hW/wSg0gvZhhVm0+X0GhwkmFn96yogPyBbn
-	 C9zfGB1SvyZ4tLQ4pZ8efJz+r/Y+dbQCnbcZ5Oea+gajB7b+Bc38yBZiOfPYl2vfKMFUW
-	 o4OsIBxHQPiKHpcDJQRRbqHRr/CtP3wfGLNvZCFc3w9spiLQH/T98p5GChwArNjX+A4Bj
-	 XC9+O5FZsi6mdpnHE+qtNjVH0ZJifj/wsYNYpcZKLBSjAKaSH+dytQnc0dsfz3Y6vKA==
+	t=1798478206;
+	b=CuZE/GWl1igCv5cQgLGY+v/mQEBo8eAzIYkqwgol0Ruv1nH5gypX7+GqgX2etGuCGf0b
+	 pnfJd4qUmQVHsYDK1bkSAF/JkIRPc8k6GML4zJhJGa/fbIYqpjZnDI5Fx4c5ODLQpuzv/
+	 /MxX077qzkzdYEEbe+kOkCmDTEC6ASoIdz38d6BTpoU+QN2QWh6xf2bP/rfXGsrJNycYu
+	 DLI1e9qpgKlX2s0XueGgM11nMNkCqH3BD4s7EXcGxLEEx7KDCmolWSY1i3OR0PsHMPf6d
+	 ZN1EX93uEcIIkdTVFHK5HAvlxR6c6Ak9QVRvHofe3cQliJHcKR46eP/WNgmO0T1wIvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475852;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=bbxJ0uL8z+0qhC6YArNKZpBjCJV3S3c1ULWauvXWXVU=;
-	b=VEFbAdY+/IxcehBqaslM09vS+GrFbVOOIIRcJmuhHgjSG+u3+kxcFOfJLbM5DVWljuN6
-	 Jl+aUwPP0yc+gHSq6PMTSS85P+T3uwMSoU2og8EPG9eg1OlhG5WZUYa4ZfZiuNIenHbdl
-	 gv9ITAXVKoN7lm3+MB1nWfhPY0t6CEc8a5OMA9bwGpTioUw7GlOBK+aER1UO6548vSrqj
-	 HAbjFB+8Ekt51AOeNYTlRc3lP/mbkEq1LnU4gAFzSId4JTICdqE7YUoDkqCZz+J1+pOOo
-	 WvwhViVwVUYFhNWlhzXR2V7BbSQhumTzlffMXjkmHqDhTQUenh6qYVHfrbVTqBFiFfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478206;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=TlWfAnKDMlm4llHZcnVthIIF3XGVEKCEaqQbDHJHFrs=;
+	b=U+5m+TUzCLFyk5KVGyUnFjZxTzk0wqmhuKo50OULcvH4iYxX9G7n5uPPVfUFz+dLYz43
+	 Y2o8OYZciYEG+JYX1JEMWf4xcg8boovDsoQ7dlvGgBtQn4c8QDSdpmxL+T5+lsHpKxktM
+	 B75zs1BT6+emN2TZjeOWlaH3yr/r7110qulA0W2/9YO4iQzHLSy2YRbq2XM6dnoaJiT+1
+	 1McV2g++d9Zo1G9Q4oyfpQeWb8eP/dMQoXn9yzed2+8AJsm5k28FScWemSkHUWJAubGOg
+	 XPWkBoDirhR9lX9j4QrrqRzwhiahxYIXs031OehWRabilTRbY/4WCt/g8DOo82gIHfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7wIfEe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73414606A335
-	for <linux-xfs@vger.kernel.org>; Mon, 28 Dec 2026 16:37:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73414606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8668ac7d686so5341465a34.1
-        for <linux-xfs@vger.kernel.org>; Mon, 28 Dec 2026 08:37:32 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798475851; x=1799080651;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bbxJ0uL8z+0qhC6YArNKZpBjCJV3S3c1ULWauvXWXVU=;
-        b=Vw7EyVp4oQTAFcyWjYY+OzBLeTNSo/0K6tQ0MZ8ZfH8EJmFgaxtGtSPrvH4D/aCDYu
-         5Tz4CtlWnS1QGWqLJueLOEFS9czd6fP73tVYFin9EgRnPYJcQAm2P+moYMI2XuaPi+A7
-         b5jUGAGYKehOaH3QBAeR4o8Jn+792ONkvokGu1jRSqUUEf5oXtuVmFMCZlxRQpbGNjM8
-         jlxB56v+Pf3cRhr5moVZsViOh7HW5/ZORVzNe3BcjNClbnX5akE44Eo0OfphMvk3H+5G
-         BUPvogkeWDm/JYAFwNMwExcdMQOSmhQdMW46jFkgMee3PuQxxA2A/Y0MXqZgLKqym2St
-         bZqQ==
-X-Forwarded-Encrypted: i=1; AL+hErEY9IW0p2SVd3nEZfMnxFRm+NWX1+kst7G4gXA01OhAXJPxCx1tKNT/GEKtILp2rdbJalYNyGyn4iA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+xz7gAKnc312d+SrA4tjU2NE28MYOIWIZXzBDbm50B+/U2rq9
-	0w2bXZKLXBpAl0Sb1ZQtROdbZWEGMqTRYsmZFJyB+cP0dKlIZHinj+SPi4Xoq/B67YwpPwZNty7
-	LMA7Ifsn3p20cCnZP2AbyTSvlW8zVz8lNr/NMF55D2kcL97L2NBSRTjpIiDM=
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A8D2C606A682
+	for <linux-xfs@vger.kernel.org>; Mon, 28 Dec 2026 17:16:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM7wIfEe
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 77E091F000DA;
+	Mon, 28 Dec 2026 17:16:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798478206;
+	bh=TlWfAnKDMlm4llHZcnVthIIF3XGVEKCEaqQbDHJHFrs=;
+	h=Date:From:To:Cc:Subject;
+	b=QM7wIfEeU+Uc0G9jkNF1vLmH2NStuXtOO8r0H4Y1YfD6ByxoopuLiRBhl4EH4zeul
+	 Nu7R+ePuhg7iHFtiSqNw+POJc2TPiXBmrW/yTtDtzYFykg16uWSZ3f0xUG5IgMOEfC
+	 XkbXd1IJt3c+7zEoPw2hXPDIER0dNyzfht+iUsPBgrMDXjGZ+6gsKJb23ACKyG2prB
+	 hvWcUuwjq9Q7GpDGar/hURQuk5ZRa9rkGqC4HpiargKBBEk3YdywHzr6NrjlyK6s48
+	 jU/9pwxlLEwgIHBW2R5h1rhXVFu+UigeHwY/niDpxtxQLrspqOXsyX4NQWX3oYMYjx
+	 LJDnUa+CGINLw==
+Date: Mon, 28 Dec 2026 09:16:45 -0800
+From: "Darrick J. Wong" <djwong@kernel.org>
+To: Andrey Albershteyn <aalbersh@redhat.com>
+Cc: bigon@debian.org, 1156637@bugs.debian.org, linux-xfs@vger.kernel.org
+Subject: [PATCH] debian: remove xfs_healer@-.service install override entirely
+Message-ID: <20261228171645.GA51435@frogsfrogsfrogs>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -58,249 +54,89 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:15a2:b0:4b9:e88f:89dd with SMTP id
- 5614622812f47-589a334e79amr18139876b6e.43.1798475851481; Mon, 28 Dec 2026
- 08:37:31 -0800 (PST)
-Date: Mon, 28 Dec 2026 08:37:31 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b32904b.cb0b2b3a.6cf20.0076.GAE@google.com>
-Subject: [syzbot] [xfs?] KMSAN: kernel-infoleak in filemap_read (2)
-From: syzbot <syzbot+2fdbe744a0798c3d3a14@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, bpm@sgi.com, cem@kernel.org, dchinner@redhat.com, 
-	hch@lst.de, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Hello,
+From: Darrick J. Wong <djwong@kernel.org>
 
-syzbot found the following issue on:
+A Debian user complained about the packaging scripts forcibly enabling
+xfs_healer@-.service (aka xfs_healer for the root filesystem) even if
+the root filesystem isn't xfs.  Nowadays, xfs_healer_start is perfectly
+capable of probing for xfs mounts at startup and starting xfs_healer
+instances for each of them, which means that we no longer need the
+package scripts to do this statically via /etc/systemd overrides.
 
-HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=14295723580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
-dashboard link: https://syzkaller.appspot.com/bug?extid=2fdbe744a0798c3d3a14
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=12295723580000
+Get rid of the entire install section of the service file, remove the
+opencoded dh_installsystemd overrides in postinst/postrm, and purge
+any existing xfs_healer@- service enablement symlink that might exist.
+Note that this will leave any service *masking* symlink untouched.
 
-The issue was bisected by AI to:
-
-commit ee1a47ab0e77600fcbdf1c87d461bd8f3f63150d
-Author: Christoph Hellwig <hch@lst.de>
-Date:   Sun Apr 21 19:53:46 2013 +0000
-
-    xfs: add support for large btree blocks
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=e79c38ee-f093-4134-9741-4751f5e51a25
-
-AI-generated root cause summary:
-When initializing a CRC-enabled btree block header, __xfs_btree_init_block() in
-fs/xfs/libxfs/xfs_btree.c omits initializing bb_u.l.bb_crc (and bb_u.s.bb_crc
-for short-format blocks), even though it explicitly zeroes adjacent fields such
-as bb_pad. For on-disk xfs_buf-backed blocks this field is later filled by the
-write verifier, but in-core inode fork btree roots (ifp->if_broot) allocated
-without __GFP_ZERO in xfs_broot_realloc() and xfs_broot_alloc()
-(fs/xfs/libxfs/xfs_inode_fork.c) never pass through a buffer verifier. During
-xfs_bmap_extents_to_btree(), the newly allocated 1-record attr fork root retains
-4 uninitialized slab bytes in bb_u.l.bb_crc (offsets 64-67 of struct
-xfs_btree_block). xfs_inode_item_format_attr_fork() then copies the entire
-if_broot_bytes via xlog_format_copy() into the XFS log, which xlog_write_iovec()
-writes out to the underlying block device (a shmem-backed loop device), leaking
-those 4 bytes of stale kernel heap memory to userspace readers of the block
-device.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=2fdbe744a0798c3d3a14
-
-AI patch candidate, your feedback is welcome:
-xfs: initialize bb_crc in __xfs_btree_init_block()
-https://lore.kernel.org/all/469524f6-1387-4ecb-9c28-5a29bd96fa6e@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+2fdbe744a0798c3d3a14@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: ee1a47ab0e77 ("xfs: add support for large btree blocks")
-
-XFS (loop0): Ending clean mount
-xfs filesystem being mounted at /tmp/mnt_xfs supports timestamps until 2038-01-19 (0x7fffffff)
-=====================================================
-BUG: KMSAN: kernel-infoleak in instrument_copy_to_user include/linux/instrumented.h:131 [inline]
-BUG: KMSAN: kernel-infoleak in copy_to_user_iter lib/iov_iter.c:25 [inline]
-BUG: KMSAN: kernel-infoleak in iterate_ubuf include/linux/iov_iter.h:30 [inline]
-BUG: KMSAN: kernel-infoleak in iterate_and_advance2 include/linux/iov_iter.h:314 [inline]
-BUG: KMSAN: kernel-infoleak in iterate_and_advance include/linux/iov_iter.h:344 [inline]
-BUG: KMSAN: kernel-infoleak in _copy_to_iter+0xed7/0x36f0 lib/iov_iter.c:198
- instrument_copy_to_user include/linux/instrumented.h:131 [inline]
- copy_to_user_iter lib/iov_iter.c:25 [inline]
- iterate_ubuf include/linux/iov_iter.h:30 [inline]
- iterate_and_advance2 include/linux/iov_iter.h:314 [inline]
- iterate_and_advance include/linux/iov_iter.h:344 [inline]
- _copy_to_iter+0xed7/0x36f0 lib/iov_iter.c:198
- copy_page_to_iter+0x3e7/0x6e0 lib/iov_iter.c:370
- copy_folio_to_iter include/linux/uio.h:211 [inline]
- filemap_read+0xcbd/0x2410 mm/filemap.c:2925
- blkdev_read_iter+0xbda/0xef0 block/fops.c:897
- new_sync_read fs/read_write.c:478 [inline]
- vfs_read+0x8ea/0xf90 fs/read_write.c:559
- ksys_pread64 fs/read_write.c:749 [inline]
- __do_sys_pread64 fs/read_write.c:757 [inline]
- __se_sys_pread64 fs/read_write.c:754 [inline]
- __x64_sys_pread64+0x31d/0x450 fs/read_write.c:754
- x64_sys_call+0xfa0/0x3350 arch/x86/include/generated/asm/syscalls_64.h:18
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was stored to memory at:
- memcpy_to_iter lib/iov_iter.c:78 [inline]
- iterate_bvec include/linux/iov_iter.h:123 [inline]
- iterate_and_advance2 include/linux/iov_iter.h:318 [inline]
- iterate_and_advance include/linux/iov_iter.h:344 [inline]
- _copy_to_iter+0x12de/0x36f0 lib/iov_iter.c:198
- copy_page_to_iter+0x3e7/0x6e0 lib/iov_iter.c:370
- copy_folio_to_iter include/linux/uio.h:211 [inline]
- shmem_file_read_iter+0x818/0xff0 mm/shmem.c:3820
- lo_rw_aio+0x1411/0x1a20 drivers/block/loop.c:492
- do_req_filebacked drivers/block/loop.c:-1 [inline]
- loop_handle_cmd drivers/block/loop.c:1960 [inline]
- loop_process_work+0xbb6/0x1830 drivers/block/loop.c:1995
- loop_rootcg_workfn+0x2b/0x40 drivers/block/loop.c:2026
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Uninit was stored to memory at:
- memcpy_from_iter lib/iov_iter.c:86 [inline]
- iterate_bvec include/linux/iov_iter.h:123 [inline]
- iterate_and_advance2 include/linux/iov_iter.h:318 [inline]
- iterate_and_advance include/linux/iov_iter.h:344 [inline]
- __copy_from_iter lib/iov_iter.c:257 [inline]
- copy_folio_from_iter_atomic+0xdde/0x3a50 lib/iov_iter.c:487
- generic_perform_write+0xa5c/0x1250 mm/filemap.c:4444
- shmem_file_write_iter+0x2b7/0x2f0 mm/shmem.c:3872
- kiocb_write_iter include/linux/fs.h:2928 [inline]
- lo_rw_aio+0x134c/0x1a20 drivers/block/loop.c:490
- do_req_filebacked drivers/block/loop.c:-1 [inline]
- loop_handle_cmd drivers/block/loop.c:1960 [inline]
- loop_process_work+0xbb6/0x1830 drivers/block/loop.c:1995
- loop_rootcg_workfn+0x2b/0x40 drivers/block/loop.c:2026
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Uninit was stored to memory at:
- xlog_write_iovec fs/xfs/xfs_log.c:2002 [inline]
- xlog_write_full fs/xfs/xfs_log.c:2029 [inline]
- xlog_write+0x1a94/0x2110 fs/xfs/xfs_log.c:2269
- xlog_cil_write_chain fs/xfs/xfs_log_cil.c:1176 [inline]
- xlog_cil_push_work+0x3502/0x5040 fs/xfs/xfs_log_cil.c:1519
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Uninit was stored to memory at:
- xlog_format_copy fs/xfs/xfs_log.h:78 [inline]
- xfs_inode_item_format_attr_fork+0x6e7/0xa70 fs/xfs/xfs_inode_item.c:459
- xfs_inode_item_format+0x17f2/0x2410 fs/xfs/xfs_inode_item.c:680
- xlog_cil_insert_format_items fs/xfs/xfs_log_cil.c:603 [inline]
- xlog_cil_insert_items fs/xfs/xfs_log_cil.c:654 [inline]
- xlog_cil_commit+0x19cd/0x49e0 fs/xfs/xfs_log_cil.c:1846
- __xfs_trans_commit+0x54d/0xf30 fs/xfs/xfs_trans.c:872
- xfs_trans_commit+0x229/0x270 fs/xfs/xfs_trans.c:930
- xfs_attr_set+0x1ef4/0x2070 fs/xfs/libxfs/xfs_attr.c:1243
- xfs_attr_change+0x400/0x5a0 fs/xfs/xfs_xattr.c:128
- xfs_xattr_set+0x1d4/0x2f0 fs/xfs/xfs_xattr.c:186
- __vfs_setxattr+0x8ca/0x9c0 fs/xattr.c:245
- __vfs_setxattr_noperm+0x22a/0xae0 fs/xattr.c:279
- __vfs_setxattr_locked+0x1f8/0x580 fs/xattr.c:340
- vfs_setxattr+0x243/0x6e0 fs/xattr.c:366
- do_setxattr fs/xattr.c:698 [inline]
- filename_setxattr+0x396/0xcb0 fs/xattr.c:726
- path_setxattrat+0x702/0x800 fs/xattr.c:770
- __do_sys_setxattr fs/xattr.c:804 [inline]
- __se_sys_setxattr fs/xattr.c:800 [inline]
- __x64_sys_setxattr+0x100/0x1b0 fs/xattr.c:800
- x64_sys_call+0x125f/0x3350 arch/x86/include/generated/asm/syscalls_64.h:189
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was created at:
- slab_post_alloc_hook mm/slub.c:4785 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- __do_kmalloc_node mm/slub.c:5600 [inline]
- __kmalloc_node_track_caller_noprof+0x79d/0x1590 mm/slub.c:5732
- __do_krealloc mm/slub.c:7139 [inline]
- krealloc_node_align_noprof+0x4e0/0xf40 mm/slub.c:7160
- xfs_broot_realloc+0x361/0x480 fs/xfs/libxfs/xfs_inode_fork.c:431
- xfs_bmap_broot_realloc+0x527/0x650 fs/xfs/libxfs/xfs_bmap_btree.c:574
- xfs_bmap_extents_to_btree+0x204/0x1460 fs/xfs/libxfs/xfs_bmap.c:660
- xfs_bmap_add_extent_hole_real+0x2275/0x2da0 fs/xfs/libxfs/xfs_bmap.c:2721
- xfs_bmapi_allocate+0x4b78/0x4fb0 fs/xfs/libxfs/xfs_bmap.c:3910
- xfs_bmapi_write+0x10e4/0x26d0 fs/xfs/libxfs/xfs_bmap.c:4207
- xfs_attr_rmtval_set_blk+0x16a/0x380 fs/xfs/libxfs/xfs_attr_remote.c:644
- xfs_attr_rmtval_alloc fs/xfs/libxfs/xfs_attr.c:632 [inline]
- xfs_attr_set_iter+0x36e/0x7c80 fs/xfs/libxfs/xfs_attr.c:861
- xfs_attr_finish_item+0x16c/0x540 fs/xfs/xfs_attr_item.c:503
- xfs_defer_finish_one+0x540/0x1410 fs/xfs/libxfs/xfs_defer.c:595
- xfs_defer_finish_noroll+0x10e6/0x20f0 fs/xfs/libxfs/xfs_defer.c:709
- xfs_trans_commit+0x165/0x270 fs/xfs/xfs_trans.c:923
- xfs_attr_set+0x1ef4/0x2070 fs/xfs/libxfs/xfs_attr.c:1243
- xfs_attr_change+0x400/0x5a0 fs/xfs/xfs_xattr.c:128
- xfs_xattr_set+0x1d4/0x2f0 fs/xfs/xfs_xattr.c:186
- __vfs_setxattr+0x8ca/0x9c0 fs/xattr.c:245
- __vfs_setxattr_noperm+0x22a/0xae0 fs/xattr.c:279
- __vfs_setxattr_locked+0x1f8/0x580 fs/xattr.c:340
- vfs_setxattr+0x243/0x6e0 fs/xattr.c:366
- do_setxattr fs/xattr.c:698 [inline]
- filename_setxattr+0x396/0xcb0 fs/xattr.c:726
- path_setxattrat+0x702/0x800 fs/xattr.c:770
- __do_sys_setxattr fs/xattr.c:804 [inline]
- __se_sys_setxattr fs/xattr.c:800 [inline]
- __x64_sys_setxattr+0x100/0x1b0 fs/xattr.c:800
- x64_sys_call+0x125f/0x3350 arch/x86/include/generated/asm/syscalls_64.h:189
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Bytes 3168-3171 of 4096 are uninitialized
-Memory access of size 4096 starts at ffff888050900000
-Data copied to user address 00007ffd7056b220
-
-CPU: 0 UID: 0 PID: 6096 Comm: syz-executor262 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
-
+Link: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156637
+Cc: bigon@debian.org
+Cc: 1156637@bugs.debian.org
+Cc: <linux-xfs@vger.kernel.org> # v7.0.0
+Fixes: bd61d2b9c8527f ("debian: enable xfs_healer on the root filesystem by default")
+Signed-off-by: "Darrick J. Wong" <djwong@kernel.org>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ debian/postinst               |   10 ++++------
+ debian/prerm                  |   13 -------------
+ healer/xfs_healer@.service.in |    7 -------
+ 3 files changed, 4 insertions(+), 26 deletions(-)
+ delete mode 100644 debian/prerm
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+diff --git a/debian/postinst b/debian/postinst
+index 966dbb7626cab3..987fa4d8186984 100644
+--- a/debian/postinst
++++ b/debian/postinst
+@@ -21,13 +21,11 @@ case "${1}" in
+ esac
+ 
+ #DEBHELPER#
+-#
+-# dh_installsystemd doesn't handle template services even if we supply a
+-# default instance, so we'll install it here.
++
++# xfs_healer_start can start the service for the root filesystem; it's no
++# longer necessary for the package scripts to do this explicitly.
+ if [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ] ; then
+-	if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] || [ "$1" = "abort-remove" ] ; then
+-		/bin/systemctl enable xfs_healer@.service || true
+-	fi
++	systemctl disable xfs_healer@.service 2>/dev/null || true
+ fi
+ 
+ exit 0
+diff --git a/debian/prerm b/debian/prerm
+deleted file mode 100644
+index c526dcdd1d7103..00000000000000
+--- a/debian/prerm
++++ /dev/null
+@@ -1,13 +0,0 @@
+-#!/bin/sh
+-
+-set -e
+-
+-# dh_installsystemd doesn't handle template services even if we supply a
+-# default instance, so we'll install it here.
+-if [ -z "${DPKG_ROOT:-}" ] && [ "$1" = remove ] && [ -d /run/systemd/system ] ; then
+-	/bin/systemctl disable xfs_healer@.service || true
+-fi
+-
+-#DEBHELPER#
+-
+-exit 0
+diff --git a/healer/xfs_healer@.service.in b/healer/xfs_healer@.service.in
+index fd1aaf20e20bfd..e5edf646234061 100644
+--- a/healer/xfs_healer@.service.in
++++ b/healer/xfs_healer@.service.in
+@@ -99,10 +99,3 @@ UMask=7777
+ # No access to hardware /dev files except for block devices
+ ProtectClock=true
+ DevicePolicy=closed
+-
+-[Install]
+-WantedBy=multi-user.target
+-# If someone tries to enable the template itself, translate that into enabling
+-# this service on the root directory at systemd startup time.  In the
+-# initramfs, the udev rules in xfs_healer.rules run before systemd starts.
+-DefaultInstance=-
