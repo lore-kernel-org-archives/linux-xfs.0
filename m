@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536455;
-	b=n+vB3tAklJqmqahGdoFqgvPyt2J3hsLEF48JZFZxK9YQkBdBxerUZSLzmBXemxy0nuQC
-	 x70gOC0Qh9Xs9cuktQjupWOzWyGN4TxLru7VhcSMcTV8FFUGmxRYbG2cDdYWeutAg/EVV
-	 1PLn3Aqgk2pYyYZLphY8ICH58qqEh/4tZj/sUGakaAKrtJ+ot4rWmFTP9+MfYnNBcdKXL
-	 CIHCkgHZQODKs5UbcPvLV9gFIAyweLNxWRTN4FSzJ4NwWbKuz8Q7ucHcDnnjlmZ8KDuGQ
-	 SEkEO9WHOxUGa8xvFcOUuv0K0EK4xTu02gdhLvO5N1LA6G1YYtU5L4lu0Y6v71hPgkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536455;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=;
-	b=lO+78Fve3y5QuK+pReAGu/lWTfOAmV6Zazojaby54HZ4TIhHv0G+F+optHv1GFivhlBg
-	 z+U9K8KtQ2a1xqVu73cg21AGEpO+n0cEEpjzsAwON7QMxp7jJOjgoEq9eaWP4lD0Q9Vba
-	 jHLqq4cgvdmEmDFKMzv3ai3Z2/eC7+0Miz3ClAu/dUv35VzeKMot8TpDb6He1nqBz7ZDj
-	 sXTOxJFY1dT7UmiPcrE1lSyV6b5ZvYitEKeIynC5S6OqhmuE8RhyI6RiNiBFVdhYBj59t
-	 Gt5Q5RCUb6lyEFcotev/un0mP8yihhznbieNoU6OmL3a4bLVyPhnn/PU6hD15MyIHBw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRQVIPSv;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798548683;
+	b=zpY5ZGwVomKag6oB0OT/aloq6v9Ngn8xRaNXqHhyC/AZjTAXLDZ+DVAuyj7psE54h53M
+	 1xzdThnv6o6r5hykzzBzKvfMPucvDuktqUvMterowHVVw3tGO5fQGfYmKBr+ldTdnviJt
+	 lVrOYCS176Xz8EAoQDxxLAxi9ZK25X1Sbw+ZUqKbwjAN/8dkTBJ2AOUDU98lOmrimaoJ0
+	 vw7nNOB8obZTwq8ANzFpxGm+SYwZUfhceGeYOPkWM7L73QZkdawBXnSozz3neJHG+6TTl
+	 BvL6ze8VFcJJFbdVeJAEa7o8EVUeEWe7CsOMCroLJX/bKYQh4Dv4TCkAC//NOP4D5kw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548683;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=z8fIR5nVWPRBeUFJiJ8qKGrTJU2N+ADV/o/UtTbpxlQ=;
+	b=lDCVRMs5aAV+H9E6Kit3iZqLfGor+I18Vsf0XTyqD+H76kqIs8/KBSdgBas3GKFABHWH
+	 jPsIk5oVh/6O0rdZZmXJAZdJ59lKCL+TkbmqCrzWMafyEjToWs9fiaSi+K9rChBEf7HfA
+	 UcQImmAUnJY/ymXhvS5UmpH7uXxNRNnZzRV8kkrQRuXLf7wbxvb95kDgMQSGH8Eyu8Xs6
+	 Ma4/63EupKzwek1EW+FLKHleWjnk0VS8qOnHHo2n1ffDDRIAkDoqZTiDfibNLj+jlRAO0
+	 /WwaUAlZh88AzNe0/lPzACZ5HK9Lz5PYyhvtX8dVTDTMnqNp+tzpKaJP+ruDUfPawLw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GF7gT7Qf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76510606A31F;
-	Tue, 29 Dec 2026 09:27:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4C7606A31F;
+	Tue, 29 Dec 2026 12:51:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRQVIPSv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FCBF1F000D9;
-	Tue, 29 Dec 2026 09:27:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GF7gT7Qf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798548683;
+	b=0Q6OnWHrlDNUNKJXiAZ53ufUwFOaJp2pvq1ZnaAydlOuO4IICx4t9CmQZccC54pPDlu0
+	 VPcLSegeUIzLvmkDe2BV+eoilC8/bS9lroQzziDG4C0N5GN1MH9CBfcY4y/1+/gu4gc6W
+	 LlEwZfcwLn2Qdp1hHf/RyKAp8rj90VRz4Z8jAVZ5MQe3s60GQDsjlxRUeLlx8KyBEt6rh
+	 mjP5dC4CW32r3D+Kn7IrwHj9/XWUwfWVb2R7XIUWB/QBGKxExsfh0P/078lzEqJmHPRb8
+	 eRYLHF1x+9AwAJ1tWOmJj/c+VOuiNvymqGMMJ6OleAAhpOKwTv41DC6YHa4yHaoINyQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798548683;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=z8fIR5nVWPRBeUFJiJ8qKGrTJU2N+ADV/o/UtTbpxlQ=;
+	b=XnbS457ybw1QGGKomaQtWQ4feOTqMVSDABR10y9LPajvWBJj1ONNgxHhAG5hHm35hND3
+	 y3rFxG8xg3Md6Nm432uK2hCATXpXgk56CwT7Khx+bi2eGWf0PZSXTlNheDG2L+Mz73F1h
+	 tUFpDp3d9SHXTCI7olqcPrlOzo6g80rgIJO5pn755lJuHbvaXQVYCSHgGk1myzxH6ZOQ3
+	 2l47qO79yDPnTFaUW3Ea35QHczOvs0663l0EHBtkz7/Fu6CiNMNejB6YtrLAREV9adZJF
+	 bl2XhHrNg9Hl+syhPJ6dNtbiEow9zWsfQQ2O0JSJGF1C9MjZ/reHE/Bse7ze1eLzSMQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CBCF31F000DA;
+	Tue, 29 Dec 2026 12:51:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798536455;
-	bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WRQVIPSv7zVam06HEnSlS9CznqLH9obz56bZyBnzB+jgUPP0DnKqVDiJFRNSBkLNk
-	 ulGXEhQeVCh0J1pTrywXLdPpnB74YLD3AOc1DNZDbjN1DaMvm/qGKvQj1Q65wY/YXu
-	 NCypFbtHbez3vsJxbbb47W5xRUqAeYG1GUCQz3PXvBvMdeX5W9kVJJlgcKnh9xA1aZ
-	 aRu3RrYjFxZVeCMQEaKq/w3urQ5+PqdAeKmeC4MwsMdCzpNPNPUbzIrz9hCnCpax1M
-	 Gb2DOF7E98GgoFwuz/W6q9zXpHHia3DhDBnCaYOvJBsXKBrHkIqt0wh1tMx8Nj/B9R
-	 ZZX4HI4eJjxBQ==
-Date: Tue, 29 Dec 2026 17:27:29 +0800
-From: Zorro Lang <zlang@kernel.org>
-To: Anand Jain <asj@kernel.org>
-Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
-	linux-xfs@vger.kernel.org
-Subject: Re: [PATCH v4 05/19] fstests: add _require_fanotify_fid
-Message-ID: <azN84llDlPwapbhz@zlang-mailbox>
-Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-xfs@vger.kernel.org
-References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
- <20261228-f_fsid-v4-5-91121a707594@kernel.org>
+	s=k20260515; t=1798548683;
+	bh=z8fIR5nVWPRBeUFJiJ8qKGrTJU2N+ADV/o/UtTbpxlQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=GF7gT7Qf9+CpzmerSWamR9J/MtLvPUpBg72OeN+5TCpNtKbH6JJGzEvs2254YhjSE
+	 g2X38glO5JjqG/AI4UcQL1sbA6mP/qaIyHLWQOnEWMTMDSvQg56Vs5bX3VULRXE2KO
+	 6beRRT4z3Vb0nlm/CDeqH+UIhk2y0TDb4Ro9I86OjxHDYGMvtZJ2IJRbt2vOGY1UZX
+	 pVX/paqlxm1VIcSLpLvBgACVs3pWNCq2KUhvKeiyRtwa/MWaIUMe+hxRn6uNG1sNpm
+	 AhJ/gPgNYScJSugFskw1FXZnEr7lY1flfn1+BXmHU4TXk5RfKXzVz/VAHVFvQcohjp
+	 re551qBMcGT1g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5772A58663;
+	Tue, 29 Dec 2026 12:51:22 +0000 (UTC)
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Tue, 29 Dec 2026 14:51:20 +0200
+Subject: [PATCH] xfs: fix 32-bit wraparound in the buffer log item bitmap
+ bounds check
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -62,176 +83,100 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228-f_fsid-v4-5-91121a707594@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-p-28-v1-1-e4c2099cfb50@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAMesM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyML3QJdIGFqZGqUkmxubGBqnqgEVFpQlJqWWQE2JjoWwi8uTcpKTS4
+ B6VWqrQUAlZt2amgAAAA=
+X-Change-ID: 20261228-p-28-5252dc73057a
+To: Carlos Maiolino <cem@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, 
+ Ibrahim Hashimov <security@auditcode.ai>, Brian Foster <bfoster@redhat.com>
+Cc: linux-xfs@vger.kernel.org, Arad Cohen <arcohen@akamai.com>, 
+ stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548679; l=2845;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=dQJDKEp5hYr6Jf4qLwB1hMdsGX22ASMycQrMR4rVv7I=;
+ b=7POZfBQ+DadbHFe5wwbh/dWXzy7g/4EeW5SMZva1tG6Z3WP1S6WTFPEYHXYxqN7Ru1vlwxcP1
+ AHAlMAjsrWtCkBrEyNQpya30bfb8I+3AEQaryE/hspO4U2ZEYEVs6Ev
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
+Reply-To: smorag@akamai.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 28, 2026 at 10:54:41PM +0800, Anand Jain wrote:
-> fanotify fid support may not be compiled into the kernel or older
-> kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
-> fid is disabled / unsupported.
-> 
-> Signed-off-by: Anand Jain <asj@kernel.org>
-> ---
+From: Shahak Morag <smorag@akamai.com>
 
-This version is good to me,
-Reviewed-by: Zorro Lang <zlang@kernel.org>
+xlog_recover_do_reg_buffer() rejects a logged dirty region that does
+not fit in the recovered buffer, but computes the end of the region
+as ((uint)bit << XFS_BLF_SHIFT) + (nbits << XFS_BLF_SHIFT) in 32 bits.
+bit and nbits come from the on-disk bitmap, whose size is only
+limited by the length of the first log region, and that region can
+be grown without bound with continued op headers.
 
->  common/rc     | 16 ++++++++++++++++
->  src/Makefile  |  1 +
->  src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
->  3 files changed, 60 insertions(+), 3 deletions(-)
-> 
-> diff --git a/common/rc b/common/rc
-> index 83a371fd7f48..31c4877fc141 100644
-> --- a/common/rc
-> +++ b/common/rc
-> @@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
->  	esac
->  }
->  
-> +# this test requires that the kernel supports fanotify FID
-> +_require_fanotify_fid()
-> +{
-> +	$here/src/feature -F
-> +	case $? in
-> +	0)
-> +		;;
-> +	1)
-> +		_notrun "fanotify FID not supported"
-> +		;;
-> +	*)
-> +		_fail "unexpected error testing for fanotify FID support"
-> +		;;
-> +	esac
-> +}
-> +
->  _require_fanotify_ioerrors()
->  {
->  	local x
-> diff --git a/src/Makefile b/src/Makefile
-> index a1fc38d88b8a..a6cfafd57878 100644
-> --- a/src/Makefile
-> +++ b/src/Makefile
-> @@ -108,6 +108,7 @@ endif
->  
->  ifeq ($(HAVE_FANOTIFY_FID),yes)
->       LINUX_TARGETS += fs-monitor
-> +     LCFLAGS += -DHAVE_FANOTIFY_FID
->  endif
->  
->  ifeq ($(HAVE_LIBBTRFSUTIL), true)
-> diff --git a/src/feature.c b/src/feature.c
-> index 7df36acf4caf..c3864ea4fbf3 100644
-> --- a/src/feature.c
-> +++ b/src/feature.c
-> @@ -19,6 +19,7 @@
->   *
->   * Test for machine features
->   *   -A  test whether AIO syscalls are available
-> + *   -F  test whether fanotify FID syscalls are available
->   *   -r  test whether mount_setattr syscall is supported
->   *   -R  test whether IO_URING syscalls are available
->   *   -o  report a number of online cpus
-> @@ -46,6 +47,10 @@
->  #include <liburing.h>
->  #endif
->  
-> +#ifdef HAVE_FANOTIFY_FID
-> +#include <sys/fanotify.h>
-> +#endif
-> +
->  #include "vfs/missing.h"
->  
->  #ifndef USRQUOTA
-> @@ -68,7 +73,7 @@ usage(void)
->  	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
->  	fprintf(stderr, "       feature [-v] -c <file>\n");
->  	fprintf(stderr, "       feature [-v] -t <file>\n");
-> -	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
-> +	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
->  	exit(1);
->  }
->  
-> @@ -224,6 +229,34 @@ check_aio_support(void)
->  #endif
->  }
->  
-> +static int
-> +check_fanotify_fid_support(void)
-> +{
-> +#ifdef HAVE_FANOTIFY_FID
-> +	int fd;
-> +
-> +	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
-> +	if (fd >= 0) {
-> +		close(fd);
-> +		return 0;
-> +	}
-> +
-> +	/*
-> +	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
-> +	 * is not supported.
-> +	 */
-> +	if (errno == ENOSYS || errno == EINVAL)
-> +		return 1;
-> +
-> +	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
-> +		strerror(errno));
-> +	return 2;
-> +#else
-> +	/* fanotify FID support was unavailable at build time */
-> +	return 1;
-> +#endif
-> +}
-> +
->  static int
->  check_uring_support(void)
->  {
-> @@ -279,6 +312,7 @@ main(int argc, char **argv)
->  {
->  	int	c;
->  	int	Aflag = 0;
-> +	int	Fflag = 0;
->  	int	cflag = 0;
->  	int	tflag = 0;
->  	int	gflag = 0;
-> @@ -295,11 +329,14 @@ main(int argc, char **argv)
->  	int	oflag = 0;
->  	char	*fs = NULL;
->  
-> -	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
-> +	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
->  		switch (c) {
->  		case 'A':
->  			Aflag++;
->  			break;
-> +		case 'F':
-> +			Fflag++;
-> +			break;
->  		case 'c':
->  			cflag++;
->  			break;
-> @@ -355,7 +392,7 @@ main(int argc, char **argv)
->  		if (optind != argc-1)	/* need a device */
->  			usage();
->  		fs = argv[argc-1];
-> -	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
-> +	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
->  		if (optind != argc)
->  			usage();
->  	} else
-> @@ -383,6 +420,9 @@ main(int argc, char **argv)
->  	if (Aflag)
->  		return(check_aio_support());
->  
-> +	if (Fflag)
-> +		return(check_fanotify_fid_support());
-> +
->  	if (rflag)
->  		return(check_mount_setattr_support());
->  
-> 
-> -- 
-> 2.43.0
-> 
+A bitmap of 2^20 words with only bit 0x1FFFFFF set makes the sum wrap
+to 0, the check passes, and memcpy() writes the logged data to
+b_addr + 0xFFFFFF80, about 4 GiB past the buffer, at mount time.
+
+Do the bounds computation in 64 bits, and reject buffer log formats
+whose bitmap is larger than XFS_BLF_DATAMAP_SIZE words, which no
+kernel ever writes.
+
+Found with an AI-assisted code review.
+
+Fixes: 813f8136a2ce ("xfs: bounds-check buffer log item's dirty bitmap")
+Cc: stable@vger.kernel.org
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
+---
+Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
+reproduces without this patch and does not with it.
+A reproducer is available to the maintainers on request.
+Tested on a KASAN/UBSAN kernel in QEMU with the crafted image; not tested with xfstests or on real hardware.
+---
+ fs/xfs/xfs_buf_item.c         | 4 ++++
+ fs/xfs/xfs_buf_item_recover.c | 3 +--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/fs/xfs/xfs_buf_item.c b/fs/xfs/xfs_buf_item.c
+index 1a4ef34af8d5..646e5a3fbc74 100644
+--- a/fs/xfs/xfs_buf_item.c
++++ b/fs/xfs/xfs_buf_item.c
+@@ -99,6 +99,10 @@ xfs_buf_log_check_iovec(
+ 	if (offsetof(struct xfs_buf_log_format, blf_data_map) > iovec->iov_len)
+ 		return false;
+ 
++	/* A buffer log item never needs more than XFS_BLF_DATAMAP_SIZE words. */
++	if (blfp->blf_map_size > XFS_BLF_DATAMAP_SIZE)
++		return false;
++
+ 	item_end = (char *)iovec->iov_base + iovec->iov_len;
+ 	bmp_end = (char *)&blfp->blf_data_map[blfp->blf_map_size];
+ 	return bmp_end <= item_end;
+diff --git a/fs/xfs/xfs_buf_item_recover.c b/fs/xfs/xfs_buf_item_recover.c
+index 57929f115055..f4575062c319 100644
+--- a/fs/xfs/xfs_buf_item_recover.c
++++ b/fs/xfs/xfs_buf_item_recover.c
+@@ -498,8 +498,7 @@ xlog_recover_do_reg_buffer(
+ 		 * than copying past the end of it.
+ 		 */
+ 		if (XFS_IS_CORRUPT(mp, BBTOB(bp->b_length) <
+-				((uint)bit << XFS_BLF_SHIFT) +
+-				(nbits << XFS_BLF_SHIFT))) {
++				(((u64)bit + nbits) << XFS_BLF_SHIFT))) {
+ 			xfs_alert(mp,
+ 	"Bad buffer log item dirty bitmap (bit %d, nbits %d) for %d-byte buffer at daddr 0x%llx.",
+ 				bit, nbits, BBTOB(bp->b_length),
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-28-5252dc73057a
+
+Best regards,
+--  
+Shahak Morag <smorag@akamai.com>
+
+
