@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551394;
-	b=3srW/YjZsuwRcNccXfbidcLh72xLFU2irbmMoCdtRufEikiJ4Z/17q0QI9+4+RA+boUS
-	 ax07hrwqV+zgRr5YUf3UAnUEiug2YFvIHswW6QnLIRM0vtRePmRKvpYiadHkKksWD12oC
-	 zdjwUA2jlw5wDtVJ9PP+xn0ZUL7nU3CxphamZIz4VZL5QfO6mN04JAiJizu9hw5UEDXs0
-	 Wc9ALkVOy5Br7uiDZWLWpJnFA9A8mZd8wIzk4c6DcCR1cdeTW9zjCQP7U8UP2AG0il15o
-	 DQ0fieJIC45LHvL8xSVdtWgl29k1vOLtTlumslHEYfigp1OkwRp8GDUEbkCqWBuriQA==
+	t=1798551842;
+	b=Lh2a8i7yRDL5xdtSMaV87if/7i+xHQq6n/Z/AwDDqfXY219qiISRzyMlcl2btI/qWc+w
+	 TY3nORD1PsZ7VXPRpL1XeTmDF/5diVwNopxHGaQ79n92SbvyFdMZLy93ROsKmKNm7neMq
+	 9VQLVFotwhTaFElM6ZmnYhZLVzgNFTYfzC97G9xd7qQAw9pvZ9f7SxcrtTHWi15eg2d9h
+	 Wyn8dZKWmebIGX+v5cBFfqgJPXbk3lXX/sN5ZBaV8KgFi2yYhoZwIK25Du97bLBdkmOCn
+	 uk3pMpp/PQMVWB/TYD+4eMDjLwPl727tQaogskDxOOOwZfu40iaV5yMFaHdImz1BVEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551394;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JnSvf3IDxSTLYkAihUO1rPWQgHfqlCjlh3pzTQv3UoQ=;
-	b=kpy59zx0kWmKYHztCCt5odh4jxCS5iZnV8cPl57tZLqO8NY0RP3gX1gdF03S96pCnnFP
-	 yR1LZsBTwRux/U6JNRvbX7nzXwVdYIs/PEE0cAVle2PBLOUsVbAeim2qiT2zKi9lt4zfI
-	 7tWO5EcAjMFZy0i+I/o8OGEorYIbN1hGnQbXowcCnJ3dNXy6Ei3a65+GF9j5lAY9XiORE
-	 +T+gjFgTzVRNweyucOfKVxTsrYXmD425Q9VpGzizSJ6n34reP/RMKajTcH5kO5bX1CWA0
-	 lrk6h/iQE8zanQ+oWC43ojn8I9w8uwn25Jmx+4HhTjkZv86GNGD2WFRh4QYZnr6+b6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551842;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=27ThtY9PHPjvNUk6e1g49z6Kp1z93+hB0qU7iBb+mDI=;
+	b=T4tAYIWhwEDHWSnGlFHq9sFqvYKRHz0esAAnFlaWW2dyQRYA87itYMyH/y8HMxU/AEpS
+	 Z4ONEFCV4AjFKnQEt0PfhYOpg3GJeO/gmgZokXZahupMjUkROazhDPWAzqGrHmEoMKoKm
+	 ISQgs3EtTEm6GKemC9HGX1EfOID4CrwtQVWS3KV0rLoyWek1uBn+HIQ8cYBjr3FCAsRy4
+	 8oP70HQ3ggpkv4ybR/XLX4K0SowWLPwUSUQjK+RhF9Sa4Hy63SrZmyIefWCLzwbssyer9
+	 oJ9lmyJRlkxziM0am9YUsfhkzQ5BgYuUZLhwP7AFUFenDOSZbvkuepVBXiethVSj5cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Ym66i0o+;
-	arc=none smtp.remote-ip=185.70.43.171
-Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JY5rYQki;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C1E606A6B9
-	for <linux-xfs@vger.kernel.org>; Tue, 29 Dec 2026 13:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15C1E606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7D6606A695
+	for <linux-xfs@vger.kernel.org>; Tue, 29 Dec 2026 13:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Ym66i0o+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798551391; x=1798810591;
-	bh=JnSvf3IDxSTLYkAihUO1rPWQgHfqlCjlh3pzTQv3UoQ=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Ym66i0o+N6R7UGGzq4sXdD6jujDeEH/el2M4wFKYQPqx5zz0MBVbdJxFhgDfUBJ3r
-	 65DR99eGBFAEtAcbxjgYFbH/6ohxOKOQ1CutpgZv5bHisZZPTyouRbK+62tknEGOSk
-	 Aets4tjYhUnsgSADx8xYUAf5gdwkIrcMLxMzf7TXxukkVM4ge6P/nQgIgVmT91FIEH
-	 ypG9iZ/ANN67IiO3FkOaOwEMISisCE4F7vC7O3Mb/rmqIRhDpXeM6TvDno5mT6VbMt
-	 hBSXMRSyi+4oo8Jyl8eHJ+QCG5t94ZiZOv9xKQmM513sO/OoDermBZ0VT3bjbse4C0
-	 zGf5EF5hJETXw==
-X-Pm-Submission-Id: 4jzDkh3FP7z1DDLg
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Carlos Maiolino <cem@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JY5rYQki
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B9701F000DA;
+	Tue, 29 Dec 2026 13:44:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798551842;
+	bh=27ThtY9PHPjvNUk6e1g49z6Kp1z93+hB0qU7iBb+mDI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JY5rYQki5Q6wzmsTgKl0VnVqBfIRnUXNon8U8mMHHZI87pCfm/ZmOR8/PLL3LTRfO
+	 ssnEnXr0thWnbdzTpXvgwU2MAL/ZoTxVBdAgP5jqdTIK8WYDM+6ZdqIHqkJ8Mwoefq
+	 spBNAggKOEqo56FnRwD3kQ/6A4r5qLDQgBbF4CCWD9v9hr93YNLwVrShqFytICC6pU
+	 wqp1bUpsivOnwqhcXg1TOg3F5xqSA/j3htOPGfzyu6CsZ2I7SG/m3/HjWV016HB/F9
+	 SvuVcpPWjr6A8yqpiVaPPQdpP1A5eBpsINZEIgMzqTGY/zUDyOYqkLIG6NB3DvSkqT
+	 PcLJ6qVK6CVoA==
+Message-ID: <sashiko-outbox-291591@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] xfs: check the iclog again after a wakeup in
+ xlog_wait_on_iclog
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miroslav Cimerman" <mc@raidlab.org>
 Cc: linux-xfs@vger.kernel.org
-Subject: [PATCH] xfs: check the iclog again after a wakeup in xlog_wait_on_iclog
-Date: Tue, 29 Dec 2026 13:35:58 +0000
-Message-ID: <20261229133558.115564-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229133558.115564-1-mc@raidlab.org>
+References: <20261229133558.115564-1-mc@raidlab.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -60,60 +60,70 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 13:44:01 +0000
 
-xlog_wait_on_iclog() sleeps only once. After the wakeup it doesn't check
-if the iclog was written. If the wakeup comes from something else, fsync
-returns 0 before the log is on the disk. The fsynced data can then be
-lost in a power failure. A late wakeup from an earlier futex wait can
-cause this.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] xfs: l_icloglock contention on wakeup in xlog_wait_on_iclog()
+--
 
-Check the state of the iclog again after each wakeup. Check the LSN too,
-because the iclog can already be reused.
+commit 0d519b468aed708597ae70663e32b27cf0864e8c
+Author: Miroslav Cimerman <mc@raidlab.org>
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-Found with FuzzyRAID, a fault injection tester for RAID.
+xfs: check the iclog again after a wakeup in xlog_wait_on_iclog
 
-I used an LLM for help with the root cause analysis and the patch.
+This patch changes xlog_wait_on_iclog() to loop on xlog_wait() and re-check
+the iclog state and LSN under log->l_icloglock after each wakeup so spurious
+wakeups do not return before the iclog is written.
 
- fs/xfs/xfs_log.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+> diff --git a/fs/xfs/xfs_log.c b/fs/xfs/xfs_log.c
+> index 74b324f915a18..fb5f8a24eaca6 100644
+> --- a/fs/xfs/xfs_log.c
+> +++ b/fs/xfs/xfs_log.c
+> @@ -789,15 +789,20 @@ xlog_wait_on_iclog(
+>  	struct xlog_in_core	*iclog)
+>  		__releases(log->l_icloglock)
+>  {
+> +	xfs_lsn_t		lsn =3D be64_to_cpu(iclog->ic_header->h_lsn);
+> +
+>  	trace_xlog_iclog_wait_on(iclog, _RET_IP_);
+> -	if (!xlog_is_shutdown(log) &&
+> -	    iclog->ic_state !=3D XLOG_STATE_ACTIVE &&
+> -	    iclog->ic_state !=3D XLOG_STATE_DIRTY) {
+> +
+> +	/* If the LSN changed, the iclog was written and reused. */
+> +	while (!xlog_is_shutdown(log) &&
+> +	       iclog->ic_state !=3D XLOG_STATE_ACTIVE &&
+> +	       iclog->ic_state !=3D XLOG_STATE_DIRTY &&
+> +	       be64_to_cpu(iclog->ic_header->h_lsn) =3D=3D lsn) {
+>  		XFS_STATS_INC(log->l_mp, xs_log_force_sleep);
+>  		xlog_wait(&iclog->ic_force_wait, &log->l_icloglock);
+> -	} else {
+> -		spin_unlock(&log->l_icloglock);
+> +		spin_lock(&log->l_icloglock);
+>  	}
+> +	spin_unlock(&log->l_icloglock);
 
-diff --git a/fs/xfs/xfs_log.c b/fs/xfs/xfs_log.c
-index 74b324f915a1..627170ac77dc 100644
---- a/fs/xfs/xfs_log.c
-+++ b/fs/xfs/xfs_log.c
-@@ -789,15 +789,20 @@ xlog_wait_on_iclog(
- 	struct xlog_in_core	*iclog)
- 		__releases(log->l_icloglock)
- {
-+	xfs_lsn_t		lsn = be64_to_cpu(iclog->ic_header->h_lsn);
-+
- 	trace_xlog_iclog_wait_on(iclog, _RET_IP_);
--	if (!xlog_is_shutdown(log) &&
--	    iclog->ic_state != XLOG_STATE_ACTIVE &&
--	    iclog->ic_state != XLOG_STATE_DIRTY) {
-+
-+	/* If the LSN changed, the iclog was written and reused. */
-+	while (!xlog_is_shutdown(log) &&
-+	       iclog->ic_state != XLOG_STATE_ACTIVE &&
-+	       iclog->ic_state != XLOG_STATE_DIRTY &&
-+	       be64_to_cpu(iclog->ic_header->h_lsn) == lsn) {
- 		XFS_STATS_INC(log->l_mp, xs_log_force_sleep);
- 		xlog_wait(&iclog->ic_force_wait, &log->l_icloglock);
--	} else {
--		spin_unlock(&log->l_icloglock);
-+		spin_lock(&log->l_icloglock);
- 	}
-+	spin_unlock(&log->l_icloglock);
- 
- 	if (xlog_is_shutdown(log))
- 		return -EIO;
+[Severity: Medium]
+Can re-acquiring log->l_icloglock on every wakeup cause a spinlock convoy on
+concurrent fsync workloads?
 
-base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
--- 
-2.53.0
+xlog_state_clean_iclog() calls wake_up_all(&dirty_iclog->ic_force_wait) whi=
+le
+xlog_state_do_callback() still holds log->l_icloglock through the remaining
+iclog scan and l_flush_wait wakeup.  Every woken waiter in xlog_force_lsn()
+now spins on log->l_icloglock only to unlock it again on normal completion.
 
+Because log->l_icloglock shares its cacheline in struct xlog with hot log-h=
+ead
+fields such as l_iclog and l_curr_block, bouncing it across all waking CPUs
+degrades fsync tail latency and stalls active log writers.
+
+Since ic_force_wait is only woken on iclog completion or log shutdown, using
+woken_wake_function() or autoremove_wake_function() to filter spurious wake=
+ups
+would avoid re-acquiring log->l_icloglock on normal wakeups.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229133558.1155=
+64-1-mc@raidlab.org?part=3D1
