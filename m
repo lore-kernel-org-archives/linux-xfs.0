@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624990;
-	b=QmnHYfPYJMTJPDTPWKTv87u5nT0fKQ1cRrqCm+7NCreHQ0fADMpvQmHZhi6D9ZEyZYAL
-	 6PM2dD10uBAWaxW8D40jQyusHLz7Fplpquw16uRtbQGAWBD+WO8ilbElNt7JjLRGcvN25
-	 Taajgv5qdQ6AqyKZiAUfskR+Nu2GAMIxFafGi4ik5rHV2GXyWoIrUgVrGDdoHNvJlkRuK
-	 FN2YKNk5uM4ZXbITQZbqUz8lfXBLC5001/LNoViR7chKGiy3TkX0J3pW3BjTYkOVXfbxQ
-	 eg3PMaJSe29DlZq4eR5DXQD4Ni1M9/mCBR89mn+kqR8nwWuKrJOwDvBP9F3YYWOt4Wg==
+	t=1798634189;
+	b=1hrBsLzLWlQcmO5aluog7BOR0lls8a6YSZcYR8xq6diFOT6Hezz2foXAbUW3iZ7N8YVz
+	 fUL+JLFRMiwCCtkhwVicURdTcAnzaPF0WKWf6CiwxvBuAO7c9baXr79qJiwMAA20uxIUO
+	 P9y2CwBAcXHLwF9i2UnnmP85SFHJhvkXLXKa5qES8HAt14lqPnMBuHmDscjZApIaNIU4U
+	 WKFKffo2b+HcV6XzLlzAxULaXjmqAqh6pTnvzEDycZ/+QU0HzgbUGciQWYaDC6J9exC1A
+	 TCq/3+ppeH5YZfrZLUdJdgSxVQWMI4PqycvhkY8sAyNxCF91rUDCoVQi2CEOY/SletQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624990;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=seVjlbOziBfRt51xBxoM17ibdNIeKmKRqGf028626JQ=;
-	b=msaQAK+bEw1W3gkEUZOQ8G9nFOA6//upC9wcPez6jq6a7nsJSmCfWnj9I4GvKdsCt51e
-	 mfr2//2e4MDy5FoS6iEbRB+dcCbeT9usNeto+ygXL2KiPKIDw9L7VJBDSOiHN8n2kP89O
-	 iwRXO9XuGiYbDsZ9DY3GL77dwbyhCy9wHJ1efzZe66DU4IZWbjR+R+xj22tF7xDH4cM1W
-	 mTpq0mc10K/0oHSlIIbM1vWYTZEaT5Plepsfh6CxDEJD8yvqbSJX7g9AW2ATPBXaBGvPJ
-	 8FKP2eXsIW+yYlQXe09T2EE1nY3YQJAB8sTqiGIxS2UjYNM7a9fxR6mOW5y/cthLIpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634189;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EahCU1Jjj8euNeCVFG1feQraEsASMrOmYPM+dIrzT3g=;
+	b=nQthsvtfNiluw4r2RoPDHSF+xczY8RNsjr5iPv3vcKiuVItkMNqjV8TF8Qqsm84YePY0
+	 kBIfXSlPIryBz+VIZa4hEtZJ7TF8Qr14y2bFhkaohMKTGo4hktXvgl58IapnxI9h/GBSf
+	 YU8zxvcRPcMXCTs8KoDcsAY8OjT0RT4ovuVPisaULr6F+XkqEOJOUedpdHt+zpCmzvCsC
+	 iTU2v6ZN5y173dMPX2M6KsLxfKefJ1ID8Qgk51P4ZjuXVXZEY4lG7l0ZRbR/s2YnsYBrY
+	 QEZcsbohgUeHBdZ6rJtggGat2vx5S4khMbVt9AHMisYIhVNE4Tffi3O7ivIAH/h5+WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7Ne8elR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlDiJrnT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19683606A31F
-	for <linux-xfs@vger.kernel.org>; Wed, 30 Dec 2026 10:03:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD17C606A31F
+	for <linux-xfs@vger.kernel.org>; Wed, 30 Dec 2026 12:36:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7Ne8elR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6F71F000D9;
-	Wed, 30 Dec 2026 10:03:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlDiJrnT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787D21F000D9;
+	Wed, 30 Dec 2026 12:36:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798624989;
-	bh=seVjlbOziBfRt51xBxoM17ibdNIeKmKRqGf028626JQ=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=O7Ne8elRUnzRbukN3Gklh7ycJS6rgpIg3wZD7ipKL2brbNwPP0quhOfWwRpMk3cNy
-	 oPDSCwL0wdrg2YFMTxwYLXzv0aFQWH4J1aL7lrtebEAyaZ2dBtcPfWL7aA1HhalwaZ
-	 vhR5ii/DNoXyg0ryM4P3cq7gV+jW89fN9XfG+xXgc1hm96w7YEf6v0ONs15Ey8ir81
-	 Eddl0QbKVpcCTZzGIrFuxq2Wh6zxw3i/2015YbqaAJqqblSSKlIfnKNAGhGaqIAY7/
-	 Qsv7uTLnTmAtJMrfHPEIyN4rQqHZw/rIh2Naf4hcLBRN4XNbTOeGUnJG5RSzi7KTbK
-	 Wu7X1Y3ymLLpQ==
-Message-ID: <sashiko-outbox-292662@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 0/4] xfs: fix pNFS layouts over delalloc and
- in-flight direct I/O
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Daejun Park" <daejun7.park@samsung.com>, linux-xfs@vger.kernel.org
-In-Reply-To: <20261230-xfs-pnfs-delalloc-eof-v3-0-c04e646b0abe@samsung.com>
-References: <20261230-xfs-pnfs-delalloc-eof-v3-0-c04e646b0abe@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798634189;
+	bh=EahCU1Jjj8euNeCVFG1feQraEsASMrOmYPM+dIrzT3g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LlDiJrnTLvwWPRFMNEZvo9FdqED2yTuahIfnfQEXeAH/UqBP8+eOlQ2w1KwXpNs0n
+	 U6cPgtHUWt6C/iG8731cc115kyNKz+9m5O1oFueeJIT3LTD/56zmVCQFjkSZQcyxa5
+	 tC7LpA3PNdxTgcRoJU0w7eIrN+amYpTn3oCv7Az+MIh21jg5irW0jwNCuZe4MM0Z7I
+	 kKNbPtKC7if1zeNSzi5Y3uG0UqOBVCH11tW7nOLDlVJw2YsoLXNiLda5unUIalT58/
+	 uNetD52TDNpu7MfHOAZeLb7fLJqHVkzrUCt/EWvXa7S6NDaY/yL8XLLZajh4pUqvOj
+	 w7s8awKiIKY4Q==
+Date: Wed, 30 Dec 2026 13:36:25 +0100
+From: Carlos Maiolino <cem@kernel.org>
+To: Kunhai Dai <daikunhai@didiglobal.com>
+Cc: linux-xfs@vger.kernel.org, Brian Foster <bfoster@redhat.com>,
+	Dave Chinner <dchinner@redhat.com>
+Subject: Re: [PATCH v2 0/2] xfs: make synchronous blockgc walks killable
+Message-ID: <azT6yd8dXfxEtzk7@cronus.toxiclabs.cc>
+References: <20261218141248.69851-1-daikunhai@didiglobal.com>
+ <20261229021613.78440-1-daikunhai@didiglobal.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -59,16 +57,21 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 10:03:04 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229021613.78440-1-daikunhai@didiglobal.com>
 
-Sashiko has finished reviewing this 4-patch series:
+On Tue, Dec 29, 2026 at 10:16:05AM +0800, Kunhai Dai wrote:
+> Hi all,
+> 
+> Just a gentle ping on this series.
+> 
+> In particular, is SHUTDOWN_FORCE_UMOUNT the right flag to use in
+> patch 1 if sync or cleanup fails during a forced read-only remount?
+> 
 
-- Patches 1, 2, and 4: no issues found.
-- Patch 3 ("xfs: handle cached and delalloc blocks past EOF in a..."): 6
-  potential issues (5 Medium, 1 Low)
+Don't expect much during the holidays, people also have some right to
+rest for a few days.
 
-A detailed review has been sent as a separate reply to patch 3.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-xfs-pnfs-d=
-elalloc-eof-v3-0-c04e646b0abe@samsung.com
+> Thanks,
+> Kunhai
