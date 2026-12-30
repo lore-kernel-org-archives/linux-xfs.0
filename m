@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663508;
-	b=zInu3dbAomAUHr2UURm4vTSIv+mYnbzc0t3N4s/8ua1mIyMfKSt+ZL1XOresDAmp01vB
-	 lsb9A5nn7rz/wolIIm3PodHEHQGsFPcNK5FWEsBjfr0NbrJ4XeqGs8XkKFZWunsRuumWf
-	 0sckABEe0tBTgdVOjrNe4cFpTH2xA3tL7Xc8eNHuckiAkL1DHC6gZJaoKszZ91DfETx/X
-	 /qor8HuXY4Y00i0JrALpqvMoAL403LM+pdvM7uI8QG/8jab1PvitaVj6FWllQuI6Z2Var
-	 FoLM7lnHfzjxkc3jHzdSvK+XBgGUepXcffzFTz3Yd+kpHNM+EIEXDT6dbXXNn967N+Q==
+	t=1798663509;
+	b=ENKG+s48WPc9VXLLUT13hulBBVVaJjlG7TjXhlku/MgXmMNlChbp/hIjdKVG5fJLgorZ
+	 PMf4quXGV3TlV4PDBi41sazkzcvLwu0cfYTD1i+Pqi2eeQ7aMCo8hlEofFUPHmQ58CwDx
+	 9kiPeXWCU0g2WjDIm5abP5Fr8x7vi/spCzUogIgd6DTx5EYHZFSx75ofS7K/XNHaiJjhj
+	 CCK84uLbyl1lYKs0hRbztLKM60lFQQZ8r6r3d001cR6W2VXHk16cBmx0H1RgzIrq44FcY
+	 Nig+wwunBCnzXj0ouV689XPWQ5xahG2I3hcuekyVLTI3j9KTgzhI37PjTzQKs2uiOww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2K+pcgYt64+KW3IiY2ZUuKaMfw7YKWEsw0JH5jVL8GU=;
-	b=Wlwae+eMnDoJJfNu1KLJu91QwJuNQX4X0aTxHkZUIvrpEuj7o4NAVgkKv2LOfngGOUc/
-	 aC95PaJFZe1DaQ3K+bpAR34lkz3lUilHsjhab1MQsh9iNnWC5H6BCJwsp3nXOutmybFKa
-	 aX0MVHRl07LNuG0bkff78aWy3BHZHoQe2/66fZ6US7pR73coAc+v6hOR1XpJ4zfSph0mb
-	 BngWEicY+O6Y/Oe9OLlr9qPmscrY9/1EAJV9utttQaKexd0xBpAF22z/WuFSnmGw2d1xp
-	 6dMeTkBtW64mtUalQx3gWJ9hUJBZ767meT9c0zyHXTraHF+nqgvMqs+fSu9sumDmYsw==
+	bh=0mOyTALZjEorxi4VaXemVLc20HLypp+eIin/6ofvMrw=;
+	b=Mlf6fQUEUPbFMUsBTsjLCftP21dTgvQU3fuMTU6iE6UFMd0V4jOGq3qlWxeie52Wa5Mp
+	 pEdPjmojiB+1rHx/j1+fW5s36SoNlsHe7knOhTz7gzVj4G5BWs9TtRlMq6ggnyWiQUput
+	 9duSm+rTe1Xv237Ekf8anLdBjkuecC1BN3vigaIL+i2siXdY01A/saJ+F+vPWAgIKf5jH
+	 Bh/1WVQSObynRfJN8F7cFqp98/+KOPdbv9lHWxW7+Rg1pdE3oaIQx5RM18j9H1sG+kak4
+	 2ieuibvjY2BsM79sPLJh59TpGXlf/P7cY5ZQQEM9AyRR2sjmQbLEccz0oqg4gp7QYTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZclL422b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bX04D8p7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5109D606A684;
-	Wed, 30 Dec 2026 20:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFD2606A684;
+	Wed, 30 Dec 2026 20:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZclL422b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25FB1F000DA;
-	Wed, 30 Dec 2026 20:45:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bX04D8p7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EC6B1F000DD;
+	Wed, 30 Dec 2026 20:45:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663507;
-	bh=2K+pcgYt64+KW3IiY2ZUuKaMfw7YKWEsw0JH5jVL8GU=;
+	s=k20260515; t=1798663509;
+	bh=0mOyTALZjEorxi4VaXemVLc20HLypp+eIin/6ofvMrw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZclL422bIPuE0OP5nqq3nqHp8WkoRkDvq7xGO8Jn6M5CfzLMt3AXpf/1KNuCeTVos
-	 2k9TV1NneEjNMjkFpUtTKMOa6OendjujPvSmZqrqK9tvX26aE2ezxYYZbxyaV8/Uje
-	 vivOCiEv4ZY9oX41l3jGX8TbebLYFLBDrGE8SFpuDNM1mIYrwDGzF99ZTQtoR1/8Lk
-	 EQDns7GuBdZr5aAZAJ1rBTulmGMG9XCyMSHrVE7AF5W1jgndBAXeIR05NBMP/ZpdPQ
-	 sWD3CXq9FkJNgIXvsnCS0/Q03YkMuwBVf9BovnvR/1jJ2uMP2zx3bdmhigpoMu9PfA
-	 gDey9AJbngxRA==
+	b=bX04D8p7pmYn5RkknMW1RQn3J69fLs1K06hajSzkMNiGEcgyOb3l9MKFwK+J10aux
+	 t6yQWX2TtiqKhO+clPTQMQV7yre7g55PBLDuuqpjAUV6KxjvG6pF+uHTNkaugNwkQA
+	 tlntsw+sr0yZ8pgY6hI6vbW4hmcwjipcMsMjFmPug4asYD442lxtmggSb9NcvRgk1q
+	 c/gM8vT4RC8swc/6G5xMf4o8svL4/mZfX8LwSZbbD5U+Ffc6iXtpVPZzwbl7/0wcZr
+	 M6AVZ9nVKWQXI8q3dYl0eo+9lHMq9RdkazSD1nrwiTVo91yBLh2hNUDO+/OcAXFBHi
+	 RArRLXmghxx4Q==
 From: Sasha Levin <sashal@kernel.org>
 To: Valerio Ruggeri <valerio.ruggeri@gmail.com>,
-	leah.rumancik@gmail.com,
-	djwong@kernel.org,
-	chandanbabu@kernel.org
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	wozizhi@huawei.com,
 	hch@lst.de,
-	cem@kernel.org
-Subject: Re: [6.1.y, 6.6.y regression] xfs: file system shutdown in xfs_iomap_write_direct, please backport 21255afdd729
-Date: Wed, 30 Dec 2026 15:44:36 -0500
-Message-ID: <2026-12-30-1-daily-reply-0004@kernel.org>
+	brauner@kernel.org,
+	cem@kernel.org,
+	djwong@kernel.org
+Subject: Re: Please backport 7e51399bf330 ("iomap: cap DIO reads at the last block of the file"): it also fixes a false -EIO on XFS
+Date: Wed, 30 Dec 2026 15:44:37 -0500
+Message-ID: <2026-12-30-1-daily-reply-0005@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAEhxtxZRke8OZdQg6_6arv+qPaMTWXFiPmJkRPTUJ+MLbXMuTw@mail.gmail.com>
-References: <CAEhxtxZRke8OZdQg6_6arv+qPaMTWXFiPmJkRPTUJ+MLbXMuTw@mail.gmail.com>
+In-Reply-To: <CAEhxtxZ21C6Jdaf0xioFUkvZtjXiVAH_54K8c2hxCPFF4u-HCA@mail.gmail.com>
+References: <CAEhxtxZ21C6Jdaf0xioFUkvZtjXiVAH_54K8c2hxCPFF4u-HCA@mail.gmail.com>
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -66,19 +67,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 02:38:03PM +0100, Valerio Ruggeri wrote:
-> These three commits, in this order, apply to both:
+On Sun, Dec 27, 2026 at 02:38:20PM +0100, Valerio Ruggeri wrote:
+> Please backport this mainline commit to 7.4.y, 7.3.y, 6.18.y, 6.12.y,
+> 6.6.y and 6.1.y:
 >
->   9d06960341ec ("xfs: don't open code XFS_FILBLKS_MIN in xfs_bmapi_write")
->   2a9b99d45be0 ("xfs: pass the actual offset and len to allocate to
->                  xfs_bmapi_allocate")
->   21255afdd729 ("xfs: do not allocate the entire delalloc extent in
->                  xfs_bmapi_write")
-[...]
-> Please take 7e51399bf330 ("iomap: cap DIO reads at the last block of the
-> file") together with the three.
+>   7e51399bf330 ("iomap: cap DIO reads at the last block of the file")
 
-Queued the three for 6.6 and 6.1, together with the iomap commit, thanks.
+Queued for 7.4, 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
 
 -- 
 Thanks,
