@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798624058;
-	b=coh5aTN2wpdW9dYGlunW6OfbFqd9J2EnoqELPcLwqwllNI3Oc4KFIh9MEfcFY/iEm3Tx
-	 ABh2eyuaEcs0wvRK+JYGhhL9vyL0EykZk/Npxe8mcilRhLTLyZT6fDmTRPp0i9xob/foj
-	 pPYLYRPetmgHbgCjEg+AMYhRL+5fOJIUE7RvOA82D4JB17w9X5ujpeUn64TWEa7kATDBS
-	 HzLYLJYHTNnjtEviUrR8CYFRbecbMOxrCzYyR9yOVufDTw2+x14GXgUNIobq7ZXE0k+7E
-	 X7exAa27bGSX0QtS40hvT975pNb1rdeXe+YS71ypxth1U5LBmr3BWXIUsxr6fPYfBVg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624058;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fphtxtF4oT4qeRSnEvhyjwvzOuVI2Cqx4GoT1pREA9E=;
-	b=SRSRpaUrjDy+PNzHLAeT0dSjNblZaVwZJ+T07maOlNYoKANUc9CPOnc4vLjBT1ek/sPO
-	 XHLb4PSSTzMzREvJ3Oy9ksVIdV/5v/YMNk3B9VUZXirho57b8pJ8oAFbq66RiDOx0h8I9
-	 p9osLT/jNIpZg9HcOp4M7EI4ppk55qeqQkY6CGUrkOHeQgfzeD/c1aU+EJ3D7Z0V1WzTB
-	 ElKIA9Yskt/Y8DzWmrXWlXS0/tHcs0GESMOInm3Sc/B6nDpJlaGieGSoaGrmlT/ZNate/
-	 GD79MZoZE3/V96n+8BJQk0YWiHwaIusQ1HrvWjzbaxXilEroxOMYb3dBHCtcKF7hzHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxKp3jbt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798624984;
+	b=IuDS8r66yQlALnoVxt1tbLDM91/mnNUqDMETdi2XYvuXzZG5yxu5c8y//JUpX93dYOW/
+	 kHxLdcQROUPlJR1HYlccpAXGOTR8gb63neBfuuI+b0s26iZLrEOrA/cyviRSyvn1uaIvz
+	 GlSdP0kuBgfgRTWvR3yvAPEOofS5WBMq3GflwCyHiNJXDhSex6/r52gzl1KSRHCY9kISs
+	 rcFHZfm8wQpPmL0aLcRPCwnOUE04AmAO17KGSRzVn9C6OlaAbwJvQ4kQc7h4pLb9IPFaQ
+	 rUMWAnnTOk4TP1HthyAY9YPF5yntxqWNmsyG11rvUE3Eqzcu4kdyDIcPgVzREmKJv8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624984;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KCOmC6gWO1IFimWpO/ISXA9ZHyK5fJegOWoSDxwUSXQ=;
+	b=MhLrM1lvfbxcWgqQnnyh2D28/ZFufgRqpTsZ1uK+NZjJchtte0PjbsFGhvFP5ryQZNxS
+	 SmqbeoCVKiZyNFExNBtw/C8hccl9T3cPreMsUTFLd21lrM4+YMLpe9h4ohfowsqoiXlvt
+	 izn5AANRyufYebJcHG6GZdTnWfOnbQqcN2lhhCMKyHISVlbqNwEVx+uAWTl03j77W5OzU
+	 O2ZBjf1/15xP4Ea3xrNP+O2i20N2YtPcHv1iYA+IzwoXVPCxpUdr4B4KXfnssFKu0u2fR
+	 RWztX9fI+lPk0Inkwtm0ssakUmo6sEvTg+XEFuCqxzMwpqknmaiagJqJtDNbO+FHlyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSNDldXY;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDF160A261E;
-	Wed, 30 Dec 2026 09:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2DC606A69A
+	for <linux-xfs@vger.kernel.org>; Wed, 30 Dec 2026 10:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxKp3jbt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798624058;
-	b=aSLfs6mwDdTo/a4Q0HiIPsEev1c3NW0UnUe+c4IvP2wO+8jFOpFmWdB6LF/YSk/FuiA/
-	 eG8TCK4Kj0hqOlo6betrAP0lH6BkXgH/qu6Os983tfwa9uuzzRp0ysjB1YNj7MKPgd/9A
-	 P4TgVRw9C+62UpUN5/DFdJYDBYtSVSHFKqJgwZ6e8XDqHXaaWr8gwNIhh/XeQA3OBmsgV
-	 L58Ika5qyqfCFmPhPakiZvBpXeFoyW2hihDylApkMrQgB8rle/g66kRvLyiVmbrwuzT/F
-	 nQ9NMTTVTNBgOjErx1Q8xyBanByOyyAKsykTNpvcsXQQIr3WtosEnil4ZmXQhO1HAMg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798624058;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fphtxtF4oT4qeRSnEvhyjwvzOuVI2Cqx4GoT1pREA9E=;
-	b=nsvjiAvLUdmoxB0anWFyi7adqXtiKmCUsGjV32O2ae/jOIXH+kP8Vf3ojd1FMbH/wv/i
-	 h2cBdnIC4eZRuDC0Wuj/+H1okI0cOow1A1j0LzMyXnjPNaWve5UUxpi0Mt+zfAFaCLjZA
-	 uq+k/SYz2ypbEAx8TtZuEX6p9Ft4h8VKxGbARFoW8IjJ5iLLwgpJnyYjPJrRzkVqIyqkN
-	 Abv2WhsTARFerdm+IwL1LLQOJJ9LPpyXEk7JJ1rS89KMx7LhWiEutQ5O0wMBkHz2Uf4z0
-	 dYthkqsKh2ozok6q0mEQeSeZunFzsAFEYK+ShwYlSjeQLsyab2P3Au74slNujkKsbFw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3CE431F000DC;
-	Wed, 30 Dec 2026 09:47:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSNDldXY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B541F000D9;
+	Wed, 30 Dec 2026 10:03:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798624058;
-	bh=fphtxtF4oT4qeRSnEvhyjwvzOuVI2Cqx4GoT1pREA9E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IxKp3jbtMuHbKzWUy0IcUojBcD8tf/+drL18Vf8l87Q1kf1TWNdGME8bXaB2Js/kx
-	 9RwubqAdiXwpGFlYzeW0xeeqqG2DIdJW7A5rzK60t58ikxMk4Z0v6bLTgu7Oa/D57b
-	 usUrbG2Qd+wPVZy3dMAnuQGHCNMtT+xzxwCZ9CaTJ01ZcgQkulfftuiUqUgble9nxq
-	 GzpzVQodvF6s5PLNaI1t9BSjWrIptD7SeGh76aOUpJauBjK42k6j/1BHWI2CSiF+nJ
-	 RJmpQvG8LXO7qDarsWmJ4TyM026Yh7nj+Gl8sH7KjXyFm8auMjkZN6ctFp1GetTwk6
-	 Okhb95vB06/iQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B932658A97;
-	Wed, 30 Dec 2026 09:47:36 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Wed, 30 Dec 2026 18:47:37 +0900
-Subject: [PATCH v3 3/4] xfs: handle cached and delalloc blocks past EOF in
- a pNFS LAYOUTCOMMIT
+	s=k20260515; t=1798624984;
+	bh=KCOmC6gWO1IFimWpO/ISXA9ZHyK5fJegOWoSDxwUSXQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oSNDldXYDSdO1qG0RaZyoVedpyu70eN3gnW2Gw3vTT0WedCs5NFHVj3KvfmsvU4LX
+	 vjYjgjGmokA4pq80WoyprzDDVbdaE5iNPkinkskvkYqMGINio6YEeXdxVsxnmf5Wj8
+	 nwL2KZfYPR/Z6wCDfcTLLxAyuRYJRL4WHmm90C4rNIyTl+PjMK1NGudOS3+WIDAzg2
+	 P897kbmKM2UDSGkZtVw++G0pJ6L9NeWNBItrwL7MnRxkcagSUMcAuxRqztr57fNhDZ
+	 dqdz2pgSxBwdYdWxljegAhKda3KAOc4/MERTWR1YDUY5Uq2WIoKyuWMNynOkhlYf1l
+	 Soslk7KH+mMQw==
+Message-ID: <sashiko-outbox-292661@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/4] xfs: handle cached and delalloc blocks past EOF
+ in a pNFS LAYOUTCOMMIT
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daejun Park" <daejun7.park@samsung.com>, linux-xfs@vger.kernel.org
+Cc: "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
+ Schumaker" <anna@kernel.org>
+In-Reply-To: <20261230-xfs-pnfs-delalloc-eof-v3-3-c04e646b0abe@samsung.com>
+References: <20261230-xfs-pnfs-delalloc-eof-v3-0-c04e646b0abe@samsung.com>
+ <20261230-xfs-pnfs-delalloc-eof-v3-3-c04e646b0abe@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -83,256 +62,239 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-xfs-pnfs-delalloc-eof-v3-3-c04e646b0abe@samsung.com>
-References: <20261230-xfs-pnfs-delalloc-eof-v3-0-c04e646b0abe@samsung.com>
-In-Reply-To: <20261230-xfs-pnfs-delalloc-eof-v3-0-c04e646b0abe@samsung.com>
-To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
-Cc: "Darrick J. Wong" <djwong@kernel.org>, Dave Chinner <dgc@kernel.org>, 
- Christoph Hellwig <hch@lst.de>, Chuck Lever <cel@kernel.org>, 
- Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, pdaejun@gmail.com, stable@vger.kernel.org, 
- Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798624054; l=7102;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=CfbRHxVrB5Heosi/ho0z8bB6bTg23ITqnmUdclwi62Y=;
- b=6KmXAVDJjEPLdmDjT06e29IgKa91llpQeJZ4+B1aEwzIjK0KuGmUzsLZ8kqvf2la/AtH4Ea/p
- rgY5oO4gTFMBioLumY7OF+Fj5k0ivKsgcSRqUuBBrxcGRHHmoddAmsu
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Date: Wed, 30 Dec 2026 10:03:04 +0000
 
-From: Daejun Park <daejun7.park@samsung.com>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] xfs: i_size advances ahead of i_disk_size on error in
+  xfs_pnfs_extend_isize()
+- [Medium] xfs: non-zero data left past i_size on error in
+  xfs_pnfs_extend_isize()
+- [Medium] xfs: costly high-order kmalloc(blocksize) in
+  xfs_pnfs_read_past_eof()
+- [Medium] xfs: signed loff_t overflow in xfs_pnfs_extend_isize() skips
+  reading past EOF
+- [Medium] xfs: xfs_pnfs_read_past_eof() serializes single-block reads
+  across large folios
+- [Low] xfs: raw GFP_NOFS passed to kmalloc() in
+  xfs_pnfs_read_past_eof()
+--
 
-A client that appends to a written block does not list it in its
-LAYOUTCOMMIT. A folio cached on the server then keeps zeroes there, and
-writeback writes them over the client data. Read that data from disk
-before i_size moves.
+commit 33b09be5ac77f66945a76a751ae97242844e6755
+Author: Daejun Park <daejun7.park@samsung.com>
 
-A client that keeps a recalled layout can also move EOF over delalloc.
-The next LAYOUTGET there fails, and inode reclaim leaks the reservation.
-Punch it first.
+xfs: handle cached and delalloc blocks past EOF in a pNFS LAYOUTCOMMIT
 
-Fixes: 527851124d10 ("xfs: implement pNFS export operations")
-Cc: <stable@vger.kernel.org> # e735d7fcc69b: xfs: take the MMAPLOCK in xfs_fs_commit_blocks()
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
----
-Depends on the helper from patch 2.
+This commit punches post-EOF delalloc extents and reads post-EOF disk
+data into the cached EOF folio before advancing i_size during a pNFS
+LAYOUTCOMMIT.
 
-Dropping the folio instead loses the data of a direct I/O read that has
-it pinned.
+> diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
+> index 06b5a49997f9b..3e90dfefb12cc 100644
+> --- a/fs/xfs/xfs_pnfs.c
+> +++ b/fs/xfs/xfs_pnfs.c
 
-New with this patch:
+[ ... ]
 
-- What an in-flight direct I/O read stores behind the block with the old
-  EOF is lost if there was delalloc, as over a hole.
+> @@ -295,6 +296,123 @@ xfs_pnfs_validate_isize(
+>  	return 0;
+>  }
+> =20
+> +/* Copy a range past EOF from disk into the locked folio with EOF. */
+> +static int
+> +xfs_pnfs_read_past_eof(
+> +	struct xfs_inode	*ip,
+> +	struct folio		*folio,
+> +	loff_t			pos,
+> +	loff_t			end)
+> +{
+> +	struct xfs_buftarg	*btp =3D xfs_inode_buftarg(ip);
+> +	unsigned int		blocksize =3D i_blocksize(VFS_I(ip));
+> +	void			*buf;
+> +	int			error =3D 0;
+> +
+> +	if (pos >=3D end)
+> +		return 0;
+> +
+> +	buf =3D kmalloc(blocksize, GFP_NOFS);
 
-- If a dirty folio is written back, stat() sees EOF at the end of its
-  old block until the LAYOUTCOMMIT is done, and a crash or an error can
-  leave it there.
+[Severity: Medium]
+Can kmalloc(blocksize, GFP_NOFS) fail or stall under fragmentation on
+64 KiB blocksize filesystems?
 
-- A LAYOUTCOMMIT fails if the read from disk fails.
+On a 4 KiB-page kernel with 64 KiB XFS blocks, this requests an order-4
+contiguous allocation (above PAGE_ALLOC_COSTLY_ORDER) while holding
+XFS_IOLOCK_EXCL, XFS_MMAPLOCK_EXCL, and the folio lock.  Using kvmalloc()
+with xfs_rw_bdev() avoids high-order contiguous allocations.
 
-- If the server truncates the file inside a written block, and a client
-  that kept a recalled layout then sends a LAYOUTCOMMIT past that EOF,
-  the truncated data can come back. The zeroes behind EOF can still be
-  only in the page cache at that point.
+[Severity: Low]
+Should this use memalloc_nofs_save() / memalloc_nofs_restore() with
+GFP_KERNEL instead of passing GFP_NOFS directly?  Scoped NOFS allocation
+is preferred here and is also required if switching to kvmalloc().
 
-Not fixed, as without this patch:
+> +	if (!buf)
+> +		return -ENOMEM;
+> +
+> +	while (pos < end) {
+> +		unsigned int		off =3D pos & (blocksize - 1);
+> +		size_t			len =3D min_t(loff_t, blocksize - off,
+> +						    end - pos);
+> +		struct xfs_bmbt_irec	imap;
+> +		int			nimaps =3D 1;
+> +		unsigned int		lock_mode;
+> +
+> +		lock_mode =3D xfs_ilock_data_map_shared(ip);
+> +		error =3D xfs_bmapi_read(ip, XFS_B_TO_FSBT(ip->i_mount, pos), 1,
+> +				&imap, &nimaps, 0);
+> +		xfs_iunlock(ip, lock_mode);
+> +		if (error)
+> +			break;
+> +
+> +		if (xfs_bmap_is_written_extent(&imap)) {
+> +			error =3D bdev_rw_virt(btp->bt_bdev,
+> +					xfs_fsb_to_db(ip, imap.br_startblock),
+> +					buf, blocksize, REQ_OP_READ);
+> +			if (error) {
+> +				/* Report -EIO, as a buffered read does. */
+> +				error =3D -EIO;
+> +				break;
+> +			}
+> +			memcpy_to_folio(folio, offset_in_folio(folio, pos),
+> +					buf + off, len);
+> +		} else {
+> +			folio_zero_range(folio, offset_in_folio(folio, pos),
+> +					len);
+> +		}
+> +		pos +=3D len;
+> +	}
 
-- If a local store has dirtied the folio, writeback zeroes what the
-  client appends later in the block with EOF.
+[Severity: Medium]
+Does this loop serialize single-block reads across an entire large folio?
 
-- A direct I/O read loses its data if the folio is clean and the
-  LAYOUTCOMMIT lists it, or if a write() has dirtied another block of
-  it. The writeback here can clean the folio earlier than before.
+When a 2 MiB large folio straddles old_size on a 4 KiB blocksize
+filesystem, this performs up to 512 serial i_lock acquire/release cycles,
+single-block xfs_bmapi_read() calls, and synchronous bdev_rw_virt() reads
+while holding XFS_IOLOCK_EXCL, XFS_MMAPLOCK_EXCL, and the folio lock.
 
-- A dirty folio in a listed range triggers the WARN_ON_ONCE().
+Querying the remaining range in xfs_bmapi_read() and batching contiguous
+written extents (and bulk-zeroing contiguous holes) would avoid the
+per-block lock and queue-depth-1 I/O overhead.
 
-- Cached data before the old EOF stays stale if the client overwrote a
-  block that it does not list.
+[ ... ]
 
-I will send patches for the last two, and one for nfsd to check the
-range of a LAYOUTCOMMIT.
+> +static int
+> +xfs_pnfs_extend_isize(
+> +	struct xfs_inode	*ip,
+> +	loff_t			new_size)
+> +{
+> +	struct inode		*inode =3D VFS_I(ip);
+> +	loff_t			old_size =3D i_size_read(inode);
+> +	loff_t			eof;
+> +	struct folio		*folio;
+> +	int			error;
+> +
+> +	folio =3D filemap_lock_folio(inode->i_mapping, old_size >> PAGE_SHIFT);
+> +	if (IS_ERR(folio)) {
+> +		i_size_write(inode, new_size);
+> +		return 0;
+> +	}
+> +	folio_wait_writeback(folio);
+> +
+> +	/* Any later writeback writes all of the block with the old EOF. */
+> +	eof =3D min_t(u64, new_size, round_up((u64)old_size, i_blocksize(inode)=
+));
+> +	error =3D xfs_pnfs_read_past_eof(ip, folio, old_size, eof);
+> +	if (error)
+> +		goto out_unlock;
+> +
+> +	/*
+> +	 * The client can still be writing to the blocks behind that one. If
+> +	 * they get inside EOF, write a dirty folio back first, while i_size
+> +	 * keeps writeback away from them. It also makes the next mmap store
+> +	 * fault, so that the store reserves the blocks inside EOF by then.
+> +	 * fsync() of the local writer reports a writeback error.
+> +	 */
+> +	if (new_size > eof && folio_test_dirty(folio)) {
+> +		i_size_write(inode, eof);
+> +		folio_unlock(folio);
+> +		filemap_write_and_wait_range(inode->i_mapping, old_size,
+> +				new_size - 1);
+> +		folio_lock(folio);
+> +		folio_wait_writeback(folio);
+> +	}
+> +
+> +	error =3D xfs_pnfs_read_past_eof(ip, folio, eof,
+> +			min(new_size, folio_next_pos(folio)));
 
-Tested with pynfs and an mmap writer on the server, which also wrote the
-client's data to the disk, with 1 KiB and 4 KiB blocks. Client data in
-and behind the block with the old EOF, and a local store into a hole
-behind it, were lost before and are kept now. Without the punch, 512 KiB
-of delalloc stays inside EOF after a sync. With it none does.
----
- fs/xfs/xfs_pnfs.c | 129 ++++++++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 126 insertions(+), 3 deletions(-)
+[Severity: Medium]
+Can min(new_size, folio_next_pos(folio)) overflow signed loff_t on the
+final folio at MAX_LFS_FILESIZE?
 
-diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
-index 06b5a49997..3e90dfefb1 100644
---- a/fs/xfs/xfs_pnfs.c
-+++ b/fs/xfs/xfs_pnfs.c
-@@ -11,6 +11,7 @@
- #include "xfs_inode.h"
- #include "xfs_trans.h"
- #include "xfs_bmap.h"
-+#include "xfs_bmap_util.h"
- #include "xfs_iomap.h"
- #include "xfs_pnfs.h"
- #include <linux/exportfs_block.h>
-@@ -295,6 +296,123 @@ xfs_pnfs_validate_isize(
- 	return 0;
- }
- 
-+/* Copy a range past EOF from disk into the locked folio with EOF. */
-+static int
-+xfs_pnfs_read_past_eof(
-+	struct xfs_inode	*ip,
-+	struct folio		*folio,
-+	loff_t			pos,
-+	loff_t			end)
-+{
-+	struct xfs_buftarg	*btp = xfs_inode_buftarg(ip);
-+	unsigned int		blocksize = i_blocksize(VFS_I(ip));
-+	void			*buf;
-+	int			error = 0;
-+
-+	if (pos >= end)
-+		return 0;
-+
-+	buf = kmalloc(blocksize, GFP_NOFS);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	while (pos < end) {
-+		unsigned int		off = pos & (blocksize - 1);
-+		size_t			len = min_t(loff_t, blocksize - off,
-+						    end - pos);
-+		struct xfs_bmbt_irec	imap;
-+		int			nimaps = 1;
-+		unsigned int		lock_mode;
-+
-+		lock_mode = xfs_ilock_data_map_shared(ip);
-+		error = xfs_bmapi_read(ip, XFS_B_TO_FSBT(ip->i_mount, pos), 1,
-+				&imap, &nimaps, 0);
-+		xfs_iunlock(ip, lock_mode);
-+		if (error)
-+			break;
-+
-+		if (xfs_bmap_is_written_extent(&imap)) {
-+			error = bdev_rw_virt(btp->bt_bdev,
-+					xfs_fsb_to_db(ip, imap.br_startblock),
-+					buf, blocksize, REQ_OP_READ);
-+			if (error) {
-+				/* Report -EIO, as a buffered read does. */
-+				error = -EIO;
-+				break;
-+			}
-+			memcpy_to_folio(folio, offset_in_folio(folio, pos),
-+					buf + off, len);
-+		} else {
-+			folio_zero_range(folio, offset_in_folio(folio, pos),
-+					len);
-+		}
-+		pos += len;
-+	}
-+
-+	kfree(buf);
-+	return error;
-+}
-+
-+/*
-+ * A client can write past EOF without the server's page cache noticing. Bring
-+ * the folio with EOF up to date, then move i_size to new_size. The folio cannot
-+ * be dropped instead, as an mmap store can have dirtied it, and a direct I/O
-+ * read into a mapping of it can have it pinned.
-+ *
-+ * Writeback zeroes a folio past i_size, so i_size has to move before the folio
-+ * is unlocked.
-+ */
-+static int
-+xfs_pnfs_extend_isize(
-+	struct xfs_inode	*ip,
-+	loff_t			new_size)
-+{
-+	struct inode		*inode = VFS_I(ip);
-+	loff_t			old_size = i_size_read(inode);
-+	loff_t			eof;
-+	struct folio		*folio;
-+	int			error;
-+
-+	folio = filemap_lock_folio(inode->i_mapping, old_size >> PAGE_SHIFT);
-+	if (IS_ERR(folio)) {
-+		i_size_write(inode, new_size);
-+		return 0;
-+	}
-+	folio_wait_writeback(folio);
-+
-+	/* Any later writeback writes all of the block with the old EOF. */
-+	eof = min_t(u64, new_size, round_up((u64)old_size, i_blocksize(inode)));
-+	error = xfs_pnfs_read_past_eof(ip, folio, old_size, eof);
-+	if (error)
-+		goto out_unlock;
-+
-+	/*
-+	 * The client can still be writing to the blocks behind that one. If
-+	 * they get inside EOF, write a dirty folio back first, while i_size
-+	 * keeps writeback away from them. It also makes the next mmap store
-+	 * fault, so that the store reserves the blocks inside EOF by then.
-+	 * fsync() of the local writer reports a writeback error.
-+	 */
-+	if (new_size > eof && folio_test_dirty(folio)) {
-+		i_size_write(inode, eof);
-+		folio_unlock(folio);
-+		filemap_write_and_wait_range(inode->i_mapping, old_size,
-+				new_size - 1);
-+		folio_lock(folio);
-+		folio_wait_writeback(folio);
-+	}
-+
-+	error = xfs_pnfs_read_past_eof(ip, folio, eof,
-+			min(new_size, folio_next_pos(folio)));
-+	if (!error)
-+		i_size_write(inode, new_size);
-+
-+out_unlock:
-+	folio_unlock(folio);
-+	folio_put(folio);
-+	return error;
-+}
-+
- /*
-  * Make sure the blocks described by maps are stable on disk.  This includes
-  * converting any unwritten extents, flushing the disk cache and updating the
-@@ -376,6 +494,13 @@ xfs_fs_commit_blocks(
- 		error = xfs_pnfs_validate_isize(ip, size);
- 		if (error)
- 			goto out_drop_iolock;
-+
-+		/* Delalloc without dirty data must not end up inside EOF. */
-+		xfs_free_posteof_delalloc(ip);
-+
-+		error = xfs_pnfs_extend_isize(ip, new_size);
-+		if (error)
-+			goto out_drop_iolock;
- 	}
- 
- 	error = xfs_trans_alloc(mp, &M_RES(mp)->tr_ichange, 0, 0, 0, &tp);
-@@ -391,10 +516,8 @@ xfs_fs_commit_blocks(
- 	inode_set_atime_to_ts(inode, now);
- 	inode_set_mtime_to_ts(inode, now);
- 
--	if (update_isize) {
--		i_size_write(inode, new_size);
-+	if (update_isize)
- 		ip->i_disk_size = new_size;
--	}
- 
- 	error = xfs_trans_commit(tp);
- 	if (error)
+On 64-bit systems, folio_next_pos() wraps to LLONG_MIN for the folio
+covering LLONG_MAX, so xfs_pnfs_read_past_eof() returns 0 immediately and
+leaves stale zeroes in [eof, new_size) after i_size moves.  Using
+min_t(u64, new_size, folio_next_pos(folio)) avoids the wrap.
 
--- 
-2.43.0
+> +	if (!error)
+> +		i_size_write(inode, new_size);
+> +
+> +out_unlock:
+> +	folio_unlock(folio);
+> +	folio_put(folio);
+> +	return error;
+> +}
 
+[Severity: Medium]
+Does the error path leave non-zero data past i_size in the cached folio?
 
+If the folio is clean and the second xfs_pnfs_read_past_eof() fails, the
+first call has already copied disk data into [old_size, eof) while i_size
+remains at old_size.  Unlocking the uptodate folio without re-zeroing
+past i_size exposes those bytes to local mmap() readers.
+
+[ ... ]
+
+> @@ -376,6 +494,13 @@ xfs_fs_commit_blocks(
+>  		error =3D xfs_pnfs_validate_isize(ip, size);
+>  		if (error)
+>  			goto out_drop_iolock;
+> +
+> +		/* Delalloc without dirty data must not end up inside EOF. */
+> +		xfs_free_posteof_delalloc(ip);
+> +
+> +		error =3D xfs_pnfs_extend_isize(ip, new_size);
+> +		if (error)
+> +			goto out_drop_iolock;
+>  	}
+> =20
+>  	error =3D xfs_trans_alloc(mp, &M_RES(mp)->tr_ichange, 0, 0, 0, &tp);
+> @@ -391,10 +516,8 @@ xfs_fs_commit_blocks(
+>  	inode_set_atime_to_ts(inode, now);
+>  	inode_set_mtime_to_ts(inode, now);
+> =20
+> -	if (update_isize) {
+> -		i_size_write(inode, new_size);
+> +	if (update_isize)
+>  		ip->i_disk_size =3D new_size;
+> -	}
+> =20
+>  	error =3D xfs_trans_commit(tp);
+>  	if (error)
+
+[Severity: Medium]
+Can VFS i_size advance ahead of ip->i_disk_size if an error occurs after
+i_size_write()?
+
+xfs_pnfs_extend_isize() moves i_size to new_size before xfs_trans_alloc()
+and xfs_trans_commit() update ip->i_disk_size, and in the dirty-folio
+branch moves i_size to eof before the second xfs_pnfs_read_past_eof()
+even when writeback fails or only writes an earlier block in the folio.
+
+If the second read or the transaction fails, i_size stays ahead of
+ip->i_disk_size.  A retried LAYOUTCOMMIT then sees new_size <=3D i_size in
+nfsd4_layoutcommit() and xfs_fs_commit_blocks(), returns 0 without
+updating ip->i_disk_size, and eviction or unmount truncates the file back.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-xfs-pnfs-d=
+elalloc-eof-v3-0-c04e646b0abe@samsung.com?part=3D3
