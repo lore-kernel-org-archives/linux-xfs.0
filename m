@@ -1,90 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703461;
-	b=bybkAnFgDZ0j/bSAmmdKXQR9LBinFKFVW8LWVWmEyZo8XaBkOivGVAin2G1IOFxO87T+
-	 eTtHEhO3jCYMtmJ/Ti5yIReu4rB98o1+e4Yd0vu2INMERxt7dXI9zKfIvYrI1yGr6EiRG
-	 hrlpKfyiPxDdu0l8P2qseEjZY4ZUE1dagWKX0Pnw63sZIx5V5VbpId8iO/jNyGLTGghBA
-	 HKWSQkAcOvCitUL2ZA7W0zrdS3vDaOiq9zQyb0dPGD/BkL853Cb/tFV6ZpmMAtBHfEtrC
-	 BZ+MhXLuUX+GG4SgLW7ckM9Nyb2XzXvvoJNGcf2LNqehXKs15M5FnWsEXK612v7HCyQ==
+	t=1798704688;
+	b=zDZMW3HtZyfUovgRJCHtGroJeiFlQhzN1POQQYNfkFP47m7KGlBAmz2ZjC+dMGvskUp6
+	 e2JllvXlEk8JM+dRHrRLfPfDm9CQk7yf6B+y0qtWJPfPBJ/4vocPd9Cz+wAJhnZG9iyim
+	 ihiNNH/U6gEL1ght6li/j4VVmxbUUuzMb+J94IBjJWeGDDEzLx9Tvne6wF4DTF6fAKwHz
+	 i9QuWJkYj6gtM0H1RFz26gbms244hsJxMawV95Gpx8PBY/t1h9lMjM9LYJ3CZ4jOyQObh
+	 ZzgpPkjDwuJ0ho+gi89c0D0srXEXKP2ha+b01fHgNti9OoNpT7EXTW5ffYM63l7kr3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703461;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ItnnoYwGGQ02R4oKxTac6bG2zH1Xi4Ju1uUSEj4x2tA=;
-	b=wYtF2gtpfoY9b0vzIeEbXjxo24nJcJ/vWE8kl7HDX0kj7FEZdooxm8UYg0+PcHEVAWAC
-	 bV6ct60hJdJaLRDKqW45DggEFalgBnGvvf8C2DL3d/BrGEDEC7uWlfnWe68+35NuWQ4NF
-	 eSYC1HRn6hDvFHmf9o+VrNbpkAj5XZCS+miGa4+SEBKHm81WgzekrDyMgoX126mD8hgKn
-	 x9jSjYpB5a3ztxMewhH7HDbhHfr3odst5JvCt1fq8kph62fV2DNdSGV9sZdfZVchjA/0T
-	 DMyQmr6zc9GyybYMyDyDA9K20nNA/c5H39EsCIX4StMtV1EaOriVarKronT3xv8T8YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798704688;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5zcNCkk+QkynB/4Ap0lycw7y+1DBw6iM3wSUtjYWByI=;
+	b=fU3XxcfZscLkEkwd4uOZLi3Zm3D9PoJsrbRu55A9dgrklHKfXoHl7Si3mJCDwa/TNKK+
+	 aZ3nL3iwyoxQGwK782iaunKyB94EyW+MqwQyZEN44bR7NOnrd4ypzNRPegK/oN5RtWgql
+	 HraQeSdoRVYcVIaHOxkLzGiN7kjz3Zc+nVHxe3ya0ftsf+ZRJuOoXKBUCuIn/JIyX3K0I
+	 0R0BQ4CP6V1N3w3ycmBRiL6Gbz/ufxZC66N0ddJnYSugOmW2tLh7KqQ6mHZcSSOoIgznj
+	 e7pe1m4eR/ZBoci7WbBMD7FQ+k52f1DU1+TeGwV0jIx1OR79RaGr0iCAs0Qr+YQ4DOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=openai.com;
-	spf=pass smtp.mailfrom=openai.com;
-	dkim=pass header.d=openai.com header.i=@openai.com header.a=rsa-sha256 header.s=google header.b="BKT/4ed0";
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ch0tpFzY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D493606A31F
-	for <linux-xfs@vger.kernel.org>; Thu, 31 Dec 2026 07:51:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D493606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=openai.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openai.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1563C606A31F
+	for <linux-xfs@vger.kernel.org>; Thu, 31 Dec 2026 08:11:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=openai.com header.i=@openai.com header.a=rsa-sha256 header.s=google header.b=BKT/4ed0
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-952e8420bdbso817051685a.2
-        for <linux-xfs@vger.kernel.org>; Wed, 30 Dec 2026 23:51:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openai.com; s=google; t=1798703460; x=1799308260; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ItnnoYwGGQ02R4oKxTac6bG2zH1Xi4Ju1uUSEj4x2tA=;
-        b=BKT/4ed0ReoNIC6kU7c45AsFkUlCGbJ9an4XgWVQyWYCYuMGnf8SgBNAo3zW3S4uzX
-         lg9In+EWc9rqkN6kO3SGraw7y7oOOj0b4Xg0IFD6dFPd+PSTsluDxydcG5Ekvw5s0ced
-         KjHUcv/5QxX67EUKjzUcRBufucFgwO2bBqLrg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798703460; x=1799308260;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ItnnoYwGGQ02R4oKxTac6bG2zH1Xi4Ju1uUSEj4x2tA=;
-        b=ih9CfRzm0kmFXEzTbrZxZOnKsTuHQxBQVTe9pHqR0nVI6Mlh25TARuzRf3YrUOsYnB
-         FKzQ9Pa482a+pUh83rJBtGr04sOwFoz3rEs7jdiloInSkZEw/70QDVAAinh3GMNultbi
-         yFYOopsCiUKrXSWv2U+MzqDei3sO61K2gKNEv+GHdHjHBgGkKaf+EZxQpseEVc8rHp8h
-         7jN+dWxMVM3b+H0WE9GS8/F3VpuBbwKQbCidHO7ODq94ikyh7ToIdCqsX0xfNZdfufDa
-         C8VPRisQJsfUoxhQTgMcRBVr/Z6cYtSM5k6w6KAAXgh3//rd4UlVSci9V8+cUKYDA4Xj
-         Risw==
-X-Gm-Message-State: AB4q+uHSqu5i2wud4KbcS+ukqy0ym6uBQ12K6/Ixxk3br+QpoUMOVxVU
-	MDGHF6TregbXpdlIFOTEQ/mL/fj5HuNPPLcjjh520CDsuQOnFwnZWL5G8UBElz3uzcI=
-X-Gm-Gg: AZFdTZc0NQA4ojwxkBds8FMdIqUt89wTiNruTWrkdD526kkmMF5yrTazntodmOpi2dJ
-	Xvm/5krzET29kW8Qt2PnGqiSjqVcsucdChAA3pWyK6DuwkU86aJRxT7IsFJzfF333hzNDyvlE1P
-	Nv0tVEAsVQkqzW7akfs01FxS1e2sY+Y/rfRh5QvCy1+443Sxh0c6zKvPGM37gkq/QbaGe4eCna1
-	rzSmwwzXsxJQD4y809AtSEIy/ONtFJrF9hXMUo17Be5n3Xrzcdmdr/tL2hcZYzhjnUtfBraOgHS
-	LbcOZ6IERxYV7EQvTdzMsqMrpdRGpE9ixCXLo735V5tKf8MPANtKX3bnYYl/lSOuHwqNUexWIcu
-	WY2WxVrI0fhryd/dlrd8BfNtETlaqCu+LhU5lxqC4wZFzpqidZ8jerfDYc5I4BBdjj3NSk5XG62
-	5CZ1CZnfT0sAcLd5fwA+/Y8S3CGScdVrOb3qvmk1XRjW/2RlniXVHLKOz7Kw2qX3dxRycGIAvjf
-	M0aQAb4w07IVhsZwJxMFbNOmU2QdwcmWJ2mw8Hw/J+2aU0tu39+K7Nj1e+ALQRCl2RLEXvxi36O
-	LK6rnAByD4vi91OTxG5OCJSoy55A/9Zi8L6Tb7tI6sm0fj0BYNvBXGFrlplYVUz2rVksP+XJsJj
-	RZ3g0fegXfAijD2xwZF/MpCV5lr6poqCbOsXyWTQth/8f1Yy+GjRhLwp9OHND9hzRPGHrrnfDaA
-	IHscllwVQ=
-X-Received: by 2002:a05:620a:1a1c:b0:94c:94f1:8425 with SMTP id af79cd13be357-9562c9bdbb7mr5436805585a.55.1798703460018;
-        Wed, 30 Dec 2026 23:51:00 -0800 (PST)
-Received: from com-75606.corp.openai.org (vpn-eastus-01.tradc-corp.com. [172.190.114.39])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc350e64sm2793385385a.5.2026.12.30.23.50.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 23:50:59 -0800 (PST)
-From: Kyle Zeng <kylebot@openai.com>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: linux-xfs@vger.kernel.org,
-	Fedor Korotkov <fkorotkov@openai.com>,
-	Anthony Vardaro <me@anthonyvardaro.com>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Kyle Zeng <kylebot@openai.com>
-Subject: [PATCH] xfs: revalidate COW mappings before writing back the next folio
-Date: Wed, 30 Dec 2026 22:50:56 -0900
-Message-ID: <20261231075056.70167-1-kylebot@openai.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ch0tpFzY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 933161F000DA;
+	Thu, 31 Dec 2026 08:11:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798704687;
+	bh=5zcNCkk+QkynB/4Ap0lycw7y+1DBw6iM3wSUtjYWByI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ch0tpFzY8Ud1jdpqeK0OOO/+2SkF66Vpip9k49FHcOoujv4qxWDemlKlASveFKfnP
+	 hKHvPIi1whUgt/33DSVe+a+HaHdCjUgoIa1d09HkmgV0+lOrP0Zs/bkivfWUTfk/4g
+	 yJ9KzKNW0GLj2lV94BHm2ze+X33ejRvI+gCKWqAflOCnrJ9h30mF0QzkTwiWxJIwJC
+	 ZYfwDKjZgCpGXVuaYSIk0523LJ9sQWpa4ocKvdn/aZyIdjVmkiEnKB8sfE55s7YEeY
+	 tOcjIDQeECKjgsXLZhpin5SPKjb+MWmW6rJjH7Uco20R1N7oTQwt9cuR9sWYClnEp3
+	 olnb3GCaMxlxQ==
+Message-ID: <sashiko-outbox-293703@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] xfs: revalidate COW mappings before writing back the
+ next folio
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kyle Zeng" <kylebot@openai.com>
+Cc: linux-xfs@vger.kernel.org
+In-Reply-To: <20261231075056.70167-1-kylebot@openai.com>
+References: <20261231075056.70167-1-kylebot@openai.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -94,62 +60,66 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 08:11:27 +0000
 
-From: Fedor Korotkov <fkorotkov@openai.com>
-Date: Sun, 20 Dec 2026 10:14:50 +0000
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] xfs: per-folio COW writeback runs full transaction and
+  exclusive ilock
+--
 
-Writeback reuses a cached COW mapping if it covers the next dirty
-folio. An ioend can complete and move the extent to the data fork
-between folios. A subsequent remap can free those blocks. If another
-file acquires them, writeback can submit the first file's data to the
-second file's blocks.
+commit 2fe5cc744d703a073136b8e86a9945e2b40c458d
+Author: Fedor Korotkov <fkorotkov@openai.com>
 
-Look up the current COW mapping after locking the folio being written.
-This can revisit the allocation path for an already allocated extent.
-The safety check is independent of sequence counter wrap. Leave the
-non-COW mapping checks unchanged.
+xfs: revalidate COW mappings before writing back the next folio
 
-Fixes: ef4736678fc3 ("xfs: allocate delayed extents in CoW fork")
-Cc: stable@vger.kernel.org
-Reported-by: Anthony Vardaro (Anthropic) <me@anthonyvardaro.com>
-Closes: https://lore.kernel.org/r/20260820-b4-xfs-cow-wb-revalidate-v1-1-8a19080799ea@anthonyvardaro.com
-Reported-by: Fedor Korotkov <fkorotkov@openai.com>
-Signed-off-by: Fedor Korotkov <fkorotkov@openai.com>
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
----
- fs/xfs/xfs_aops.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+This patch changes xfs_imap_valid() to always return false for cached COW
+mappings (IOMAP_F_SHARED) so writeback revalidates them after locking each
+folio.
 
-diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
-index 51293b6f331f..50c4e669bb33 100644
---- a/fs/xfs/xfs_aops.c
-+++ b/fs/xfs/xfs_aops.c
-@@ -304,12 +304,12 @@ xfs_imap_valid(
- 	    offset >= wpc->iomap.offset + wpc->iomap.length)
- 		return false;
- 	/*
--	 * If this is a COW mapping, it is sufficient to check that the mapping
--	 * covers the offset. Be careful to check this first because the caller
--	 * can revalidate a COW mapping without updating the data seqno.
-+	 * A previous ioend can move this extent out of the COW fork.  If
-+	 * those blocks have since been freed, the cached address can belong
-+	 * to another file.  Revalidate after locking each folio.
- 	 */
- 	if (wpc->iomap.flags & IOMAP_F_SHARED)
--		return true;
-+		return false;
- 
- 	/*
- 	 * This is not a COW mapping. Check the sequence number of the data fork
-@@ -359,9 +359,7 @@ xfs_map_blocks(
- 	/*
- 	 * COW fork blocks can overlap data fork blocks even if the blocks
- 	 * aren't shared.  COW I/O always takes precedent, so we must always
--	 * check for overlap on reflink inodes unless the mapping is already a
--	 * COW one, or the COW fork hasn't changed from the last time we looked
--	 * at it.
-+	 * check for overlap unless the COW fork hasn't changed.
- 	 *
- 	 * It's safe to check the COW fork if_seq here without the ILOCK because
- 	 * we've indirectly protected against concurrent updates: writeback has
+> diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
+> index 4ed11eb072db2..484c568ffeb4d 100644
+> --- a/fs/xfs/xfs_aops.c
+> +++ b/fs/xfs/xfs_aops.c
+> @@ -126,12 +126,12 @@ xfs_imap_valid(
+>  	    offset >=3D wpc->iomap.offset + wpc->iomap.length)
+>  		return false;
+>  	/*
+> -	 * If this is a COW mapping, it is sufficient to check that the mapping
+> -	 * covers the offset. Be careful to check this first because the caller
+> -	 * can revalidate a COW mapping without updating the data seqno.
+> +	 * A previous ioend can move this extent out of the COW fork.  If
+> +	 * those blocks have since been freed, the cached address can belong
+> +	 * to another file.  Revalidate after locking each folio.
+>  	 */
+>  	if (wpc->iomap.flags & IOMAP_F_SHARED)
+> -		return true;
+> +		return false;
+
+[Severity: High]
+Does returning false unconditionally for IOMAP_F_SHARED cause a writeback
+regression by running a full transaction and exclusive ilock for every
+dirty folio in an already-allocated COW extent?
+
+Because iomap_writeback_folio() invokes xfs_map_blocks() for every dirty
+folio or subrange, xfs_map_blocks() now looks up ip->i_cowfp under
+XFS_ILOCK_SHARED on each folio and jumps straight to allocate_blocks
+without checking isnullstartblock(imap.br_startblock).
+
+xfs_bmapi_convert_delalloc() -> xfs_bmapi_convert_one_delalloc() then
+allocates and cancels a tr_write transaction with XFS_TRANS_RESERVE,
+acquires XFS_ILOCK_EXCL, and repeats the extent lookup before hitting the
+!isnullstartblock() fallback.
+
+On multi-folio COW writebacks this adds per-folio log reservation
+contention and exclusive inode locking, and emits
+trace_xfs_map_blocks_alloc() instead of trace_xfs_map_blocks_found().
+
+Checking !isnullstartblock(imap.br_startblock) under XFS_ILOCK_SHARED in
+xfs_map_blocks() and populating wpc->iomap via xfs_bmbt_to_iomap()
+directly would still revalidate each folio without the per-folio
+transaction and exclusive lock.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231075056.7016=
+7-1-kylebot@openai.com?part=3D1
