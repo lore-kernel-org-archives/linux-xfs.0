@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798821241;
-	b=hz/WMj8V6xM3+9QNOv1oVPs5rWAJcoro7nJU4+O+ZMGMuBeLcY1nC5oNoP3Sn9sxeVF0
-	 KJXihFEf/XmrHzJBIFx2kvr1n649OUrwniSvR/3KK3+FyF57dyXjM4v8qWo/zRux4PTEp
-	 nuMoHxSAxIywyyMxgf+7y2y+tgVfugbLlt2K8FxvY9Tf+iqAw1tOR82XeiOSqluvO/HP+
-	 5J7hTuiKbWsj1JLa6dmWE49OxyE/k2UVyUzHF+anFAqJ+HhdyI0FRJw5DGpELYgHmhD0o
-	 aTgxKJ746FZ6vPfhOegWexkppxCucKyHVjWUBk90T9g35OqHUAK01iYMkzCJ4LCTfOw==
+	t=1798821709;
+	b=08CkE0LT3xnZ36MuRSH7POsiJTFXaFWD6mxR4KU+tfvh0m5OKhxf8IJThr9Te64czXcE
+	 ASyz3PM0cSu8vq+4dmAxUvPT/p572fVsKVTQwv/iAd/i+KDRqCkk2mXsYyXETeoxQeGi0
+	 8ufQG2qIOfcSyqg+hTdf1VHWDCn4UgQX30HLgroTWRy6CcU8NM+3aLQD0x4c44JeouSGP
+	 BPXHYDhzYMKgKUVepxspZxZjh22P75HX6oKoXqw7pdNcVdLsSynRH5/fNqeF5dLXKZANv
+	 7DzrAa80gUNlOHZVG4ea4AoM6QO/bJxNVPAfWJW5De2rB4Mjw3yLFJmhdD7rQ+vqX9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798821241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798821709;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rMYy9fWSQa39KK1EH1viPRVR5zvRV00lf5D8TgojOkQ=;
-	b=k+8vA/qKbMLLt4YalLfc7rSmYYqy/53fPWfXNOcxZxZPIqZQpyLIFqNejNCiR75qs3I/
-	 G5ukBytnv2GXhAh7VaCr5niwpqO07qJNqcTG+a1xv+zrAxgd72mdC9SNm3j4GGNOVz9i2
-	 xNyq+zfOfybN5TdxsNnrD8EQ2WxdAVD6GL/LVjqHBQ2SE97zTZFUD9hEQsSqnyt9tK68C
-	 mFSnGg3yilVpJpe0wGydQh7cIZmtOIxox2jPK7OsaC8GSsUCd9/bAWjhdJba7DXlkMljI
-	 OLYfdCgdE6KwUdslxYj4sFZf34zaOhvm/c96EzyXuz3gNHnk5Tw6mf7pt19sq45//DA==
+	bh=xHnhUkzOOkyiZMWN/Ivxsz7wZPdt3rw8vTxJckQ2nj4=;
+	b=oVLP/JUjdqUWzfViOxgVljbYhgVEuCzc1PYZJJeemws9ET/Fga5Cc2SK6M3bmVQRSxiy
+	 8L6dro9SfY2mnVEYv+I9VCaDMQHiMHHjLNHZT0yX2djHQhJwu5+anN2mMrKyXf5UIz4EI
+	 PqOuY5BQNbT+ioAD1OgYHLeZOnZBLAuLWZEkVf0bcccbXIhXbWe+YJeszYavpTEcphQ5+
+	 beJZcvhjVn+3SBnzf+kU2wTFkk6U9KKxY1Ve3PJ2idXfGRmkhjZO4cXAEScqXjCY6QIrq
+	 JVpVjNHvKmYElGJNvRBUkIuTnwm50kSj14jQKefLq748sV5ZwVrEESzltXOA3eBOmxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T6qD5/fg";
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BiJgDfDi;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C59606A683
-	for <linux-xfs@vger.kernel.org>; Fri,  1 Jan 2027 16:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7C59606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F4B606A684
+	for <linux-xfs@vger.kernel.org>; Fri,  1 Jan 2027 16:41:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F4B606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T6qD5/fg
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so5165554f8f.1
-        for <linux-xfs@vger.kernel.org>; Fri, 01 Jan 2027 08:34:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BiJgDfDi
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so74894645e9.2
+        for <linux-xfs@vger.kernel.org>; Fri, 01 Jan 2027 08:41:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798821239; x=1799426039; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798821706; x=1799426506; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rMYy9fWSQa39KK1EH1viPRVR5zvRV00lf5D8TgojOkQ=;
-        b=T6qD5/fgbNgxl66wKqFmlJU7ozxy0RVvtLFNXaffVO1sFZXBauwX6OfcQAWon/qM/M
-         /f390dASq+NBSRcmQQqo6bKUKpvDsN1jY0yKoodHT8OkJ3VrLj8TBtsg602pw0QgmCtA
-         6OC9EE+SqRLG2RKU5pvfn9QCF8NHD9S2mVJ/xOgisylxyZk2tq/g8EIOUqJHz1wCuVEk
-         +gw89yU+v2rD11lyuI0es1XC53D41KvZFuvFEpixYYF/DCKuWdUexcnotJkuDoPCNaVq
-         NymmbtJB3vcSA4ZKT7fLFeiiVvA2C9nrUqD8kklEvo2jdfJcVV0sHqkrcKn4WLqpCoK+
-         OxXw==
+        bh=xHnhUkzOOkyiZMWN/Ivxsz7wZPdt3rw8vTxJckQ2nj4=;
+        b=BiJgDfDiqGbMel6NUgPgfv8KS8nx9F4cz25qHOzs4R5ArlMBGIzOFFIRMItYyxKR6j
+         x8rKWYWV6Zqhzuo9fztgRIFtMiCLQq2mzcmA4mj0BaTVj3Qqbo7U1A/gB9qtfL7hBSv3
+         23XOBR6zO5UAlGFCppWUCC2JbGYmGVWpLhD/vznith0oyO3IMNCgj5NhU/6qhwYyV1/q
+         mfyq3N0FSreLUJXsWpESebj+gQSw4TKbdOEhzz/UMq3I5GRFSORU5P93yuP8MQhfKrDc
+         D8eWpHu8+Wtt+2cJoypV2O6gcZTd4Kn81mbLHdlRFPYAmBW2BMmtp9SXUP12Smuf55nq
+         ry+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798821239; x=1799426039;
+        d=1e100.net; s=20260707; t=1798821706; x=1799426506;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rMYy9fWSQa39KK1EH1viPRVR5zvRV00lf5D8TgojOkQ=;
-        b=PS9vT4VcIIrU+Vu4UZ9j8iMcnT2Ej1HEwN50BHR/fhf0Jvvjzo/WHp8j6Uy0KXSDif
-         xHQs4rc78mrMAcNKMHjysyotGyo4v11lspY4d7qzmPoJ0utUioQ0VFkggNAhz7zyHziO
-         jw1Fpr7APjuK9GHbanN6+C+h/ZyUtclPV4lAhhi7U7k0ni228em0VMLlbijZzQbh75id
-         tX0viFmAW4q7HWS7W07zZi6sE+843x7kbLUHxk/4HkiimLypyB910JuYnbauOVS2Jt91
-         snV1msBgFoP2nC/QiJQRPPMc1Pvow5YaZlt0ynAqbjkuNFQA6PCdqlfpPbp1jblFkBnK
-         McWw==
-X-Forwarded-Encrypted: i=1; AL+hErEXfSZL/59NLqqprXZy2un2ZGcxp4j/l7PuNSgEIarCPRZqyRtiJFSTY2NVf3gzHfvDrIahRGRCgEg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMc67fBnkzDp5JAW3ZIPO5G19F4ZDd5MAGngVBs9G7bDDLxxRu
-	iNUVsNHNb67al/3g0MVmZwVS21xn7nCTsxijMihB0qn+Gfo412gIGD4P
-X-Gm-Gg: AZFdTZd0fefm63rPlUa6cHOOUIdXcbqEdsEkaFxJPPhUscU1EOmlbwIk1UAB2lK9WQl
-	yvUGKOhL0PEUHcgiSUfeht7r1oqfHPEbLVWFkRasjktv4ZpeIHTSADhBNIDzKtg7IEORtRrLEIt
-	clzgmqmSXFc3QNnzsoZGUrLbCK+OrS55XaSsiqqRSjk4emE2ORmGDUc4n25i7eP4ilR2tCBSivZ
-	PznDLc3vJcOjqixELOXT4p3i1ku/qZd3v1IcHy/wK1lgK7ui2pxbArpvprBNAuH0UV1fgd18yC7
-	fdFzPBWVdx55FgurFjrFPNBO+kIKjEA3HKsvishq2tPXyVgGm9kmXF4PZxp3kgS72+fBmFS67c8
-	Ka+SBjUbEzNo4Pfy9pSo8KdNyadFod4IQJez0ZAghfSdbpuqqnN3khSJUww2bV5C2SgOnx0Kfnc
-	vcnJjtF8nlNtY97yCZRyVnz/kYaI+auxSaIIYx6qtl/MREi6NinolGreDFF0gEICBVH6XFgLOg/
-	+5ppL8y/3ncmvZFcRq4yCzxJybTVzS88COHKTHuZj3uG14Wf+D5KYljCpwzsNv6KYbS02DglvJk
-	9RdUDTDFyjoAHvbZRx/C/BGhGTHpwO1QpsA=
-X-Received: by 2002:a05:6000:2085:b0:4f1:5c06:7671 with SMTP id ffacd0b85a97d-4f15c067a15mr31582409f8f.26.1798821239185;
-        Fri, 01 Jan 2027 08:33:59 -0800 (PST)
-Received: from LENOVO.zte.com.cn ([178.135.16.214])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm82670923f8f.9.2027.01.01.08.33.52
+        bh=xHnhUkzOOkyiZMWN/Ivxsz7wZPdt3rw8vTxJckQ2nj4=;
+        b=IhJgtYIGGbc8JYDsRN9ry+2ftIl1MvmsQOtfP/u43oHwhH7pzmqOE6b9w4b1stS6Oe
+         g2Vl/oq7Qea69mJwCFy74kcLcpY8fedVMwjEqut7NPRYijwJWg3MUxO3u2wKpH38see0
+         Za8OihOblZZDOAZBEE2a1mZdiIkXcd9ncl1INFjGYl5f8juVjSWZOpKVwtnNl8CUgeJR
+         DuKqnRWqSD9C0E/QNblYQn47MXuhzS7ogsJx+jsQ5c3KcnRxbXBX9nr2TjsAeHd6QM50
+         VF66bxJTEfg3IME8SeWx5wP2d6KH7EQh7D+++rvUzRlv08hsipFtUg14jhkIjqkuUItg
+         2Eng==
+X-Forwarded-Encrypted: i=1; AL+hErGnjtgGyAIWT11u1as5A83UD9GXRWAMk8ZkwkImdRH1hwmA6QNYxhH5XZy0oCWFMTwOs+9ovvKBPq4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIHJz+pJ5kroUMII0qetmyohnXC0bmOMZ7AA2pdwCDNJXn/FTK
+	flMqE4MW4XdrVAc06vh19l4lDH5bDz4ihRbEfPFu0UyAdzGbPvDptrQK
+X-Gm-Gg: AZFdTZdQAKA9+Re+5gmdsZKYUf3x27omJR4rpwgyZgAnoAWvxOxviW8AfzxoqzxAfh2
+	76sY8ws47ng/pLJZghpJe60+azTTIpDqV8A+w82gMmy/Ll+Kv89srcQX0eBTnJT983XXR1IexIk
+	MoItYLdqcC3k0QFmjwyn9A037ACLQAoB+rZSByj8/iL/beS3utiZzOXbDQWZhmWbJX9WnGhFNCE
+	SWRlhuMu1WL4zUBpf/f5ubqm7IVQOb7CtO9vLG5fXS4pr0C4kqC7ehZafkjLVgS6NLtAkF53OW2
+	fLkvTPZRnJnPbsF1XqVG01qztiaSZZwGRHVYHXDsJWM4kCxDIGwzN+5vfsBxK2cTIrXum8E3Jj1
+	Pc+ZBvC0xYjaLfYOdceVwziuBk7Vx5eqc9mNW8cR0WvHrnguGU12ieTif7ljmqHLZXOD8GmT2Jl
+	EOBn71/Mxp4dynV3W11/ojhcsl6MuENcXCrue/9/YjOFOmiqR7VSJHnrWqwbLSKk4PZ9Li7znuy
+	WUycE+/pHjxKSLX+V2YHvLtyrRyLNk0Jq+ag730S464GKkLZC6ZAcSZy+r9Lr+T4Tcap6hMDWA5
+	1CfuNHzMG+MZWpfdE71Y3IQJfm84xpVN7iY9K3gwZJuf7MZ4TTwg2cCCYjDHDm61wpqRaz0TTZ/
+	Ivy8B7KbZ
+X-Received: by 2002:a05:600c:8b74:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdcf8914demr475505995e9.11.1798821706427;
+        Fri, 01 Jan 2027 08:41:46 -0800 (PST)
+Received: from LENOVO.localdomain ([185.81.140.122])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb3sm128127105e9.1.2027.01.01.08.41.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 08:33:58 -0800 (PST)
+        Fri, 01 Jan 2027 08:41:46 -0800 (PST)
 From: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 To: Carlos Maiolino <cem@kernel.org>
 Cc: Brian Foster <bfoster@redhat.com>,
@@ -86,11 +87,10 @@ Cc: Brian Foster <bfoster@redhat.com>,
 	Jan Kara <jack@suse.cz>,
 	linux-xfs@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] xfs: write back the EOF folio before zeroing for a write beyond EOF
-Date: Fri,  1 Jan 2027 18:32:50 +0200
-Message-ID: <20270101163252.471705-2-karimjobeily@gmail.com>
+	regressions@lists.linux.dev
+Subject: [PATCH 2/2] xfs: call pagecache_isize_extended() after a direct write beyond EOF
+Date: Fri,  1 Jan 2027 18:41:38 +0200
+Message-ID: <20270101164138.472150-1-karimjobeily@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270101163252.471705-1-karimjobeily@gmail.com>
 References: <20270101163252.471705-1-karimjobeily@gmail.com>
@@ -105,110 +105,210 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With blocksize < PAGE_SIZE, the folio that straddles EOF can hold data
-in blocks beyond EOF that are holes: a store through a shared mapping
-can go anywhere up to the end of the page, while ->page_mkwrite only
-reserves blocks up to EOF.
+With blocksize < PAGE_SIZE, the folio that straddles EOF can be mapped
+writable while the blocks beyond EOF in it are holes, as ->page_mkwrite
+only reserves blocks up to EOF. When a write moves EOF beyond such
+blocks, the folio has to be write-protected after i_size is updated,
+so that the next store through the mapping calls ->page_mkwrite again.
+pagecache_isize_extended() does that. Buffered writes call it from
+iomap and truncate calls it from truncate_setsize(), but a direct
+write that starts beyond EOF does not.
 
-For a write that starts beyond EOF, xfs_file_write_zero_eof() zeroes
-from EOF to the start of the write. Until commit c770f997a422 ("xfs:
-only flush when COW fork blocks overlap data fork holes") that zero
-range wrote such a folio back, as it flushed dirty page cache over a
-hole. Writeback zeroes the folio beyond EOF and write-protects it.
-Since that commit, a hole without COW blocks over it is skipped without
-a look at the page cache, and the folio stays as it is.
-
-A buffered write still gets pagecache_isize_extended() from iomap once
-i_size is updated. A direct write does not, and it writes back and
-invalidates the page cache over its own range only. So after a direct
-write that starts beyond EOF, in a later page:
+xfs_file_write_zero_eof() write-protects the folio before the write.
+That is not enough if something is stored through the mapping while
+the write is in flight: the store faults, ->page_mkwrite sees the old
+i_size, and the folio is writable again. Stores to the blocks beyond
+the old EOF after the write do not fault then. No blocks are reserved
+for them, writeback skips them, msync() returns 0, and they read back
+as zeroes once the folio is evicted:
 
 	pwrite(fd, buf, 1000, 0);		/* 1k blocksize */
 	p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-	p[0] = 1;
-	memset(p + 3600, 0xee, 400);
-	pwrite(dfd, abuf, 4096, 8192);		/* O_DIRECT */
-	pread(fd, buf, 4096, 0);		/* 1) */
+	io_submit(ctx, 1, &cb);		/* O_DIRECT, 4096 at 8192 */
+	p[0] = 1;			/* before the write completes */
+	io_getevents(ctx, 1, 1, &ev, NULL);
 	memset(p + 1500, 0x44, 2000);
-	msync(p, 4096, MS_SYNC);		/* 2) */
+	msync(p, 4096, MS_SYNC);
 
-1) Bytes 3600..3999 read back as 0xee instead of zeroes. They are
-   written to disk if a later write allocates that block.
+A write that starts beyond EOF already takes the IOLOCK exclusively
+and waits for in-flight direct I/O in xfs_file_write_checks(). If the
+block size is smaller than the page size, keep the lock instead of
+demoting it, wait for the write (IOMAP_DIO_FORCE_WAIT), and call
+pagecache_isize_extended() before the lock is dropped. An unaligned
+extending write is exclusive and synchronous for other reasons
+already.
 
-2) The stores to 1500..3499 do not fault, as the folio is still mapped
-   writable, so no blocks are reserved for them. Writeback skips them,
-   msync() returns 0, and they read back as zeroes once the folio is
-   evicted.
+The call is not made from ->end_io: an AIO completion runs without the
+IOLOCK, so a buffered write could dirty the folio between the i_size
+update and the zeroing that pagecache_isize_extended() does for a
+dirty folio, and lose its data.
 
-fsx from fstests shows it as well. With 1k and 2k blocks, 9 of 10 runs
-of
+Nothing changes if the block size is the page size.
 
-	fsx -q -S 0 -e 1 -Z -r 4096 -w 4096 -t 4096 -N 20000 <file>
+An AI coding assistant (Claude) was used to write the test program, to
+analyse its failures and to prepare this patch.
 
-fail, after 494 to 11636 operations.
-
-Write the folio with EOF back before the zero range again if the block
-size is smaller than the page size. For a buffered write this also
-means that what was stored beyond EOF is zeroed before i_size moves,
-as it was before that commit, and not only afterwards and only if the
-folio is still dirty by then.
-
-Found with a randomized file operation tester that compares every read
-with an in-memory model and stores data beyond EOF through mmap, run
-on User Mode Linux; the sequence above was reduced from its failures.
-An AI coding assistant (Claude) was used to write the tester, to
-analyse the failures and to prepare this patch.
-
-Fixes: c770f997a422 ("xfs: only flush when COW fork blocks overlap data fork holes")
-Cc: stable@vger.kernel.org # v7.1+
+Fixes: 90a8020278c1 ("vfs: fix data corruption when blocksize < pagesize for mmaped data")
 Signed-off-by: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 ---
-I built c770f997a422 and its parent a8eb41376df9: the parent passes the
-sequence above and 20000 operations of the fsx line, the commit fails
-both (400 stale and 2000 lost bytes; fsx after 3638 operations). That
-is one fsx run each, with a random seed.
+The sequence above also loses the stores on a8eb41376df9, before the
+commit that patch 1 fixes, so this part is not a regression. The
+Fixes tag names the commit that introduced pagecache_isize_extended()
+for this and left direct writes out; tell me if you want another one
+or none.
 
-The writeback is done here and not in the zero range itself, where the
-flush was before, because a write beyond EOF is the only case I found
-that needs it: ftruncate(), fallocate(), FALLOC_FL_ZERO_RANGE, clone
-and copy_file_range() that extend the file in the same way give the
-right result without it. Brian, if you would rather have the folio
-batch pick up a dirty folio over a hole beyond EOF, note that zeroing
-it there does not write-protect it, so 2) is then left to patch 2.
+A write that starts beyond EOF takes the IOLOCK exclusively and drains
+direct I/O before it is submitted as it is, so these writes are
+serialised against each other today. What changes for blocksize <
+PAGE_SIZE is that other I/O on the file waits until the write is done,
+and that an AIO write of this kind completes before io_submit()
+returns. If that is too much, the alternative I see is to restrict it
+further, to the case where pagecache_isize_extended() does something
+(the block with the old EOF does not end at a page boundary); I left
+that out to not copy its conditions into XFS.
 
-The zoned iomap_begin still flushes a dirty hole (2f46c239fce6), so I
-expect zoned inodes not to be affected; I could not test them.
+xfs_file_dio_write_zoned() goes through xfs_file_dio_write_aligned()
+and so gets the same treatment. Not tested: I have no zoned setup.
+The atomic write path is tested only with the COW based fallback.
 
- fs/xfs/xfs_file.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ fs/xfs/xfs_file.c | 59 +++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 55 insertions(+), 4 deletions(-)
 
 diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index f55a2de84..6a493d368 100644
+index 6a493d368..d6d4a26f0 100644
 --- a/fs/xfs/xfs_file.c
 +++ b/fs/xfs/xfs_file.c
-@@ -429,7 +429,21 @@ xfs_file_write_zero_eof(
- 	trace_xfs_zero_eof(ip, isize, iocb->ki_pos - isize);
+@@ -748,6 +748,29 @@ static const struct iomap_dio_ops xfs_dio_zoned_write_ops = {
+ 	.submit_flags	= IOMAP_SUBMIT_F_IOEND,
+ };
  
- 	xfs_ilock(ip, XFS_MMAPLOCK_EXCL);
--	error = xfs_zero_range(ip, isize, iocb->ki_pos - isize, ac, NULL);
++/*
++ * With a block size smaller than the page size, the folio that straddles EOF
++ * can be mapped writable while the blocks beyond EOF in it are holes.  A write
++ * that starts beyond EOF moves those blocks inside EOF, and direct I/O does not
++ * touch that folio unless the write starts in it.  pagecache_isize_extended()
++ * then has to write-protect the folio once i_size is updated, so that the next
++ * store through the mapping calls ->page_mkwrite.
++ *
++ * It must be called with the IOLOCK held, and nothing else may move i_size or
++ * dirty that folio before it runs.  So such a write keeps the exclusive IOLOCK
++ * that xfs_file_write_checks() took for it and waits for its completion.
++ */
++static inline bool
++xfs_dio_write_extends_eof_folio(
++	struct xfs_inode	*ip,
++	struct kiocb		*iocb,
++	unsigned int		iolock)
++{
++	return iolock == XFS_IOLOCK_EXCL &&
++	       i_blocksize(VFS_I(ip)) < PAGE_SIZE &&
++	       iocb->ki_pos > i_size_read(VFS_I(ip));
++}
 +
-+	/*
-+	 * If the block size is smaller than the page size, the folio that
-+	 * straddles EOF can hold data that was stored through a mapping in
-+	 * blocks beyond EOF.  Those blocks are holes, which xfs_zero_range()
-+	 * skips.  Write the folio back first: that zeroes it beyond EOF and
-+	 * write-protects it.
-+	 */
-+	error = 0;
-+	if (i_blocksize(VFS_I(ip)) < PAGE_SIZE)
-+		error = filemap_write_and_wait_range(VFS_I(ip)->i_mapping,
-+				isize, isize);
-+	if (!error)
-+		error = xfs_zero_range(ip, isize, iocb->ki_pos - isize, ac,
-+				NULL);
- 	xfs_iunlock(ip, XFS_MMAPLOCK_EXCL);
+ /*
+  * Handle block aligned direct I/O writes.
+  */
+@@ -762,6 +785,8 @@ xfs_file_dio_write_aligned(
+ {
+ 	unsigned int		iolock = XFS_IOLOCK_SHARED;
+ 	unsigned int		dio_flags = 0;
++	bool			extends_eof_folio = false;
++	loff_t			isize, pos;
+ 	ssize_t			ret;
  
- 	return error;
+ 	ret = xfs_ilock_iocb_for_write(iocb, &iolock);
+@@ -785,9 +810,15 @@ xfs_file_dio_write_aligned(
+ 	/*
+ 	 * We don't need to hold the IOLOCK exclusively across the IO, so demote
+ 	 * the iolock back to shared if we had to take the exclusive lock in
+-	 * xfs_file_write_checks() for other reasons.
++	 * xfs_file_write_checks() for other reasons.  The exception is a write
++	 * that is followed by pagecache_isize_extended().
+ 	 */
+-	if (iolock == XFS_IOLOCK_EXCL) {
++	isize = i_size_read(VFS_I(ip));
++	pos = iocb->ki_pos;
++	if (xfs_dio_write_extends_eof_folio(ip, iocb, iolock)) {
++		extends_eof_folio = true;
++		dio_flags |= IOMAP_DIO_FORCE_WAIT;
++	} else if (iolock == XFS_IOLOCK_EXCL) {
+ 		xfs_ilock_demote(ip, XFS_IOLOCK_EXCL);
+ 		iolock = XFS_IOLOCK_SHARED;
+ 	}
+@@ -804,6 +835,8 @@ xfs_file_dio_write_aligned(
+ 		dio_flags |= IOMAP_DIO_BOUNCE;
+ 	trace_xfs_file_direct_write(iocb, from);
+ 	ret = iomap_dio_rw(iocb, from, next, dops, dio_flags, ac, 0);
++	if (extends_eof_folio && ret > 0)
++		pagecache_isize_extended(VFS_I(ip), isize, pos);
+ out_unlock:
+ 	if (iolock)
+ 		xfs_iunlock(ip, iolock);
+@@ -851,6 +884,8 @@ xfs_file_dio_write_atomic(
+ 	unsigned int		iolock = XFS_IOLOCK_SHARED;
+ 	ssize_t			ret, ocount = iov_iter_count(from);
+ 	unsigned int		dio_flags = 0;
++	bool			extends_eof_folio;
++	loff_t			isize, pos;
+ 	iomap_iter_next_fn	next;
+ 
+ 	/*
+@@ -872,7 +907,12 @@ xfs_file_dio_write_atomic(
+ 		goto out_unlock;
+ 
+ 	/* Demote similar to xfs_file_dio_write_aligned() */
+-	if (iolock == XFS_IOLOCK_EXCL) {
++	isize = i_size_read(VFS_I(ip));
++	pos = iocb->ki_pos;
++	extends_eof_folio = xfs_dio_write_extends_eof_folio(ip, iocb, iolock);
++	if (extends_eof_folio) {
++		dio_flags |= IOMAP_DIO_FORCE_WAIT;
++	} else if (iolock == XFS_IOLOCK_EXCL) {
+ 		xfs_ilock_demote(ip, XFS_IOLOCK_EXCL);
+ 		iolock = XFS_IOLOCK_SHARED;
+ 	}
+@@ -882,6 +922,8 @@ xfs_file_dio_write_atomic(
+ 		dio_flags |= IOMAP_DIO_BOUNCE;
+ 	ret = iomap_dio_rw(iocb, from, next, &xfs_dio_write_ops, dio_flags,
+ 			NULL, 0);
++	if (extends_eof_folio && ret > 0)
++		pagecache_isize_extended(VFS_I(ip), isize, pos);
+ 
+ 	/*
+ 	 * The retry mechanism is based on the iomap_iter_next_fn callback
+@@ -929,6 +971,8 @@ xfs_file_dio_write_unaligned(
+ 	size_t			count = iov_iter_count(from);
+ 	unsigned int		iolock = XFS_IOLOCK_SHARED;
+ 	unsigned int		flags = IOMAP_DIO_OVERWRITE_ONLY;
++	bool			extends_eof_folio = false;
++	loff_t			old_size, pos;
+ 	ssize_t			ret;
+ 
+ 	/*
+@@ -970,8 +1014,13 @@ xfs_file_dio_write_unaligned(
+ 	 * conversions from the AIO end_io handler.  Wait for all other I/O to
+ 	 * drain first.
+ 	 */
+-	if (flags & IOMAP_DIO_FORCE_WAIT)
++	if (flags & IOMAP_DIO_FORCE_WAIT) {
+ 		inode_dio_wait(VFS_I(ip));
++		extends_eof_folio =
++			xfs_dio_write_extends_eof_folio(ip, iocb, iolock);
++	}
++	old_size = i_size_read(VFS_I(ip));
++	pos = iocb->ki_pos;
+ 
+ 	if (mapping_stable_writes(iocb->ki_filp->f_mapping))
+ 		flags |= IOMAP_DIO_BOUNCE;
+@@ -979,6 +1028,8 @@ xfs_file_dio_write_unaligned(
+ 	trace_xfs_file_direct_write(iocb, from);
+ 	ret = iomap_dio_rw(iocb, from, xfs_direct_write_iomap_next,
+ 			   &xfs_dio_write_ops, flags, NULL, 0);
++	if (extends_eof_folio && ret > 0)
++		pagecache_isize_extended(VFS_I(ip), old_size, pos);
+ 
+ 	/*
+ 	 * Retry unaligned I/O with exclusive blocking semantics if the DIO
 -- 
 2.43.0
 
