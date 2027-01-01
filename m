@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798812339;
-	b=efKD4eE9EsG+3+XqV46PXGDGT0vBRDKfVrSFrpAyJ3RZX1+hQCIiw98gDax/vJ0/BRG2
-	 arQDq3b8wTVCLbzRgV1EOJZ/EzLrZTC9CQE1QvwSSs7LTTguWvPmU1WDnRz81yAzpfxgL
-	 QqQkV/QrGZZGo0YTxxusDCOeIQMNNkxZe5NoXRfKwrLgyX+hdDqkNCKWbxHOQGejkZO/E
-	 QqyULnn3jhI+tMVGxQjWyuKyDoNp5waT232YaGmFsu0OmDvkyTSoNceZGQJBfT9UwjC9U
-	 89zA7I/nnX8qzOAdonM2U2/V7tnQPZtADb8lffzgS7sEDDu9Q2FOkAEAN/YPtuqif0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812339;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xi+tJssl+PlpglHVmMeQ7i7bvNFhQE8/15VdqkgxcE8=;
-	b=P29GG8V5nzPHDbo4oyUUJZngEMoBBaVdT7hH3n4oMpk3iCA6XeFaf2dR61iOByHzCHLU
-	 OD9uLzMDHdxrCmQyDfaPkJ9OSg6OPawd0BFU2FidPjXmx2noZEJ4d6YA1ClckPHiauq3m
-	 jCqpHJZ09ORQTnu6ZFaOooQgDq91wjqUdWFEFm2up7TDbICqfiUjcxBb3Ug+O0MvUdcl4
-	 OOuv9VK4gvtTI3M68nJSWMwKu8zDNyoVvc853VCRXXQbH8fvh8C+J+QaoDZpHkseeTf6+
-	 rjt+c3/jIu6P5p4eg5vSWYt4wHD5QczuRLll98za7HcfLdr6+pSvuiC8GdfkXHxQSgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9gLKeHX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798813953;
+	b=K/C473Te99FDVcZ68Skj7FGBErjr5e+8Sb4B2wVSny0lnBibC/58p/LoOHVb2UwYpDFH
+	 YO62GgCepwlu1Xy77FxM/PLodlafJiy7nvIVsE5kcDLV5Qn5s0MvBvSk6cSgF5QvMjFCS
+	 OK/IXis1Y4G7jSWNACEmnOn0mFuxvuq4WO/TOOphx67BSSUjBvvCkmjlbbGaepYMSr2kU
+	 wbfN8ZqVGv1UIcZ4MGl28xPyjNjPa+Jk2dZYzaBJl2UN2IFeEgGSUdE0HNuTI8Xg/6DlK
+	 omzVutsk5CqOoZeDY7FX1T+6sFQ1m9Mg/YYjKsOgFESrVl4YwWseF4Rsg16eaBvqmtw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813953;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IInoKmmBPvcjzYWPs0eVkgNCsWTIrzOoBfhlWnZA16o=;
+	b=fCWPeAS3JP1Dn+n1F9IcFi8yeGR7PVyMiozgnI75qRUxZf+aUs0eeFjfzRfe3RSx9UfC
+	 k2a3DoH2yF/kzqwpKKRIlE2PWTHIBp6jp7TNuHXSQhwNvZ+zCZ44I809A9F6xwi1mzWbG
+	 rmSgmHygqWqJuIgIGJv1OD6hJP+W+EnKHlVsuFklQs99t9dGfViraEmMIGHJGfQnYEeTO
+	 ldadsEgjE7e+guAGS02kVRJhry+GYrXHw2lRqgk1DPGiLTJWFwHqPQlBfsEuMd9WhOFaV
+	 8BJyy4Lm29Min91ux9oO7g+O7HAPDTdeh1+bA5GSlz0zV/CU3w6JkkHTM+Ao9LpA+2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YV0nZCaq;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3161606A68A;
-	Fri,  1 Jan 2027 14:05:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF1E606A31F
+	for <linux-xfs@vger.kernel.org>; Fri,  1 Jan 2027 14:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9gLKeHX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798812338;
-	b=tYSADYR6skS9bGCyQiA1vCTMPUalcFkDYAjyZzOC1KiItSrzm1ReUvl8A+h/WpWKTVgM
-	 Gr4BK/wcNthcrAIu3EjXmhZkl3nCd3JJtASUlRJ2bg969GlFc0aXcGcBX3dY7aFodg3Yp
-	 /YZHM5QoHNgAToMcLf+d4PhEN9LxAknniILWmmcOB2trH6mzNUYhb/vC2MEZKuoND7KTc
-	 tMbID56x3ScXqbC21BiXs/bVXLNjGVjwcSVfBuj1kHZ42GWh99HEkAFhIATd8EM9gX75H
-	 UkqZ+8CM6VC6xJLjmFVM7SBwPu5XdPydt/Z1bjwe1pkWmZtCfWwrTEh7pQGiX3p5VOQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798812338;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Xi+tJssl+PlpglHVmMeQ7i7bvNFhQE8/15VdqkgxcE8=;
-	b=w4Pzp/IYRL6yy/hEyd5akSgWacAazOvsGM3+jNyMbb84JCwaRKKvP/uflC1AxP53are5
-	 6hx+zAepmAyxmKFgLNJsseg4NQl9xuBiAmS5HGDvuMkyYtQQxsXFARl0Hcijaa6MwvVaU
-	 Kgsjbpo0BYd++oECsfGF4LcjTRuXBPgyvGcTte2d2qYPuGl+rmTB1yikNowxfNtOTpdM0
-	 6wHz+FQf9bFCadLuWoV8dJMnazKrU3n+MjpdhXkd5axYWZglXckGYQVR+METF4AOf59Ps
-	 VR+oMJlOV1r/ONU8FwpOb9Q7PbpuU1CfBFbxgsnWzFsdgGuynhQwiLHnYP0gPZStb6Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 470031F000D0;
-	Fri,  1 Jan 2027 14:05:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YV0nZCaq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BED71F000C4;
+	Fri,  1 Jan 2027 14:32:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798812338;
-	bh=Xi+tJssl+PlpglHVmMeQ7i7bvNFhQE8/15VdqkgxcE8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=K9gLKeHXBfDOGv+csrecPMVG2PZRzpmT/2BskQxKWfCSkoVCG0MSP6hLOqO1WPOMg
-	 S7FbE9/lbOWvQJqDsdYi0QGVJgcLKypUYAZr1oHsnvVfSr9gP2qzXCC3kuz8VAXYwv
-	 3SNYQALGIChILVmtfVWPXvDucD0AQfkH1A+mhX76rM8ndS2eOPzwYwIMbYs0y7qusw
-	 oghJRlLykAWSAm3jJb0EKwaTUk62RKHEm/vDQ59V6/6N/3eZAnQBo1rUND4hW461to
-	 s0EB91IrJE/rTHP3030hhEevp7GfIA8n/L3HZTNABnGcBQxCCW2D5QIPIf42mGlySl
-	 UTqSmMnnOADDg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C749B550A1;
-	Fri,  1 Jan 2027 14:05:37 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Fri, 01 Jan 2027 23:05:36 +0900
-Subject: [PATCH v4 1/2] xfs: wait for direct I/O in the pNFS layout
- operations
+	s=k20260515; t=1798813953;
+	bh=IInoKmmBPvcjzYWPs0eVkgNCsWTIrzOoBfhlWnZA16o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YV0nZCaqkSRT96bPzscaScHIzr1FycJhdEjsY1H44n/0X/86Xz0fpfduZdr76ifdI
+	 bb6XdnPWgvVB+RpbOTT2UxOPgC2u2BRWo9jdkRhAjjEzrENE8ylU05y6ANkpVPPNQD
+	 jlj+if4V/TazQnF47Eo7NjCqco9IZr9qzrMyq0+2yONvnJPqlssCqF/+NLTmAVq8FG
+	 OlWL9xmceTigUdVelarIJX2touZyvod+HvTBic8M7Z+gWXTHpTpYbrbGJSo+Xh7N30
+	 /ybVEbWS0e2KUeebTcdBzrfbqCC+NDDZs1C3q2IGgUCTHAIVfIAnjUnCDphqpblImo
+	 PvJH1vOvH9lvQ==
+Message-ID: <sashiko-outbox-294777@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] xfs: refuse a pNFS layout over delalloc past EOF
+ without a warning
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daejun Park" <daejun7.park@samsung.com>, linux-xfs@vger.kernel.org
+Cc: "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
+ Schumaker" <anna@kernel.org>
+In-Reply-To: <20270101-xfs-pnfs-delalloc-eof-v4-2-60e8e2cb3dcf@samsung.com>
+References: <20270101-xfs-pnfs-delalloc-eof-v4-0-60e8e2cb3dcf@samsung.com>
+ <20270101-xfs-pnfs-delalloc-eof-v4-2-60e8e2cb3dcf@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -83,87 +62,80 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-xfs-pnfs-delalloc-eof-v4-1-60e8e2cb3dcf@samsung.com>
-References: <20270101-xfs-pnfs-delalloc-eof-v4-0-60e8e2cb3dcf@samsung.com>
-In-Reply-To: <20270101-xfs-pnfs-delalloc-eof-v4-0-60e8e2cb3dcf@samsung.com>
-To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
-Cc: "Darrick J. Wong" <djwong@kernel.org>, Dave Chinner <dgc@kernel.org>, 
- Christoph Hellwig <hch@lst.de>, Josef Bacik <josef@bacik.io>, 
- Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com, 
- stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798812335; l=2248;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=P68DOigDAC4sdzgFD3iwAv0vqnA4qmEFHX90Y6KAMSc=;
- b=fr5mEmF+WVkm2HbO1qIoLh5gsXzn7Nui466PeKvV7uQK73fH7pZYS1/KKBtDcOs8kq2JEwNW5
- oC1tmDmHs4UBSRxyxFQsMNF3kddiLRo6COegRIwfcx8CWDJZIbQ5Pfq
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Date: Fri, 01 Jan 2027 14:32:32 +0000
 
-From: Daejun Park <daejun7.park@samsung.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] xfs: xfs_fs_map_blocks() mutates inode before returning
+  -ENXIO on delalloc
+--
 
-Async direct I/O completion converts unwritten extents and moves i_size
-without the iolock. A READ layout can then describe finished data as a
-hole, and a LAYOUTCOMMIT can move i_size back over a finished append.
+commit 265ad3c6b0ef20c6c09d961daa5fd603d4ec300b
+Author: Daejun Park <daejun7.park@samsung.com>
 
-Wait for direct I/O after taking the iolock, as fallocate does.
+xfs: refuse a pNFS layout over delalloc past EOF without a warning
 
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Fixes: 527851124d10 ("xfs: implement pNFS export operations")
-Cc: <stable@vger.kernel.org> # 23ba20ef280c: xfs: take the invalidate lock while mapping a pNFS layout
-Cc: <stable@vger.kernel.org> # 855abf2cf8cd: xfs: test for realtime and reflink under the pNFS locks
-Cc: <stable@vger.kernel.org> # e735d7fcc69b: xfs: take the MMAPLOCK in xfs_fs_commit_blocks()
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
----
-Tested with a new pynfs test. I/O was delayed and a cached read was kept
-in flight to widen the race. The client ignores a recall, then commits
-blocks past its layout. Without the series, 614 of 981 finished direct
-appends by a server program lost data past the new size. With it, none
-of 681 did.
+This commit returns -ENXIO from xfs_fs_map_blocks() when a pNFS layout
+covers a post-EOF delayed-allocation extent, and moves the
+DELAYSTARTBLOCK assertion after xfs_fs_map_update_inode().
 
-A READ LAYOUTGET during a direct write returned a hole without the
-series. With it, it waited and returned the data extent.
+> diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
+> index f278969caa778..54f4bcf043a12 100644
+> --- a/fs/xfs/xfs_pnfs.c
+> +++ b/fs/xfs/xfs_pnfs.c
+> @@ -223,8 +223,6 @@ xfs_fs_map_blocks(
+>  				offset_fsb);
+>  	seq =3D xfs_iomap_inode_sequence(ip, 0);
+> =20
+> -	ASSERT(!nimaps || imap.br_startblock !=3D DELAYSTARTBLOCK);
+> -
+>  	if (write && (!nimaps || imap.br_startblock =3D=3D HOLESTARTBLOCK)) {
+>  		if (offset + length > XFS_ISIZE(ip))
+>  			end_fsb =3D xfs_iomap_eof_align_last_fsb(ip, end_fsb);
+> @@ -259,6 +257,23 @@ xfs_fs_map_blocks(
+>  		if (error)
+>  			goto out_unlock;
+>  	}
+> +
+> +	/*
+> +	 * Writeback can leave delalloc past EOF. It has no disk address, so let
+> +	 * the client do its I/O through the server. Delalloc inside EOF is a
+> +	 * bug, so leave it to the warnings below and in nfsd.
+> +	 *
+> +	 * Test only after marking the inode above: without the mark, blockgc
+> +	 * can free allocated blocks that a store through an existing mmap needs
+> +	 * once a direct append has moved EOF over them. That problem does not
+> +	 * need pNFS.
+> +	 */
+> +	if (imap.br_startblock =3D=3D DELAYSTARTBLOCK &&
+> +	    imap.br_startoff >=3D XFS_B_TO_FSB(mp, XFS_ISIZE(ip))) {
+> +		error =3D -ENXIO;
+> +		goto out_unlock;
+> +	}
+> +	ASSERT(imap.br_startblock !=3D DELAYSTARTBLOCK);
 
-nfsd samples i_size before it calls ->commit_blocks, so the LAYOUTCOMMIT
-reply can still name the smaller size. That needs a separate nfsd patch.
----
- fs/xfs/xfs_pnfs.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+[Severity: Medium]
+Should the post-EOF DELAYSTARTBLOCK check run before
+xfs_fs_map_update_inode() so a refused write LAYOUTGET does not mutate
+the inode?
 
-diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
-index de7b8ac884..f278969caa 100644
---- a/fs/xfs/xfs_pnfs.c
-+++ b/fs/xfs/xfs_pnfs.c
-@@ -159,6 +159,9 @@ xfs_fs_map_blocks(
- 	 */
- 	xfs_ilock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL);
- 
-+	/* Wait on dio to ensure i_size and the extent states have settled. */
-+	inode_dio_wait(inode);
-+
- 	/*
- 	 * We can't export inodes residing on the realtime device.  The realtime
- 	 * device doesn't have a UUID to identify it, so the client has no way
-@@ -327,6 +330,9 @@ xfs_fs_commit_blocks(
- 	 */
- 	xfs_ilock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL);
- 
-+	/* Wait on dio to ensure i_size and the extent states have settled. */
-+	inode_dio_wait(inode);
-+
- 	size = i_size_read(inode);
- 	if (new_size > size) {
- 		update_isize = true;
+When write is true and xfs_bmapi_read() returns a post-EOF delalloc
+extent on an inode without XFS_DIFLAG_PREALLOC, xfs_fs_map_blocks() sets
+update_inode and calls xfs_fs_map_update_inode() before returning
+-ENXIO.
 
--- 
-2.43.0
+Even though nfsd maps -ENXIO to nfserr_layoutunavailable and grants no
+layout, xfs_fs_map_update_inode() strips S_ISUID/S_ISGID, updates
+mtime/ctime, forces the log, and permanently sets XFS_DIFLAG_PREALLOC.
 
+Once XFS_DIFLAG_PREALLOC is set, it is never cleared, so
+xfs_free_eofblocks() and xfs_can_free_eofblocks() stop reclaiming real
+post-EOF speculative preallocation extents on close and blockgc until
+explicit truncation or unlink.
 
+Checking for DELAYSTARTBLOCK before setting update_inode would avoid
+both the unnecessary log force and the permanent inode mutation.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-xfs-pnfs-d=
+elalloc-eof-v4-1-60e8e2cb3dcf@samsung.com?part=3D2
