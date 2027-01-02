@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798873970;
-	b=qItWku9Rr2m4LFF/qm+bCpUYG3fA8L5OmU1j+/NOcFoYNFbbp+kydsXkl84Dde8Zp8HB
-	 HB0U7YrEh8JaYtfSIvsQXR5iWIB+Y1oA0PkOLlRkP8wakQW8vvH6w5Y+sWMXopnrtLc5A
-	 NK3Z+leUUV/igF/Q9uSp2Br6d83xVf8dzBHhBId8Qq4EuLSrbWnUign0Q8j8TudM8+anm
-	 8E1BGsgRoGSWxTX2rIMI53DFZYeJq9OFTLfjJNXRjNlWyoLarkeJ/TGya+/OXqxUe9Gf5
-	 CkwV2Z1W9LJYjvQN/XrPys81zbRG8gFpJrUX3VYUtTpZXS9fRH4kDLPD81rN70+iwRQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798873970;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798880068;
+	b=a8ID6nqRv0ivkoasjUQdh7390WAlLDDigSdRkRDJATqR+R4Kcl6kYKwU+5zyatFMAPgr
+	 VwJI9Il/Xwrddv02GdS3u8qhzfVQ76mHbaIqibkUw2jSVa4n2uSPW91AScyn6vLWmSSHk
+	 TfEXn1mcelKNEy2rJUCxQjVWLGJEUtfE05lYlqvL6mHopBDO3+I70jPduBmQvRLN74PNw
+	 Ni4w8eq7jUYK1WH3cru9sjFjL0lBVOBVH225NTy551Shbu03CMDkpzrmJxbPZ4whHIX9T
+	 EXlDEAznoST9c73yA5EeAwPZV9//+YVfuhR0uLS5dDGuxh23852jgsTm+VYlb9Kz6BA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880068;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vzxoUuty/o5Z6SzCNSsn82WN8iFDP+LuIioYAERpZjg=;
-	b=QYqLE5WfOoCBKOimmTBRD/UpDIgRJ0AN3QecrxjE4XKCI5qNflinB7KffllSbuXeuCCn
-	 CWLM6ZSydYLAKtzZgIIQgFSHVNBawGD+JKS/K0Qq1sSSGI5oR7IvGmBKNvuhvTKK7lyoI
-	 piuYO6AUjR9b1AjcsJ3MjSKN1Fsa0gHg/E53LTDngd9+OTJzS5IFg0jMCLTCE7u/LtuZg
-	 Xa31H/vWssImhBy4ivMB9cCiBqAbedEvegH42xFwGlOT2+E4khhRtfK+MGTWSDL3F5T7G
-	 wgOFjAzIzTwgWM+3Lpipc8o9+1g261qWw1QawzOjgl12T+nx9xJVPlz73b2dDR3wBdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=gTaVa6FiuWhts65LKkv/xEQNPGVSiIQXA9JzwxCWkLo=;
+	b=zUrhEzkwFGevYxc/o4WVrOwcUWHXziCExn/Yzn/Caxco5AHuWbe1oSUgCi1gddD3kqv1
+	 q0VvhUC/JiJDB35Ac3BijI0anvfD7PxTduxHaur1fjiLMQMoR2vaqSi1DxvfydGo2TXFz
+	 hQUu316MkQvkpRL09MwHhF6hNb8Mom4qUWQu/gBaITEZnbGjGjzryBcp7OMqM79LR6y/0
+	 TJNvJLlVTG9t06+jyWCxMzMKw5bg5ziCKleoh5PYbKj4Eb8Iq2aM1CS1FBbyB43oUum49
+	 d1JmoNK+6PGqSItg+Lb2v+mHuZ6q6/7F6gKtTNGSRGeCz0lgHDt09ua/E2f33agZWrg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZpHLMm2y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.172
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YX+cquy7;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD201606A31F
-	for <linux-xfs@vger.kernel.org>; Sat,  2 Jan 2027 07:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD201606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C94C606A31F
+	for <linux-xfs@vger.kernel.org>; Sat,  2 Jan 2027 08:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C94C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZpHLMm2y
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-4d7034a99a9so5878246b6e.3
-        for <linux-xfs@vger.kernel.org>; Fri, 01 Jan 2027 23:12:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798873969; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BVprRTYOGHKUolFjdyXJsLmZpnloeGVhdJd2fN4R9D+UUA7OWyOqCv9MaXameeiiSk
-         wpH1lfg+xzYirIjEAb4P9iS2MOwoe20zu9fPP9ZmDoDG9FnOHfyWdEoUS+MaangMiw1l
-         5p8WNIAFe+UYEG6nAqaI2KzgKLCDeBeTjVfStxw4dQQAMb5ygxw11Kvu4K1295FfZh1/
-         h3q3rN2+GZII0QUuWV6SEntxC2OfNMdIC8LWS7hXVW7mCoRROLD9JM9vLM1kA6SfrbgI
-         i9bLLI6ncHpwlfTWBiLPBF48JeFN5htsSmOFV7JmnIx2r82XM36ePMyY4CP08v08zFfs
-         sdCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vzxoUuty/o5Z6SzCNSsn82WN8iFDP+LuIioYAERpZjg=;
-        fh=LFSdPdssnKw2L2BZPhFl7goMFEpxiKUnPfCFnHMbU3c=;
-        b=kjGMs9e9/0TA6vNUs/fBCxt3qHP8oyYZzkvdgxqtvCZsGWelnFm2Jv+05tRLd2xp1/
-         Uze4UIsM1KgJZvKMG+FCSPaF7bYu+/3ZaOdNoh1KsgsY1c+HYYkUM02bUaeKYR/pNCqU
-         9VGZ410yIHH0eICGsP+9iRiepcjXWkMVNVzFIvgBccABcX10ZGmRG8S9Ib7iNekUzGKD
-         uFXbWXPaoEcfSlJVO+njFyXInu2ng2sQ0xBYBNmuAqaS5ijVbwzJKWnhAHhSMgyJICD3
-         sGc97MCxGiZ2Zg1hgM/N76ArdnsnMIhu3msZe/Fegb8zxz1QA/XNR68NIy7/6FuURI4R
-         RN3Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YX+cquy7
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1aefd1bf74aso8838773c88.1
+        for <linux-xfs@vger.kernel.org>; Sat, 02 Jan 2027 00:54:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798873969; x=1799478769; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vzxoUuty/o5Z6SzCNSsn82WN8iFDP+LuIioYAERpZjg=;
-        b=ZpHLMm2ykrjbfUHB584TW2vOaXmqwEif3H+v/pRTyXHDvkLCrfOBKBYbifGzWI6psf
-         2OY8EE0s+nTS9NCJyvRdyC5Z9i6b0SoT0swszonj+NuTcuZdrpH3PuC+zBpMrIMtDpRu
-         xzZfLBrho+TRi4Wy750pfuEjn4VhAV+UGDyDGSHb6859LgbYX3dA272bPXAvLfXDg2xj
-         KfPo29Hm8waBgKYtJWip7zmMe102cFE7xDX6ZlbFTSATVrvR26cu40Sd0nDiZaupg6vK
-         zylTHQc4ZqiF1g0l+UUyz5vda0bMEZKaqGieYKbUUB2lW+QJBED4nrO68Psws66HRKi4
-         fEQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798873969; x=1799478769;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798880067; x=1799484867; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vzxoUuty/o5Z6SzCNSsn82WN8iFDP+LuIioYAERpZjg=;
-        b=SExXJJFVSVb+tGonxbVHnZHKtQ6jhUNM4WXylJSONM/767aIEFXBccHgNk/4tG7sqj
-         qKTie065yboHFqeP7F7ALQcsqWIQq2lcd4AmwNlWFRW+dmRSdC5H7WtThXOp5tLtdq8l
-         SIBsB1oytW4D4kT98OkG9iQlanDWky9elNp4t6v6+uAvHJOplXChasHLaBJ6wpixy5JF
-         A2KfraN74ybHB8EwnCbVgi6SxRWCWWnt2m5MaIb4+R1Iymv7c0ZjwHT2Qb5KxcKJTTY9
-         Xb4eMAra5Q7AwMbXEbXY5M1shCK38k6Clv6qYOmGpd+GkHjnX3FQ1sBmp/VWZrJ9IP8P
-         Vgsw==
-X-Gm-Message-State: AB4q+uHpUoJv/065wh0bfwprcplk7AhTXAc0mEBK+e6zcaApwORZ9NY/
-	oR2xQab35VI4fmpNO66oxes5hWlz6xSBjo3BBYsfX5z9PQPjx1bmP6yd6ACt/h9cCn/KlAp8atT
-	CJvArRRWVsJZ718bZ/dZeXoxPR5i4R30=
-X-Gm-Gg: AZFdTZcHoNTs2H83ZreqxGZxMQ1cg4rfDRRLMJ+t9Xq2uJ9De3gcPQTJpU90+2H1oKf
-	iJ+1aLtnPOgaai4fMhtq+j5HvE19fwAgDqreTzQQmOiAe0QkHN3Q6Y7gswPvv0MUwerNNyF6hDL
-	W62jqZZCy6oAiBvqILJfhCYVfj0Hgfz7El5LaPAH1kQJ7DZVKli06tJjY4pcizCtLt5VmcXfGcs
-	eMcQ7y2IN2TuO1AhWa2jecQk6gel9nzeHnVptvBAqWr2vRTnAeG/5jQHFIWfyhSNr7knHaUxnFs
-	wNNc05F5G135Fz7uvfRNALyVTKosKTScUtHOtP/rAM4qcNskxEnWFS8CUGf8bokYLhP5pLcKl4S
-	ny0MvdxTkM0uqQHNGv4XikXq6PzFbFxbbxXKLyWRpytdPm3TupV/jBKLk
-X-Received: by 2002:a05:6809:212:20b0:58c:f2e0:7351 with SMTP id
- 5614622812f47-58cf2e07463mr14977012b6e.45.1798873968625; Fri, 01 Jan 2027
- 23:12:48 -0800 (PST)
+        bh=gTaVa6FiuWhts65LKkv/xEQNPGVSiIQXA9JzwxCWkLo=;
+        b=YX+cquy7/X3Z02j9R0H9Za9uQR8jjcmsPWXb9I7ydYTbDZFysdZDg2mCwaFmeD74VR
+         vThm9WMjWoSRAnnNXDz/1ZE8VAiGAgPw6v2Jz8qCfDB7Gb4o2dNTJsaedEIelhxCVT3h
+         mwGUYpbamgw/FDPvO1O9d6HYETIpUWOwDsD6p8M3x2Mv0RJ68Zzft+wdhJrBnJJaiewD
+         sxy9UN0SPUpOZN7wxeGSWeLA+OdRH3Xiltom+YbUc15oQdI+9Fah6oTC7Dmy3JBnF7ou
+         8szxI9bqZDA7hu7CU6Zon4FoYQMHBFN2EYrY/3j27iYiWzAwdU5qo1zeS/gbJcnO+ah8
+         cqQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798880067; x=1799484867;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gTaVa6FiuWhts65LKkv/xEQNPGVSiIQXA9JzwxCWkLo=;
+        b=dXMk0GCW7mgxMTLQJrOssolh7QIPP+sU00aoLEywUjYDgXbIGbH2EF8fGvcNV5Zjkq
+         8O350a0b07mLMSWRnLOE+dJxuGo4Xb/zvqKM4wKXwhpk93+3f+7HE6qdUc+wsjiHSj5s
+         I1q8XLamBPYHzDMRTAndEY9tp13lxyOeytX97SsHwizhhKI25gWGqQDTe7V0Cb4KOD/d
+         jlEHgr0QqV5OaIxGj1qmJo41l5tPcAFY1Qs89qHm8AMYoZ1IUr7OF+zvTvjIRRutMKGl
+         /kxb6c8fcMLl6Z2BZUafRwkSCYwRMjDg1IoyojC3akv33qDqdUlK860cK34A3xJ93gbA
+         Go8g==
+X-Gm-Message-State: AB4q+uFzZ3y881IdMObNzEPJFSKy+nr/kM3vqmOa+lhRCnJNVx6nGIHy
+	tPPfn/qfH8BB0FlQhjgXHA+C11BfINfFwptfW873H8cD2CTuuZP2FizoHv7BKhiMQbs=
+X-Gm-Gg: AZFdTZenzaW74WtDGpp54SERa6ScwRnt96MpIcRnqn33bUk+Kc5wi0v0Qvgz/Shw8uA
+	5Z+4eWJkauwqB2pZn8CEsbLj62nrpp/gxMtcP+JJtRdbvRclwEyRbazuVNRvwYWgGcBUf46xWph
+	9XRMs/29W9kxcKQx4JCmGAG0HbO6s8obrcEPYQhcomWaYoE9rWh4HzsJJcKB+1EQRLSukjkYjiK
+	KD+ydw8lZPk+rYGeBErVh6X4343f6l6zUCeMOZgFl6xuOm9aWk7bLb8n9oqBCOGBk31h0lZqMq3
+	433YOCYwf81a10qo9TxUbpNMBvPGN5d1U1h1ZzQjvgPzKOMyGoH7R80/XQD5npTU+uXqLeGNTeL
+	02WhNq6y9g2yidcAcnO5emESBa8mGbjzc0pEImkh8Xr8BKmSz0ZVdeVKTfZbZJbCrqUf/xa9HRF
+	FrDA+rOBHatfSd0d1u3osqPvhsvZ02zd8EhEfWYFg84xFr3X+F8A3FrqaYEN9T6CytAK/1+NpsN
+	Sv0UPG6UMlj4N/rHgPuU9Q+0KbBCK7UYC3/ZvJasHh8FAgBR6i53q2ms4sabjK4WX8BkzQYwlR2
+	0jZFaP7Ip5RQUmWe0KnpOuE6TUFzEgjHGNhV9M/6Wo36icDIwXj9RBFe1jk=
+X-Received: by 2002:a05:7023:e4b:20b0:1c4:8bae:3c88 with SMTP id a92af1059eb24-1c8b5463ab3mr35862363c88.4.1798880066461;
+        Sat, 02 Jan 2027 00:54:26 -0800 (PST)
+Received: from [192.168.1.199] ([167.179.65.117])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm138877253c88.11.2027.01.02.00.54.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 00:54:26 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Carlos Maiolino <cem@kernel.org>
+Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] xfs: initialize bb_crc in __xfs_btree_init_block()
+Date: Sat, 02 Jan 2027 08:54:16 -0000
+Message-ID: <179888005643.26716.17721733321251015775@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -103,118 +93,57 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20270102052739.343755-1-ejsusalla@gmail.com>
-In-Reply-To: <20270102052739.343755-1-ejsusalla@gmail.com>
-From: Eddie Susalla <ejsusalla@gmail.com>
-Date: Sat, 2 Jan 2027 02:12:37 -0500
-X-Gm-Features: Aa3M54rgK8QmIhYh0Xbqf3koMcmnXvAhdD7RiFzNo8C-Jfl4SgiLc3vJVyJ1GDI
-Message-ID: <CALavJQEp45ste58kO133uiGTwzF4TNWqSJr7fQT6M4DMgBgCJw@mail.gmail.com>
-Subject: Re: [PATCH 0/3] xfs: protect direct-I/O mappings during CoW
-To: cem@kernel.org, brauner@kernel.org
-Cc: linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Sashiko found valid issues in this series. I'm working on a v2 that
-attempts to address them, so please hold off on reviewing v1.
+When initializing a CRC-enabled btree block header,
+__xfs_btree_init_block() zeroes adjacent fields such as bb_pad and
+bb_lsn but leaves bb_u.l.bb_crc and bb_u.s.bb_crc uninitialized.
 
-Sorry for the noise.
+For xfs_buf-backed blocks the write verifier fills bb_crc later, but
+in-core inode fork btree roots allocated by xfs_broot_alloc() and
+xfs_broot_realloc() are not zeroed and never pass through a buffer
+verifier.  During xfs_bmap_extents_to_btree(), the uninitialized
+4-byte bb_crc field is logged via xfs_inode_item_format_attr_fork(),
+triggering KMSAN uninit-value reports in xlog_cksum() and a
+kernel-infoleak when reading back the log through filemap_read().
 
-Thanks,
-Eddie
+Zero bb_u.l.bb_crc and bb_u.s.bb_crc in __xfs_btree_init_block() for
+CRC-enabled filesystems.
 
-On Sat, Jan 2, 2027 at 12:28=E2=80=AFAM Eddie Susalla <ejsusalla@gmail.com>=
- wrote:
->
-> Hi Carlos and Christian,
->
-> XFS CoW completion can retire an extent while older direct I/O still
-> uses its physical mapping. If those blocks are freed and reused, the I/O
-> can read or overwrite data belonging to another file. IOLOCK_SHARED does
-> not prevent that remap. This series keeps the mapping valid from before
-> lookup until submission and all data bios have finished.
->
-> New iomap methods let XFS take and release a mapping reference around
-> that interval. Before remapping an extent or cancelling written CoW
-> extents, XFS excludes new mapping users and waits for existing users to
-> finish. The wait happens before transaction reservation or ILOCK
-> acquisition. The reference is released before filesystem completion
-> work, so a direct I/O does not wait for its own CoW completion.
->
-> Because CoW writeback waits for that reference, direct I/O must not hold
-> it while faulting in user pages, acquiring mmap_lock, or locking
-> destination folios. Iomap pins the user buffer and dirties read
-> destinations before taking the reference, then accesses those pages
-> through a bvec iterator. It also disables polling for protected
-> requests, so data completion does not depend on the submitter polling.
->
-> The pinned vectors are checked against the device alignment requirements
-> before each non-bounced bio. Bios stop at incompatible P2PDMA page
-> boundaries, allowing a request to continue in another bio. Hole reads
-> and bounced writes retain their existing buffer-alignment behavior.
->
-> Patch 1 adds a separate bioset for direct-I/O ioends. Patch 2 adds the
-> iomap methods and buffer handling. Patch 3 adds the XFS references and
-> drain, and releases write-integrity resources before metadata
-> completion.
->
-> This applies to direct I/O on reflink-enabled mounts, other than DAX.
-> Pages stay pinned for the whole request, polling is disabled, small
-> reads lose the simple path, and CoW completion waits for direct I/O
-> across the inode. These costs need consideration, particularly on fast
-> storage. If part of a user buffer is inaccessible, the request returns
-> EFAULT before transferring data. Other filesystems and XFS mounts
-> without reflink keep their existing paths.
->
-> This series covers direct I/O only. It does not change buffered reads.
->
-> The base is 4282ca8931bb8199f569bb2bb46752b22b6b31f4. The XFS patch uses
-> Fixes: 43caeb187deb ("xfs: move mappings from cow fork to data fork
-> after copy-write"), which source history identifies as the origin of the
-> retirement path. The first two patches are prerequisites.
->
-> The final debug and non-debug builds completed with W=3D1 and no compiler
-> warnings. Fresh tests passed for delayed-device mapping lifetime,
-> ordinary and IOPOLL io_uring, normal and registered buffers, page-fault
-> and mmap races, invalid buffers, short I/O, and requests up to 300 MiB.
-> Pin-accounting checks refresh the per-CPU counters before comparing
-> them.
->
-> The non-debug RAM-disk tests check every vector, including malformed
-> later vectors. The debug DIF/DIX suite passed all nine cases, with a
-> clean filesystem check. generic/143, generic/362, generic/463,
-> generic/647, generic/708, and generic/729 passed with ordinary writes on
-> the non-debug build and stable writes on the debug build.
->
-> Testing used x86-64 QEMU guests. Additional review tested P2PDMA with
-> mixed RAM and controller-memory buffers, and device atomic writes, on
-> emulated NVMe. Those tests exercised REQ_NOMERGE and full-length
-> REQ_ATOMIC bios. Real P2PDMA or atomic-write hardware, low-memory
-> exhaustion, other architectures, and the full fstests suite were not
-> tested.
->
-> I checked current mainline, XFS for-next, linux-next, public archives,
-> and CVE records for an existing report or fix. I found no matching
-> public record as of 2027-01-02. The detailed report and reproducer will
-> be sent privately.
->
-> AI tools assisted with the discovery, code, and testing. Please let me
-> know if this is already tracked or if you need anything else to
-> investigate it.
->
-> Thanks,
-> Eddie Susalla
->
-> ---
->  fs/iomap/direct-io.c  | 224 ++++++++++++++++++++++++++++++++++++++++++++=
-++++--
->  fs/iomap/ioend.c      |  12 ++-
->  fs/xfs/xfs_file.c     |  75 +++++++++++++++--
->  fs/xfs/xfs_inode.h    |  62 ++++++++++++++
->  fs/xfs/xfs_ioend.c    |   8 ++
->  fs/xfs/xfs_reflink.c  |  28 ++++++-
->  fs/xfs/xfs_super.c    |   2 +
->  include/linux/iomap.h |  24 ++++++
->  8 files changed, 423 insertions(+), 12 deletions(-)
->
-> base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+Fixes: ee1a47ab0e77 ("xfs: add support for large btree blocks")
+Reported-by: syzbot+2fdbe744a0798c3d3a14@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6b32904b.cb0b2b3a.6cf20.0076.GAE@google.com/T/
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+---
+AI assistance: Antigravity/Gemini assisted with root-cause analysis,
+reproducing the KMSAN infoleak in QEMU x86_64 with the syzbot C
+reproducer, writing the fix and changelog, and verifying the patch
+before and after the change.
+
+ fs/xfs/libxfs/xfs_btree.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/fs/xfs/libxfs/xfs_btree.c b/fs/xfs/libxfs/xfs_btree.c
+index 5d1d73f99..476f51bf0 100644
+--- a/fs/xfs/libxfs/xfs_btree.c
++++ b/fs/xfs/libxfs/xfs_btree.c
+@@ -1256,6 +1256,7 @@ __xfs_btree_init_block(
+ 			uuid_copy(&buf->bb_u.l.bb_uuid, &mp->m_sb.sb_meta_uuid);
+ 			buf->bb_u.l.bb_pad = 0;
+ 			buf->bb_u.l.bb_lsn = 0;
++			buf->bb_u.l.bb_crc = 0;
+ 		}
+ 	} else {
+ 		buf->bb_u.s.bb_leftsib = cpu_to_be32(NULLAGBLOCK);
+@@ -1266,6 +1267,7 @@ __xfs_btree_init_block(
+ 			buf->bb_u.s.bb_owner = cpu_to_be32((__u32)owner);
+ 			uuid_copy(&buf->bb_u.s.bb_uuid, &mp->m_sb.sb_meta_uuid);
+ 			buf->bb_u.s.bb_lsn = 0;
++			buf->bb_u.s.bb_crc = 0;
+ 		}
+ 	}
+ }
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.47.3
+
