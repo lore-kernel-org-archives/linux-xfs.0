@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798868770;
-	b=Y+BytcGQ77w2HNQNz5JlUDfVU5IR15qouc3bZqW30wIqZTN4dvDdCkQuEQ3fVld78THp
-	 l5is+yG8QFSoWOiQ/5fzRB/7w13SJjKB1V2litY/+YjTqDW1/TDt9+OOqZX7+PtvD6r8c
-	 EJOyKbEyHgq1olBpBotecFTsZufwfJzYFmHCZ1dDouPW/ToWc0I7WD8fsahIlws3DfgKd
-	 ffNYsAuqBnU+4PioufGvwNNI6DYG5WKhhp423CalpiwRcxDCtiOsXVMQOeFV/3nXGCyrr
-	 NbfWl03VJ/QvpIv2jcem0cl9qhl0ypuAAo1N9rjkggJxA4RxvNpXwvZ26DpV6xH1T0g==
+	t=1798868978;
+	b=odPI1vSNctuapPs47hkInIxUXtnGXllBBLwiIR71ArtRwYYQQVu3qOgr5pZixKVPD9Sa
+	 4TrAWjcSViIiocolj+ZPULwOtNzX+EKsNM6EJPF3APXup8bX8s2eKylhRyWRIIU5u5vqh
+	 3bXupyZ/bOHOCD1jHMRd8oMJzTk9Efp/dDsYbJO8kBpjJqZUtSN0UqSzOIQTotAIcWWUs
+	 n1HSt4OxGzxNDol/d96phDKZZNXtvJtYFpdbGA8qCtS4knfXRxp3dcdUQYCAxwHrRFoJz
+	 Jb/hQ9pBQdyiFnu+2KioABaqFOiKGTMX8+QytHIJRAkTYUtpn+Py3j0vTFOp7500xCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798868770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798868978;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tV0yYecZ6E9dpfbFHFwIQknTuPHCxT32xYC2GI6t2jY=;
-	b=wEhLhXi9H1Ltd11MjBUbOL5P7F4RqOVdjK22x5e93h1RHejfhdFhzc86rmt4vmgTpXK0
-	 CLA13UosUiPdBYnvh5EKM3XmNDy5ZIiiH9zAoO4+aY4ltT95TOnnQ108/BUWidxFMxPnb
-	 n7NkujU1hppiYmwtbbpRiMq/n6DcKjKih01vxbzg/1knd5h2eMKcqmtfInH7UYyPRMq7E
-	 J8urUB7pUnR8pMhIA6ZrfF7Jnm4YPtIVqHUaKGABwC6GavbV+htGAj3qe1+32HHSKx6u/
-	 N7wFX9Y5r8QNmU5wLKu5oxPaPT/qVxV01di3IfUf8L/NaNPtcKwlcmsWEI0eVPKfhyQ==
+	bh=fV1e9uRBX+TyP7F/+gizRBBpqjA3QOTX9e9+ofwY1kY=;
+	b=Qd6Kl6vE5pbBgHNY02vZkmhV2+F09VIHULvQRFhghn0m7NiWuyvYUE1jqmU6UtOyGvHO
+	 XQImecm117k5nKANHWzXfU/b18pEZM6Juf7ViTKejS8c4A2zkWWy2+CCMQyHV59KuWr/Y
+	 zBoP6jM3sl0YUDfrYrIZkGlxAfJtWn7g8slkryKpHLPp0IQ7W5Rq2ex7k+t5esx0Xcwe4
+	 Rar4acdZHqFXJttdzkSLCsNV4/Yb+EtcVZItfMRLi6Kq4ptRjxLqmHm1vqbtLza6Hmcna
+	 Krp4BdoAXDddAAgLvL9gaYz0SC9YHDzhGxNuk7ceJr/xaN4t1lTDGINWjP+i95/ddkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCn0ZCQ9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLoabGjE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8926606A683
-	for <linux-xfs@vger.kernel.org>; Sat,  2 Jan 2027 05:46:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 955B2606A31F
+	for <linux-xfs@vger.kernel.org>; Sat,  2 Jan 2027 05:49:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCn0ZCQ9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F19E1F000C4;
-	Sat,  2 Jan 2027 05:46:09 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLoabGjE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ADE31F000C4;
+	Sat,  2 Jan 2027 05:49:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798868769;
-	bh=tV0yYecZ6E9dpfbFHFwIQknTuPHCxT32xYC2GI6t2jY=;
+	s=k20260515; t=1798868978;
+	bh=fV1e9uRBX+TyP7F/+gizRBBpqjA3QOTX9e9+ofwY1kY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nCn0ZCQ93Bzd6XOjRn0oMSfQCYUY7nvOqcIFJuCTlA+9/mkMghdgH20Wh9wlJjHX4
-	 qYk5XIMet62mlj5qsNi9iF2UHq+DdyYs75TIFySr4cOluZ+zeRBJmIuMCOEZ6xklct
-	 uNE2VhoCyofGvPF6qKRSgZea3iJ1fU62FFthkVkNM+CkIEF1Dc72tmN3ih94/D/fmd
-	 Vz/aS72IeERV9i2NWXRysbQdVR1TLCl2+5nFRrv4jt3N8C61+M/bIr3oEJ51xQUlo8
-	 Dos1uaqMMm2z/1bbA+FlkWNeyngeFaGOQXBqrEPxyDYuNGXjjHtSyIpau/YpUimaLA
-	 zFiwvQxi/HILA==
-Message-ID: <sashiko-outbox-295201@kernel.org>
+	b=LLoabGjERjoQC5hxAwGDYF+yEJciCLNoWkaD8NdkkMTjLXDkn6wgy0/K5ACiXEB0r
+	 zyKchiRiL6yJWw1HQK6J1sx42Ui3fq65Dy2yzqINS0t1QX4De0xDM4M+cACe9NAQb+
+	 g+p8r7zfujsG1nI+aZ4OZVCM2HWKXEyBXcguOEdUOnEoNfP5WhlIXjwmRgVwEkJr7d
+	 nTMtn038XObvCPAGsBBmiU28pEs0ACNidXhVRxLINp08Oq9oA7jxpKJ8joIIebNWJA
+	 eu1wruWe7Qp03Gpxol6Rncx5UaZ3EO/ms+RF/tyuC/hHSTn3KDpWLk80eBP+SHAhSE
+	 TWZgab4NjTJfg==
+Message-ID: <sashiko-outbox-295202@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] xfs: keep direct I/O mappings alive until data I/O
- completes
+Subject: Re: [PATCH 2/3] iomap: let filesystems protect the mappings used by
+ direct I/O
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Eddie Susalla" <ejsusalla@gmail.com>
 Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20270102052739.343755-4-ejsusalla@gmail.com>
+In-Reply-To: <20270102052739.343755-3-ejsusalla@gmail.com>
 References: <20270102052739.343755-1-ejsusalla@gmail.com>
- <20270102052739.343755-4-ejsusalla@gmail.com>
+ <20270102052739.343755-3-ejsusalla@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-xfs@vger.kernel.org
@@ -61,374 +61,267 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 05:46:08 +0000
+Date: Sat, 02 Jan 2027 05:49:37 +0000
 
 Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Critical] xfs: fs_bio_integrity_free() in xfs_end_bio() corrupts
-  split zoned ioends
-- [High] xfs: i_dio_mapping_lock across xfs_trans_alloc() causes lockdep
-  cycle and hang
-- [High] xfs: reflink DIO mapping protection silently disables
-  IOCB_HIPRI IOPOLL
-- [High] xfs: reflink DIO mapping protection adds per-IO bvec alloc and
-  wq offload
-- [High] xfs: i_dio_mapping_lock contention, inode bloat, and
-  whole-inode DIO stalls
-- [Medium] xfs: commit message omits disabled DIO polling and pinning
-  changes on reflink
-- [Medium] xfs: xfs_file_dio_read() bypasses iomap_dio_read_simple() on
-  reflink mounts
+- [High] iomap: ITER_ALLOW_P2PDMA exposes PCI P2PDMA pages to CPU
+  memcpy/memset
+- [High] iomap: unbounded upfront FOLL_PIN and vmalloc in
+  iomap_dio_pin_buffer()
+- [Medium] iomap: iomap_dio_bvec_length() rejects valid I/O on unaligned
+  maxsize
+- [Medium] iomap: per-IO kvmalloc_array() over-allocation and vmalloc
+  fallback on DIO
+- [Medium] iomap: redundant IRQ unpinning and double workqueue hop in
+  iomap_dio_done()
+- [Low] iomap: struct iomap_dio grows from kmalloc-96 to kmalloc-128 for
+  all DIO
+- [Low] iomap: duplicate bvec DMA alignment scan in
+  iomap_dio_bio_iter_one()
 --
 
-commit b16a7b951af534b446028dbf7403f010ca9622ec
+commit d8f975f044db9ba0c85c5f80945c3c903ea1283d
 Author: Eddie Susalla <ejsusalla@gmail.com>
 
-> xfs: keep direct I/O mappings alive until data I/O completes
->
-> CoW completion can replace a data fork mapping while another direct I/O
-> still uses it. ILOCK protects the lookup but does not keep the mapped
-> blocks allocated through submission and completion. If those blocks are
-> freed and reused, the I/O can read or overwrite data belonging to
-> another file.
->
-> Count mapping users from before the first lookup until the last data
-> bio and submission reference are released. Close admission and drain
-> that count before normal or atomic CoW remapping, and before cancelling
-> written CoW extents. Take the admission lock before any transaction
-> reservation or ILOCK acquisition. The count is dropped before direct I/O
-> metadata completion, so CoW completion does not wait for itself.
->
-> Use NOFS allocation scopes, separate bio reserves for bounced reads, and
-> release write integrity buffers before metadata completion. This avoids
-> reclaim and mempool dependencies on the blocked writeback.
->
-> Do this on all reflink-enabled mounts, because atomic writes use the CoW
-> fork for files that have never been reflinked, too. Bypass the simple
-> direct read path on those mounts, because it does not provide the
-> mapping methods. NOWAIT requests return -EAGAIN if admission is closed.
->
-> AI tools assisted with the discovery, code, and testing.
->
-> Fixes: 43caeb187deb ("xfs: move mappings from cow fork to data fork after=
- copy-write")
-> Cc: stable@kernel.org
-> Signed-off-by: Eddie Susalla <ejsusalla@gmail.com>
+iomap: let filesystems protect the mappings used by direct I/O
 
-[Severity: Medium]
-Should the commit message disclose that opting all reflink-enabled mounts
-into mapping protection also disables polled direct I/O and changes
-partial-transfer -EFAULT behavior?
+This commit adds ->begin_mapping, ->end_mapping, and ->data_bdev callbacks
+to iomap_dio_ops so filesystems can keep block mappings alive across direct
+I/O.  To avoid waiting on page cache writeback while mappings are protected,
+it pins and dirties user pages up front into a bvec array and disables
+polled I/O for those requests.
 
-In __iomap_dio_rw(), mapping protection clears IOCB_HIPRI and pins the
-entire user buffer up front via iomap_dio_pin_buffer().  On default
-mkfs.xfs mounts (where reflink is enabled), this disables REQ_POLLED /
-IORING_SETUP_IOPOLL and causes a direct I/O with an unmapped page partway
-through to fail up front with -EFAULT instead of transferring earlier
-pages.
-
-> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-> index f55a2de84552b..f890784a5ba11 100644
-> --- a/fs/xfs/xfs_file.c
-> +++ b/fs/xfs/xfs_file.c
+> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+> index a6229be2c19df..5a0ba0ba3072d 100644
+> --- a/fs/iomap/direct-io.c
+> +++ b/fs/iomap/direct-io.c
 
 [ ... ]
 
-> @@ -239,6 +281,7 @@ xfs_file_dio_read(
->  	struct iov_iter		*to)
->  {
->  	struct xfs_inode	*ip =3D XFS_I(file_inode(iocb->ki_filp));
-> +	bool			reflink =3D xfs_has_reflink(ip->i_mount);
->  	ssize_t			ret;
+> @@ -38,6 +39,10 @@ struct iomap_dio {
+>  	size_t			done_before;
+>  	bool			wait_for_completion;
 > =20
->  	trace_xfs_file_direct_read(iocb, to);
-> @@ -253,7 +296,13 @@ xfs_file_dio_read(
->  		return ret;
->  	if (mapping_stable_writes(iocb->ki_filp->f_mapping)) {
->  		ret =3D iomap_dio_rw(iocb, to, xfs_read_iomap_next,
-> -				&xfs_dio_read_bounce_ops, 0, NULL, 0);
-> +				reflink ? &xfs_dio_reflink_read_bounce_ops :
-> +					  &xfs_dio_read_bounce_ops,
-> +				0, NULL, 0);
-> +	} else if (reflink) {
-> +		/* The simple path can't protect the mapping against CoW. */
-> +		ret =3D iomap_dio_rw(iocb, to, xfs_read_iomap_next,
-> +				&xfs_dio_reflink_read_ops, 0, NULL, 0);
->  	} else {
->  		ret =3D iomap_dio_read_simple(iocb, to, xfs_read_simple_begin);
->  		if (ret =3D=3D -ENOTBLK)
+> +	/* user pages pinned before ->begin_mapping */
+> +	struct bio_vec		*bvecs;
+> +	unsigned int		nr_bvecs;
+> +
+>  	union {
 
-[Severity: Medium]
-Does gating the simple direct read bypass on xfs_has_reflink() regress
-small random direct reads on ordinary unshared files?
+[Severity: Low]
+Can bvecs and nr_bvecs be placed in existing padding so struct iomap_dio
+stays in kmalloc-96?
 
-Because mkfs.xfs enables reflink by default, routing every read on a
-reflink-enabled mount through iomap_dio_rw() makes iomap_dio_read_simple()
-unreachable on default XFS mounts, adding struct iomap_dio allocation,
-blk_plug setup, and iomap_iter overhead to every small direct read.
+On 64-bit kernels without CONFIG_LOCKDEP, adding these fields grows struct
+iomap_dio from 96 to 112 bytes, pushing every kmalloc_obj(*dio) into
+kmalloc-128 even for filesystems that do not use ->begin_mapping.  Putting
+nr_bvecs in the 4-byte hole after error and moving wait_for_completion into
+a bit of dio->flags leaves room for bvecs without growing the struct.
 
 [ ... ]
 
-> @@ -702,6 +751,22 @@ static const struct iomap_dio_ops xfs_dio_write_ops =
-=3D {
->  	.end_io		=3D xfs_dio_write_end_io,
->  };
-> =20
-> +static const struct iomap_dio_ops xfs_dio_reflink_write_ops =3D {
-> +	.begin_mapping	=3D xfs_dio_begin_mapping,
-> +	.end_mapping	=3D xfs_dio_end_mapping,
-> +	.data_bdev	=3D xfs_dio_data_bdev,
-> +	.end_io		=3D xfs_dio_write_end_io,
-> +};
+> +static int iomap_dio_pin_buffer(struct iomap_dio *dio, struct iov_iter *=
+iter,
+> +		size_t len, struct iov_iter *pinned)
+> +{
+> +	struct inode *inode =3D file_inode(dio->iocb->ki_filp);
+> +	struct block_device *bdev =3D dio->dops->data_bdev(inode);
+> +	size_t count =3D iov_iter_count(iter), done =3D 0;
+> +	iov_iter_extraction_t flags =3D 0;
+> +	unsigned int max_bvecs, i;
+> +	ssize_t ret;
+> +
+> +	if (blk_queue_pci_p2pdma(bdev_get_queue(bdev)))
+> +		flags |=3D ITER_ALLOW_P2PDMA;
 
 [Severity: High]
-Does setting .begin_mapping on all direct reads and writes for
-reflink-enabled mounts add per-I/O heap allocation and workqueue offload
-overhead to every user-backed direct I/O?
+Can setting ITER_ALLOW_P2PDMA here expose PCI P2PDMA pages to direct CPU
+memcpy or memset?
 
-In __iomap_dio_rw(), mapping protection calls iomap_dio_pin_buffer() on
-every user-backed request, which runs kvmalloc_array(...,
-GFP_KERNEL_ACCOUNT) and kvfree() per I/O, pins the entire buffer up front,
-and adds an extra per-bio walk in iomap_dio_bvec_length().  In addition,
-iomap_dio_unpin_needs_work() forces async direct I/Os larger than
-BIO_MAX_VECS pages (1 MiB with 4 KiB pages) or using vmalloc bvecs onto
-s_dio_done_wq instead of completing inline.
+Because dio->submit.iter is replaced with an ITER_BVEC before extent types
+are known and regardless of IOMAP_DIO_BOUNCE, P2PDMA pages pinned here reach
+iomap_dio_hole_iter() (iov_iter_zero()), iomap_dio_inline_iter()
+(copy_from_iter()/copy_to_iter()), and bio_iov_iter_bounce_write()
+(copy_folio_from_iter()).  Those helpers use iterate_bvec() ->
+kmap_local_page() and touch the noncached MMIO kernel mapping with CPU
+instructions, which violates the FOLL_PCI_P2PDMA contract and can corrupt
+data or crash the kernel (for example, a synchronous data abort on arm64).
 
-> +static inline const struct iomap_dio_ops *
-> +xfs_dio_get_write_ops(
-> +	struct xfs_inode	*ip)
-> +{
-> +	if (xfs_has_reflink(ip->i_mount))
-> +		return &xfs_dio_reflink_write_ops;
-> +	return &xfs_dio_write_ops;
-> +}
-
-[Severity: High]
-Does selecting ops with .begin_mapping whenever xfs_has_reflink() is set
-silently disable polled direct I/O across all default XFS mounts?
-
-When dops->begin_mapping is non-NULL, __iomap_dio_rw() clears IOCB_HIPRI,
-so iomap_dio_bio_iter_one() never sets REQ_POLLED or stores the bio in
-iocb->private.  Because xfs_file_operations still advertises
-.iopoll =3D iocb_bio_iopoll, io_uring IORING_SETUP_IOPOLL workloads spin in
-iocb_bio_iopoll() reading a NULL kiocb->private and fall back to
-interrupt-driven completions even for unshared files.
-
-> diff --git a/fs/xfs/xfs_inode.h b/fs/xfs/xfs_inode.h
-> index b16eee99b567b..63f7981effa82 100644
-> --- a/fs/xfs/xfs_inode.h
-> +++ b/fs/xfs/xfs_inode.h
-
-[ ... ]
-
-> @@ -41,6 +43,8 @@ typedef struct xfs_inode {
->  	struct xfs_inode_log_item *i_itemp;	/* logging information */
->  	struct rw_semaphore	i_lock;		/* inode lock */
->  	atomic_t		i_pincount;	/* inode pin count */
-> +	struct rw_semaphore	i_dio_mapping_lock;
-> +	atomic_t		i_dio_mapping_count;
->  	struct llist_node	i_gclist;	/* deferred inactivation list */
-
-[ ... ]
-
-> +static inline int
-> +xfs_dio_mapping_begin(
-> +	struct xfs_inode	*ip,
-> +	bool			nowait)
-> +{
-> +	if (nowait) {
-> +		if (!down_read_trylock(&ip->i_dio_mapping_lock))
-> +			return -EAGAIN;
-> +	} else {
-> +		down_read(&ip->i_dio_mapping_lock);
+> +	iov_iter_truncate(iter, len);
+> +	max_bvecs =3D iov_iter_npages(iter, INT_MAX);
+> +	dio->nr_bvecs =3D 0;
+> +	dio->bvecs =3D kvmalloc_array(max_bvecs, sizeof(*dio->bvecs),
+> +				    GFP_KERNEL_ACCOUNT);
+> +	if (!dio->bvecs) {
+> +		ret =3D -ENOMEM;
+> +		goto out_restore_iter;
 > +	}
-> +	atomic_inc(&ip->i_dio_mapping_count);
-> +	up_read(&ip->i_dio_mapping_lock);
-> +	return 0;
-> +}
+
+[Severity: Medium]
+Does sizing dio->bvecs with iov_iter_npages() and allocating it per I/O
+introduce avoidable allocation overhead and vmalloc fallbacks?
+
+Every user-backed direct I/O using ->begin_mapping now pays a separate heap
+allocation with memcg accounting instead of using bio inline vecs.  For
+requests larger than 1 MiB (more than 256 base pages, even when THP or
+hugetlb pages coalesce into a few bvecs), kvmalloc_array() drops
+__GFP_DIRECT_RECLAIM above PAGE_SIZE and can fall back to vmalloc()/vfree(),
+incurring vmap lock contention, TLB shootdowns, and unnecessary workqueue
+deferral when iomap_dio_unpin_needs_work() sees is_vmalloc_addr(dio->bvecs).
+
+> +	while (done < len) {
+> +		unsigned short nr =3D 0;
 > +
-> +/* Called at the last data/submission reference, before metadata complet=
-ion. */
-> +static inline void
-> +xfs_dio_mapping_end(
-> +	struct xfs_inode	*ip)
+> +		ret =3D iov_iter_extract_bvecs(iter,
+> +				dio->bvecs + dio->nr_bvecs, len - done,
+> +				&nr,
+> +				min(max_bvecs - dio->nr_bvecs, BIO_MAX_VECS),
+> +				0, flags);
+> +		if (!ret)
+> +			ret =3D -EINVAL;
+> +		if (ret < 0)
+> +			goto out_unpin;
+> +		dio->nr_bvecs +=3D nr;
+> +		done +=3D ret;
+> +	}
+> +
+> +	/* See bio_set_pages_dirty(). */
+> +	if (!(dio->flags & IOMAP_DIO_WRITE)) {
+> +		for (i =3D 0; i < dio->nr_bvecs; i++) {
+> +			struct folio *folio =3D bvec_folio(&dio->bvecs[i]);
+> +
+> +			folio_lock(folio);
+> +			folio_mark_dirty(folio);
+> +			folio_unlock(folio);
+> +		}
+> +	}
+
+[Severity: High]
+Can an unprivileged user pin up to 2 GiB of unreclaimable FOLL_PIN memory
+per direct I/O request here?
+
+iomap_dio_pin_buffer() runs for the full request length (up to MAX_RW_COUNT)
+before alignment checks, extent lookups, or block-queue throttling, pinning
+up to 524,288 pages outside RLIMIT_MEMLOCK and allocating up to ~8 MiB of
+vmalloc memory even for sparse hole reads or unaligned requests.  Concurrent
+async or multi-threaded direct I/Os can exhaust physical memory, and the
+pin, folio-dirtying, and unpin loops all run for up to 524,288 iterations
+without checking fatal_signal_pending() or calling cond_resched().
+
+[ ... ]
+
+> +static ssize_t iomap_dio_bvec_length(const struct iov_iter *iter,
+> +		unsigned int maxsize, unsigned int mem_align_mask,
+> +		unsigned int alignment)
 > +{
-> +	if (atomic_dec_and_test(&ip->i_dio_mapping_count))
-> +		wake_up_var(&ip->i_dio_mapping_count);
-> +}
-
-[Severity: High]
-Can placing i_dio_mapping_lock and i_dio_mapping_count in struct xfs_inode
-cause cross-CPU cacheline contention, inode bloat, and whole-inode direct
-I/O stalls?
-
-Every direct I/O runs down_read(), atomic_inc(), and up_read() in
-xfs_dio_mapping_begin(), plus atomic_dec_and_test() in
-xfs_dio_mapping_end().  Placing those fields right after i_pincount adds
-48 bytes (an extra cacheline under SLAB_HWCACHE_ALIGN) to every cached
-xfs_inode and causes false sharing with log pinning and cross-CPU bouncing
-under parallel single-file direct I/O.
-
-In addition, xfs_reflink_end_cow() and xfs_reflink_end_atomic_cow() hold
-i_dio_mapping_lock exclusively across transaction allocation, ILOCK_EXCL,
-and commit, stalling concurrent direct I/Os and failing IOCB_NOWAIT
-requests with -EAGAIN even for disjoint file offsets.
-
-> diff --git a/fs/xfs/xfs_ioend.c b/fs/xfs/xfs_ioend.c
-> index 900e9593e32de..53e8d5283c27e 100644
-> --- a/fs/xfs/xfs_ioend.c
-> +++ b/fs/xfs/xfs_ioend.c
-> @@ -311,6 +311,14 @@ xfs_end_bio(
->  		xfs_mark_rtg_boundary(ioend);
->  	}
-> =20
-> +	/*
-> +	 * Write integrity data is no longer needed after device completion.
-> +	 * Return its mempool reserves before metadata completion can wait for
-> +	 * direct I/O, which may need those reserves to finish submission.
-> +	 */
-> +	if (bio_integrity(bio))
-> +		fs_bio_integrity_free(bio);
+> +	struct bvec_iter start =3D {
+> +		.bi_size =3D min_t(size_t, iov_iter_count(iter), maxsize),
+> +		.bi_offset =3D iter->iov_offset,
+> +	};
+> +	struct bvec_iter cursor;
+> +	struct bio_vec bv;
+> +	struct page *first;
+> +	unsigned int length =3D 0;
 > +
->  	spin_lock_irqsave(&ip->i_ioend_lock, flags);
->  	if (list_empty(&ip->i_ioend_list))
->  		WARN_ON_ONCE(!queue_work(mp->m_unwritten_workqueue,
+> +	if (!start.bi_size)
+> +		return -EINVAL;
+> +	first =3D iter->bvec->bv_page;
+> +	for_each_mp_bvec(bv, iter->bvec, cursor, start) {
+> +		if (!zone_device_pages_dma_compatible(first, bv.bv_page))
+> +			break;
+> +		if ((bv.bv_offset | bv.bv_len) & mem_align_mask)
+> +			return -EINVAL;
+> +		length +=3D bv.bv_len;
+> +	}
+> +	length =3D round_down(length, alignment);
 
-[Severity: Critical]
-Can calling fs_bio_integrity_free() unconditionally in xfs_end_bio()
-corrupt slab/mempool state and cause use-after-free on split zoned ioends?
+[Severity: Medium]
+Does clamping start.bi_size to maxsize cause a spurious -EINVAL when
+maxsize is not aligned to mem_align_mask + 1?
 
-On a zoned XFS mount with an integrity-capable device,
-xfs_zone_alloc_and_submit() calls fs_bio_integrity_generate() on the
-parent ioend and then splits it with iomap_split_ioend(), which calls
-bio_split() and sets split->bi_end_io =3D xfs_end_bio without bio_chain().
-Inside bio_integrity_clone(), the split bio allocates a 0-bvec
-struct bio_integrity_alloc via kmalloc_flex(), borrows the parent's
-bip_vec, and strips BIP_MEMPOOL.
-
-Because split and parent bios complete through xfs_end_bio() independently
-in arbitrary order, completing a split bio causes fs_bio_integrity_free()
-to free the parent's borrowed integrity buffer (using kfree() even if it
-came from integrity_buf_pool, while the parent or other splits are still
-in flight) and return the smaller kmalloc-allocated
-struct bio_integrity_alloc to fs_bio_integrity_pool, corrupting the pool.
-Conversely, if the parent completes before a split finishes,
-fs_bio_integrity_free() frees the parent's struct fs_bio_integrity_buf and
-data buffer while the split bio still references bip_vec for active DMA.
-
-Zoned mounts are mutually exclusive with reflink and never call
-xfs_dio_mapping_drain(), so skipping fs_bio_integrity_free() for split or
-zoned ioends would avoid this regression.
-
-> diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
-> index 466415a2fec1c..c2239f4169a2a 100644
-> --- a/fs/xfs/xfs_reflink.c
-> +++ b/fs/xfs/xfs_reflink.c
+When IOMAP_F_INTEGRITY is set, iomap_max_bio_size() returns
+max_integrity_io_size(), which is only guaranteed to be aligned to
+(1 << interval_exp) (for example, 512 bytes) even when dma_alignment is
+4096 bytes.  For a valid DMA-aligned request larger than maxsize,
+for_each_mp_bvec() truncates the last bio_vec's bv_len to the unaligned
+remainder and fails the mem_align_mask check before round_down() runs.
+Rounding maxsize down to max(alignment, mem_align_mask + 1) before building
+start would avoid this.
 
 [ ... ]
 
-> @@ -759,6 +760,11 @@ xfs_reflink_cancel_cow_range(
+> @@ -214,6 +364,13 @@ static void iomap_dio_done(struct iomap_dio *dio)
+>  	if (dio->error)
+>  		dio->flags |=3D IOMAP_DIO_COMP_WORK;
+> =20
+> +	if (dio->bvecs) {
+> +		if (iomap_dio_unpin_needs_work(dio))
+> +			dio->flags |=3D IOMAP_DIO_COMP_WORK;
+> +		else
+> +			iomap_dio_unpin_buffer(dio, false);
+> +	}
+> +
+
+[Severity: Medium]
+Should this block skip inline unpinning when IOMAP_DIO_COMP_WORK is already
+set, and avoid re-queueing when already running in task context?
+
+When IOMAP_DIO_COMP_WORK is set (or about to be set by the f_mapping->nrpag=
+es
+check below), iomap_dio_complete() will already run on s_dio_done_wq and
+unpin dio->bvecs there, so unpinning up to 256 bvecs here adds avoidable
+IRQ latency.  Conversely, when __iomap_dio_bio_end_io() calls
+iomap_dio_done() with inline_completion set from task-context ioend
+completion, iomap_dio_unpin_needs_work() can re-set IOMAP_DIO_COMP_WORK and
+trigger a redundant second workqueue hop to s_dio_done_wq.
+
+[ ... ]
+
+> @@ -343,15 +500,29 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_=
+iter *iter,
+>  		blk_opf_t op)
+>  {
+>  	struct kiocb *iocb =3D dio->iocb;
+> +	struct iov_iter *data =3D dio->submit.iter, limited;
+>  	unsigned int maxsize =3D iomap_max_bio_size(&iter->iomap);
+>  	unsigned int nr_vecs;
+>  	struct bio *bio;
+>  	ssize_t ret;
+> =20
+> +	if (dio->bvecs && !(dio->flags & IOMAP_DIO_BOUNCE)) {
+> +		ret =3D iomap_dio_bvec_length(data, maxsize,
+> +				bdev_dma_alignment(iter->iomap.bdev),
+> +				alignment);
+> +		if (ret < 0)
+> +			return ret;
+> +		if ((op & REQ_ATOMIC) && ret !=3D iov_iter_count(data))
+> +			return -EINVAL;
+> +		limited =3D *data;
+> +		iov_iter_truncate(&limited, ret);
+> +		data =3D &limited;
+> +	}
+
+[ ... ]
+
+>  	if (dio->flags & IOMAP_DIO_BOUNCE)
+> -		ret =3D bio_iov_iter_bounce_write(bio, dio->submit.iter, maxsize,
+> +		ret =3D bio_iov_iter_bounce_write(bio, data, maxsize,
+>  				alignment);
 >  	else
->  		end_fsb =3D XFS_B_TO_FSB(ip->i_mount, offset + count);
-> =20
-> +	/* Written CoW extents can still be mapped by another direct I/O. */
-> +	nofs_flag =3D memalloc_nofs_save();
-> +	if (cancel_real)
-> +		xfs_dio_mapping_drain(ip);
-> +
->  	/* Start a rolling transaction to remove the mappings */
->  	error =3D xfs_trans_alloc(ip->i_mount, &M_RES(ip->i_mount)->tr_write,
->  			0, 0, 0, &tp);
+> -		ret =3D bio_iov_iter_get_pages(bio, dio->submit.iter, maxsize,
+> +		ret =3D bio_iov_iter_get_pages(bio, data, maxsize,
+>  				bdev_dma_alignment(bio->bi_bdev), alignment - 1);
 
-[ ... ]
+[Severity: Low]
+Does calling bio_iov_iter_get_pages() with bdev_dma_alignment(bio->bi_bdev)
+repeat the bvec alignment scan already done by iomap_dio_bvec_length()?
 
-> @@ -1017,8 +1030,13 @@ xfs_reflink_end_cow(
->  	 * have never supported this 100%.  If either disk write succeeds the
->  	 * blocks will be remapped.
->  	 */
-> +	/* Keep old mappings alive until every admitted DIO has finished. */
-> +	nofs_flag =3D memalloc_nofs_save();
-> +	xfs_dio_mapping_drain(ip);
->  	while (end_fsb > offset_fsb && !error)
->  		error =3D xfs_reflink_end_cow_extent(ip, &offset_fsb, end_fsb);
-> +	xfs_dio_mapping_resume(ip);
-> +	memalloc_nofs_restore(nofs_flag);
-> =20
->  	if (error)
->  		trace_xfs_reflink_end_cow_error(ip, error, _RET_IP_);
-> @@ -1043,6 +1061,7 @@ xfs_reflink_end_atomic_cow(
->  	struct xfs_mount		*mp =3D ip->i_mount;
->  	struct xfs_trans		*tp;
->  	unsigned int			resblks;
-> +	unsigned int			nofs_flag;
-> =20
->  	trace_xfs_reflink_end_cow(ip, offset, count);
-> =20
-> @@ -1056,10 +1075,12 @@ xfs_reflink_end_atomic_cow(
->  	resblks =3D (end_fsb - offset_fsb) *
->  			XFS_NEXTENTADD_SPACE_RES(mp, 1, XFS_DATA_FORK);
-> =20
-> +	nofs_flag =3D memalloc_nofs_save();
-> +	xfs_dio_mapping_drain(ip);
->  	error =3D xfs_trans_alloc(mp, &M_RES(mp)->tr_atomic_ioend, resblks, 0,
->  			XFS_TRANS_RESERVE, &tp);
-
-[Severity: High]
-Can holding i_dio_mapping_lock across xfs_trans_alloc() cause a lockdep
-cycle with mp->m_inodegc_wq and a three-way deadlock under ENOSPC?
-
-Both xfs_reflink_end_cow() and xfs_reflink_end_atomic_cow() hold
-down_write(&ip->i_dio_mapping_lock) across xfs_trans_alloc() with non-zero
-resblks.  When free space and counter->res_avail are depleted in
-xfs_dec_freecounter(), xfs_trans_alloc() hits -ENOSPC and calls
-xfs_blockgc_flush_all() -> xfs_inodegc_flush() ->
-flush_workqueue(mp->m_inodegc_wq).  Meanwhile, xfs_inodegc_worker() runs
-xfs_inactive() -> xfs_reflink_cancel_cow_range(ip, 0, NULLFILEOFF, true)
--> xfs_dio_mapping_drain(), taking the same i_dio_mapping_lock class:
-
-CPU0                              CPU1
-----                              ----
-lock(&ip->i_dio_mapping_lock)
-                                  lock(mp->m_inodegc_wq)
-lock(mp->m_inodegc_wq)
-                                  lock(&ip->i_dio_mapping_lock)
-
- *** DEADLOCK ***
-
-CPU0: xfs_reflink_end_cow() -> xfs_trans_alloc()
-      -> xfs_blockgc_flush_all() -> flush_workqueue(m_inodegc_wq)
-CPU1: xfs_inodegc_worker() -> xfs_inactive()
-      -> xfs_reflink_cancel_cow_range() -> xfs_dio_mapping_drain()
-
-Under the same ENOSPC condition on an inode with post-EOF blocks,
-concurrent buffered writeback completion and async direct CoW completion
-can also deadlock m_unwritten_workqueue, s_dio_done_wq, and
-pag_blockgc_work permanently:
-
-m_unwritten_wq          s_dio_done_wq             pag_blockgc_work
-xfs_reflink_end_cow()
-  down_write(mapping)
-  xfs_trans_alloc()
-    -ENOSPC ->
-    flush_delayed_work
-      (pag_blockgc)
-                        xfs_dio_write_end_io()
-                          (i_dio_count =3D=3D 1)
-                          xfs_reflink_end_cow()
-                            down_write(mapping)
-                            <-- waits for m_unwritten_wq
-                                                  xfs_blockgc_worker()
-                                                    xfs_ilock_nowait(
-                                                      IOLOCK_EXCL)
-                                                    xfs_free_eofblocks()
-                                                      inode_dio_wait()
-                                                      <-- waits for
-                                                          s_dio_done_wq
-
-Skipping xfs_dio_mapping_drain() for inactivating inodes would address the
-inodegc lockdep cycle, but xfs_trans_alloc() still cannot safely flush
-blockgc while i_dio_mapping_lock is held.
+On kernels with CONFIG_DEBUG_KERNEL=3Dy, bio_iov_iter_get_pages() takes the
+bio_iov_iter_set() path for ITER_BVEC and runs bio_iov_bvec_aligned(),
+which walks every bio_vec a second time checking the same mask.  Passing 0
+for mem_align_mask when dio->bvecs is set would avoid the duplicate scan.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102052739.3437=
-55-1-ejsusalla@gmail.com?part=3D3
+55-1-ejsusalla@gmail.com?part=3D2
