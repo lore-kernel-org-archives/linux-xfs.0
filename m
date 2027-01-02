@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798822826;
-	b=ezZeu+r/fJ/U433xyWYrRyqAh2vUCVLrWDh6i10Mlxee3WtZ9eL3gbSiXL2pEY/+H3xD
-	 Xd9h0oJsIlzOXGyhZ5dyEOaDlgQGIsSEOFLXDlebkk3KqVcy9IiLiQkGTdltBU/HgY/xV
-	 viV3aIJpipyOtMSLAOcWWnfbyZ3u5FNgarZrwxcOdNK3+YV35N/FRaWQ1culeEBXcUh3c
-	 Dj/4Z7x9BmFzdx9o6QzQiAG4hpTIB0ui5G+qth3cT4vkJqxkg2a02Ym/lfYlFY7VKkbVX
-	 ZkV1gvNFUfgxCt4RbNLjuPqRR9t6+jiii8F/s/jndvYDbR5SJJpbvdF6cxLirYE6S8w==
+	t=1798867703;
+	b=pJg6ZYk5sEblwoSU0jzGQeW0c0doPQC7mZOhTmWnfzQNVrqNAlkdNysb9pDsSiXvtf75
+	 ex0hPYqpMOK7dufagzXT8AgBmODCJ8qaCXyuGZzrZFltmsWclshqmDxmPaAnyNNYqA4l+
+	 hJ99bBCirOsgAgiwrV/ADG/nZsXw+ACs4SiI34Fzwwry9COWe6giZB1vXZfIUkXn42myo
+	 qkKOBDDXJ4bX682jygVkGJUcFbl5eDK4znYdR0o1v3yDAuv2cJA4aqbsZMlH46p81jUN2
+	 Xl36rDUXnwFAzIen87W+g0+DvrPfern3q5MZrfQbREQO0BlCAQ54/5LKbiiqPC0VXNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798822826;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jx+ILwquUmE9z/LVkr8so8FTo2pBzncE8Z58Iq3uEYw=;
-	b=QUFGTHT84qdZVJhqmf1ikIr4xRS7t7elZQgkhAQWPstzBab+EpVYVoyw5JTWf8I7E3Km
-	 XTA9QMT3Zl5RMdUReEbrC8AUSYnSf6TkuFpp4/6WQzX2g8Cq1VrplS0e6rur00rjphioq
-	 Il+b+vTL60lUaXG0sd4isUinSVminx3ac8E/LCzV84jN804CQkI3ZlC9/OIcQ961xtuWc
-	 LkDo0gm0jzfMMzdPuwG4r0TVVs1tmtSM3E9px3MzHRktObsB9zlNiv4qOJVLe4X7NRXwT
-	 ZaVtxiQCHdhpIW2btn8J/XMOClPc8DrUzVT8/5NAYZqcCqvEy9nQ1cGKauIpdj7DPzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798867703;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=c3nZUf2OxAFuqZlbkgeqM9S3ZaDmLdWkmNVGZJ8++uo=;
+	b=LYqEgeU0rMZXyHBBkVKBQAJ8/Rlok0hNWXR9jUP3UyPoF76n4I0n9/3oUVPkfoZVhuUD
+	 1ElpgwKgwZUqd7mfabZUICRXwa8OGziwMBxqzxkXZjKIPLx5X+Aid7FKp9aGv1XzgMBvK
+	 uDYiQhbFvpkbuEg3vdOb1i6hFHGC+bhsXpBOFBndBoGrUiV2EW8aaMge0SMSaGx9Ipdb9
+	 4ygXa/J+Gmj5lNrps7p8ZtHiQl2D41NmiRZyvwdn5twQEYDkHYxJx7dZnV/N7lA9p5iy3
+	 NRijUvzPmS2bFie0q9zpKypfwuPFR5jwp2OL3IRsIy95CbERztiFsnDUN/U/kEYeqvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxueGK03;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVcStaab;
+	arc=none smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC39C606A31F
-	for <linux-xfs@vger.kernel.org>; Fri,  1 Jan 2027 17:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47009606A683
+	for <linux-xfs@vger.kernel.org>; Sat,  2 Jan 2027 05:28:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47009606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxueGK03
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E46D1F000C4;
-	Fri,  1 Jan 2027 17:00:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798822825;
-	bh=jx+ILwquUmE9z/LVkr8so8FTo2pBzncE8Z58Iq3uEYw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jxueGK03CavKUXlyuK4Cpnqz7d8dgibJgIs/fKoGsbNhqVjc4jPMyOnapmxQOeQlY
-	 kkcxdvmd4Cm79xv8WIhND3f3kcVS9ylbLvt9lDid6ZuRDM9ibtTVkJaOP9kYjelAb9
-	 kl3RmpuYCND5+PrOfI0jykzOhadws2WT/GmJrFJBVJu1dG91e4A3YoBNum3l4niDKm
-	 EMfeLrHxERlNiiTluKmloQd3UjvVuZQDw/C5g9twvilwVWnpgpKkz6jPK/mv3JLVHG
-	 d88tmBd9eNbSQc+r6hhIXfe8Ie1a6hKVmSPwaQwkbQ0hLpGwaNbl8raYy1fNySgAEE
-	 UVfFEqffLkmzw==
-Message-ID: <sashiko-outbox-294868@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] xfs: write back the EOF folio before zeroing for a
- write beyond EOF
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Karim Al Houssam al Jobeily" <karimjobeily@gmail.com>
-Cc: linux-xfs@vger.kernel.org
-In-Reply-To: <20270101163252.471705-2-karimjobeily@gmail.com>
-References: <20270101163252.471705-1-karimjobeily@gmail.com>
- <20270101163252.471705-2-karimjobeily@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVcStaab
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5608e3fb9f5so114496491cf.1
+        for <linux-xfs@vger.kernel.org>; Fri, 01 Jan 2027 21:28:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798867702; x=1799472502; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c3nZUf2OxAFuqZlbkgeqM9S3ZaDmLdWkmNVGZJ8++uo=;
+        b=FVcStaabrEWwKC5v0mTH3ra9iawoEmWyIyGpO5cVKyQ//ZdPB1PWmJwVt/UWLB6M0O
+         KGD2o7p4jicgAMHThzNx5bLHCXoo7xCNNjatDv2zzOi4aMr6mKneWMlHab3iIxVJYA7v
+         mMxPDIYyVEv6BoJDQ+5gDb8EMUMdBpoyeGVjSMRJwQqf+r7g6Xyn2X2CCB4oHfptSUEb
+         ogVDLbx8yLux3J1jc51ibUn3QcoP+Zs+mBlKUPSoYUh29eRo/RMSFVYEV0Yr3mSskPxr
+         Ap2X2KBRMJ92SKl45MBfvARXyser8cnq6MGutoPGUIF5AwSTKx6lOZHiKQ6wwSXyY/iY
+         z0rA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798867702; x=1799472502;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c3nZUf2OxAFuqZlbkgeqM9S3ZaDmLdWkmNVGZJ8++uo=;
+        b=T8oZXmVXwbifH2jh0Xg6PgeoDsJ+556huaFwhS5i0hU5Z1Vq0ZCeVbgJ7EQF3Lp5Ei
+         eHa9CRacYOWfUfcnTFcdmSQKAUj9xccpvhpjJfnYZMoFRuz1nDdAwcCgonlLL4eC6SDU
+         xlMTGJMGk59VbTocd8djo2xexfHHDKC2I8k9doK5F5tCMRm8JNpyEIi8YoTzB5HQCt4A
+         rNPobiD8lrP5TIV/DVAvrPibSOPZx6Xc3XlZTwKUSgvzCFBlpm3yH21B3sWl2W8Gu813
+         RgeG9zOwV7MBOy63nrlt6lAVDhBMe9b25/Mw7cPExfIrEC2OmIJBFlnZc8f3IRXvQ2Rm
+         QiGQ==
+X-Gm-Message-State: AB4q+uF/q+Lq814sboHYBFIQGRJA8RX+/eJxQTtzI6s6iWa9WP7EKMxe
+	R1rmYPc4uv4q7fhwTgGTysFW0W6rnOIlrE2VyY/L+/S7ReIqacPB0SmBIUYZR6E6tZo=
+X-Gm-Gg: AZFdTZcunDOpjmm1LExCBij08bZFEvks1A7vyC05ge2Z360Uz0Igs+mHP2/YNGrSKMa
+	oTpz8KO2VQAOXM+fvctEkZiv/prXX+r0sV8R8nxv8d/lnRnSqNDA2wywjX375gIgj6L0ymplbgA
+	Vi1nrGII34YF5iCIpg5D7fabKlUt2WqsV3j4qCUot63gS1vnTWpTNKrwnJMyx9qn7C1Zy18EP1T
+	vQvBiC+D6H/NvTTqyv//UkGie/NrjJy+CuLqGItHTyWgKvswOYZbkEHCcb8H6zvtW2QAIuy2ANw
+	U9CujOT77AuRKjhGEx9gQH1pR4eH9Wjl4TTokEN/uaOo0dTmv3+bpmUU87CHN/Zwj7ZPniUsNyk
+	1ITH93ysyj4Ek6hn0vIW6j28wZHhk3oPWgbh0VaZZWIB7TeWupeBfWFEPPId6wnFtGIhdWRij7g
+	whQ2vHGqDphER5T66WUYbd/RL0smErt7E0jGxZWsH9OSwOCqaj5UBJdvWlzkRjrB6jTecguhXyp
+	s0Ctj9kwcBZ9bd2P682eThSj+H3pAvDQwtI4RNgSZBA3Grf9njQ2lFXKQrmsiYDuTP/vU4qaNiM
+	lNzr9SjSGoZPuFpGFsfp9t7CaLSakadEkiMsBLiYBZACtZdSj2NiRc6MGJyQ0LSX9EFI1hBF9Hr
+	Wr5CsISDgREAfvmKMtp1amxSHcxy7yNxAKcmen6ohpnSj9PvNWhZ2Ld7osljb+gWSoxt0yVBQFc
+	RPYfYPfIO+UQ==
+X-Received: by 2002:a05:622a:a882:b0:560:7560:e0e7 with SMTP id d75a77b69052e-5608f48817amr599814381cf.63.1798867702128;
+        Fri, 01 Jan 2027 21:28:22 -0800 (PST)
+Received: from desktop.myastound.com (216-164-35-7.s7685.c3-0.snb-ubr1.chi-snb.il.cable.rcncustomer.com. [216.164.35.7])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56092fcebf6sm251424851cf.11.2027.01.01.21.28.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 21:28:21 -0800 (PST)
+From: Eddie Susalla <ejsusalla@gmail.com>
+To: cem@kernel.org,
+	brauner@kernel.org
+Cc: linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH 0/3] xfs: protect direct-I/O mappings during CoW
+Date: Sat,  2 Jan 2027 00:27:36 -0500
+Message-ID: <20270102052739.343755-1-ejsusalla@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-xfs@vger.kernel.org
 List-Id: <linux-xfs.vger.kernel.org>
 List-Post: <mailto:linux-xfs@vger.kernel.org>
@@ -61,75 +97,97 @@ List-Unsubscribe: <mailto:linux-xfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-xfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 17:00:25 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] xfs: unconditional EOF writeback on post-EOF writes when
-  bsize < PAGE_SIZE
-- [Medium] xfs: synchronous writeback regression in
-  xfs_file_write_zero_eof()
---
+Hi Carlos and Christian,
 
-commit 85a0dcc9f93738dfee4bd7ab63d990f9d96685a4
-Author: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
+XFS CoW completion can retire an extent while older direct I/O still
+uses its physical mapping. If those blocks are freed and reused, the I/O
+can read or overwrite data belonging to another file. IOLOCK_SHARED does
+not prevent that remap. This series keeps the mapping valid from before
+lookup until submission and all data bios have finished.
 
-xfs: write back the EOF folio before zeroing for a write beyond EOF
+New iomap methods let XFS take and release a mapping reference around
+that interval. Before remapping an extent or cancelling written CoW
+extents, XFS excludes new mapping users and waits for existing users to
+finish. The wait happens before transaction reservation or ILOCK
+acquisition. The reference is released before filesystem completion
+work, so a direct I/O does not wait for its own CoW completion.
 
-When the filesystem block size is smaller than PAGE_SIZE, this commit
-writes back and waits on the EOF folio in xfs_file_write_zero_eof() before
-calling xfs_zero_range().
+Because CoW writeback waits for that reference, direct I/O must not hold
+it while faulting in user pages, acquiring mmap_lock, or locking
+destination folios. Iomap pins the user buffer and dirties read
+destinations before taking the reference, then accesses those pages
+through a bvec iterator. It also disables polling for protected
+requests, so data completion does not depend on the submitter polling.
 
-> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-> index f55a2de84552b..6a493d368c183 100644
-> --- a/fs/xfs/xfs_file.c
-> +++ b/fs/xfs/xfs_file.c
-> @@ -429,7 +429,21 @@ xfs_file_write_zero_eof(
->  	trace_xfs_zero_eof(ip, isize, iocb->ki_pos - isize);
-> =20
->  	xfs_ilock(ip, XFS_MMAPLOCK_EXCL);
-> -	error =3D xfs_zero_range(ip, isize, iocb->ki_pos - isize, ac, NULL);
-> +
-> +	/*
-> +	 * If the block size is smaller than the page size, the folio that
-> +	 * straddles EOF can hold data that was stored through a mapping in
-> +	 * blocks beyond EOF.  Those blocks are holes, which xfs_zero_range()
-> +	 * skips.  Write the folio back first: that zeroes it beyond EOF and
-> +	 * write-protects it.
-> +	 */
-> +	error =3D 0;
-> +	if (i_blocksize(VFS_I(ip)) < PAGE_SIZE)
-> +		error =3D filemap_write_and_wait_range(VFS_I(ip)->i_mapping,
-> +				isize, isize);
+The pinned vectors are checked against the device alignment requirements
+before each non-bounced bio. Bios stop at incompatible P2PDMA page
+boundaries, allowing a request to continue in another bio. Hole reads
+and bounced writes retain their existing buffer-alignment behavior.
 
-[Severity: Medium]
-Does this flush the EOF folio even when the straddling page has no post-EOF
-hole blocks?
+Patch 1 adds a separate bioset for direct-I/O ioends. Patch 2 adds the
+iomap methods and buffer handling. Patch 3 adds the XFS references and
+drain, and releases write-integrity resources before metadata
+completion.
 
-Unlike pagecache_isize_extended() in mm/truncate.c, which skips work when
-round_up(from, bsize) is page-aligned, this runs whenever i_blocksize() <
-PAGE_SIZE.  When isize is in the last block of a page, or page-aligned in a
-dirty large folio, no post-EOF hole blocks exist, yet this still flushes.
+This applies to direct I/O on reflink-enabled mounts, other than DAX.
+Pages stay pinned for the whole request, polling is disabled, small
+reads lose the simple path, and CoW completion waits for direct I/O
+across the inode. These costs need consideration, particularly on fast
+storage. If part of a user buffer is inaccessible, the request returns
+EFAULT before transferring data. Other filesystems and XFS mounts
+without reflink keep their existing paths.
 
-Buffered extending writes also hit this path even though iomap_write_iter()
-already calls pagecache_isize_extended() to zero and write-protect the folio
-in memory without I/O.
+This series covers direct I/O only. It does not change buffered reads.
 
-[Severity: Medium]
-Can this synchronous writeback cause a performance regression on sparse
-writes beyond EOF?
+The base is 4282ca8931bb8199f569bb2bb46752b22b6b31f4. The XFS patch uses
+Fixes: 43caeb187deb ("xfs: move mappings from cow fork to data fork
+after copy-write"), which source history identifies as the origin of the
+retirement path. The first two patches are prerequisites.
 
-xfs_file_write_checks() sends all buffered and direct writes starting beyond
-EOF here.  On mounts with i_blocksize() < PAGE_SIZE (such as 4 KiB XFS on
-64 KiB-page systems), filemap_write_and_wait_range() turns buffered sparse
-writes into synchronous disk I/O under XFS_IOLOCK_EXCL and XFS_MMAPLOCK_EXC=
-L.
+The final debug and non-debug builds completed with W=1 and no compiler
+warnings. Fresh tests passed for delayed-device mapping lifetime,
+ordinary and IOPOLL io_uring, normal and registered buffers, page-fault
+and mmap races, invalid buffers, short I/O, and requests up to 300 MiB.
+Pin-accounting checks refresh the per-CPU counters before comparing
+them.
 
-This forces premature delalloc conversion and stalls concurrent readers and
-page faults on storage I/O, even if the file was never mmaped.  Could this
-zero and write-protect the EOF folio in memory via folio_mkclean() and
-folio_zero_segment() instead of flushing to disk?
+The non-debug RAM-disk tests check every vector, including malformed
+later vectors. The debug DIF/DIX suite passed all nine cases, with a
+clean filesystem check. generic/143, generic/362, generic/463,
+generic/647, generic/708, and generic/729 passed with ordinary writes on
+the non-debug build and stable writes on the debug build.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101163252.4717=
-05-1-karimjobeily@gmail.com?part=3D1
+Testing used x86-64 QEMU guests. Additional review tested P2PDMA with
+mixed RAM and controller-memory buffers, and device atomic writes, on
+emulated NVMe. Those tests exercised REQ_NOMERGE and full-length
+REQ_ATOMIC bios. Real P2PDMA or atomic-write hardware, low-memory
+exhaustion, other architectures, and the full fstests suite were not
+tested.
+
+I checked current mainline, XFS for-next, linux-next, public archives,
+and CVE records for an existing report or fix. I found no matching
+public record as of 2027-01-02. The detailed report and reproducer will
+be sent privately.
+
+AI tools assisted with the discovery, code, and testing. Please let me
+know if this is already tracked or if you need anything else to
+investigate it.
+
+Thanks,
+Eddie Susalla
+
+---
+ fs/iomap/direct-io.c  | 224 ++++++++++++++++++++++++++++++++++++++++++++++++--
+ fs/iomap/ioend.c      |  12 ++-
+ fs/xfs/xfs_file.c     |  75 +++++++++++++++--
+ fs/xfs/xfs_inode.h    |  62 ++++++++++++++
+ fs/xfs/xfs_ioend.c    |   8 ++
+ fs/xfs/xfs_reflink.c  |  28 ++++++-
+ fs/xfs/xfs_super.c    |   2 +
+ include/linux/iomap.h |  24 ++++++
+ 8 files changed, 423 insertions(+), 12 deletions(-)
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
